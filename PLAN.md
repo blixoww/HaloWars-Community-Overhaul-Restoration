@@ -49,7 +49,7 @@ Chaque point du cahier des charges correspond à au moins une tâche (voir la ta
 | M-05 | Installeur : Steam et Microsoft Store, compilation locale, ModManifest (avec sauvegarde) | ✅ Steam | `dist/HaloWars-CORP-Installateur-<version>.exe` (24 Mo ; fenêtre, plus un mode ligne de commande `--installer`, `--desinstaller`, `--etat`). Détection Steam automatique. Le mod est compilé en ~1 s **directement depuis les .era du joueur** (`hwtools/source.py`, lecture sélective). Rien n'est écrit dans le dossier du jeu ; le mod va dans `%LOCALAPPDATA%\HaloWars-CORP`. Microsoft Store : ⬜ (chemins à relever) |
 | M-05b | **Build automatique** : `construire.bat` → tests, génération des modules, compilation et validation des 3 éditions, empaquetage de l'installeur | ✅ | `tools/package.py` ; s'arrête à la première erreur |
 | M-05c | **Installation manuelle** : dossier du mod à placer où l'on veut, puis chemin à écrire dans ModManifest | ✅ | Bouton « Exporter (installation manuelle)… » (chemin copié dans le presse-papiers), `--exporter <dossier>`, `tools/install.py export`. Le build produit aussi `dist/installation-manuelle/HaloWars-CORP-<édition>/` avec un LISEZ-MOI. Ces dossiers contiennent des fichiers dérivés du jeu : usage personnel, on publie l'installeur |
-| M-06 | Choix de l'expérience (Classique+, Étendue, Remaniée) et des modules optionnels | ✅ | Boutons d'expérience et cases à cocher par module. Réglages fins des modules dans l'interface : ⬜ |
+| M-06 | Choix de l'expérience (Classique+, Étendue, Remaniée) et des modules optionnels | ✅ | Boutons d'expérience, cases par module et bouton « Réglages… » : cases, nombres bornés, couleurs. Valeurs vérifiées avant d'être acceptées |
 | M-07 | Désinstallation propre | ✅ | ModManifest rétabli à l'octet près (vide, autre mod, ou retiré s'il n'existait pas) ; dossier du mod supprimé. Vérifié par empreinte avant/après |
 | M-08 | Mise à jour automatique | ⬜ | Réinstaller une nouvelle version garde déjà le ModManifest d'origine |
 | M-09 | Textes localisés (FR et EN au minimum) pour tout ajout | 🔧 | `modules/<id>/textes.json` injecté dans les 13 tables de langue (repli sur l'anglais). Identifiants du mod : **60000 et plus** (0 à 59999 réservés par le jeu) |
@@ -88,17 +88,17 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 
 | ID | Tâche | Cahier | Statut | Notes |
 |---|---|---|---|---|
-| G-01 | Réglages : ressources de départ, génération, vitesses de construction, de production et de recherche, population, coûts | §4.2 | ⬜ | Affichage dans le menu : U-01 |
-| G-02 | Couleur de l'armée du joueur et de chaque IA | §4.1 | ❓ | `playercolors.xml` ; sélection dans le menu : U-01 |
+| G-01 | Réglages : ressources de départ, génération, vitesses de construction, de production et de recherche, population, coûts | §4.2 | 🔧 | **Module `regles-partie`** : ravitaillement de départ, vitesse de génération (cadence des plateformes), vitesses de construction, production et recherche, population (départ, maximum, bonus), coûts des unités, bâtiments et améliorations. Neutre par défaut : rien n'est modifié tant qu'on ne règle rien. Réglable dans l'installeur. S'applique aussi à la campagne. **À tester (T-09)**. Réglage depuis le menu du jeu : U-01 |
+| G-02 | Couleur de l'armée du joueur et de chaque IA | §4.1 | 🔧 | **Module `couleurs`** : une couleur par emplacement de joueur (1 à 8) dans `playercolors.xml`, avec sélecteur de couleur dans l'installeur. Vide = couleur d'origine. **À tester (T-10)** : vérifier que l'emplacement correspond bien au joueur |
 | G-03 | Nouvelles unités, variantes et spécialisations | §6.3 | ⬜ | |
 | G-04 | Nouveaux bâtiments, spécialisations, défenses de base | §6.1 | ⬜ | Bâtiments-catégories (R-10) |
 | G-05 | Économie : nouvelles ressources, entretien, contrôle de zones, revenus selon le développement de la base | §6.2 | ⬜ | Modules optionnels et réglables |
 | G-06 | Équilibrage : statistiques, coûts, rapports de force, compositions | §6.4 | ⬜ | S'appuie sur R-09 ; `damagetypes.xml` pour les rapports de force |
 | G-07 | Assouplir les restrictions de construction, alternatives aux emplacements prédéfinis | §6.1 | ❓ | Voir E-03 |
-| G-08 | Sauvegarder les configurations personnalisées | §4.1 | ❓ | |
+| G-08 | Sauvegarder les configurations personnalisées | §4.1 | ✅ | Installeur : « Enregistrer… » et « Charger… » (expérience, modules et réglages en JSON, dans `%APPDATA%\HaloWars-CORP\configurations`, conservés après désinstallation). La dernière configuration installée est reprise au lancement |
 | G-09 | Difficulté et comportement de l'IA réglables | §4.2 | ⬜ | `aidifficultysettings.xml` |
 | G-10 | Conditions de victoire réglables | §4.2 | ⬜ | Avec J-09 |
-| G-11 | Disponibilité de certaines unités et capacités réglable | §4.2 | ⬜ | Une technologie cachée par option |
+| G-11 | Disponibilité de certaines unités et capacités réglable | §4.2 | 🔧 | Unités : Scarab, Spartans, Vautour, héros Covenant (`regles-partie`) et chaque troupe spéciale (`forces-speciales`). Capacités et pouvoirs des leaders : ⬜ |
 | G-12 | Nouvelles capacités et améliorations | §6.3 | ⬜ | |
 | G-13 | Rééquilibrer les capacités des commandants | §6.4 | ⬜ | |
 
@@ -233,6 +233,8 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 | T-06 | Unité exclusive : chaque leader voit la sienne, et seulement la sienne, dans le bon sous-menu | R-19 | **Prêt à tester** (6 leaders) |
 | T-07 | Héros limités à un exemplaire (Alice, Douglas, héros du leader) ; Rhino formable, deux au plus | R-11 | **Prêt à tester** |
 | T-08 | Améliorations des troupes spéciales : visibles en 5 à 7 du sous-menu, dans l'ordre 1 → 2 → 3, effet visible (étoiles de niveau, PV ou dégâts) ; la Horde n'est pas touchée par les améliorations des Grognards | R-20 | **Prêt à tester** |
+| T-09 | Règles de partie : ravitaillement de départ, vitesses (construction, production, recherche, génération), population, coûts et unités interdites conformes aux réglages | G-01, G-11 | **Prêt à tester** |
+| T-10 | Couleurs : l'emplacement 1 colore bien le joueur, les autres les IA ; unités, minicarte et interface | G-02 | **Prêt à tester** |
 
 ---
 
@@ -250,6 +252,8 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 - **Script propre à un objet** : `<Ability>x.triggerscript</Ability>` ; `BuildingCommand` fait produire un bâtiment précis.
 - **Tourelles UNSC** : `unsc_bldg_turretAI_01` peut rechercher `unsc_turret_upgradeAV` puis revenir. Une même unité se transforme donc plusieurs fois par recherche, ce qui valide le mécanisme du sous-menu S1.
 - **Lecture directe des .era** : déchiffrement possible bloc par bloc (la graine ne dépend que de l'index du bloc). On lit un fichier sans déchiffrer l'archive entière : 0,6 s pour indexer les 13 732 fichiers du jeu.
+- **« Power » n'est pas une ressource dépensée** (`gamedata.xml` : `Deductable="false"`). C'est un seuil de niveau technologique (réacteurs UNSC, temple Covenant).
+- **Génération du ravitaillement** : `WorkRate` de l'action `GatherSupplies` dans la tactique des plateformes (2,5) ; le `Rate` de l'objet n'est pas ce qui compte.
 - `data/gamedata.xml` vient de `root_update.era` et non de `root.era` : les archives `*_update` sont prioritaires.
 
 ---

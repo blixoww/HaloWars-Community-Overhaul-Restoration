@@ -2,5 +2,9 @@
   "id": "remaniee",
   "nom": "Remaniée",
   "description": "Nouvelles mécaniques et règles stratégiques.",
-  "modules": ["forces-speciales"]
+  "modules": [
+    "forces-speciales",
+    "couleurs",
+    "regles-partie"
+  ]
 }

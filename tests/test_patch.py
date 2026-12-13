@@ -97,6 +97,16 @@ class TestOperations(unittest.TestCase):
         self.assertEqual(new.get("dbid"), "60001")  # casse d'origine de l'attribut conservée
         self.assertEqual(new.find("Command").text, "cov_inf_grunt_01")
 
+    def test_scale(self):
+        n = apply_operation(self.root, op('<Scale path="Object[@name=\'unsc_inf_marine_01\']/Hitpoints" factor="1.5"/>'))
+        self.assertEqual(n, 1)
+        self.assertEqual(select(self.root, "Object[@name='unsc_inf_marine_01']/Hitpoints")[0][1].text, "1080")
+        self.assertEqual(apply_operation(self.root, op('<Scale path="Object" all="true" factor="1"/>')), 0)
+        apply_operation(self.root, op('<Scale path="Object[@name=\'cov_bldg_barracks_01\']" attribute="DBID" factor="0.1"/>'))
+        self.assertEqual(select(self.root, "Object[@name='cov_bldg_barracks_01']")[0][1].get("dbid"), "1")  # jamais 0
+        with self.assertRaisesRegex(PatchError, "pas un nombre"):
+            apply_operation(self.root, op('<Scale path="Object[@name=\'unsc_inf_marine_01\']/Flag[1]" factor="2"/>'))
+
     def test_erreurs(self):
         with self.assertRaisesRegex(PatchError, "aucune cible"):
             apply_operation(self.root, op("""<Set path="Object[@name='inexistant']/Hitpoints">1</Set>"""))
@@ -129,6 +139,27 @@ class TestFichierDePatch(unittest.TestCase):
         self.assertEqual(res[0][1][0].text, "900")
         self.assertEqual(len(res[0][1]), 1)  # l'opération si="!doux" est écartée
         self.assertEqual(len(parse_patch_file(self.TXT, {"pv": 1, "doux": False})), 1)
+
+    def test_filtres_et_conditions_non_booleennes(self):
+        txt = """<Patches><Patch target="t.xml">
+            <Set path="a" si="couleur">{{couleur|rgb}}/{{couleur|sombre}}</Set>
+            <Set path="b" si="!couleur">vide</Set>
+            <Set path="c">{{vitesse|inverse}}</Set></Patch></Patches>"""
+        ops = parse_patch_file(txt, {"couleur": "#FF8000", "vitesse": 2.0})[0][1]
+        self.assertEqual([o.tag for o in ops], ["Set", "Set"])
+        self.assertEqual(ops[0].text, "255 128 0/127 64 0")
+        self.assertEqual(ops[1].text, "0.5")
+        ops = parse_patch_file(txt, {"couleur": "", "vitesse": 1.0})[0][1]
+        self.assertEqual([o.get("path") for o in ops], ["b", "c"])
+
+    def test_reglage_couleur_et_bornes(self):
+        m = Module(id="m", path=Path("."), nom="M", reglages={
+            "c": {"type": "couleur", "defaut": ""}, "v": {"type": "float", "defaut": 1.0, "min": 0.25, "max": 4}})
+        self.assertEqual(m.settings({"c": "#a0b0c0"})["c"], "#A0B0C0")
+        with self.assertRaises(ModuleError):
+            m.settings({"c": "rouge"})
+        with self.assertRaisesRegex(ModuleError, "bornes"):
+            m.settings({"v": "10"})
 
     def test_reglage_inconnu(self):
         with self.assertRaisesRegex(PatchError, "réglage inconnu"):

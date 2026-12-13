@@ -1,0 +1,45 @@
+<!-- Couleurs d'escarmouche par emplacement de joueur (§4.1, PLAN G-02) -->
+<Patches>
+  <Patch target="data/playercolors.xml">
+    <Set path="skirmish/color[@num='1']" attribute="objects" si="joueur1">{{joueur1|rgb}}</Set>
+    <Set path="skirmish/color[@num='1']" attribute="selection" si="joueur1">{{joueur1|rgb}}</Set>
+    <Set path="skirmish/color[@num='1']" attribute="minimap" si="joueur1">{{joueur1|rgb}}</Set>
+    <Set path="skirmish/color[@num='1']" attribute="ui" si="joueur1">{{joueur1|rgb}}</Set>
+    <Set path="skirmish/color[@num='1']" attribute="corpse" si="joueur1">{{joueur1|sombre}}</Set>
+    <Set path="skirmish/color[@num='2']" attribute="objects" si="joueur2">{{joueur2|rgb}}</Set>
+    <Set path="skirmish/color[@num='2']" attribute="selection" si="joueur2">{{joueur2|rgb}}</Set>
+    <Set path="skirmish/color[@num='2']" attribute="minimap" si="joueur2">{{joueur2|rgb}}</Set>
+    <Set path="skirmish/color[@num='2']" attribute="ui" si="joueur2">{{joueur2|rgb}}</Set>
+    <Set path="skirmish/color[@num='2']" attribute="corpse" si="joueur2">{{joueur2|sombre}}</Set>
+    <Set path="skirmish/color[@num='3']" attribute="objects" si="joueur3">{{joueur3|rgb}}</Set>
+    <Set path="skirmish/color[@num='3']" attribute="selection" si="joueur3">{{joueur3|rgb}}</Set>
+    <Set path="skirmish/color[@num='3']" attribute="minimap" si="joueur3">{{joueur3|rgb}}</Set>
+    <Set path="skirmish/color[@num='3']" attribute="ui" si="joueur3">{{joueur3|rgb}}</Set>
+    <Set path="skirmish/color[@num='3']" attribute="corpse" si="joueur3">{{joueur3|sombre}}</Set>
+    <Set path="skirmish/color[@num='4']" attribute="objects" si="joueur4">{{joueur4|rgb}}</Set>
+    <Set path="skirmish/color[@num='4']" attribute="selection" si="joueur4">{{joueur4|rgb}}</Set>
+    <Set path="skirmish/color[@num='4']" attribute="minimap" si="joueur4">{{joueur4|rgb}}</Set>
+    <Set path="skirmish/color[@num='4']" attribute="ui" si="joueur4">{{joueur4|rgb}}</Set>
+    <Set path="skirmish/color[@num='4']" attribute="corpse" si="joueur4">{{joueur4|sombre}}</Set>
+    <Set path="skirmish/color[@num='5']" attribute="objects" si="joueur5">{{joueur5|rgb}}</Set>
+    <Set path="skirmish/color[@num='5']" attribute="selection" si="joueur5">{{joueur5|rgb}}</Set>
+    <Set path="skirmish/color[@num='5']" attribute="minimap" si="joueur5">{{joueur5|rgb}}</Set>
+    <Set path="skirmish/color[@num='5']" attribute="ui" si="joueur5">{{joueur5|rgb}}</Set>
+    <Set path="skirmish/color[@num='5']" attribute="corpse" si="joueur5">{{joueur5|sombre}}</Set>
+    <Set path="skirmish/color[@num='6']" attribute="objects" si="joueur6">{{joueur6|rgb}}</Set>
+    <Set path="skirmish/color[@num='6']" attribute="selection" si="joueur6">{{joueur6|rgb}}</Set>
+    <Set path="skirmish/color[@num='6']" attribute="minimap" si="joueur6">{{joueur6|rgb}}</Set>
+    <Set path="skirmish/color[@num='6']" attribute="ui" si="joueur6">{{joueur6|rgb}}</Set>
+    <Set path="skirmish/color[@num='6']" attribute="corpse" si="joueur6">{{joueur6|sombre}}</Set>
+    <Set path="skirmish/color[@num='7']" attribute="objects" si="joueur7">{{joueur7|rgb}}</Set>
+    <Set path="skirmish/color[@num='7']" attribute="selection" si="joueur7">{{joueur7|rgb}}</Set>
+    <Set path="skirmish/color[@num='7']" attribute="minimap" si="joueur7">{{joueur7|rgb}}</Set>
+    <Set path="skirmish/color[@num='7']" attribute="ui" si="joueur7">{{joueur7|rgb}}</Set>
+    <Set path="skirmish/color[@num='7']" attribute="corpse" si="joueur7">{{joueur7|sombre}}</Set>
+    <Set path="skirmish/color[@num='8']" attribute="objects" si="joueur8">{{joueur8|rgb}}</Set>
+    <Set path="skirmish/color[@num='8']" attribute="selection" si="joueur8">{{joueur8|rgb}}</Set>
+    <Set path="skirmish/color[@num='8']" attribute="minimap" si="joueur8">{{joueur8|rgb}}</Set>
+    <Set path="skirmish/color[@num='8']" attribute="ui" si="joueur8">{{joueur8|rgb}}</Set>
+    <Set path="skirmish/color[@num='8']" attribute="corpse" si="joueur8">{{joueur8|sombre}}</Set>
+  </Patch>
+</Patches>

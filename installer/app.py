@@ -12,7 +12,7 @@ import sys
 import threading
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import colorchooser, filedialog, messagebox, ttk
 
 if getattr(sys, "frozen", False):
     ROOT = Path(sys._MEIPASS)  # contenu embarqué : modules/, editions/, VERSION
@@ -21,10 +21,12 @@ else:
     sys.path.insert(0, str(ROOT / "tools"))
 
 from hwtools import install as inst  # noqa: E402
-from hwtools.modules import load_all  # noqa: E402
+from hwtools.modules import ModuleError, load_all  # noqa: E402
 
 TITLE = "HALO WARS — Community Overhaul & Restoration Project"
 EDITION_ORDER = ["classique-plus", "etendue", "remaniee"]
+# Configurations personnalisées (§4.1) : conservées même après désinstallation du mod
+CONFIG_DIR = Path(os.environ.get("APPDATA", Path.home())) / "HaloWars-CORP" / "configurations"
 
 
 def version() -> str:
@@ -46,6 +48,7 @@ class App(tk.Tk):
         self.modules = load_all(ROOT / "modules")
         self.msgs: queue.Queue = queue.Queue()
         self.busy = False
+        self.overrides: dict[str, dict[str, str]] = {}  # module -> {réglage: valeur} (différents du défaut)
 
         pad = {"padx": 10, "pady": 4}
         ttk.Label(self, text=TITLE, font=("Segoe UI", 13, "bold")).pack(anchor="w", **pad)
@@ -71,10 +74,14 @@ class App(tk.Tk):
         fm = ttk.LabelFrame(self, text="Modules (cochés selon l'expérience, modifiables)")
         fm.pack(fill="x", **pad)
         self.mod_vars: dict[str, tk.BooleanVar] = {}
-        for mid, m in sorted(self.modules.items()):
+        for mid, m in sorted(self.modules.items(), key=lambda kv: (kv[1].ordre, kv[0])):
             v = tk.BooleanVar()
             self.mod_vars[mid] = v
-            ttk.Checkbutton(fm, text=m.nom if hasattr(m, "nom") else mid, variable=v).pack(anchor="w", padx=6)
+            row = ttk.Frame(fm)
+            row.pack(fill="x", padx=6)
+            ttk.Checkbutton(row, text=m.nom, variable=v).pack(side="left")
+            if m.reglages:
+                ttk.Button(row, text="Réglages…", command=lambda m=m: SettingsDialog(self, m)).pack(side="right")
         if not self.modules:
             ttk.Label(fm, text="(aucun module pour l'instant)").pack(anchor="w", padx=6)
 
@@ -88,13 +95,63 @@ class App(tk.Tk):
         self.btn_export = ttk.Button(fa, text="Exporter (installation manuelle)…", command=self.do_export)
         self.btn_export.pack(side="left")
         ttk.Button(fa, text="Quitter", command=self.destroy).pack(side="right")
+        fc = ttk.Frame(self)
+        fc.pack(fill="x", **pad)
+        ttk.Label(fc, text="Configuration :").pack(side="left")
+        ttk.Button(fc, text="Enregistrer…", command=self.save_config).pack(side="left", padx=4)
+        ttk.Button(fc, text="Charger…", command=self.load_config).pack(side="left")
 
         self.log = tk.Text(self, height=10, state="disabled", wrap="word", font=("Consolas", 9))
         self.log.pack(fill="both", expand=True, **pad)
 
         self.edition_changed()
+        self.restore_last()
         self.refresh()
         self.after(100, self.pump)
+
+    # --- configurations (§4.1) ---
+    def current_config(self) -> dict:
+        chosen = [m for m, v in self.mod_vars.items() if v.get()]
+        return {"edition": self.edition.get(), "modules": chosen,
+                "reglages": {m: r for m, r in self.overrides.items() if r and m in chosen}}
+
+    def apply_config(self, cfg: dict):
+        if any(e["id"] == cfg.get("edition") for e in self.editions):
+            self.edition.set(cfg["edition"])
+        mods = cfg.get("modules")
+        if mods is not None:
+            for mid, v in self.mod_vars.items():
+                v.set(mid in mods)
+        self.overrides = {m: dict(r) for m, r in cfg.get("reglages", {}).items() if m in self.modules}
+
+    def restore_last(self):
+        """Reprend la sélection et les réglages de la dernière installation."""
+        st = inst.status()
+        if st.installed:
+            sel = st.state.get("selection", [])
+            ed = next((e for e in self.editions if [e["id"]] == sel), None)
+            self.apply_config({"edition": ed["id"] if ed else self.edition.get(),
+                               "modules": ed.get("modules") if ed else sel,
+                               "reglages": st.state.get("reglages", {})})
+
+    def save_config(self):
+        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        f = filedialog.asksaveasfilename(initialdir=CONFIG_DIR, defaultextension=".json",
+                                         filetypes=[("Configuration", "*.json")], title="Enregistrer la configuration")
+        if f:
+            Path(f).write_text(json.dumps(self.current_config(), indent=1, ensure_ascii=False), "utf-8")
+            self.write(f"Configuration enregistrée : {f}")
+
+    def load_config(self):
+        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        f = filedialog.askopenfilename(initialdir=CONFIG_DIR, filetypes=[("Configuration", "*.json")],
+                                       title="Charger une configuration")
+        if f:
+            try:
+                self.apply_config(json.loads(Path(f).read_text("utf-8")))
+                self.write(f"Configuration chargée : {f}")
+            except (OSError, ValueError) as e:
+                messagebox.showerror("Configuration illisible", str(e))
 
     # --- interface ---
     def edition_changed(self):
@@ -159,8 +216,8 @@ class App(tk.Tk):
     def do_install(self):
         target = self.target()
         if target:
-            game, selection = target
-            self.run(lambda log: inst.install(selection, game, ROOT, version(), log=log))
+            game, selection, over = target
+            self.run(lambda log: inst.install(selection, game, ROOT, version(), over, log=log))
 
     def target(self):
         """Dossier du jeu et sélection (édition, ou liste exacte des modules si les cases ont été modifiées)."""
@@ -171,7 +228,8 @@ class App(tk.Tk):
             return None
         ed = next(e for e in self.editions if e["id"] == self.edition.get())
         chosen = [m for m, v in self.mod_vars.items() if v.get()]
-        return game, [ed["id"]] if sorted(chosen) == sorted(ed.get("modules", [])) else chosen
+        over = {m: r for m, r in self.overrides.items() if r and m in chosen}
+        return game, [ed["id"]] if sorted(chosen) == sorted(ed.get("modules", [])) else chosen, over
 
     def do_export(self):
         target = self.target()
@@ -180,13 +238,13 @@ class App(tk.Tk):
         d = filedialog.askdirectory(title="Dossier où créer le mod (vide, ou export précédent)")
         if not d:
             return
-        game, selection = target
+        game, selection, over = target
         dest = Path(d)
         if dest.exists() and any(dest.iterdir()) and not (dest / inst.EXPORT_MARK).is_file():
             dest = dest / "HaloWars-CORP"  # dossier non vide : on crée un sous-dossier dédié
 
         def work(log):
-            out = inst.export(selection, game, ROOT, version(), dest, log=log)
+            out = inst.export(selection, game, ROOT, version(), dest, over, log=log)
             self.clipboard_clear()
             self.clipboard_append(str(out))
             log("Chemin copié dans le presse-papiers : colle-le dans ModManifest.txt (voir LISEZ-MOI.txt du dossier).")
@@ -195,6 +253,74 @@ class App(tk.Tk):
     def do_uninstall(self):
         if messagebox.askyesno("Désinstaller", "Retirer le mod et remettre le jeu dans son état d'origine ?"):
             self.run(lambda log: inst.uninstall(log=log))
+
+
+class SettingsDialog(tk.Toplevel):
+    """Réglages d'un module : cases, nombres (avec bornes), couleurs (sélecteur). Seules les valeurs
+    différentes du défaut sont retenues ; elles sont vérifiées par le module avant d'être acceptées."""
+
+    def __init__(self, app: App, mod):
+        super().__init__(app)
+        self.app, self.mod = app, mod
+        self.title(f"Réglages — {mod.nom}")
+        self.transient(app)
+        self.vars: dict[str, tk.Variable] = {}
+        cur = app.overrides.get(mod.id, {})
+        body = ttk.Frame(self, padding=10)
+        body.pack(fill="both", expand=True)
+        ttk.Label(body, text=mod.description, wraplength=560, foreground="#444").grid(row=0, column=0, columnspan=3,
+                                                                                     sticky="w", pady=(0, 8))
+        for i, (k, spec) in enumerate(mod.reglages.items(), 1):
+            t, d = spec.get("type", "str"), spec.get("defaut")
+            ttk.Label(body, text=spec.get("description", k)).grid(row=i, column=0, sticky="w", pady=2)
+            if t == "bool":
+                v = tk.BooleanVar(value=str(cur.get(k, d)).casefold() in ("1", "true", "vrai", "oui", "yes", "on"))
+                ttk.Checkbutton(body, variable=v).grid(row=i, column=1, sticky="w")
+            else:
+                v = tk.StringVar(value=str(cur.get(k, d if d is not None else "")))
+                ttk.Entry(body, textvariable=v, width=12).grid(row=i, column=1, sticky="w")
+                if t == "couleur":
+                    ttk.Button(body, text="Choisir…", command=lambda v=v: self.pick(v)).grid(row=i, column=2, sticky="w")
+                elif "min" in spec or "max" in spec:
+                    ttk.Label(body, text=f"({spec.get('min', '…')} à {spec.get('max', '…')})",
+                              foreground="#666").grid(row=i, column=2, sticky="w")
+            self.vars[k] = v
+        bar = ttk.Frame(self, padding=(10, 0, 10, 10))
+        bar.pack(fill="x")
+        ttk.Button(bar, text="OK", command=self.ok).pack(side="right")
+        ttk.Button(bar, text="Annuler", command=self.destroy).pack(side="right", padx=6)
+        ttk.Button(bar, text="Valeurs d'origine", command=self.defaults).pack(side="left")
+        self.grab_set()
+
+    def pick(self, v: tk.StringVar):
+        rgb, hexa = colorchooser.askcolor(color=v.get() or None, parent=self)
+        if hexa:
+            v.set(hexa.upper())
+
+    def defaults(self):
+        for k, v in self.vars.items():
+            d = self.mod.reglages[k].get("defaut")
+            v.set(d if isinstance(v, tk.BooleanVar) else ("" if d is None else str(d)))
+
+    def ok(self):
+        raw = {}
+        for k, v in self.vars.items():
+            spec = self.mod.reglages[k]
+            val = v.get()
+            d = spec.get("defaut")
+            if isinstance(v, tk.BooleanVar):
+                if bool(val) != bool(d):
+                    raw[k] = "oui" if val else "non"
+            elif str(val).strip() != ("" if d is None else str(d)):
+                raw[k] = str(val).strip()
+        try:
+            self.mod.settings(raw)
+        except ModuleError as e:
+            messagebox.showerror("Valeur invalide", str(e), parent=self)
+            return
+        self.app.overrides[self.mod.id] = raw
+        self.app.write(f"Réglages de « {self.mod.nom} » : {raw or 'valeurs d’origine'}")
+        self.destroy()
 
 
 def cli(args: list[str]) -> int:

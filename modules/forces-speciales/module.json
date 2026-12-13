@@ -10,59 +10,136 @@
     "remaniee"
   ],
   "reglages": {
+    "activer_elites_needler": {
+      "type": "bool",
+      "defaut": true,
+      "description": "ÉLITES NEEDLER disponible"
+    },
     "cout_elites_needler": {
       "type": "int",
       "defaut": 125,
+      "min": 0,
+      "max": 10000,
       "description": "Coût en ravitaillement : ÉLITES NEEDLER"
+    },
+    "activer_horde": {
+      "type": "bool",
+      "defaut": true,
+      "description": "HORDE DE GROGNARDS disponible"
     },
     "cout_horde": {
       "type": "int",
       "defaut": 200,
+      "min": 0,
+      "max": 10000,
       "description": "Coût en ravitaillement : HORDE DE GROGNARDS"
+    },
+    "activer_rapaces": {
+      "type": "bool",
+      "defaut": true,
+      "description": "RAPACES TIREURS D'ÉLITE disponible"
     },
     "cout_rapaces": {
       "type": "int",
       "defaut": 100,
+      "min": 0,
+      "max": 10000,
       "description": "Coût en ravitaillement : RAPACES TIREURS D'ÉLITE"
+    },
+    "activer_esprit": {
+      "type": "bool",
+      "defaut": true,
+      "description": "ESPRIT disponible"
     },
     "cout_esprit": {
       "type": "int",
       "defaut": 300,
+      "min": 0,
+      "max": 10000,
       "description": "Coût en ravitaillement : ESPRIT"
+    },
+    "activer_alice": {
+      "type": "bool",
+      "defaut": true,
+      "description": "SPARTAN 130 - ALICE disponible"
     },
     "cout_alice": {
       "type": "int",
       "defaut": 500,
+      "min": 0,
+      "max": 10000,
       "description": "Coût en ravitaillement : SPARTAN 130 - ALICE"
+    },
+    "activer_douglas": {
+      "type": "bool",
+      "defaut": true,
+      "description": "SPARTAN 42 - DOUGLAS disponible"
     },
     "cout_douglas": {
       "type": "int",
       "defaut": 500,
+      "min": 0,
+      "max": 10000,
       "description": "Coût en ravitaillement : SPARTAN 42 - DOUGLAS"
+    },
+    "activer_jerome": {
+      "type": "bool",
+      "defaut": true,
+      "description": "SPARTAN 92 - JÉRÔME disponible"
     },
     "cout_jerome": {
       "type": "int",
       "defaut": 500,
+      "min": 0,
+      "max": 10000,
       "description": "Coût en ravitaillement : SPARTAN 92 - JÉRÔME"
+    },
+    "activer_anders": {
+      "type": "bool",
+      "defaut": true,
+      "description": "PROFESSEURE ANDERS disponible"
     },
     "cout_anders": {
       "type": "int",
       "defaut": 250,
+      "min": 0,
+      "max": 10000,
       "description": "Coût en ravitaillement : PROFESSEURE ANDERS"
+    },
+    "activer_forge": {
+      "type": "bool",
+      "defaut": true,
+      "description": "SERGENT FORGE disponible"
     },
     "cout_forge": {
       "type": "int",
       "defaut": 450,
+      "min": 0,
+      "max": 10000,
       "description": "Coût en ravitaillement : SERGENT FORGE"
+    },
+    "activer_rhino": {
+      "type": "bool",
+      "defaut": true,
+      "description": "RHINO PLASMA disponible"
     },
     "cout_rhino": {
       "type": "int",
       "defaut": 450,
+      "min": 0,
+      "max": 10000,
       "description": "Coût en ravitaillement : RHINO PLASMA"
+    },
+    "activer_pelican": {
+      "type": "bool",
+      "defaut": true,
+      "description": "PÉLICAN disponible"
     },
     "cout_pelican": {
       "type": "int",
       "defaut": 150,
+      "min": 0,
+      "max": 10000,
       "description": "Coût en ravitaillement : PÉLICAN"
     }
   }

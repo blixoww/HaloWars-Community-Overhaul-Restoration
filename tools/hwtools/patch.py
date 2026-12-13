@@ -12,6 +12,7 @@ Un fichier `modules/<id>/patches/*.xml` contient une ou plusieurs opérations su
         <Remove path="Object[@name='x']/Flag[.='Repairable']" />
         <Replace path="Object[@name='x']/Visual"><Visual>a\b.vis</Visual></Replace>
         <Copy path="Object[@name='x']" set-name="x_copie" set-dbid="60001" />
+        <Scale path="Object[ObjectClass='Building']/BuildPoints" all="true" factor="{{vitesse|inverse}}" />
       </Patch>
     </Patches>
 
@@ -213,7 +214,12 @@ def condition_ok(el: ET.Element, settings: dict) -> bool:
     key = cond.lstrip("!")
     if key not in settings:
         raise PatchError(f"si=\"{cond}\" : réglage inconnu")
-    return _truthy(settings[key]) != neg
+    v = settings[key]
+    # booléen : sa valeur ; nombre : différent de 0 ; texte (couleur…) : non vide et pas « faux »
+    ok = v if isinstance(v, bool) else (v != 0 if isinstance(v, (int, float)) else
+                                        bool(str(v).strip()) and str(v).strip().casefold() not in
+                                        ("0", "false", "faux", "non", "no", "off"))
+    return bool(ok) != neg
 
 
 def apply_operation(root: ET.Element, op: ET.Element) -> int:
@@ -243,14 +249,17 @@ def apply_operation(root: ET.Element, op: ET.Element) -> int:
         targets = _targets(root, op, "path")
         value = (op.text or "").strip()
         attr = op.get("attribute")
+        changed = 0  # seuls les éléments dont la valeur change réellement comptent
         for _, el in targets:
             if attr:
                 # réutilise la casse existante de l'attribut s'il est déjà présent
                 key = next((k for k in el.attrib if k.casefold() == attr.casefold()), attr)
+                changed += el.get(key) != value
                 el.set(key, value)
             else:
+                changed += (el.text or "").strip() != value
                 el.text = value
-        return len(targets)
+        return changed
     if kind == "Remove":
         targets = _targets(root, op, "path")
         for parent, el in targets:
@@ -272,6 +281,32 @@ def apply_operation(root: ET.Element, op: ET.Element) -> int:
             parent.remove(el)
             parent.insert(i, new)
         return len(targets)
+    if kind == "Scale":
+        # Multiplie une valeur numérique (texte, ou attribut avec attribute=) par factor ;
+        # un entier reste entier (arrondi). factor = 1 : rien ne change (0 élément touché).
+        try:
+            factor = float(op.get("factor", ""))
+        except ValueError as e:
+            raise PatchError(f"<Scale factor=\"{op.get('factor')}\"> invalide") from e
+        targets = _targets(root, op, "path")
+        if factor == 1:
+            return 0
+        attr = op.get("attribute")
+        for _, el in targets:
+            key = next((k for k in el.attrib if k.casefold() == attr.casefold()), attr) if attr else None
+            raw = (el.get(key) if key else el.text) or ""
+            try:
+                val = float(raw)
+            except ValueError as e:
+                raise PatchError(f"<Scale> : « {raw.strip()} » n'est pas un nombre") from e
+            is_int = re.fullmatch(r"\s*-?\d+\s*", raw) is not None
+            new = val * factor
+            txt = str(max(1, round(new)) if val >= 1 else round(new)) if is_int else repr(round(new, 6))
+            if key:
+                el.set(key, txt)
+            else:
+                el.text = txt
+        return len(targets)
     if kind == "Copy":
         # Duplique l'élément ciblé juste après lui ; set-<attr>="v" modifie les attributs de la copie
         targets = _targets(root, op, "path")
@@ -289,6 +324,25 @@ def apply_operation(root: ET.Element, op: ET.Element) -> int:
     raise PatchError(f"opération inconnue <{kind}>")
 
 
+def apply_filter(value, filt: str | None, key: str = "?") -> str:
+    """Filtres de réglage : {{x|inverse}} = 1/x (vitesse -> durée), {{x|rgb}} = "#RRGGBB" -> "R G B",
+    {{x|sombre}} = même couleur à moitié (cadavres)."""
+    if not filt:
+        return str(value)
+    try:
+        if filt == "inverse":
+            return repr(round(1 / float(value), 6))
+        if filt in ("rgb", "sombre"):
+            v = str(value).strip().lstrip("#")
+            if not v:  # couleur vide = « ne rien changer » : l'opération doit porter si="reglage"
+                return ""
+            rgb = [int(v[i:i + 2], 16) for i in (0, 2, 4)]
+            return " ".join(str(c // 2 if filt == "sombre" else c) for c in rgb)
+    except (ValueError, ZeroDivisionError, IndexError) as e:
+        raise PatchError(f"{{{{{key}|{filt}}}}} : valeur « {value} » invalide") from e
+    raise PatchError(f"{{{{{key}|{filt}}}}} : filtre inconnu (inverse, rgb, sombre)")
+
+
 def parse_patch_file(text: str, settings: dict | None = None) -> list[tuple[str, list[ET.Element]]]:
     """Lit un fichier de patch ; renvoie [(fichier cible, [opérations])], réglages appliqués.
 
@@ -297,12 +351,12 @@ def parse_patch_file(text: str, settings: dict | None = None) -> list[tuple[str,
     settings = settings or {}
 
     def sub(m):
-        key = m.group(1)
+        key, filt = m.group(1), m.group(2)
         if key not in settings:
             raise PatchError(f"{{{{{key}}}}} : réglage inconnu")
-        return str(settings[key])
+        return apply_filter(settings[key], filt, key)
 
-    text = re.sub(r"\{\{\s*([\w.-]+)\s*\}\}", sub, text)
+    text = re.sub(r"\{\{\s*([\w.-]+)\s*(?:\|\s*(\w+)\s*)?\}\}", sub, text)
     root = ET.fromstring(text)
     patches = [root] if root.tag == "Patch" else [p for p in root if p.tag == "Patch"]
     if root.tag not in ("Patch", "Patches"):

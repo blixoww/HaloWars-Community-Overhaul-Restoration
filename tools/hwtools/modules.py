@@ -9,7 +9,10 @@
       "dependances": ["autre-module"],       # doivent être présents dans le build
       "incompatibilites": ["module-x"],      # ne doivent pas l'être
       "editions": ["classique-plus", "etendue", "remaniee"],
-      "reglages": {"cle": {"type": "bool|int|float|str", "defaut": …, "description": "…"}}
+      "ordre": 50,                           # facultatif : ordre d'application (petit = tôt)
+      "reglages": {"cle": {"type": "bool|int|float|str|couleur", "defaut": …, "description": "…",
+                           "min": …, "max": …}}          # min/max : facultatifs (int, float)
+    Type couleur : "#RRGGBB", ou "" pour « ne rien changer ».
     }
 Contenu : `patches/*.xml` (opérations, voir patch.py), appliqués par ordre alphabétique,
 et `files/` (fichiers entiers, même arborescence que le jeu), copiés avant les patchs.
@@ -23,7 +26,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 EDITIONS = ("classique-plus", "etendue", "remaniee")
-TYPES = {"bool": bool, "int": int, "float": float, "str": str}
+def _couleur(v) -> str:
+    v = str(v).strip()
+    if v and not (len(v) == 7 and v[0] == "#" and all(c in "0123456789abcdefABCDEF" for c in v[1:])):
+        raise ValueError(v)
+    return v.upper()
+
+
+TYPES = {"bool": bool, "int": int, "float": float, "str": str, "couleur": _couleur}
 
 
 class ModuleError(Exception):
@@ -37,6 +47,7 @@ class Module:
     nom: str
     description: str = ""
     version: str = "0.0.0"
+    ordre: int = 50  # ordre d'application (petit = tôt) ; les dépendances passent toujours avant
     dependances: list = field(default_factory=list)
     incompatibilites: list = field(default_factory=list)
     editions: list = field(default_factory=list)
@@ -65,6 +76,9 @@ class Module:
                     out[k] = TYPES[t](raw)
                 except (KeyError, ValueError) as e:
                     raise ModuleError(f"{self.id} : valeur « {raw} » invalide pour {k} ({t})") from e
+                lo, hi = self.reglages[k].get("min"), self.reglages[k].get("max")
+                if (lo is not None and out[k] < lo) or (hi is not None and out[k] > hi):
+                    raise ModuleError(f"{self.id} : {k} = {out[k]} hors des bornes [{lo} ; {hi}]")
         return out
 
 
@@ -84,7 +98,7 @@ def load_module(path: Path) -> Module:
     for k, spec in meta.get("reglages", {}).items():
         if spec.get("type", "str") not in TYPES:
             raise ModuleError(f"{meta['id']} : type de réglage invalide pour {k}")
-    fields = {k: meta[k] for k in ("description", "version", "dependances", "incompatibilites",
+    fields = {k: meta[k] for k in ("description", "version", "ordre", "dependances", "incompatibilites",
                                    "editions", "reglages") if k in meta}
     return Module(id=meta["id"], path=path, nom=meta["nom"], **fields)
 
@@ -115,6 +129,7 @@ def resolve_order(selected: list[str], available: dict[str, Module]) -> list[Mod
         if clash:
             raise ModuleError(f"{mid} est incompatible avec {clash}")
     order, state = [], {}
+    selected = sorted(selected, key=lambda m: available[m].ordre)  # tri stable : à ordre égal, celui de la sélection
 
     def visit(mid, chain):
         if state.get(mid) == "fait":

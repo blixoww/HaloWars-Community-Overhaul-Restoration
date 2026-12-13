@@ -20,7 +20,8 @@ build/            mod compilé (généré)
 
 1. Lancer `HaloWars-CORP-Installateur-<version>.exe` (dossier `dist/`, produit par `construire.bat`).
 2. Choisir l'expérience (Classique+, Étendue, Remaniée), éventuellement cocher ou décocher des modules.
-3. Cliquer sur **Installer / mettre à jour**. Pour revenir au jeu d'origine : **Désinstaller**.
+3. Facultatif : **Réglages…** d'un module (règles de partie, couleurs des armées, troupes spéciales), et **Enregistrer…** / **Charger…** une configuration.
+4. Cliquer sur **Installer / mettre à jour**. Pour revenir au jeu d'origine : **Désinstaller**.
 
 **Installation manuelle** : bouton « Exporter (installation manuelle)… » de l'installeur (ou les dossiers prêts de `dist/installation-manuelle/`). Placer le dossier où l'on veut, puis écrire son chemin complet dans `%LOCALAPPDATA%\Halo Wars\ModManifest.txt`. Pour désinstaller, vider ce fichier.
 

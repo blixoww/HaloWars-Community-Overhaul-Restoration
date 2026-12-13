@@ -1,0 +1,56 @@
+{
+  "id": "couleurs",
+  "nom": "Couleurs des armées (joueur et IA)",
+  "description": "Cahier des charges §4.1 : une couleur au choix pour chaque emplacement de joueur en escarmouche (le joueur 1 est en général toi, les autres les IA ou adversaires). Vide = couleur d'origine. La couleur sert aux unités, à la sélection, à la minicarte et à l'interface ; les cadavres en prennent une version sombre.",
+  "version": "0.1.0",
+  "ordre": 80,
+  "dependances": [],
+  "incompatibilites": [],
+  "editions": [
+    "classique-plus",
+    "etendue",
+    "remaniee"
+  ],
+  "reglages": {
+    "joueur1": {
+      "type": "couleur",
+      "defaut": "",
+      "description": "Couleur du joueur 1 en escarmouche (#RRGGBB ; vide = couleur d'origine)"
+    },
+    "joueur2": {
+      "type": "couleur",
+      "defaut": "",
+      "description": "Couleur du joueur 2 en escarmouche (#RRGGBB ; vide = couleur d'origine)"
+    },
+    "joueur3": {
+      "type": "couleur",
+      "defaut": "",
+      "description": "Couleur du joueur 3 en escarmouche (#RRGGBB ; vide = couleur d'origine)"
+    },
+    "joueur4": {
+      "type": "couleur",
+      "defaut": "",
+      "description": "Couleur du joueur 4 en escarmouche (#RRGGBB ; vide = couleur d'origine)"
+    },
+    "joueur5": {
+      "type": "couleur",
+      "defaut": "",
+      "description": "Couleur du joueur 5 en escarmouche (#RRGGBB ; vide = couleur d'origine)"
+    },
+    "joueur6": {
+      "type": "couleur",
+      "defaut": "",
+      "description": "Couleur du joueur 6 en escarmouche (#RRGGBB ; vide = couleur d'origine)"
+    },
+    "joueur7": {
+      "type": "couleur",
+      "defaut": "",
+      "description": "Couleur du joueur 7 en escarmouche (#RRGGBB ; vide = couleur d'origine)"
+    },
+    "joueur8": {
+      "type": "couleur",
+      "defaut": "",
+      "description": "Couleur du joueur 8 en escarmouche (#RRGGBB ; vide = couleur d'origine)"
+    }
+  }
+}

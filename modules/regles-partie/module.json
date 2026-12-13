@@ -1,0 +1,25 @@
+{
+  "id": "regles-partie",
+  "nom": "Règles de partie (ressources, vitesses, population, coûts, unités autorisées)",
+  "description": "Paramètres d'escarmouche du cahier des charges §4.2. Tous les réglages sont neutres par défaut (jeu d'origine) : le module ne modifie rien tant qu'on ne les change pas. Les vitesses sont des multiplicateurs (2 = deux fois plus vite). Attention : ces règles s'appliquent aussi à la campagne.",
+  "version": "0.1.0",
+  "ordre": 90,
+  "dependances": [],
+  "incompatibilites": [],
+  "editions": ["classique-plus", "etendue", "remaniee"],
+  "reglages": {
+    "ressources_depart": {"type": "int", "defaut": 800, "min": 0, "max": 100000, "description": "Ravitaillement de départ (jeu d'origine : 800)"},
+    "vitesse_ressources": {"type": "float", "defaut": 1.0, "min": 0.25, "max": 10, "description": "Vitesse de génération du ravitaillement (multiplicateur)"},
+    "vitesse_construction": {"type": "float", "defaut": 1.0, "min": 0.25, "max": 10, "description": "Vitesse de construction des bâtiments (multiplicateur)"},
+    "vitesse_production": {"type": "float", "defaut": 1.0, "min": 0.25, "max": 10, "description": "Vitesse de production des unités (multiplicateur)"},
+    "vitesse_recherche": {"type": "float", "defaut": 1.0, "min": 0.25, "max": 10, "description": "Vitesse de recherche des améliorations (multiplicateur)"},
+    "population": {"type": "float", "defaut": 1.0, "min": 0.5, "max": 3, "description": "Limite de population (multiplicateur : départ, maximum et bonus de population)"},
+    "cout_unites": {"type": "float", "defaut": 1.0, "min": 0.1, "max": 5, "description": "Coût des unités (multiplicateur)"},
+    "cout_batiments": {"type": "float", "defaut": 1.0, "min": 0.1, "max": 5, "description": "Coût des bâtiments (multiplicateur)"},
+    "cout_ameliorations": {"type": "float", "defaut": 1.0, "min": 0.1, "max": 5, "description": "Coût des améliorations (multiplicateur)"},
+    "autoriser_scarab": {"type": "bool", "defaut": true, "description": "Scarab disponible"},
+    "autoriser_spartans": {"type": "bool", "defaut": true, "description": "Spartans disponibles (caserne UNSC)"},
+    "autoriser_vautour": {"type": "bool", "defaut": true, "description": "Vautour disponible (base aérienne UNSC)"},
+    "autoriser_heros_covenant": {"type": "bool", "defaut": true, "description": "Héros Covenant disponibles (Arbiter, Chef Brute, Prophète)"}
+  }
+}

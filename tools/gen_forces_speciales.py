@@ -71,7 +71,9 @@ def main() -> int:
         new = e["nom_interne"]
         nom = texte(*([e["fr"][0], e["en"][0]]))
         desc = texte(e["fr"][1], e["en"][1])
-        reglages[f"cout_{cle}"] = {"type": "int", "defaut": e["cout"], "description": f"Coût en ravitaillement : {e['fr'][0]}"}
+        reglages[f"activer_{cle}"] = {"type": "bool", "defaut": True, "description": f"{e['fr'][0]} disponible"}
+        reglages[f"cout_{cle}"] = {"type": "int", "defaut": e["cout"], "min": 0, "max": 10000,
+                                   "description": f"Coût en ravitaillement : {e['fr'][0]}"}
         birth = spec["naissances"][e["naissance"]]
         battrs = " ".join(f"{k}={quoteattr(v)}" for k, v in birth.items())
         power = f'\n      <Cost resourcetype="Power">{e["puissance"]}</Cost>' if e.get("puissance") else ""
@@ -149,14 +151,21 @@ def main() -> int:
         did = orig.findtext("DisplayNameID", "").strip()
         nom = texte(f"{strings['fr'].get(did, name)} — FORCES SPÉCIALES", f"{strings['en'].get(did, name)} — SPECIAL FORCES")
         t_open, t_close = f"corp_fs_ouvrir_{b['cle']}", f"corp_fs_fermer_{b['cle']}"
-        cmds = [f'      <Command Type="Research" Position="0">{t_close}</Command>']
+        cmds = [f'      <Command Type="Research" Position="0">{t_close}</Command>',
+                '      <Command Type="Kill" Position="4" />']
+        troop_adds = []
         for pos, entries in sorted(b["emplacements"].items()):
             for en in entries:
                 sq = spec["escouades"][en["escouade"]]["nom_interne"]
                 ups = amel.get(en["escouade"], [])
-                cmds.append(f'      <Command Type="TrainSquad" Position="{pos}">{sq}</Command>')
                 # améliorations : emplacement 8 - emplacement de la troupe (1→7, 2→6, 3→5), comme le jeu
-                cmds += [f'      <Command Type="Research" Position="{8 - int(pos)}">{u}</Command>' for u in ups]
+                tc = [f'      <Command Type="TrainSquad" Position="{pos}">{sq}</Command>']
+                tc += [f'      <Command Type="Research" Position="{8 - int(pos)}">{u}</Command>' for u in ups]
+                # une case par troupe dans les réglages (§4.2 : disponibilité des unités)
+                troop_adds.append(f"""
+    <Add parent="Object{q(twin)}" si="activer_{en['escouade']}">
+{chr(10).join(tc)}
+    </Add>""")
                 if en.get("leader"):
                     if en["leader"].lower() not in techs:
                         raise SystemExit(f"technologie de leader inconnue : {en['leader']}")
@@ -165,7 +174,6 @@ def main() -> int:
                                f'CommandData="{data}" relativity="Absolute"><Target type="ProtoUnit">{twin}</Target></Effect>')
                         var_ops.setdefault(basic, []).append(eff.format(a=0))
                         var_ops.setdefault(en["leader"], []).append(eff.format(a=1))
-        cmds.append('      <Command Type="Kill" Position="4" />')
         b_ops.append(f"""
     <!-- {strings['fr'].get(did, name)} ({name}) -->
     <Copy path="Object{q(name)}" set-name="{twin}" set-dbid="{obj_dbid}" />
@@ -173,7 +181,7 @@ def main() -> int:
     <Remove path="Object{q(twin)}/Command" all="true" />
     <Add parent="Object{q(twin)}" position="first">
 {chr(10).join(cmds)}
-    </Add>
+    </Add>{''.join(troop_adds)}
     <Add parent="Object{q(name)}" position="first">
       <Command Type="Research" Position="0">{t_open}</Command>
     </Add>""")

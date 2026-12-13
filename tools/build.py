@@ -83,13 +83,15 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
             try:
                 for target, ops in parse_patch_file(pf.read_text("utf-8"), settings):
                     tree = get_tree(target)
+                    changed = 0
                     for op in ops:
                         try:
-                            apply_operation(tree.getroot(), op)
+                            changed += apply_operation(tree.getroot(), op)
                         except PatchError as e:
                             raise BuildError(f"{mod.id}/{pf.name} → {target} : {e}") from e
-                    origin.setdefault(_key(target), mod.id)
-                    touched += len(ops)
+                    if changed:  # un fichier seulement lu (réglages neutres) n'est pas écrit
+                        origin.setdefault(_key(target), mod.id)
+                    touched += changed
             except PatchError as e:
                 raise BuildError(f"{mod.id}/{pf.name} : {e}") from e
         report["modules"].append({"id": mod.id, "version": mod.version, "reglages": settings})
@@ -131,6 +133,8 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
         shutil.rmtree(out)
     out.mkdir(parents=True)
     for k, (rel, obj) in sorted(work.items()):
+        if k not in origin:  # lu mais jamais modifié
+            continue
         data = obj if isinstance(obj, bytes) else dump_xml(obj)
         dest = out / rel
         dest.parent.mkdir(parents=True, exist_ok=True)

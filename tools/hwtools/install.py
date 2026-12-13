@@ -163,6 +163,7 @@ def install(selection: list[str], game_dir: Path, root: Path, version: str, over
     state = {
         "version": version,
         "selection": selection,
+        "reglages": overrides or {},
         "modules": report["modules"],
         "fichiers": sorted(report["fichiers"]),
         "jeu": str(game_dir),
@@ -208,7 +209,7 @@ def export(selection: list[str], game_dir: Path, root: Path, version: str, dest:
     finally:
         source.close()
     staging.with_suffix(".build.json").unlink(missing_ok=True)  # récapitulatif écrit par build()
-    info = {"version": version, "selection": selection, "modules": report["modules"],
+    info = {"version": version, "selection": selection, "reglages": overrides or {}, "modules": report["modules"],
             "fichiers": sorted(report["fichiers"]), "date": time.strftime("%Y-%m-%d %H:%M:%S")}
     (staging / EXPORT_MARK).write_text(json.dumps(info, indent=1, ensure_ascii=False), "utf-8")
     (staging / "LISEZ-MOI.txt").write_text(manual_readme(version, selection), "utf-8")

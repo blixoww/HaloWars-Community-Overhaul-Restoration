@@ -13,19 +13,25 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Remove path="Object[@name='cov_bldg_barracks_01_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_barracks_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_caserne</Command>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='cov_bldg_barracks_01_fs']" si="activer_elites_needler">
       <Command Type="TrainSquad" Position="1">corp_inf_needlerElites_01</Command>
       <Command Type="Research" Position="7">corp_amel_elites_needler_1</Command>
       <Command Type="Research" Position="7">corp_amel_elites_needler_2</Command>
       <Command Type="Research" Position="7">corp_amel_elites_needler_3</Command>
+    </Add>
+    <Add parent="Object[@name='cov_bldg_barracks_01_fs']" si="activer_horde">
       <Command Type="TrainSquad" Position="1">corp_inf_hordeGrognards_01</Command>
       <Command Type="Research" Position="7">corp_amel_horde_1</Command>
       <Command Type="Research" Position="7">corp_amel_horde_2</Command>
       <Command Type="Research" Position="7">corp_amel_horde_3</Command>
+    </Add>
+    <Add parent="Object[@name='cov_bldg_barracks_01_fs']" si="activer_rapaces">
       <Command Type="TrainSquad" Position="1">corp_inf_rapacesElite_01</Command>
       <Command Type="Research" Position="7">corp_amel_rapaces_1</Command>
       <Command Type="Research" Position="7">corp_amel_rapaces_2</Command>
       <Command Type="Research" Position="7">corp_amel_rapaces_3</Command>
-      <Command Type="Kill" Position="4" />
     </Add>
     <Add parent="Object[@name='cov_bldg_barracks_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_cov_caserne</Command>
@@ -36,11 +42,13 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Remove path="Object[@name='cov_bldg_lightfactory_01_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_lightfactory_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_usine_legere</Command>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='cov_bldg_lightfactory_01_fs']" si="activer_esprit">
       <Command Type="TrainSquad" Position="1">corp_air_esprit_01</Command>
       <Command Type="Research" Position="7">corp_amel_esprit_1</Command>
       <Command Type="Research" Position="7">corp_amel_esprit_2</Command>
       <Command Type="Research" Position="7">corp_amel_esprit_3</Command>
-      <Command Type="Kill" Position="4" />
     </Add>
     <Add parent="Object[@name='cov_bldg_lightfactory_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_cov_usine_legere</Command>
@@ -51,23 +59,31 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Remove path="Object[@name='unsc_bldg_barracks_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_barracks_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_caserne</Command>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_barracks_01_fs']" si="activer_alice">
       <Command Type="TrainSquad" Position="1">corp_inf_alice_01</Command>
       <Command Type="Research" Position="7">corp_amel_alice_1</Command>
       <Command Type="Research" Position="7">corp_amel_alice_2</Command>
       <Command Type="Research" Position="7">corp_amel_alice_3</Command>
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_barracks_01_fs']" si="activer_douglas">
       <Command Type="TrainSquad" Position="2">corp_inf_douglas_01</Command>
       <Command Type="Research" Position="6">corp_amel_douglas_1</Command>
       <Command Type="Research" Position="6">corp_amel_douglas_2</Command>
       <Command Type="Research" Position="6">corp_amel_douglas_3</Command>
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_barracks_01_fs']" si="activer_jerome">
       <Command Type="TrainSquad" Position="3">corp_inf_jerome_01</Command>
       <Command Type="Research" Position="5">corp_amel_jerome_1</Command>
       <Command Type="Research" Position="5">corp_amel_jerome_2</Command>
       <Command Type="Research" Position="5">corp_amel_jerome_3</Command>
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_barracks_01_fs']" si="activer_anders">
       <Command Type="TrainSquad" Position="3">corp_inf_anders_01</Command>
       <Command Type="Research" Position="5">corp_amel_anders_1</Command>
       <Command Type="Research" Position="5">corp_amel_anders_2</Command>
       <Command Type="Research" Position="5">corp_amel_anders_3</Command>
-      <Command Type="Kill" Position="4" />
     </Add>
     <Add parent="Object[@name='unsc_bldg_barracks_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_caserne</Command>
@@ -78,15 +94,19 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Remove path="Object[@name='unsc_bldg_vehicledepot_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_depot</Command>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fs']" si="activer_rhino">
       <Command Type="TrainSquad" Position="1">corp_veh_rhino_01</Command>
       <Command Type="Research" Position="7">corp_amel_rhino_1</Command>
       <Command Type="Research" Position="7">corp_amel_rhino_2</Command>
       <Command Type="Research" Position="7">corp_amel_rhino_3</Command>
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fs']" si="activer_forge">
       <Command Type="TrainSquad" Position="2">corp_veh_forge_01</Command>
       <Command Type="Research" Position="6">corp_amel_forge_1</Command>
       <Command Type="Research" Position="6">corp_amel_forge_2</Command>
       <Command Type="Research" Position="6">corp_amel_forge_3</Command>
-      <Command Type="Kill" Position="4" />
     </Add>
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_depot</Command>
@@ -97,11 +117,13 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Remove path="Object[@name='unsc_bldg_airPad_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_airPad_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_base_aerienne</Command>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_airPad_01_fs']" si="activer_pelican">
       <Command Type="TrainSquad" Position="1">corp_air_pelican_01</Command>
       <Command Type="Research" Position="7">corp_amel_pelican_1</Command>
       <Command Type="Research" Position="7">corp_amel_pelican_2</Command>
       <Command Type="Research" Position="7">corp_amel_pelican_3</Command>
-      <Command Type="Kill" Position="4" />
     </Add>
     <Add parent="Object[@name='unsc_bldg_airPad_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_base_aerienne</Command>

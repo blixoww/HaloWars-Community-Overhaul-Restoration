@@ -2,5 +2,9 @@
   "id": "etendue",
   "nom": "Étendue",
   "description": "Davantage d'unités, de contenus et de possibilités.",
-  "modules": ["forces-speciales"]
+  "modules": [
+    "forces-speciales",
+    "couleurs",
+    "regles-partie"
+  ]
 }
