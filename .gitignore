@@ -1,0 +1,11 @@
+# Données du jeu extraites (propriété de Microsoft, jamais versionnées)
+_vanilla/
+# Sources tierces clonées pour référence
+_ref/
+# Sorties de build et paquets
+build/
+dist/
+# Python
+.venv/
+__pycache__/
+*.pyc

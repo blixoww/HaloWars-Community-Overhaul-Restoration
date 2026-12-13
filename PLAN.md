@@ -1,0 +1,288 @@
+# HALO WARS — Community Overhaul & Restoration Project
+### Plan directeur et suivi d'avancement
+
+Ce document est la **source de vérité** de l'avancement. Il est tenu à jour à chaque session.
+Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wars.md), à la racine du projet.
+Chaque point du cahier des charges correspond à au moins une tâche (voir la table de correspondance en fin de document).
+
+**Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné
+
+---
+
+## Principes d'architecture
+
+1. **Aucun fichier de Microsoft dans le mod.** Le mod est distribué sous forme de patchs et de contenu original. L'installeur le reconstruit sur la machine du joueur à partir de *sa* copie du jeu (et de *sa* copie de MCC pour les musiques).
+2. **Modulaire (§11).** Une fonctionnalité = un module (`modules/<id>/`). Les modules modifient les XML par opérations de patch, pas par copies entières. Toute modification de gameplay est activable, désactivable ou réglable.
+3. **Trois expériences (§11)**, sous forme de listes de modules :
+   - **Classique+** : proche de l'original, simplement enrichi ;
+   - **Étendue** : unités, contenus et possibilités en plus ;
+   - **Remaniée** : nouvelles mécaniques et règles stratégiques.
+4. **Priorité au contenu existant et à la compréhension du moteur (§11)**, sans exclure les modifications du moteur (phase 10).
+5. Chargement officiel du jeu via `%LOCALAPPDATA%\Halo Wars\ModManifest.txt`, et outillage maison en Python porté de sources ouvertes (KSoft.Phoenix, MIT).
+
+---
+
+## Phase 0 — Fondations : outillage et connaissance du jeu
+
+| ID | Tâche | Statut | Notes |
+|---|---|---|---|
+| F-01 | Structure du projet, dépôt git, environnement Python | ✅ | |
+| F-02 | Lecteur `.era` (déchiffrement PhxTEA, ECF, flux compressés) | ✅ | `tools/hwtools/era.py` |
+| F-03 | Convertisseur XMB → XML | ✅ | `tools/hwtools/xmb.py` : PC (64 bits) et Xbox 360 (32 bits) |
+| F-04 | Extraction complète du jeu vers `_vanilla/` | ✅ | `tools/extract.py` : 13 732 fichiers, 0 erreur |
+| F-05 | Inventaire des données (objets, escouades, technologies, leaders) | ✅ | `tools/inventory.py` → `docs/inventaire.md` |
+| F-06 | Inventaire du contenu inutilisé | 🔧 | Unités et bâtiments : faits. Reste : icônes et chaînes orphelines, capacités et pouvoirs |
+| F-07 | Documentation des formats | 🔧 | ERA et XMB faits ; reste UGX, UAX, SCN, gfx, Wwise, DDX, PFX, LGT |
+| F-08 | XML → XMB et reconstruction `.era` | ⬜ | Seulement si les fichiers libres ne suffisent pas |
+| F-09 | Mode développeur : lancement avec le mod, journaux, plantages | ⬜ | |
+| F-10 | Évaluer les outils communautaires (Cutter, Forge, StumpyTriggerscripter, Wwise-Unpacker, JPEXS) | ⬜ | |
+| F-11 | Prise en compte des fichiers `*_update.xml` du jeu dans les outils | ⬜ | Aujourd'hui seulement des entrées « Capture du drapeau » |
+
+## Phase 1 — Système de mod et installation (§11)
+
+| ID | Tâche | Statut | Notes |
+|---|---|---|---|
+| M-01 | Format de module `module.json` (dépendances, incompatibilités, éditions, réglages) | ⬜ | |
+| M-02 | Moteur de patch XML (ajouter, modifier, supprimer, ciblage XPath) | ⬜ | |
+| M-03 | Compilateur : jeu d'origine + modules → `build/<édition>/` | ⬜ | |
+| M-04 | Validateur de références croisées (objet, escouade, technologie, icône, chaîne) | ⬜ | |
+| M-05 | Installeur : Steam et Microsoft Store, compilation locale, ModManifest (avec sauvegarde) | ⬜ | Go (exe unique) ou Python empaqueté |
+| M-06 | Choix de l'expérience (Classique+, Étendue, Remaniée) et des modules optionnels | ⬜ | |
+| M-07 | Désinstallation propre | ⬜ | |
+| M-08 | Mise à jour automatique | ⬜ | |
+| M-09 | Textes localisés (FR et EN au minimum) pour tout ajout | ⬜ | |
+| M-10 | **Test : `update="true"` permet-il d'ajouter ou de modifier une entrée sans remplacer le fichier entier ?** | ⬜ | Décisif pour M-02 |
+| M-11 | **Test : un bâtiment peut-il changer de menu par recherche (`TransformProtoUnit`), et revenir en arrière ?** | ⬜ | Technique D des catégories |
+
+## Phase 2 — Restauration du contenu (§5)
+
+Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes.md). Liste complète et coûts : [docs/troupes.md](docs/troupes.md).
+
+| ID | Tâche | Cahier | Statut | Notes |
+|---|---|---|---|---|
+| R-01 | Élites Needler (2 Élites, boucliers, Needlers) en escarmouche | §5.1 (exemple) | ⬜ | `cpgn_inf_needlerelite_01`, caserne Covenant, emplacement 0, variante Arbiter, 125. **Premier test de bout en bout** |
+| R-02 | Variantes d'infanterie UNSC et Covenant | §5.1 | ⬜ | Horde de Grognards, Rapaces tireurs d'élite, Spartans nommés |
+| R-03 | Unités exclusives aux missions | §5.1 | ⬜ | Rhino plasma, héros Forge et Anders, Pélican, Esprit |
+| R-04 | Bâtiments de campagne, et rendre certaines structures constructibles | §5.2 | ⬜ | Mégatourelle, tourelles Spectre, boucliers, murs d'énergie |
+| R-05 | Capacités exclusives à la campagne | §5.3 | ⬜ | Inventaire des capacités à faire (F-06) |
+| R-06 | Variantes de véhicules | §5.1 | ⬜ | |
+| R-07 | Unités prévues mais absentes du jeu final (Albatross…) | §5.1 | ⬜ | Albatross : modèle présent, escouade à créer |
+| R-08 | **Intégration aux menus** : variantes par leader, emplacements libres, bâtiments-catégories | §5.1, §6.3 | 🔧 | Mécanisme rétro-ingénieré, proposition rédigée. **En attente de ta validation** |
+| R-09 | **Coûts équilibrés** des troupes ajoutées | §6.4 | 🔧 | Modèle √(PV × DPS), R² = 0,83 sur 31 escouades. Reste : types d'armure, portée, capacités |
+| R-10 | Bâtiment-catégorie UNSC « Centre des opérations spéciales » (héros et forces spéciales) | §6.1, §6.3 | ⬜ | Emplacement 0 du menu de construction |
+| R-11 | Limiter un héros à un exemplaire : trouver le mécanisme | §5.1 | ⬜ | Les héros Covenant sont uniques, le mécanisme reste à trouver |
+| R-12 | Objets et éléments interactifs de la campagne | §5.2 | ⬜ | |
+| R-13 | Variantes de bâtiments et d'améliorations | §5.2 | ⬜ | |
+| R-14 | Mécaniques abandonnées ou inutilisées présentes dans les fichiers | §5.3 | ❓ | |
+| R-15 | Fonctionnalités des démos E3 2007 et 2008 | §5.3, §10 | ❓ | Annexe A |
+| R-16 | Module « Mercenaires » : rebelles, pirates, Grunts rebelles recrutables par contrôle de leur base | §5.1, §6.2 | ⬜ | |
+| R-17 | Faune et créatures neutres | §2.3, §5.1 | ❓ | |
+
+## Phase 3 — Gameplay, économie, escarmouche (§4, §6)
+
+| ID | Tâche | Cahier | Statut | Notes |
+|---|---|---|---|---|
+| G-01 | Réglages : ressources de départ, génération, vitesses de construction, de production et de recherche, population, coûts | §4.2 | ⬜ | Affichage dans le menu : U-01 |
+| G-02 | Couleur de l'armée du joueur et de chaque IA | §4.1 | ❓ | `playercolors.xml` ; sélection dans le menu : U-01 |
+| G-03 | Nouvelles unités, variantes et spécialisations | §6.3 | ⬜ | |
+| G-04 | Nouveaux bâtiments, spécialisations, défenses de base | §6.1 | ⬜ | Bâtiments-catégories (R-10) |
+| G-05 | Économie : nouvelles ressources, entretien, contrôle de zones, revenus selon le développement de la base | §6.2 | ⬜ | Modules optionnels et réglables |
+| G-06 | Équilibrage : statistiques, coûts, rapports de force, compositions | §6.4 | ⬜ | S'appuie sur R-09 ; `damagetypes.xml` pour les rapports de force |
+| G-07 | Assouplir les restrictions de construction, alternatives aux emplacements prédéfinis | §6.1 | ❓ | Voir E-03 |
+| G-08 | Sauvegarder les configurations personnalisées | §4.1 | ❓ | |
+| G-09 | Difficulté et comportement de l'IA réglables | §4.2 | ⬜ | `aidifficultysettings.xml` |
+| G-10 | Conditions de victoire réglables | §4.2 | ⬜ | Avec J-09 |
+| G-11 | Disponibilité de certaines unités et capacités réglable | §4.2 | ⬜ | Une technologie cachée par option |
+| G-12 | Nouvelles capacités et améliorations | §6.3 | ⬜ | |
+| G-13 | Rééquilibrer les capacités des commandants | §6.4 | ⬜ | |
+
+## Phase 4 — Modes de jeu (§8)
+
+| ID | Tâche | Statut | Notes |
+|---|---|---|---|
+| J-01 | Structure des triggerscripts et des modes existants (CapFlag, ScoreRace, WaveAttack) | ⬜ | `dlc01.era` |
+| J-02 | Générateur de triggerscripts en Python | ⬜ | |
+| J-03 | Domination | ⬜ | |
+| J-04 | Défense (vagues) | ⬜ | Basé sur WaveAttack |
+| J-05 | Survie | ⬜ | |
+| J-06 | Conquête | ⬜ | |
+| J-07 | Annihilation | ⬜ | |
+| J-08 | Guerre totale | ⬜ | |
+| J-09 | Scénarios personnalisés (conditions de victoire, objectifs, paramètres) | ⬜ | |
+
+## Phase 5 — Intelligence artificielle (§3)
+
+| ID | Tâche | Cahier | Statut |
+|---|---|---|---|
+| A-01 | Cartographier l'IA (`.ai`, `.tactics`, `aidata`, scripts `skirmishai`) | §3 | ⬜ |
+| A-02 | Adapter les unités à celles de l'adversaire (anti-infanterie, anti-véhicule, anti-aérien) | §3.1, §3.2 | ⬜ |
+| A-03 | Attaques, défenses, contre-attaques, attaques coordonnées | §3.1, §3.2 | ⬜ |
+| A-04 | Gestion des ressources et développement des bases | §3.1 | ⬜ |
+| A-05 | L'IA utilise chaque unité restaurée ou ajoutée | §3, §5 | ⬜ |
+| A-06 | Déplacements et positionnement tactique | §3.1 | ⬜ |
+| A-07 | Cohérence des déplacements et des engagements | §2.4 | ⬜ |
+| A-08 | Gestion des compositions d'armée, cohérence des décisions stratégiques | §3.1 | ⬜ |
+| A-09 | Parties contre plusieurs adversaires | §3.1 | ⬜ |
+| A-10 | Répartition des unités selon leur spécialisation | §3.2 | ⬜ |
+| A-11 | Protection des unités importantes | §3.2 | ⬜ |
+| A-12 | Réaction aux menaces prioritaires | §3.2 | ⬜ |
+| A-13 | Banc d'essai IA contre IA automatisé | — | ❓ |
+
+## Phase 6 — Audio (§2.1)
+
+| ID | Tâche | Statut | Notes |
+|---|---|---|---|
+| S-01 | Lire et reconstruire les banques Wwise (`.pck` / `.bnk`) | ⬜ | |
+| S-02 | Musiques de Halo 2, Halo 3, ODST, Reach et Halo 4, extraites de MCC chez le joueur | ⬜ | Exemple du cahier : « Skyline » (ODST) en combat |
+| S-03 | Musique adaptée à l'intensité, avec transitions entre préparation, engagement et combat majeur | ⬜ | |
+| S-04 | Enrichir les sons des armes, véhicules, unités, explosions et bâtiments | ⬜ | |
+| S-05 | Plus de variations sonores | ⬜ | |
+| S-06 | Identité sonore propre à chaque faction | ⬜ | |
+
+## Phase 7 — Visuel, immersion, dynamisme (§2.2 à §2.4, autres idées)
+
+| ID | Tâche | Cahier | Statut |
+|---|---|---|---|
+| V-01 | Explosions, impacts, fumée, poussière, débris, effets énergétiques (`.pfx`) | §2.2 | ⬜ |
+| V-02 | Éclairages et ombres (`.lgt`, réglages de rendu) | §2.2, §2.3 | ⬜ |
+| V-03 | Pipeline de modèles 3D (UGX et UAX ↔ Blender) | §5, §6.3 | ❓ |
+| V-04 | Dégâts visibles et **destruction évolutive** (états de dégradation des bâtiments, véhicules, décor) | §2.2, autres idées | ❓ |
+| V-05 | Animations plus variées, réactions aux impacts et aux explosions | §2.4, autres idées | ❓ |
+| V-06 | Post-traitement optionnel (ReShade) | §2.2 | ⬜ |
+| V-07 | Environnements plus naturels, végétation plus dense | §2.3 | ❓ |
+| V-08 | Textures améliorées | §2.2 | ❓ |
+| V-09 | Effets des armes : plasma, projectiles, explosions Covenant | §2.2 | ⬜ |
+| V-10 | Effets des capacités spéciales et des pouvoirs des commandants | §2.2 | ⬜ |
+| V-11 | Interactions avec l'environnement (unités qui y réagissent) | §2.3, autres idées | ❓ |
+| V-12 | Sentiment de bataille à grande échelle, mise en scène des affrontements | §2.3, §2.4 | ⬜ |
+| V-13 | Destructions et événements environnementaux spectaculaires | §2.3 | ❓ |
+| V-14 | Personnalité des affrontements entre factions | §2.4 | ⬜ |
+| V-15 | Renforts mieux mis en scène | autres idées | ⬜ |
+| V-16 | Combats plus lisibles | autres idées | ⬜ |
+
+## Phase 8 — Cartes (§7)
+
+| ID | Tâche | Statut | Notes |
+|---|---|---|---|
+| C-01 | Format des scénarios (`.scn`, `.sc2`, `.sc3`, terrain) | ⬜ | |
+| C-02 | Cartes 1v1 en 2v2 ou 3v3 : ressources, bases, points stratégiques | ⬜ | |
+| C-03 | Nouvelles cartes à partir des ressources existantes | ❓ | Éditeur Cutter (accès anticipé) |
+| C-04 | Environnements et éléments de campagne en escarmouche | ⬜ | |
+| C-05 | Plus de diversité d'environnements et de configurations | ⬜ | |
+
+## Phase 9 — Nouvelles missions (§9)
+
+Règle du cahier des charges : proposer de nouvelles expériences, pas reproduire les missions d'origine avec d'autres paramètres.
+
+| ID | Mission | Statut |
+|---|---|---|
+| K-01 | Défendre une base UNSC contre plusieurs vagues Covenant | ⬜ |
+| K-02 | Contre-attaque pour détruire un avant-poste ennemi | ⬜ |
+| K-03 | Survivre avec une armée limitée jusqu'aux renforts | ⬜ |
+| K-04 | Infiltrer une position Covenant avec un groupe restreint | ⬜ |
+| K-05 | Affrontement contre un Scarab, mission conçue autour de lui | ⬜ |
+| K-06 | Protéger un convoi pendant sa progression | ⬜ |
+| K-07 | Détruire plusieurs installations avant la fin d'un compte à rebours | ⬜ |
+| K-08 | Prendre une installation stratégique lourdement défendue | ⬜ |
+| K-09 | Résister à une invasion avec peu de production et de renforts | ⬜ |
+| K-10 | Restaurer les niveaux coupés (abordage du *Proclamation's Tithe*, Relic Approach d'origine) | ❓ |
+
+## Phase 10 — Rétro-ingénierie du moteur (`xgameFinal.exe`)
+
+| ID | Tâche | Cahier | Statut |
+|---|---|---|---|
+| E-01 | Chargeur de code (DLL proxy) | §11 | ❓ |
+| E-02 | Analyse de l'exe (Ghidra) | §11 | ⬜ |
+| E-03 | Construction libre, hors emplacements (E3 2007) | §6.1 | ❓ |
+| E-04 | Menus d'escarmouche étendus et sous-menus de production | §4, R-08 | ❓ |
+| E-05 | Relever les limites du moteur (population, joueurs, objets) | §2.4, §7 | ❓ |
+
+## Interface
+
+| ID | Tâche | Statut |
+|---|---|---|
+| U-01 | Modifier l'interface Flash (menu d'escarmouche, couleurs, sous-menus) | ❓ |
+| U-02 | Icônes et portraits des unités ajoutées | ⬜ |
+
+## Qualité et diffusion
+
+| ID | Tâche | Statut |
+|---|---|---|
+| Q-01 | Liste de tests en jeu par module | 🔧 |
+| Q-02 | Compatibilité multijoueur | ❓ |
+| Q-03 | Identité visuelle et page de présentation | ⬜ |
+| Q-04 | Versions publiques | ⬜ |
+
+---
+
+## Tests en jeu à faire
+
+| ID | Vérification | Lié à | Résultat |
+|---|---|---|---|
+| T-01 | Le jeu charge un mod en fichiers libres depuis ModManifest (modification visible et simple) | M-03 | |
+| T-02 | `update="true"` : ajout d'une escouade sans remplacer `squads.xml` | M-10 | |
+| T-03 | Élites Needler produits à la caserne Covenant avec l'Arbiter | R-01 | |
+| T-04 | Changement de menu d'un bâtiment par recherche, et retour en arrière | M-11 | |
+
+---
+
+## Découvertes notables
+
+- Seules 48 escouades sur 125 et 58 bâtiments sur 213 sont accessibles en escarmouche.
+- **Albatross** (unité coupée) : modèle présent. **Élites Needler** : modèle présent (2 Élites, boucliers).
+- Spartans nommés de la campagne et Équipe Oméga, Rhino plasma, Mégatourelle, murs d'énergie, Flood complet.
+- **Menus** : 8 emplacements, variantes par leader activées par technologies, emplacements 0 et 4 libres dans le menu de construction (détails : `docs/integration-troupes.md`).
+- Le jeu fusionne des fichiers `*_update.xml` (`update="true"`) : piste pour des modules qui n'écrasent rien.
+
+---
+
+## Correspondance cahier des charges → tâches
+
+| § | Point du cahier des charges | Tâches |
+|---|---|---|
+| 1 | Exploiter le moteur, réintégrer le contenu inutilisé, s'inspirer des E3, immersion, personnalisation, nouveaux contenus | Ensemble du plan |
+| 2.1 | Musiques des autres Halo, intensité, transitions, effets sonores, variations, identité par faction | S-01 à S-06 |
+| 2.2 | Éclairages, ombres, textures, particules, explosions, armes, fumée et débris, dégâts visibles, effets des pouvoirs | V-01, V-02, V-04, V-06, V-08, V-09, V-10 |
+| 2.3 | Environnements naturels, végétation, éclairages, interactions, mise en scène, destructions | V-02, V-07, V-11, V-12, V-13, R-17 |
+| 2.4 | Grande échelle, animations, réactions, cohérence des engagements, personnalité des factions | V-05, V-12, V-14, A-07, E-05 |
+| 3.1 | IA : déplacements, décisions, compositions, adaptation, attaques et défenses, économie, plusieurs adversaires | A-02 à A-04, A-06, A-08, A-09 |
+| 3.2 | Comportements : spécialisation, anti-inf, anti-véhicule, anti-air, protection, coordination, menaces prioritaires | A-02, A-03, A-10 à A-12 |
+| 4.1 | Couleurs du joueur et de chaque IA, sauvegarde des configurations | G-02, G-08, U-01 |
+| 4.2 | Ressources, vitesses, population, coûts, IA, conditions de victoire, disponibilité des unités | G-01, G-09 à G-11, U-01 |
+| 5.1 | Unités et troupes inutilisées, Élites Needler | R-01 à R-03, R-06 à R-11, R-16 |
+| 5.2 | Bâtiments, objets interactifs, structures constructibles, variantes | R-04, R-12, R-13 |
+| 5.3 | Capacités de campagne, mécaniques abandonnées, démos, fonctionnalités supprimées | R-05, R-14, R-15, E-03 |
+| 6.1 | Construction des bases, alternatives aux emplacements, nouveaux bâtiments, défenses | G-04, G-07, R-10, E-03 |
+| 6.2 | Économie : ressources, coûts, entretien, zones, revenus (optionnel et réglable) | G-05, R-16 |
+| 6.3 | Nouvelles unités, variantes, spécialisations, capacités, complémentarité | G-03, G-12, R-08 |
+| 6.4 | Équilibrage : statistiques, coûts, rapports de force, commandants, compositions | G-06, G-13, R-09 |
+| 7 | Cartes : nouvelles cartes, 1v1 en 2v2/3v3, adaptation, environnements de campagne, diversité | C-01 à C-05 |
+| 8 | Domination, Défense, Survie, Conquête, Annihilation, Guerre totale, scénarios personnalisés | J-01 à J-09 |
+| 9 | Neuf scénarios de missions | K-01 à K-09 |
+| 10 | Démos E3 ; Command & Conquer 3 et Kane's Wrath ; autres jeux Halo | Annexe A ; annexe B ; S-02, V-* |
+| 11 | Modularité, trois expériences, contenu existant d'abord, moteur ensuite | Principes, M-01 à M-11, phase 10 |
+| — | Autres idées : destruction évolutive ; batailles vivantes (environnement, renforts, lisibilité, animations) | V-04, V-05, V-11, V-15, V-16 |
+
+---
+
+## Annexe A — Démos E3 et contenu coupé
+
+Sources : Halopedia, pages des démos E3 2007 et 2008 et du contenu coupé. À recouper avec l'inventaire : seuls les éléments encore présents dans les fichiers sont restaurables sans créer de modèles.
+
+- **Mécaniques** :
+  - placement libre des bâtiments (2007) ; murs modulaires avec tourelles ; tourelles larguées depuis l'orbite ;
+  - silo à missiles ; pad de réparation ;
+  - bombardement en tapis, soin et réparation (2008) ; détournement de véhicules par les Spartans ;
+  - franchissement de ravins par les Warthogs ; générateur de murs Covenant.
+- **Unités UNSC coupées** : Albatross (**modèle présent**), Cougar, Falcon, Fox Cannon, Mongoose, Tiger, infanterie prototype, Leviathan.
+- **Unités Covenant coupées** : char Brute, Elite Rangers, Gargoyle, Gorgon, Grunts lourds, Hydra, drone de reconnaissance, artillerie aérienne, Chimera, Scarab Protos.
+- **Forerunners et neutres** : Sentinelle boss, Hérétiques, pirates Jackals, rebelles (canon EMP, Warthog Gauss), faune.
+- **Niveaux** : abordage du *Proclamation's Tithe*, Relic Approach d'origine.
+- **Ambiance** : canyons et structures Forerunner, ombres et éclairage dynamiques.
+
+## Annexe B — Références de conception : Command & Conquer 3 et Kane's Wrath (§10)
+
+Ce qu'on en retient, sans rien en reprendre (ni nom, ni contenu) :
+- mise en scène des affrontements (V-12, V-15) ;
+- variété des unités et des spécialisations, par sous-faction et par leader (R-08, G-03) ;
+- richesse des mécaniques stratégiques et des possibilités de jeu (G-05, J-*).
