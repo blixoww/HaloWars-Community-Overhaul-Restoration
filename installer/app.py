@@ -85,6 +85,8 @@ class App(tk.Tk):
         self.btn_install.pack(side="left")
         self.btn_uninstall = ttk.Button(fa, text="Désinstaller", command=self.do_uninstall)
         self.btn_uninstall.pack(side="left", padx=8)
+        self.btn_export = ttk.Button(fa, text="Exporter (installation manuelle)…", command=self.do_export)
+        self.btn_export.pack(side="left")
         ttk.Button(fa, text="Quitter", command=self.destroy).pack(side="right")
 
         self.log = tk.Text(self, height=10, state="disabled", wrap="word", font=("Consolas", 9))
@@ -129,7 +131,7 @@ class App(tk.Tk):
                 self.write(payload)
             elif kind == "done":
                 self.busy = False
-                for b in (self.btn_install, self.btn_uninstall):
+                for b in (self.btn_install, self.btn_uninstall, self.btn_export):
                     b.state(["!disabled"])
                 self.refresh()
                 if payload:
@@ -140,7 +142,7 @@ class App(tk.Tk):
         if self.busy:
             return
         self.busy = True
-        for b in (self.btn_install, self.btn_uninstall):
+        for b in (self.btn_install, self.btn_uninstall, self.btn_export):
             b.state(["disabled"])
 
         def work():
@@ -155,16 +157,40 @@ class App(tk.Tk):
 
     # --- actions ---
     def do_install(self):
+        target = self.target()
+        if target:
+            game, selection = target
+            self.run(lambda log: inst.install(selection, game, ROOT, version(), log=log))
+
+    def target(self):
+        """Dossier du jeu et sélection (édition, ou liste exacte des modules si les cases ont été modifiées)."""
         game = Path(self.game.get())
         if not inst.is_game_dir(game):
             messagebox.showerror("Jeu introuvable", "Choisis le dossier d'installation de Halo Wars: Definitive Edition "
                                  "(celui qui contient xgameFinal.exe).")
-            return
+            return None
         ed = next(e for e in self.editions if e["id"] == self.edition.get())
         chosen = [m for m, v in self.mod_vars.items() if v.get()]
-        # Sélection = l'édition si les cases n'ont pas été touchées, sinon la liste exacte des modules
-        selection = [ed["id"]] if sorted(chosen) == sorted(ed.get("modules", [])) else chosen
-        self.run(lambda log: inst.install(selection, game, ROOT, version(), log=log))
+        return game, [ed["id"]] if sorted(chosen) == sorted(ed.get("modules", [])) else chosen
+
+    def do_export(self):
+        target = self.target()
+        if not target:
+            return
+        d = filedialog.askdirectory(title="Dossier où créer le mod (vide, ou export précédent)")
+        if not d:
+            return
+        game, selection = target
+        dest = Path(d)
+        if dest.exists() and any(dest.iterdir()) and not (dest / inst.EXPORT_MARK).is_file():
+            dest = dest / "HaloWars-CORP"  # dossier non vide : on crée un sous-dossier dédié
+
+        def work(log):
+            out = inst.export(selection, game, ROOT, version(), dest, log=log)
+            self.clipboard_clear()
+            self.clipboard_append(str(out))
+            log("Chemin copié dans le presse-papiers : colle-le dans ModManifest.txt (voir LISEZ-MOI.txt du dossier).")
+        self.run(work)
 
     def do_uninstall(self):
         if messagebox.askyesno("Désinstaller", "Retirer le mod et remettre le jeu dans son état d'origine ?"):
@@ -173,7 +199,8 @@ class App(tk.Tk):
 
 def cli(args: list[str]) -> int:
     """Mode sans fenêtre (tests automatiques, joueurs avancés) :
-    <exe> --installer [édition|modules...] | --desinstaller | --etat   [--journal fichier.txt]"""
+    <exe> --installer [édition|modules...] | --exporter <dossier> [édition|modules...]
+          | --desinstaller | --etat   [--journal fichier.txt]"""
     out = sys.stdout
     try:
         if "--journal" in args:
@@ -193,6 +220,11 @@ def cli(args: list[str]) -> int:
             if not game:
                 raise inst.InstallError("jeu introuvable")
             inst.install(args[1:] or ["etendue"], game, ROOT, version(), log=log)
+        elif args[0] == "--exporter":
+            game = inst.find_game()
+            if not game or len(args) < 2:
+                raise inst.InstallError("usage : --exporter <dossier> [édition|modules...] (jeu Steam requis)")
+            inst.export(args[2:] or ["etendue"], game, ROOT, version(), Path(args[1]), log=log)
         elif args[0] == "--desinstaller":
             inst.uninstall(log=log)
         else:

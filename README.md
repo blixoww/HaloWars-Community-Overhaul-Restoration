@@ -22,6 +22,8 @@ build/            mod compilé (généré)
 2. Choisir l'expérience (Classique+, Étendue, Remaniée), éventuellement cocher ou décocher des modules.
 3. Cliquer sur **Installer / mettre à jour**. Pour revenir au jeu d'origine : **Désinstaller**.
 
+**Installation manuelle** : bouton « Exporter (installation manuelle)… » de l'installeur (ou les dossiers prêts de `dist/installation-manuelle/`). Placer le dossier où l'on veut, puis écrire son chemin complet dans `%LOCALAPPDATA%\Halo Wars\ModManifest.txt`. Pour désinstaller, vider ce fichier.
+
 Le jeu Steam est détecté automatiquement. Le mod est compilé sur le PC du joueur à partir de son propre jeu : aucun fichier du jeu n'est distribué et rien n'est écrit dans le dossier du jeu.
 Le mod va dans `%LOCALAPPDATA%\HaloWars-CORP`. L'ancien contenu de `ModManifest.txt` est rétabli à l'identique à la désinstallation.
 

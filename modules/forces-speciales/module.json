@@ -1,14 +1,69 @@
 {
   "id": "forces-speciales",
   "nom": "Forces spéciales (sous-menu des bâtiments de production)",
-  "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué, avec des troupes spéciales et leurs améliorations ; « Retour » rétablit le menu normal. Prototype : caserne Covenant, une unité exclusive par leader (Élites Needler pour l'Arbiter, Horde de Grognards pour le Chef Brute, Rapaces tireurs d'élite pour le Prophète). Voir docs/integration-troupes.md.",
-  "version": "0.1.0",
+  "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué (troupes spéciales et, à venir, leurs améliorations) ; « Retour » rétablit le menu normal. Caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant. Une unité exclusive par leader ; héros limités à un exemplaire. Généré depuis conception.json.",
+  "version": "0.2.0",
   "dependances": [],
   "incompatibilites": [],
-  "editions": ["etendue", "remaniee"],
+  "editions": [
+    "etendue",
+    "remaniee"
+  ],
   "reglages": {
-    "cout_elites_needler": {"type": "int", "defaut": 125, "description": "Coût des Élites Needler (ravitaillement)"},
-    "cout_horde": {"type": "int", "defaut": 200, "description": "Coût de la Horde de Grognards (ravitaillement)"},
-    "cout_rapaces": {"type": "int", "defaut": 100, "description": "Coût des Rapaces tireurs d'élite (ravitaillement)"}
+    "cout_elites_needler": {
+      "type": "int",
+      "defaut": 125,
+      "description": "Coût en ravitaillement : ÉLITES NEEDLER"
+    },
+    "cout_horde": {
+      "type": "int",
+      "defaut": 200,
+      "description": "Coût en ravitaillement : HORDE DE GROGNARDS"
+    },
+    "cout_rapaces": {
+      "type": "int",
+      "defaut": 100,
+      "description": "Coût en ravitaillement : RAPACES TIREURS D'ÉLITE"
+    },
+    "cout_esprit": {
+      "type": "int",
+      "defaut": 300,
+      "description": "Coût en ravitaillement : ESPRIT"
+    },
+    "cout_alice": {
+      "type": "int",
+      "defaut": 500,
+      "description": "Coût en ravitaillement : SPARTAN 130 - ALICE"
+    },
+    "cout_douglas": {
+      "type": "int",
+      "defaut": 500,
+      "description": "Coût en ravitaillement : SPARTAN 42 - DOUGLAS"
+    },
+    "cout_jerome": {
+      "type": "int",
+      "defaut": 500,
+      "description": "Coût en ravitaillement : SPARTAN 92 - JÉRÔME"
+    },
+    "cout_anders": {
+      "type": "int",
+      "defaut": 250,
+      "description": "Coût en ravitaillement : PROFESSEURE ANDERS"
+    },
+    "cout_forge": {
+      "type": "int",
+      "defaut": 450,
+      "description": "Coût en ravitaillement : SERGENT FORGE"
+    },
+    "cout_rhino": {
+      "type": "int",
+      "defaut": 450,
+      "description": "Coût en ravitaillement : RHINO PLASMA"
+    },
+    "cout_pelican": {
+      "type": "int",
+      "defaut": 150,
+      "description": "Coût en ravitaillement : PÉLICAN"
+    }
   }
 }

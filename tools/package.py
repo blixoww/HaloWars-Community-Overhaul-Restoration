@@ -34,6 +34,7 @@ def main() -> int:
     t = time.time()
     version = (ROOT / "VERSION").read_text("utf-8").strip()
     step("Tests unitaires", [PY, "-m", "unittest", "discover", "-s", "tests"])
+    step("Génération du module forces-speciales", [PY, "tools/gen_forces_speciales.py"])
 
     vanilla = ROOT / "_vanilla"
     if not vanilla.is_dir():
@@ -60,11 +61,30 @@ def main() -> int:
     (ROOT / "dist" / "LISEZ-MOI.txt").write_text(
         f"HALO WARS — Community Overhaul & Restoration Project {version}\n\n"
         "Installation : lancer le .exe, choisir l'expérience, cliquer sur « Installer / mettre à jour ».\n"
-        "Désinstallation : relancer le .exe, cliquer sur « Désinstaller ». Le jeu revient à son état d'origine.\n\n"
+        "Désinstallation : relancer le .exe, cliquer sur « Désinstaller ». Le jeu revient à son état d'origine.\n"
+        "Installation manuelle : bouton « Exporter (installation manuelle)… » du .exe, ou dossiers prêts dans\n"
+        "installation-manuelle\\ : placer le dossier où l'on veut et écrire son chemin dans ModManifest.txt.\n\n"
         "Le mod est compilé sur ton PC à partir de ton propre jeu (Steam) : aucun fichier du jeu n'est distribué.\n"
         "Rien n'est écrit dans le dossier du jeu. Fichiers du mod : %LOCALAPPDATA%\\HaloWars-CORP\n",
         "utf-8")
     shutil.rmtree(work, ignore_errors=True)
+
+    # Installation manuelle : un dossier prêt à l'emploi par édition (usage personnel : il contient
+    # des fichiers dérivés du jeu, à ne pas publier — on distribue l'installeur).
+    sys.path.insert(0, str(ROOT / "tools"))
+    from hwtools.install import EXPORT_MARK, manual_readme
+    manual = ROOT / "dist" / "installation-manuelle"
+    if manual.exists():
+        shutil.rmtree(manual)
+    for ed in sorted(p.stem for p in (ROOT / "editions").glob("*.json")):
+        dest = manual / f"HaloWars-CORP-{ed}"
+        shutil.copytree(ROOT / "build" / ed, dest)
+        rep = json.loads((ROOT / "build" / f"{ed}.build.json").read_text("utf-8"))
+        (dest / EXPORT_MARK).write_text(json.dumps({"version": version, "selection": [ed], "modules": rep["modules"],
+                                                    "fichiers": sorted(rep["fichiers"])}, indent=1,
+                                                   ensure_ascii=False), "utf-8")
+        (dest / "LISEZ-MOI.txt").write_text(manual_readme(version, [ed]), "utf-8")
+    print(f"Dossiers d'installation manuelle : {manual}")
     print(f"\nOK en {time.time() - t:.0f} s : {exe} ({exe.stat().st_size / 1e6:.1f} Mo)")
     (ROOT / "dist" / "build.json").write_text(json.dumps({"version": version, "exe": exe.name,
                                                           "date": time.strftime("%Y-%m-%d %H:%M:%S")}), "utf-8")

@@ -1,13 +1,126 @@
 {
-  "60001": {"fr": "FORCES SPÉCIALES", "en": "SPECIAL FORCES"},
-  "60002": {"fr": "Ouvre le menu des forces spéciales de ce bâtiment : troupes d'élite et leurs améliorations.", "en": "Opens this building's special forces menu: elite troops and their upgrades."},
-  "60003": {"fr": "RETOUR", "en": "BACK"},
-  "60004": {"fr": "Revient au menu normal de ce bâtiment.", "en": "Returns to this building's normal menu."},
-  "60005": {"fr": "CASERNE — FORCES SPÉCIALES", "en": "BARRACKS — SPECIAL FORCES"},
-  "60010": {"fr": "ÉLITES NEEDLER", "en": "NEEDLER ELITES"},
-  "60011": {"fr": "Deux Élites aux boucliers d'énergie armés de Needlers. Leurs projectiles à tête chercheuse explosent en chaîne sur l'infanterie. Exclusif à l'Arbiter.", "en": "Two shielded Elites armed with Needlers. Their homing shards detonate in chains against infantry. Arbiter only."},
-  "60012": {"fr": "HORDE DE GROGNARDS", "en": "GRUNT HORDE"},
-  "60013": {"fr": "Dix Grognards sans chef : faibles seuls, écrasants par le nombre. Exclusif au Chef Brute.", "en": "Ten leaderless Grunts: weak alone, overwhelming in numbers. Brute Chieftain only."},
-  "60014": {"fr": "RAPACES TIREURS D'ÉLITE", "en": "JACKAL SNIPERS"},
-  "60015": {"fr": "Deux Rapaces armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète.", "en": "Two Jackals with beam rifles: deadly at long range against infantry. Prophet only."}
+ "60001": {
+  "fr": "FORCES SPÉCIALES",
+  "en": "SPECIAL FORCES"
+ },
+ "60002": {
+  "fr": "Ouvre le menu des forces spéciales de ce bâtiment : troupes d'élite et leurs améliorations.",
+  "en": "Opens this building's special forces menu: elite troops and their upgrades."
+ },
+ "60003": {
+  "fr": "RETOUR",
+  "en": "BACK"
+ },
+ "60004": {
+  "fr": "Revient au menu normal de ce bâtiment.",
+  "en": "Returns to this building's normal menu."
+ },
+ "60005": {
+  "fr": "ÉLITES NEEDLER",
+  "en": "NEEDLER ELITES"
+ },
+ "60006": {
+  "fr": "Deux Élites aux boucliers d'énergie armés de Needlers. Leurs projectiles à tête chercheuse explosent en chaîne sur l'infanterie. Exclusif à l'Arbiter.",
+  "en": "Two shielded Elites armed with Needlers. Their homing shards detonate in chains against infantry. Arbiter only."
+ },
+ "60007": {
+  "fr": "HORDE DE GROGNARDS",
+  "en": "GRUNT HORDE"
+ },
+ "60008": {
+  "fr": "Dix Grognards sans chef : faibles seuls, écrasants par le nombre. Exclusif au Chef Brute.",
+  "en": "Ten leaderless Grunts: weak alone, overwhelming in numbers. Brute Chieftain only."
+ },
+ "60009": {
+  "fr": "RAPACES TIREURS D'ÉLITE",
+  "en": "JACKAL SNIPERS"
+ },
+ "60010": {
+  "fr": "Deux Rapaces armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète.",
+  "en": "Two Jackals with beam rifles: deadly at long range against infantry. Prophet only."
+ },
+ "60011": {
+  "fr": "ESPRIT",
+  "en": "SPIRIT"
+ },
+ "60012": {
+  "fr": "Transport de troupes Covenant : embarque jusqu'à six escouades d'infanterie et les dépose derrière les lignes ennemies.",
+  "en": "Covenant dropship: carries up to six infantry squads behind enemy lines."
+ },
+ "60013": {
+  "fr": "SPARTAN 130 - ALICE",
+  "en": "SPARTAN 130 - ALICE"
+ },
+ "60014": {
+  "fr": "Spartan de l'équipe Rouge, armée d'une mitrailleuse lourde. Héroïne : un seul exemplaire.",
+  "en": "Red Team Spartan with a heavy machine gun. Hero: only one at a time."
+ },
+ "60015": {
+  "fr": "SPARTAN 42 - DOUGLAS",
+  "en": "SPARTAN 42 - DOUGLAS"
+ },
+ "60016": {
+  "fr": "Spartan de l'équipe Rouge, armé d'un lance-roquettes. Héros : un seul exemplaire.",
+  "en": "Red Team Spartan with a rocket launcher. Hero: only one at a time."
+ },
+ "60017": {
+  "fr": "SPARTAN 92 - JÉRÔME",
+  "en": "SPARTAN 92 - JEROME"
+ },
+ "60018": {
+  "fr": "Chef de l'équipe Rouge, tireur d'élite. Héros exclusif au capitaine Cutter : un seul exemplaire.",
+  "en": "Red Team leader and sharpshooter. Captain Cutter's hero: only one at a time."
+ },
+ "60019": {
+  "fr": "PROFESSEURE ANDERS",
+  "en": "PROFESSOR ANDERS"
+ },
+ "60020": {
+  "fr": "La scientifique du Spirit of Fire en personne. Héroïne exclusive à Anders : un seul exemplaire.",
+  "en": "The Spirit of Fire's scientist herself. Anders's hero: only one at a time."
+ },
+ "60021": {
+  "fr": "SERGENT FORGE",
+  "en": "SERGEANT FORGE"
+ },
+ "60022": {
+  "fr": "Forge au volant de son Warthog blindé. Héros exclusif au sergent Forge : un seul exemplaire.",
+  "en": "Forge behind the wheel of his armored Warthog. Sergeant Forge's hero: only one at a time."
+ },
+ "60023": {
+  "fr": "RHINO PLASMA",
+  "en": "PLASMA RHINO"
+ },
+ "60024": {
+  "fr": "Char expérimental à canon plasma, conçu à partir de technologie Covenant. Deux au plus.",
+  "en": "Experimental plasma-cannon tank built from Covenant technology. Two at most."
+ },
+ "60025": {
+  "fr": "PÉLICAN",
+  "en": "PELICAN"
+ },
+ "60026": {
+  "fr": "Transport de troupes UNSC : embarque jusqu'à six escouades et les dépose n'importe où sur la carte.",
+  "en": "UNSC dropship: carries up to six squads anywhere on the map."
+ },
+ "60027": {
+  "fr": "HALL — FORCES SPÉCIALES",
+  "en": "HALL — SPECIAL FORCES"
+ },
+ "60028": {
+  "fr": "SOMMET — FORCES SPÉCIALES",
+  "en": "SUMMIT — SPECIAL FORCES"
+ },
+ "60029": {
+  "fr": "CASERNE — FORCES SPÉCIALES",
+  "en": "BARRACKS — SPECIAL FORCES"
+ },
+ "60030": {
+  "fr": "DÉPÔT VÉHIC. — FORCES SPÉCIALES",
+  "en": "VEHICLE DEPOT — SPECIAL FORCES"
+ },
+ "60031": {
+  "fr": "AÉRODROME — FORCES SPÉCIALES",
+  "en": "AIR PAD — SPECIAL FORCES"
+ }
 }

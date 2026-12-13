@@ -1,0 +1,226 @@
+"""Génère le module forces-speciales à partir de modules/forces-speciales/conception.json (PLAN R-18, R-19, R-11).
+
+Usage : python tools/gen_forces_speciales.py [_vanilla]
+
+Écrit, dans modules/forces-speciales/ :
+  patches/10-batiments.xml  jumeaux des bâtiments (menu « Forces spéciales »), recherches de bascule,
+                            variantes par leader ;
+  patches/20-escouades.xml  copies `corp_` des escouades (et des unités des héros) : la campagne
+                            n'est jamais modifiée ;
+  patches/30-heros.xml      catégories de population des héros et plafonds des leaders ;
+  textes.json               noms et descriptions (FR, EN) ;
+  module.json               réglages cout_<escouade> (valeurs par défaut = conception).
+Le jeu d'origine extrait sert à vérifier les noms et à reprendre le nom des bâtiments.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from xml.sax.saxutils import escape, quoteattr
+
+ROOT = Path(__file__).resolve().parent.parent
+MOD = ROOT / "modules" / "forces-speciales"
+ICON = r"ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder"
+HEADER = "<!-- Généré par tools/gen_forces_speciales.py depuis conception.json : ne pas modifier à la main -->\n"
+
+
+def index(path: Path, tag: str, attr: str = "name") -> dict[str, ET.Element]:
+    return {e.get(attr, "").lower(): e for e in ET.parse(path).getroot().iter(tag)}
+
+
+def q(name: str) -> str:
+    return f"[@name='{name}']"
+
+
+def main() -> int:
+    vanilla = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_vanilla"
+    data = vanilla / "data"
+    spec = json.loads((MOD / "conception.json").read_text("utf-8"))
+    objects = index(data / "objects.xml", "Object")
+    squads = index(data / "squads.xml", "Squad")
+    techs = index(data / "techs.xml", "Tech")
+    leaders = index(data / "leaders.xml", "Leader", "Name")
+    strings = {lang: {e.get("_locID"): (e.text or "").strip() for e in
+                      ET.parse(data / f"stringtable-{lang}.xml").getroot().iter("String")} for lang in ("fr", "en")}
+
+    ids = spec["identifiants"]
+    obj_dbid, sq_dbid, tech_dbid = ids["objets_dbid"], ids["escouades_dbid"], ids["techs_dbid"]
+    textes: dict[str, dict] = {}
+    sid = ids["textes"]
+
+    def texte(fr: str, en: str) -> int:
+        nonlocal sid
+        textes[str(sid)] = {"fr": fr, "en": en}
+        sid += 1
+        return sid - 1
+
+    t_ouvrir = (texte("FORCES SPÉCIALES", "SPECIAL FORCES"),
+                texte("Ouvre le menu des forces spéciales de ce bâtiment : troupes d'élite et leurs améliorations.",
+                      "Opens this building's special forces menu: elite troops and their upgrades."))
+    t_fermer = (texte("RETOUR", "BACK"), texte("Revient au menu normal de ce bâtiment.",
+                                               "Returns to this building's normal menu."))
+
+    # --- Escouades -------------------------------------------------------------------------------
+    sq_ops, obj_ops, reglages = [], [], {}
+    for cle, e in spec["escouades"].items():
+        src = squads.get(e["copie_de"].lower())
+        if src is None:
+            raise SystemExit(f"escouade inconnue : {e['copie_de']}")
+        new = e["nom_interne"]
+        nom = texte(*([e["fr"][0], e["en"][0]]))
+        desc = texte(e["fr"][1], e["en"][1])
+        reglages[f"cout_{cle}"] = {"type": "int", "defaut": e["cout"], "description": f"Coût en ravitaillement : {e['fr'][0]}"}
+        birth = spec["naissances"][e["naissance"]]
+        battrs = " ".join(f"{k}={quoteattr(v)}" for k, v in birth.items())
+        power = f'\n      <Cost resourcetype="Power">{e["puissance"]}</Cost>' if e.get("puissance") else ""
+        sq_ops.append(f"""
+    <!-- {e['fr'][0]} : copie de {src.get('name')} -->
+    <Copy path="Squad{q(src.get('name'))}" set-name="{new}" set-dbid="{sq_dbid}" />
+    <Remove path="Squad{q(new)}/Cost" all="true" optional="true" />
+    <Remove path="Squad{q(new)}/BuildPoints" optional="true" />
+    <Remove path="Squad{q(new)}/Birth" optional="true" />
+    <Remove path="Squad{q(new)}/DisplayNameID" optional="true" />
+    <Remove path="Squad{q(new)}/RolloverTextID" optional="true" />
+    <Add parent="Squad{q(new)}">
+      <DisplayNameID>{nom}</DisplayNameID>
+      <RolloverTextID>{desc}</RolloverTextID>
+      <BuildPoints>{e['temps']}</BuildPoints>
+      <Cost resourcetype="Supplies">{{{{cout_{cle}}}}}</Cost>{power}
+      <Birth {battrs}>Trained</Birth>
+    </Add>""")
+        sq_dbid += 1
+        if e.get("pop"):  # héros : copie de l'unité, avec sa propre catégorie de population
+            units = src.findall("Units/Unit")
+            if len(units) != 1:
+                raise SystemExit(f"{cle} : une seule unité attendue dans {src.get('name')}")
+            unit = objects[units[0].text.strip().lower()]
+            if unit.find("Pop") is None:
+                raise SystemExit(f"{cle} : l'unité {unit.get('name')} n'a pas de <Pop>")
+            obj_ops.append(f"""
+    <Copy path="Object{q(unit.get('name'))}" set-name="{new}" set-dbid="{obj_dbid}" />
+    <Set path="Object{q(new)}/Pop" attribute="Type">{e['pop']}</Set>""")
+            sq_ops.append(f"""
+    <Set path="Squad{q(new)}/Units/Unit">{new}</Set>""")
+            obj_dbid += 1
+
+    # --- Bâtiments --------------------------------------------------------------------------------
+    b_ops, t_ops, var_ops = [], [], {}
+    for b in spec["batiments"]:
+        orig = objects.get(b["batiment"].lower())
+        if orig is None:
+            raise SystemExit(f"bâtiment inconnu : {b['batiment']}")
+        name = orig.get("name")
+        twin = f"{name}_fs"
+        basic = "unsc_basic" if name.lower().startswith("unsc") else "cov_basic"
+        did = orig.findtext("DisplayNameID", "").strip()
+        nom = texte(f"{strings['fr'].get(did, name)} — FORCES SPÉCIALES", f"{strings['en'].get(did, name)} — SPECIAL FORCES")
+        t_open, t_close = f"corp_fs_ouvrir_{b['cle']}", f"corp_fs_fermer_{b['cle']}"
+        cmds = [f'      <Command Type="Research" Position="0">{t_close}</Command>']
+        for pos, entries in sorted(b["emplacements"].items()):
+            for en in entries:
+                sq = spec["escouades"][en["escouade"]]["nom_interne"]
+                cmds.append(f'      <Command Type="TrainSquad" Position="{pos}">{sq}</Command>')
+                if en.get("leader"):
+                    if en["leader"].lower() not in techs:
+                        raise SystemExit(f"technologie de leader inconnue : {en['leader']}")
+                    eff = ('<Effect type="Data" amount="{a}" subtype="CommandEnable" commandType="TrainSquad" '
+                           f'CommandData="{sq}" relativity="Absolute"><Target type="ProtoUnit">{twin}</Target></Effect>')
+                    var_ops.setdefault(basic, []).append(eff.format(a=0))
+                    var_ops.setdefault(en["leader"], []).append(eff.format(a=1))
+        cmds.append('      <Command Type="Kill" Position="4" />')
+        b_ops.append(f"""
+    <!-- {strings['fr'].get(did, name)} ({name}) -->
+    <Copy path="Object{q(name)}" set-name="{twin}" set-dbid="{obj_dbid}" />
+    <Set path="Object{q(twin)}/DisplayNameID">{nom}</Set>
+    <Remove path="Object{q(twin)}/Command" all="true" />
+    <Add parent="Object{q(twin)}" position="first">
+{chr(10).join(cmds)}
+    </Add>
+    <Add parent="Object{q(name)}" position="first">
+      <Command Type="Research" Position="0">{t_open}</Command>
+    </Add>""")
+        obj_dbid += 1
+        for tname, target, (n, r) in ((t_open, twin, t_ouvrir), (t_close, name, t_fermer)):
+            t_ops.append(f"""      <Tech name="{tname}" type="Normal">
+        <DBID>{tech_dbid}</DBID>
+        <DisplayNameID>{n}</DisplayNameID>
+        <RolloverTextID>{r}</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>{ICON}</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">{target}</Effect></Effects>
+      </Tech>""")
+            tech_dbid += 1
+
+    variants = "".join(f"""
+    <Add parent="Tech{q(t)}/Effects">
+      {(chr(10) + '      ').join(effs)}
+    </Add>""" for t, effs in var_ops.items())
+
+    # --- Héros : catégories de population ------------------------------------------------------
+    pops = spec["heros_pops"]
+    new_pops = "".join(f"\n      <Pop>{p}</Pop>" for p, v in pops.items() if not p.startswith("_") and not v.get("existe"))
+    caps: dict[str, list[str]] = {}
+    for p, v in pops.items():
+        if p.startswith("_"):
+            continue
+        for ld in v["leaders"]:
+            if ld.lower() not in leaders:
+                raise SystemExit(f"leader inconnu : {ld}")
+            caps.setdefault(ld, []).append(f'<Pop Type="{p}" Max="{v["max"]}">{v["max"]}</Pop>')
+    cap_ops = "".join(f"""
+    <Add parent="Leader[@Name='{ld}']">
+      {(chr(10) + '      ').join(c)}
+    </Add>""" for ld, c in caps.items())
+
+    pdir = MOD / "patches"
+    pdir.mkdir(exist_ok=True)
+    for old in pdir.glob("*.xml"):
+        old.unlink()
+    (pdir / "10-batiments.xml").write_text(HEADER + f"""<!--
+Sous-menu « Forces spéciales » (PLAN R-18, solution S1) : l'emplacement 0 d'un bâtiment de production
+lance une recherche gratuite et instantanée propre au bâtiment (UniqueProtoUnitInstance) qui le
+transforme en son jumeau <bâtiment>_fs ; « Retour » fait l'inverse. Même mécanisme que le changement
+de type des tourelles UNSC. Seul le bâtiment cliqué change.
+-->
+<Patches>
+  <Patch target="data/objects.xml">{''.join(b_ops)}
+  </Patch>
+  <Patch target="data/techs.xml">
+    <Add parent=".">
+{chr(10).join(t_ops)}
+    </Add>
+    <!-- Variantes par leader : masquées par défaut (technologie de faction), activées par le leader -->{variants}
+  </Patch>
+</Patches>
+""", "utf-8")
+    (pdir / "20-escouades.xml").write_text(HEADER + f"""<Patches>
+  <Patch target="data/objects.xml">{''.join(obj_ops)}
+  </Patch>
+  <Patch target="data/squads.xml">{''.join(sq_ops)}
+  </Patch>
+</Patches>
+""", "utf-8")
+    (pdir / "30-heros.xml").write_text(HEADER + f"""<!-- Un héros = un exemplaire au plus : catégorie de population propre, plafonnée chez les leaders (PLAN R-11) -->
+<Patches>
+  <Patch target="data/gamedata.xml">
+    <Add parent="Pops">{new_pops}
+    </Add>
+  </Patch>
+  <Patch target="data/leaders.xml">{cap_ops}
+  </Patch>
+</Patches>
+""", "utf-8")
+    (MOD / "textes.json").write_text(json.dumps(textes, indent=1, ensure_ascii=False) + "\n", "utf-8")
+    mj = json.loads((MOD / "module.json").read_text("utf-8"))
+    mj["reglages"] = reglages
+    (MOD / "module.json").write_text(json.dumps(mj, indent=2, ensure_ascii=False) + "\n", "utf-8")
+    print(f"{len(spec['batiments'])} bâtiments, {len(spec['escouades'])} escouades, {len(textes)} textes -> {MOD}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -68,6 +68,15 @@ Chaque leader a **une unité exclusive**, placée dans le bâtiment qui lui corr
 
 Les emplacements « réservés » accueilleront le contenu coupé à recréer (phase V-03) et les futures spécialisations (§6.3).
 
+### Mise en œuvre (module `forces-speciales` v0.2)
+
+- **Tout est décrit dans `modules/forces-speciales/conception.json`** : bâtiments, emplacements, variantes de leader, escouades, coûts, textes. `tools/gen_forces_speciales.py` en tire les patches ; le build automatique le relance à chaque fois.
+- **Implémenté :** tout le tableau ci-dessus, sauf l'Albatross et l'usine lourde Covenant. L'Albatross n'a pas d'escouade dans le jeu et sera recréé (R-07). L'usine lourde n'a encore aucun contenu ; pas de sous-menu vide.
+- **La campagne n'est jamais modifiée.** Chaque troupe est une **copie** `corp_…` de l'escouade d'origine, avec son coût, son temps de production, sa sortie du bâtiment et ses textes. Les héros ont aussi une copie de leur unité, avec leur propre catégorie de population.
+- **Héros (R-11)** : catégories `CorpHeros` (héros du leader : Jérôme, Anders ou Forge), `CorpAlice` et `CorpDouglas`, plafonnées à 1 chez Cutter, Forge et Anders. Le Rhino garde sa catégorie `Rhino`, plafonnée à 2.
+- **Identifiants réservés** : objets 9901 et plus, escouades 4401 et plus, technologies 2201 et plus, textes 60001 et plus.
+- **Icônes** : les données du jeu ont des icônes génériques (même le Spartan normal). L'interface de DE associe donc les icônes ailleurs, à retrouver (U-02).
+
 ## 3. Coûts
 
 Méthode : voir [troupes.md](troupes.md). La valeur de combat V = √(PV × DPS) est ajustée sur les 31 escouades d'escarmouche (R² = 0,83).

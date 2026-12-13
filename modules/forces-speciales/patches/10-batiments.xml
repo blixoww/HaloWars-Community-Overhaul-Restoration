@@ -1,0 +1,210 @@
+<!-- Généré par tools/gen_forces_speciales.py depuis conception.json : ne pas modifier à la main -->
+<!--
+Sous-menu « Forces spéciales » (PLAN R-18, solution S1) : l'emplacement 0 d'un bâtiment de production
+lance une recherche gratuite et instantanée propre au bâtiment (UniqueProtoUnitInstance) qui le
+transforme en son jumeau <bâtiment>_fs ; « Retour » fait l'inverse. Même mécanisme que le changement
+de type des tourelles UNSC. Seul le bâtiment cliqué change.
+-->
+<Patches>
+  <Patch target="data/objects.xml">
+    <!-- HALL (cov_bldg_barracks_01) -->
+    <Copy path="Object[@name='cov_bldg_barracks_01']" set-name="cov_bldg_barracks_01_fs" set-dbid="9906" />
+    <Set path="Object[@name='cov_bldg_barracks_01_fs']/DisplayNameID">60027</Set>
+    <Remove path="Object[@name='cov_bldg_barracks_01_fs']/Command" all="true" />
+    <Add parent="Object[@name='cov_bldg_barracks_01_fs']" position="first">
+      <Command Type="Research" Position="0">corp_fs_fermer_cov_caserne</Command>
+      <Command Type="TrainSquad" Position="1">corp_inf_needlerElites_01</Command>
+      <Command Type="TrainSquad" Position="1">corp_inf_hordeGrognards_01</Command>
+      <Command Type="TrainSquad" Position="1">corp_inf_rapacesElite_01</Command>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='cov_bldg_barracks_01']" position="first">
+      <Command Type="Research" Position="0">corp_fs_ouvrir_cov_caserne</Command>
+    </Add>
+    <!-- SOMMET (cov_bldg_lightfactory_01) -->
+    <Copy path="Object[@name='cov_bldg_lightfactory_01']" set-name="cov_bldg_lightfactory_01_fs" set-dbid="9907" />
+    <Set path="Object[@name='cov_bldg_lightfactory_01_fs']/DisplayNameID">60028</Set>
+    <Remove path="Object[@name='cov_bldg_lightfactory_01_fs']/Command" all="true" />
+    <Add parent="Object[@name='cov_bldg_lightfactory_01_fs']" position="first">
+      <Command Type="Research" Position="0">corp_fs_fermer_cov_usine_legere</Command>
+      <Command Type="TrainSquad" Position="1">corp_air_esprit_01</Command>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='cov_bldg_lightfactory_01']" position="first">
+      <Command Type="Research" Position="0">corp_fs_ouvrir_cov_usine_legere</Command>
+    </Add>
+    <!-- CASERNE (unsc_bldg_barracks_01) -->
+    <Copy path="Object[@name='unsc_bldg_barracks_01']" set-name="unsc_bldg_barracks_01_fs" set-dbid="9908" />
+    <Set path="Object[@name='unsc_bldg_barracks_01_fs']/DisplayNameID">60029</Set>
+    <Remove path="Object[@name='unsc_bldg_barracks_01_fs']/Command" all="true" />
+    <Add parent="Object[@name='unsc_bldg_barracks_01_fs']" position="first">
+      <Command Type="Research" Position="0">corp_fs_fermer_unsc_caserne</Command>
+      <Command Type="TrainSquad" Position="1">corp_inf_alice_01</Command>
+      <Command Type="TrainSquad" Position="2">corp_inf_douglas_01</Command>
+      <Command Type="TrainSquad" Position="3">corp_inf_jerome_01</Command>
+      <Command Type="TrainSquad" Position="3">corp_inf_anders_01</Command>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_barracks_01']" position="first">
+      <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_caserne</Command>
+    </Add>
+    <!-- DÉPÔT VÉHIC. (unsc_bldg_vehicledepot_01) -->
+    <Copy path="Object[@name='unsc_bldg_vehicledepot_01']" set-name="unsc_bldg_vehicledepot_01_fs" set-dbid="9909" />
+    <Set path="Object[@name='unsc_bldg_vehicledepot_01_fs']/DisplayNameID">60030</Set>
+    <Remove path="Object[@name='unsc_bldg_vehicledepot_01_fs']/Command" all="true" />
+    <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fs']" position="first">
+      <Command Type="Research" Position="0">corp_fs_fermer_unsc_depot</Command>
+      <Command Type="TrainSquad" Position="1">corp_veh_rhino_01</Command>
+      <Command Type="TrainSquad" Position="2">corp_veh_forge_01</Command>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" position="first">
+      <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_depot</Command>
+    </Add>
+    <!-- AÉRODROME (unsc_bldg_airPad_01) -->
+    <Copy path="Object[@name='unsc_bldg_airPad_01']" set-name="unsc_bldg_airPad_01_fs" set-dbid="9910" />
+    <Set path="Object[@name='unsc_bldg_airPad_01_fs']/DisplayNameID">60031</Set>
+    <Remove path="Object[@name='unsc_bldg_airPad_01_fs']/Command" all="true" />
+    <Add parent="Object[@name='unsc_bldg_airPad_01_fs']" position="first">
+      <Command Type="Research" Position="0">corp_fs_fermer_unsc_base_aerienne</Command>
+      <Command Type="TrainSquad" Position="1">corp_air_pelican_01</Command>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_airPad_01']" position="first">
+      <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_base_aerienne</Command>
+    </Add>
+  </Patch>
+  <Patch target="data/techs.xml">
+    <Add parent=".">
+      <Tech name="corp_fs_ouvrir_cov_caserne" type="Normal">
+        <DBID>2201</DBID>
+        <DisplayNameID>60001</DisplayNameID>
+        <RolloverTextID>60002</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">cov_bldg_barracks_01_fs</Effect></Effects>
+      </Tech>
+      <Tech name="corp_fs_fermer_cov_caserne" type="Normal">
+        <DBID>2202</DBID>
+        <DisplayNameID>60003</DisplayNameID>
+        <RolloverTextID>60004</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">cov_bldg_barracks_01</Effect></Effects>
+      </Tech>
+      <Tech name="corp_fs_ouvrir_cov_usine_legere" type="Normal">
+        <DBID>2203</DBID>
+        <DisplayNameID>60001</DisplayNameID>
+        <RolloverTextID>60002</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">cov_bldg_lightfactory_01_fs</Effect></Effects>
+      </Tech>
+      <Tech name="corp_fs_fermer_cov_usine_legere" type="Normal">
+        <DBID>2204</DBID>
+        <DisplayNameID>60003</DisplayNameID>
+        <RolloverTextID>60004</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">cov_bldg_lightfactory_01</Effect></Effects>
+      </Tech>
+      <Tech name="corp_fs_ouvrir_unsc_caserne" type="Normal">
+        <DBID>2205</DBID>
+        <DisplayNameID>60001</DisplayNameID>
+        <RolloverTextID>60002</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">unsc_bldg_barracks_01_fs</Effect></Effects>
+      </Tech>
+      <Tech name="corp_fs_fermer_unsc_caserne" type="Normal">
+        <DBID>2206</DBID>
+        <DisplayNameID>60003</DisplayNameID>
+        <RolloverTextID>60004</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">unsc_bldg_barracks_01</Effect></Effects>
+      </Tech>
+      <Tech name="corp_fs_ouvrir_unsc_depot" type="Normal">
+        <DBID>2207</DBID>
+        <DisplayNameID>60001</DisplayNameID>
+        <RolloverTextID>60002</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">unsc_bldg_vehicledepot_01_fs</Effect></Effects>
+      </Tech>
+      <Tech name="corp_fs_fermer_unsc_depot" type="Normal">
+        <DBID>2208</DBID>
+        <DisplayNameID>60003</DisplayNameID>
+        <RolloverTextID>60004</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">unsc_bldg_vehicledepot_01</Effect></Effects>
+      </Tech>
+      <Tech name="corp_fs_ouvrir_unsc_base_aerienne" type="Normal">
+        <DBID>2209</DBID>
+        <DisplayNameID>60001</DisplayNameID>
+        <RolloverTextID>60002</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">unsc_bldg_airPad_01_fs</Effect></Effects>
+      </Tech>
+      <Tech name="corp_fs_fermer_unsc_base_aerienne" type="Normal">
+        <DBID>2210</DBID>
+        <DisplayNameID>60003</DisplayNameID>
+        <RolloverTextID>60004</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">unsc_bldg_airPad_01</Effect></Effects>
+      </Tech>
+    </Add>
+    <!-- Variantes par leader : masquées par défaut (technologie de faction), activées par le leader -->
+    <Add parent="Tech[@name='cov_basic']/Effects">
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+    </Add>
+    <Add parent="Tech[@name='covenant_LeaderArbiter']/Effects">
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+    </Add>
+    <Add parent="Tech[@name='covenant_LeaderBrute']/Effects">
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+    </Add>
+    <Add parent="Tech[@name='covenant_LeaderProphet']/Effects">
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+    </Add>
+    <Add parent="Tech[@name='unsc_basic']/Effects">
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_anders_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
+    </Add>
+    <Add parent="Tech[@name='unsc_LeaderCutter']/Effects">
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+    </Add>
+    <Add parent="Tech[@name='unsc_LeaderAnders']/Effects">
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_anders_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+    </Add>
+    <Add parent="Tech[@name='unsc_LeaderForge']/Effects">
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
+    </Add>
+  </Patch>
+</Patches>

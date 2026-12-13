@@ -175,6 +175,64 @@ def install(selection: list[str], game_dir: Path, root: Path, version: str, over
     return state
 
 
+EXPORT_MARK = "HaloWars-CORP.json"
+
+
+def export(selection: list[str], game_dir: Path, root: Path, version: str, dest: Path,
+           overrides: dict | None = None, log=print) -> Path:
+    """Installation manuelle : compile le mod dans `dest` sans toucher à ModManifest.txt.
+    Le joueur place le dossier où il veut et écrit son chemin dans ModManifest.txt.
+    `dest` doit être absent, vide, ou un export précédent (fichier HaloWars-CORP.json)."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    import build as build_mod
+    from .source import EraSource
+
+    dest = Path(dest).resolve()
+    if not is_game_dir(game_dir):
+        raise InstallError(f"Halo Wars: Definitive Edition introuvable dans {game_dir}")
+    if dest.exists() and any(dest.iterdir()) and not (dest / EXPORT_MARK).is_file():
+        raise InstallError(f"{dest} n'est pas vide : choisis un dossier vide (ou un export précédent du mod)")
+    if dest == MOD_DIR.resolve():
+        raise InstallError("ce dossier est celui de l'installation automatique : choisis-en un autre")
+    staging = dest.parent / (dest.name + ".tmp-corp")
+    if staging.exists():
+        shutil.rmtree(staging)
+    source = EraSource(game_dir)
+    try:
+        report = build_mod.build(selection, staging, source, overrides or {}, root=root, log=log,
+                                 out_guard=dest.parent)
+    except Exception:
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
+    finally:
+        source.close()
+    staging.with_suffix(".build.json").unlink(missing_ok=True)  # récapitulatif écrit par build()
+    info = {"version": version, "selection": selection, "modules": report["modules"],
+            "fichiers": sorted(report["fichiers"]), "date": time.strftime("%Y-%m-%d %H:%M:%S")}
+    (staging / EXPORT_MARK).write_text(json.dumps(info, indent=1, ensure_ascii=False), "utf-8")
+    (staging / "LISEZ-MOI.txt").write_text(manual_readme(version, selection), "utf-8")
+    if dest.exists():
+        shutil.rmtree(dest)
+    staging.rename(dest)
+    log(f"Mod exporté : {len(report['fichiers'])} fichiers → {dest}")
+    log(f"Pour l'activer : écrire ce chemin dans {MANIFEST}")
+    return dest
+
+
+def manual_readme(version: str, selection: list[str]) -> str:
+    return (f"HALO WARS — Community Overhaul & Restoration Project {version} ({', '.join(selection)})\n"
+            "Installation manuelle\n\n"
+            "1. Place ce dossier où tu veux (par exemple Documents\\HaloWars-CORP).\n"
+            f"2. Ouvre {MANIFEST} avec le Bloc-notes\n"
+            "   (crée le fichier s'il n'existe pas).\n"
+            "3. Écris-y le chemin complet de ce dossier, seul sur la ligne, puis enregistre.\n"
+            "   Exemple : C:\\Users\\Toi\\Documents\\HaloWars-CORP\n"
+            "4. Lance le jeu.\n\n"
+            "Désinstallation : vide ModManifest.txt (ou remets-y le chemin de ton ancien mod).\n"
+            "Ce dossier contient des fichiers dérivés du jeu : ne le publie pas, partage plutôt l'installeur .exe.\n")
+
+
 def uninstall(log=print) -> None:
     """Rétablit ModManifest.txt tel qu'il était avant la première installation et supprime le mod.
     Si le joueur a entre-temps pointé ModManifest vers un autre mod, on n'y touche pas."""

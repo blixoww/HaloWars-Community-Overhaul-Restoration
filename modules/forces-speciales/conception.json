@@ -1,0 +1,110 @@
+{
+ "_doc": "Source du module forces-speciales. Après modification : python tools/gen_forces_speciales.py (régénère patches/, textes.json et les réglages de module.json). Conception : docs/integration-troupes.md.",
+
+ "heros_pops": {
+  "_doc": "Catégories de population ajoutées (gamedata.xml) et leur plafond chez les leaders (leaders.xml) : un héros = 1 exemplaire au plus.",
+  "CorpHeros": {"leaders": ["Cutter", "Forge", "Anders"], "max": 1},
+  "CorpAlice": {"leaders": ["Cutter", "Forge", "Anders"], "max": 1},
+  "CorpDouglas": {"leaders": ["Cutter", "Forge", "Anders"], "max": 1},
+  "Rhino": {"leaders": ["Cutter", "Forge", "Anders"], "max": 2, "existe": true}
+ },
+
+ "escouades": {
+  "elites_needler": {
+   "nom_interne": "corp_inf_needlerElites_01", "copie_de": "cpgn_inf_needlerElite_01",
+   "cout": 125, "puissance": 1, "temps": 20, "naissance": "cov_infanterie",
+   "fr": ["ÉLITES NEEDLER", "Deux Élites aux boucliers d'énergie armés de Needlers. Leurs projectiles à tête chercheuse explosent en chaîne sur l'infanterie. Exclusif à l'Arbiter."],
+   "en": ["NEEDLER ELITES", "Two shielded Elites armed with Needlers. Their homing shards detonate in chains against infantry. Arbiter only."]
+  },
+  "horde": {
+   "nom_interne": "corp_inf_hordeGrognards_01", "copie_de": "cov_inf_gruntHorde_02",
+   "cout": 200, "puissance": 0, "temps": 20, "naissance": "cov_infanterie",
+   "fr": ["HORDE DE GROGNARDS", "Dix Grognards sans chef : faibles seuls, écrasants par le nombre. Exclusif au Chef Brute."],
+   "en": ["GRUNT HORDE", "Ten leaderless Grunts: weak alone, overwhelming in numbers. Brute Chieftain only."]
+  },
+  "rapaces": {
+   "nom_interne": "corp_inf_rapacesElite_01", "copie_de": "cpgn_inf_jackalSniper_01",
+   "cout": 100, "puissance": 0, "temps": 15, "naissance": "cov_infanterie",
+   "fr": ["RAPACES TIREURS D'ÉLITE", "Deux Rapaces armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète."],
+   "en": ["JACKAL SNIPERS", "Two Jackals with beam rifles: deadly at long range against infantry. Prophet only."]
+  },
+  "esprit": {
+   "nom_interne": "corp_air_esprit_01", "copie_de": "cov_air_spirit_01",
+   "cout": 300, "puissance": 3, "temps": 15, "naissance": "cov_air",
+   "fr": ["ESPRIT", "Transport de troupes Covenant : embarque jusqu'à six escouades d'infanterie et les dépose derrière les lignes ennemies."],
+   "en": ["SPIRIT", "Covenant dropship: carries up to six infantry squads behind enemy lines."]
+  },
+  "alice": {
+   "nom_interne": "corp_inf_alice_01", "copie_de": "cpgn_inf_spartanMg_01", "pop": "CorpAlice",
+   "cout": 500, "puissance": 1, "temps": 30, "naissance": "unsc_infanterie",
+   "fr": ["SPARTAN 130 - ALICE", "Spartan de l'équipe Rouge, armée d'une mitrailleuse lourde. Héroïne : un seul exemplaire."],
+   "en": ["SPARTAN 130 - ALICE", "Red Team Spartan with a heavy machine gun. Hero: only one at a time."]
+  },
+  "douglas": {
+   "nom_interne": "corp_inf_douglas_01", "copie_de": "cpgn_inf_spartanRocket_01", "pop": "CorpDouglas",
+   "cout": 500, "puissance": 1, "temps": 30, "naissance": "unsc_infanterie",
+   "fr": ["SPARTAN 42 - DOUGLAS", "Spartan de l'équipe Rouge, armé d'un lance-roquettes. Héros : un seul exemplaire."],
+   "en": ["SPARTAN 42 - DOUGLAS", "Red Team Spartan with a rocket launcher. Hero: only one at a time."]
+  },
+  "jerome": {
+   "nom_interne": "corp_inf_jerome_01", "copie_de": "cpgn_inf_spartanSniper_01", "pop": "CorpHeros",
+   "cout": 500, "puissance": 1, "temps": 30, "naissance": "unsc_infanterie",
+   "fr": ["SPARTAN 92 - JÉRÔME", "Chef de l'équipe Rouge, tireur d'élite. Héros exclusif au capitaine Cutter : un seul exemplaire."],
+   "en": ["SPARTAN 92 - JEROME", "Red Team leader and sharpshooter. Captain Cutter's hero: only one at a time."]
+  },
+  "anders": {
+   "nom_interne": "corp_inf_anders_01", "copie_de": "cpgn_npc_anders_01", "pop": "CorpHeros",
+   "cout": 250, "puissance": 1, "temps": 20, "naissance": "unsc_infanterie",
+   "fr": ["PROFESSEURE ANDERS", "La scientifique du Spirit of Fire en personne. Héroïne exclusive à Anders : un seul exemplaire."],
+   "en": ["PROFESSOR ANDERS", "The Spirit of Fire's scientist herself. Anders's hero: only one at a time."]
+  },
+  "forge": {
+   "nom_interne": "corp_veh_forge_01", "copie_de": "cpgn_npc_forgeWarthog_01", "pop": "CorpHeros",
+   "cout": 450, "puissance": 1, "temps": 36, "naissance": "unsc_vehicule",
+   "fr": ["SERGENT FORGE", "Forge au volant de son Warthog blindé. Héros exclusif au sergent Forge : un seul exemplaire."],
+   "en": ["SERGEANT FORGE", "Forge behind the wheel of his armored Warthog. Sergeant Forge's hero: only one at a time."]
+  },
+  "rhino": {
+   "nom_interne": "corp_veh_rhino_01", "copie_de": "cpgn_veh_scn06Rhino_01", "copie_unite": false,
+   "cout": 450, "puissance": 2, "temps": 40, "naissance": "unsc_vehicule",
+   "fr": ["RHINO PLASMA", "Char expérimental à canon plasma, conçu à partir de technologie Covenant. Deux au plus."],
+   "en": ["PLASMA RHINO", "Experimental plasma-cannon tank built from Covenant technology. Two at most."]
+  },
+  "pelican": {
+   "nom_interne": "corp_air_pelican_01", "copie_de": "unsc_air_pelican_01",
+   "cout": 150, "puissance": 3, "temps": 18, "naissance": "unsc_air",
+   "fr": ["PÉLICAN", "Transport de troupes UNSC : embarque jusqu'à six escouades et les dépose n'importe où sur la carte."],
+   "en": ["PELICAN", "UNSC dropship: carries up to six squads anywhere on the map."]
+  }
+ },
+
+ "batiments": [
+  {"cle": "cov_caserne", "batiment": "cov_bldg_barracks_01",
+   "emplacements": {"1": [{"escouade": "elites_needler", "leader": "covenant_LeaderArbiter"},
+                          {"escouade": "horde", "leader": "covenant_LeaderBrute"},
+                          {"escouade": "rapaces", "leader": "covenant_LeaderProphet"}]}},
+  {"cle": "cov_usine_legere", "batiment": "cov_bldg_lightfactory_01",
+   "emplacements": {"1": [{"escouade": "esprit"}]}},
+  {"cle": "unsc_caserne", "batiment": "unsc_bldg_barracks_01",
+   "emplacements": {"1": [{"escouade": "alice"}],
+                    "2": [{"escouade": "douglas"}],
+                    "3": [{"escouade": "jerome", "leader": "unsc_LeaderCutter"},
+                          {"escouade": "anders", "leader": "unsc_LeaderAnders"}]}},
+  {"cle": "unsc_depot", "batiment": "unsc_bldg_vehicledepot_01",
+   "emplacements": {"1": [{"escouade": "rhino"}],
+                    "2": [{"escouade": "forge", "leader": "unsc_LeaderForge"}]}},
+  {"cle": "unsc_base_aerienne", "batiment": "unsc_bldg_airPad_01",
+   "emplacements": {"1": [{"escouade": "pelican"}]}}
+ ],
+
+ "naissances": {
+  "cov_infanterie": {"anim0": "Train", "trainerAnim": "Research", "spawnpoint": "bone_spawnPoint01", "endPoint": "bone_spawnPoint01"},
+  "cov_air": {"anim0": "Train", "trainerAnim": "Research", "spawnpoint": "bone_spawnPoint03"},
+  "unsc_infanterie": {"anim0": "Train", "anim1": "Train", "anim2": "TrainAirlock", "anim3": "ElephantTrain", "trainerAnim": "TrainInfantry", "spawnpoint": "bone_spawnPoint02", "endPoint": "bone_endPoint02"},
+  "unsc_vehicule": {"anim0": "Train", "anim1": "Train", "anim2": "Train", "trainerAnim": "TrainVehicles", "spawnpoint": "bone_spawnPoint01", "endPoint": "bone_endPoint01"},
+  "unsc_air": {"trainerAnim": "TrainAir", "spawnpoint": "bone_spawnPoint03"}
+ },
+
+ "identifiants": {"_doc": "Plages réservées au module (voir PLAN M-09)",
+  "objets_dbid": 9901, "escouades_dbid": 4401, "techs_dbid": 2201, "textes": 60001}
+}

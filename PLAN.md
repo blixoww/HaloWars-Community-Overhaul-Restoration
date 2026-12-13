@@ -47,7 +47,8 @@ Chaque point du cahier des charges correspond à au moins une tâche (voir la ta
 | M-03 | Compilateur : jeu d'origine + modules → `build/<édition>/` | ✅ | `tools/build.py` ; n'écrit que les fichiers modifiés ou ajoutés |
 | M-04 | Validateur de références croisées (objet, escouade, technologie, icône, chaîne) | 🔧 | `tools/validate.py` : commandes, escouades, effets de tech, chaînes. Reste : icônes, tactics, pouvoirs, capacités |
 | M-05 | Installeur : Steam et Microsoft Store, compilation locale, ModManifest (avec sauvegarde) | ✅ Steam | `dist/HaloWars-CORP-Installateur-<version>.exe` (24 Mo ; fenêtre, plus un mode ligne de commande `--installer`, `--desinstaller`, `--etat`). Détection Steam automatique. Le mod est compilé en ~1 s **directement depuis les .era du joueur** (`hwtools/source.py`, lecture sélective). Rien n'est écrit dans le dossier du jeu ; le mod va dans `%LOCALAPPDATA%\HaloWars-CORP`. Microsoft Store : ⬜ (chemins à relever) |
-| M-05b | **Build automatique** : `construire.bat` → tests, compilation et validation des 3 éditions, empaquetage de l'installeur | ✅ | `tools/package.py` ; s'arrête à la première erreur |
+| M-05b | **Build automatique** : `construire.bat` → tests, génération des modules, compilation et validation des 3 éditions, empaquetage de l'installeur | ✅ | `tools/package.py` ; s'arrête à la première erreur |
+| M-05c | **Installation manuelle** : dossier du mod à placer où l'on veut, puis chemin à écrire dans ModManifest | ✅ | Bouton « Exporter (installation manuelle)… » (chemin copié dans le presse-papiers), `--exporter <dossier>`, `tools/install.py export`. Le build produit aussi `dist/installation-manuelle/HaloWars-CORP-<édition>/` avec un LISEZ-MOI. Ces dossiers contiennent des fichiers dérivés du jeu : usage personnel, on publie l'installeur |
 | M-06 | Choix de l'expérience (Classique+, Étendue, Remaniée) et des modules optionnels | ✅ | Boutons d'expérience et cases à cocher par module. Réglages fins des modules dans l'interface : ⬜ |
 | M-07 | Désinstallation propre | ✅ | ModManifest rétabli à l'octet près (vide, autre mod, ou retiré s'il n'existait pas) ; dossier du mod supprimé. Vérifié par empreinte avant/après |
 | M-08 | Mise à jour automatique | ⬜ | Réinstaller une nouvelle version garde déjà le ModManifest d'origine |
@@ -62,9 +63,9 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 
 | ID | Tâche | Cahier | Statut | Notes |
 |---|---|---|---|---|
-| R-01 | Élites Needler (2 Élites, boucliers, Needlers) en escarmouche | §5.1 (exemple) | 🔧 | Module `forces-speciales` : sous-menu de la caserne Covenant, exclusif à l'Arbiter, 125. **À tester en jeu (T-03)** |
+| R-01 | Élites Needler (2 Élites, boucliers, Needlers) en escarmouche | §5.1 (exemple) | 🔧 | Sous-menu de la caserne Covenant, exclusif à l'Arbiter, 125 (`corp_inf_needlerElites_01`). **À tester en jeu (T-03)** |
 | R-02 | Variantes d'infanterie UNSC et Covenant | §5.1 | ⬜ | Horde de Grognards, Rapaces tireurs d'élite, Spartans nommés |
-| R-03 | Unités exclusives aux missions | §5.1 | ⬜ | Rhino plasma, héros Forge et Anders, Pélican, Esprit |
+| R-03 | Unités exclusives aux missions | §5.1 | 🔧 | Faits (à tester) : Rhino plasma (×2), Forge en Warthog, Anders, Spartans Alice, Douglas et Jérôme, Pélican, Esprit. Module `forces-speciales` |
 | R-04 | Bâtiments de campagne, et rendre certaines structures constructibles | §5.2 | ⬜ | Mégatourelle, tourelles Spectre, boucliers, murs d'énergie |
 | R-05 | Capacités exclusives à la campagne | §5.3 | ⬜ | Inventaire des capacités à faire (F-06) |
 | R-06 | Variantes de véhicules | §5.1 | ⬜ | |
@@ -72,9 +73,9 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 | R-08 | **Intégration aux menus** : conception retenue le 13/12 = sous-menu « Forces spéciales » propre à chaque bâtiment ; base inchangée ; unité exclusive de chaque leader dans le bâtiment approprié | §5.1, §6.3 | ✅ | Conception ; mise en œuvre : R-18, R-19 |
 | R-09 | **Coûts équilibrés** des troupes ajoutées | §6.4 | 🔧 | Modèle √(PV × DPS), R² = 0,83 sur 31 escouades. Reste : types d'armure, portée, capacités |
 | R-10 | Bâtiments-catégories (emplacements 0 et 4 du menu de construction) | §6.1, §6.3 | ⬜ | Laissé de côté au profit des sous-menus ; reste disponible pour de nouveaux bâtiments (G-04) |
-| R-11 | Limiter un héros à un exemplaire : trouver le mécanisme | §5.1 | ✅ | Catégories de population : `gamedata.xml` `<Pops>` + plafonds `<Pop Type Max>` dans `leaders.xml`. Une catégorie par héros. Le Rhino a besoin d'un plafond chez les leaders UNSC |
-| R-18 | **Sous-menu « Forces spéciales »** à l'emplacement 0 des bâtiments de production, **bâtiment par bâtiment** : troupes en 1 à 3, leurs améliorations en 5 à 7, « Retour » en 0 | §5.1, §6.3 | 🔧 | **Prototype : caserne Covenant** (module `forces-speciales`, jumeau `cov_bldg_barracks_01_fs`, recherches `corp_fs_ouvrir_cov_caserne` / `corp_fs_fermer_cov_caserne`). Autres bâtiments après T-05. S1 : recherche `UniqueProtoUnitInstance` + `TransformUnit` vers un bâtiment jumeau (mécanisme de l'amélioration de base). Repli : S2 et S3 par script propre au bâtiment. Détail : `docs/integration-troupes.md` §2 |
-| R-19 | **Une unité exclusive par leader**, dans le sous-menu du bâtiment approprié (la base n'est pas modifiée) | §5.1, §6.3 | 🔧 | Leaders Covenant faits (à tester, T-06) ; leaders UNSC après T-05 et T-07. Jérôme-092 et Anders (caserne UNSC), Forge en Warthog (dépôt), Élites Needler, Horde de Grognards, Rapaces tireurs d'élite (caserne Covenant) |
+| R-11 | Limiter un héros à un exemplaire | §5.1 | 🔧 | Catégories de population `CorpHeros`, `CorpAlice`, `CorpDouglas` (`gamedata.xml`), plafond 1 chez les leaders UNSC (`leaders.xml`) ; Rhino plafonné à 2. **À tester (T-07)** |
+| R-18 | **Sous-menu « Forces spéciales »** à l'emplacement 0 des bâtiments de production, **bâtiment par bâtiment** : troupes en 1 à 3, leurs améliorations en 5 à 7, « Retour » en 0 | §5.1, §6.3 | 🔧 | **Fait pour 5 bâtiments** (caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant), généré depuis `modules/forces-speciales/conception.json` (`tools/gen_forces_speciales.py`). Usine lourde Covenant : en attente de contenu. **À tester (T-05)** |
+| R-19 | **Une unité exclusive par leader**, dans le sous-menu du bâtiment approprié (la base n'est pas modifiée) | §5.1, §6.3 | 🔧 | Fait pour les 6 leaders : Jérôme (Cutter) et Anders (Anders) à la caserne UNSC, Forge en Warthog au dépôt, Élites Needler, Horde de Grognards et Rapaces à la caserne Covenant. **À tester (T-06)** |
 | R-20 | Chaînes d'amélioration (3 niveaux) des nouvelles troupes | §6.3 | ⬜ | Emplacements 5 à 7 des sous-menus |
 | R-12 | Objets et éléments interactifs de la campagne | §5.2 | ⬜ | |
 | R-13 | Variantes de bâtiments et d'améliorations | §5.2 | ⬜ | |
@@ -229,8 +230,8 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 | T-03 | Élites Needler produits dans le sous-menu de la caserne Covenant avec l'Arbiter (coût 125, sortie de la caserne correcte) | R-01 | **Prêt à tester** |
 | T-04 | Changement de menu d'un bâtiment par recherche, et retour en arrière | M-11 | Couvert par T-05 |
 | T-05 | Sous-menu S1 : « Forces spéciales » transforme **seulement** le bâtiment cliqué ; « Retour » le rétablit ; on peut rouvrir après un aller-retour ; la file de production et les PV sont conservés | R-18 | **Prêt à tester** (caserne Covenant) |
-| T-06 | Unité exclusive : chaque leader voit la sienne, et seulement la sienne, dans le bon sous-menu | R-19 | **Prêt à tester** (leaders Covenant) |
-| T-07 | Nouvelle catégorie de population (`gamedata.xml`) avec plafond de 1 : impossible de former un 2e héros ; le Rhino est formable une fois son plafond ajouté | R-11 | |
+| T-06 | Unité exclusive : chaque leader voit la sienne, et seulement la sienne, dans le bon sous-menu | R-19 | **Prêt à tester** (6 leaders) |
+| T-07 | Héros limités à un exemplaire (Alice, Douglas, héros du leader) ; Rhino formable, deux au plus | R-11 | **Prêt à tester** |
 
 ---
 

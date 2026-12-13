@@ -2,6 +2,7 @@
 
 Usage :
   python tools/install.py install [édition | modules...] [--game <dossier>] [--set module.reglage=valeur]
+  python tools/install.py export <dossier> [édition | modules...]   (installation manuelle)
   python tools/install.py uninstall
   python tools/install.py status
 """
@@ -24,18 +25,26 @@ def main() -> int:
     pi.add_argument("selection", nargs="*", default=["etendue"])
     pi.add_argument("--game", type=Path)
     pi.add_argument("--set", dest="sets", action="append", default=[])
+    pe = sub.add_parser("export", help="installation manuelle : compile le mod dans un dossier")
+    pe.add_argument("dossier", type=Path)
+    pe.add_argument("selection", nargs="*", default=["etendue"])
+    pe.add_argument("--game", type=Path)
+    pe.add_argument("--set", dest="sets", action="append", default=[])
     sub.add_parser("uninstall")
     sub.add_parser("status")
     a = ap.parse_args()
     try:
-        if a.cmd == "install":
+        if a.cmd in ("install", "export"):
             from build import parse_overrides
             game = a.game or inst.find_game()
             if not game:
                 print("Jeu introuvable : précise --game <dossier>", file=sys.stderr)
                 return 1
             ver = (ROOT / "VERSION").read_text("utf-8").strip()
-            inst.install(a.selection, game, ROOT, ver, parse_overrides(a.sets))
+            if a.cmd == "install":
+                inst.install(a.selection, game, ROOT, ver, parse_overrides(a.sets))
+            else:
+                inst.export(a.selection, game, ROOT, ver, a.dossier, parse_overrides(a.sets))
         elif a.cmd == "uninstall":
             inst.uninstall()
         else:

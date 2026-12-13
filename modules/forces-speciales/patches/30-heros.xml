@@ -1,0 +1,31 @@
+<!-- Généré par tools/gen_forces_speciales.py depuis conception.json : ne pas modifier à la main -->
+<!-- Un héros = un exemplaire au plus : catégorie de population propre, plafonnée chez les leaders (PLAN R-11) -->
+<Patches>
+  <Patch target="data/gamedata.xml">
+    <Add parent="Pops">
+      <Pop>CorpHeros</Pop>
+      <Pop>CorpAlice</Pop>
+      <Pop>CorpDouglas</Pop>
+    </Add>
+  </Patch>
+  <Patch target="data/leaders.xml">
+    <Add parent="Leader[@Name='Cutter']">
+      <Pop Type="CorpHeros" Max="1">1</Pop>
+      <Pop Type="CorpAlice" Max="1">1</Pop>
+      <Pop Type="CorpDouglas" Max="1">1</Pop>
+      <Pop Type="Rhino" Max="2">2</Pop>
+    </Add>
+    <Add parent="Leader[@Name='Forge']">
+      <Pop Type="CorpHeros" Max="1">1</Pop>
+      <Pop Type="CorpAlice" Max="1">1</Pop>
+      <Pop Type="CorpDouglas" Max="1">1</Pop>
+      <Pop Type="Rhino" Max="2">2</Pop>
+    </Add>
+    <Add parent="Leader[@Name='Anders']">
+      <Pop Type="CorpHeros" Max="1">1</Pop>
+      <Pop Type="CorpAlice" Max="1">1</Pop>
+      <Pop Type="CorpDouglas" Max="1">1</Pop>
+      <Pop Type="Rhino" Max="2">2</Pop>
+    </Add>
+  </Patch>
+</Patches>
