@@ -1,0 +1,7 @@
+{
+ "60200": {"fr": "ANÉANTISSEMENT", "en": "ANNIHILATION"},
+ "60201": {"fr": "Un joueur n'est battu que lorsqu'il ne lui reste ni base ni unité militaire.", "en": "A player is only defeated once no base and no military unit remain."},
+ "60202": {"fr": "ASSAUT DES BASES", "en": "BASE ASSAULT"},
+ "60203": {"fr": "Perdre toutes ses bases fait perdre la partie presque aussitôt.", "en": "Losing all your bases loses the game almost immediately."},
+ "60204": {"fr": "Dernière base perdue : défaite imminente sauf si une base est demandée.", "en": "Last base lost: defeat is imminent unless a base is claimed."}
+}

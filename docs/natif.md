@@ -30,6 +30,19 @@ Couleurs par faction (palette d'escarmouche de `playercolors.xml`) :
 | UNSC | 1, 2, 3, 4, 5, 6, 13, 14 | vert olive, orange, bleu acier, rouge brique, anthracite, sable, bordeaux, gris |
 | Covenant | 7, 8, 9, 10, 11, 12, 13, 14 | violet, cyan, rouge, vert sombre, or, ivoire, bordeaux, gris |
 
+## Réglages de chaque IA
+
+Menu d'un emplacement d'IA : « Niveau », « Économie », « Combat » (actions 109 à 111, après « Couleur », 108).
+Enregistrés dans `jeu.ini`, section `[ia]` (`emplacementN_niveau`, `_economie`, `_combat` : rang dans la liste).
+
+- Niveau : à la création des joueurs, `joueur+0x308` (difficulté, écrite en `0x2EE0E5`) reçoit 1,33 / 1,67 / 2.
+- Économie, Combat : la création d'une IA (`0x14E220`, arguments IA et numéro de joueur) lit la difficulté
+  (`0x14E390`) puis charge sa propre copie de `aidifficultysettings.xml` (`0x150640`) : tableau `ia+0x80`
+  (pointeur +8, nombre u16 +0x10), éléments de 0x70 octets (nom en +0, courbe en +0x40 : points
+  {entrée, sortie} en flottants, pointeur +0, nombre u16 +8). Après la création, les sorties des courbes
+  EconMultiplier, DeathMatchMultiplier (économie), DamageGivenMultiplier (×) et DamageTakenMultiplier (÷)
+  de cette IA sont multipliées. Le script de l'IA lit ces courbes et applique lui-même les modificateurs.
+
 ## Rétro-ingénierie (Steam, horodatage PE 0x592EFDFA, adresses en RVA)
 
 | Adresse | Rôle |

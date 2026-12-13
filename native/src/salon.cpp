@@ -18,7 +18,7 @@
 namespace {
 constexpr uintptr_t RVA_CHAINE = 0x90C50, RVA_LIBERER = 0x6831C0, RVA_ALLOC = 0x1774910;
 constexpr uintptr_t RVA_SET_COULEUR = 0x87D70, RVA_ACTIVER_COULEUR = 0x87DF0;
-constexpr int kAction = 108, kLignesMax = 6;
+constexpr int kAction = 108, kLignesMax = 6;  // 108 couleur, 109-111 réglages de l'IA (niveau, économie, combat)
 
 struct Salon {
     const char *nom;
@@ -41,6 +41,8 @@ void liberer(Chaine &c) {
 uint8_t *donnees(const Salon &s, void *ecran, int e) { return static_cast<uint8_t *>(ecran) + s.donnees + e * 0x38; }
 void *controle(const Salon &s, void *ecran, int e) { return static_cast<uint8_t *>(ecran) + s.controles + e * 0x1D0; }
 int civ_emplacement(const Salon &s, void *ecran, int e) { return static_cast<int8_t>(donnees(s, ecran, e)[0x2F]); }
+
+bool est_ia(const Salon &s, void *ecran, int e) { return donnees(s, ecran, e)[2] == 2; }
 
 bool occupe(const Salon &s, void *ecran, int e) {
     uint8_t *d = donnees(s, ecran, e);
@@ -78,7 +80,8 @@ void pastille(const Salon &s, void *ecran, int e) {
 void apres_rafraichissement(const Salon &s, void *ecran, int e) {
     if (e < 0 || e >= kEmplacements) return;
     uint8_t *d = donnees(s, ecran, e);
-    EmplacementSalon info{occupe(s, ecran, e), champ<uint16_t>(d, 0x2C) & 0xF, civ_emplacement(s, ecran, e)};
+    EmplacementSalon info{occupe(s, ecran, e), champ<uint16_t>(d, 0x2C) & 0xF, civ_emplacement(s, ecran, e),
+                          est_ia(s, ecran, e)};
     noter_emplacement(e, info);
     int c = choix_emplacement(e);
     const Faction *f = faction_de_civ(info.civ);
@@ -90,19 +93,17 @@ void apres_rafraichissement(const Salon &s, void *ecran, int e) {
     pastille(s, ecran, e);
 }
 
-void ajouter_ligne(const Salon &s, void *ecran, int e) {
-    if (e < 0 || e >= kEmplacements || !occupe(s, ecran, e)) return;
+// Ajoute une ligne (action, texte) au menu ouvert ; false s'il est plein.
+bool ajouter_ligne(const Salon &s, void *ecran, int e, int action, const wchar_t *t) {
     void *liste = static_cast<uint8_t *>(ecran) + s.liste;
     int n = champ<int>(liste, 0xD8);
-    if (n < 0 || n >= kLignesMax) return;
+    if (n < 0 || n >= kLignesMax) return false;
     void *ligne = reinterpret_cast<void *(*)(void *, int)>(vfunc(liste, 0x138))(liste, n);
-    if (!ligne) return;
-    wchar_t t[64];
-    texte_ligne(e, civ_emplacement(s, ecran, e), t, 64);
+    if (!ligne) return false;
     Chaine texte, vide;
     chaine(texte, t);
     chaine(vide, L"");
-    reinterpret_cast<void (*)(void *, int)>(vfunc(ligne, 0xA0))(ligne, kAction);
+    reinterpret_cast<void (*)(void *, int)>(vfunc(ligne, 0xA0))(ligne, action);
     reinterpret_cast<void (*)(void *, Chaine *)>(vfunc(ligne, 0x128))(ligne, &vide);
     reinterpret_cast<void (*)(void *, Chaine *)>(vfunc(ligne, 0x108))(ligne, &texte);
     reinterpret_cast<void (*)(void *, int)>(vfunc(ligne, 0x120))(ligne, e);
@@ -110,14 +111,43 @@ void ajouter_ligne(const Salon &s, void *ecran, int e) {
         reinterpret_cast<void (*)(void *, void *, int, bool)>(rva(0xDB100))(ecran, ligne, n, true);
     else
         reinterpret_cast<void (*)(void *, void *, int)>(rva(0xB2090))(ecran, ligne, n);
-    reinterpret_cast<void (*)(void *, int)>(vfunc(liste, 0x160))(liste, 0);
     liberer(texte);
     liberer(vide);
+    return true;
 }
 
-void choisir(const Salon &s, void *ecran, void *ligne) {
+void ajouter_lignes(const Salon &s, void *ecran, int e) {
+    if (e < 0 || e >= kEmplacements || !occupe(s, ecran, e)) return;
+    wchar_t t[64];
+    texte_ligne(e, civ_emplacement(s, ecran, e), t, 64);
+    bool ok = ajouter_ligne(s, ecran, e, kAction, t);
+    for (int r = 0; ok && r < kReglagesIa && est_ia(s, ecran, e); ++r) {
+        ia_texte(e, r, t, 64);
+        ok = ajouter_ligne(s, ecran, e, kAction + 1 + r, t);
+    }
+    void *liste = static_cast<uint8_t *>(ecran) + s.liste;
+    reinterpret_cast<void (*)(void *, int)>(vfunc(liste, 0x160))(liste, 0);
+}
+
+void renommer(void *ligne, const wchar_t *t) {
+    Chaine texte;
+    chaine(texte, t);
+    reinterpret_cast<void (*)(void *, Chaine *)>(vfunc(ligne, 0x108))(ligne, &texte);
+    liberer(texte);
+}
+
+void choisir(const Salon &s, void *ecran, void *ligne, int action) {
     int e = static_cast<int8_t>(reinterpret_cast<char (*)(void *)>(vfunc(ligne, 0x118))(ligne));
     if (e < 0 || e >= kEmplacements) return;
+    if (action > kAction) {  // réglage de l'IA : valeur suivante
+        int r = action - kAction - 1;
+        ia_suivant(e, r);
+        wchar_t t[64];
+        ia_texte(e, r, t, 64);
+        renommer(ligne, t);
+        corp_log("salon %s, emplacement %d : %ls", s.nom, e + 1, t);
+        return;
+    }
     const Faction *f = faction_de_civ(civ_emplacement(s, ecran, e));
     if (!f) return;
     // Couleur suivante de la faction, en sautant celles déjà prises par un autre emplacement de la même
@@ -136,10 +166,7 @@ void choisir(const Salon &s, void *ecran, void *ligne) {
     definir_choix(e, suivant);
     wchar_t t[64];
     texte_ligne(e, civ_emplacement(s, ecran, e), t, 64);
-    Chaine texte;
-    chaine(texte, t);
-    reinterpret_cast<void (*)(void *, Chaine *)>(vfunc(ligne, 0x108))(ligne, &texte);
-    liberer(texte);
+    renommer(ligne, t);
     pastille(s, ecran, e);
     corp_log("salon %s, emplacement %d : palette %d", s.nom, e + 1, suivant);
 }
@@ -150,7 +177,7 @@ Fn4 g_menu_hl, g_empl_hl, g_menu_el, g_empl_el;
 
 uintptr_t menu_hl(void *ecran, uintptr_t e, uintptr_t a2, uintptr_t a3) {
     uintptr_t r = g_menu_hl(ecran, e, a2, a3);
-    ajouter_ligne(kHorsLigne, ecran, static_cast<int>(e));
+    ajouter_lignes(kHorsLigne, ecran, static_cast<int>(e));
     return r;
 }
 uintptr_t empl_hl(void *ecran, uintptr_t e, uintptr_t a2, uintptr_t a3) {
@@ -161,7 +188,7 @@ uintptr_t empl_hl(void *ecran, uintptr_t e, uintptr_t a2, uintptr_t a3) {
 // --- crochets : en ligne (le menu reçoit le membre du groupe en 2e argument, l'emplacement en 3e) ---
 uintptr_t menu_el(void *ecran, uintptr_t membre, uintptr_t e, uintptr_t a3) {
     uintptr_t r = g_menu_el(ecran, membre, e, a3);
-    if (r & 0xFF) ajouter_ligne(kEnLigne, ecran, static_cast<int8_t>(e));
+    if (r & 0xFF) ajouter_lignes(kEnLigne, ecran, static_cast<int8_t>(e));
     return r;
 }
 uintptr_t empl_el(void *ecran, uintptr_t e, uintptr_t a2, uintptr_t a3) {
@@ -171,8 +198,8 @@ uintptr_t empl_el(void *ecran, uintptr_t e, uintptr_t a2, uintptr_t a3) {
 }
 }  // namespace
 
-extern "C" void corp_choix_hl(void *ecran, void *ligne) { choisir(kHorsLigne, ecran, ligne); }
-extern "C" void corp_choix_el(void *ecran, void *ligne) { choisir(kEnLigne, ecran, ligne); }
+extern "C" void corp_choix_hl(void *ecran, void *ligne, int action) { choisir(kHorsLigne, ecran, ligne, action); }
+extern "C" void corp_choix_el(void *ecran, void *ligne, int action) { choisir(kEnLigne, ecran, ligne, action); }
 extern "C" void *g_retour_hl = nullptr, *g_suite_hl = nullptr, *g_retour_el = nullptr, *g_suite_el = nullptr;
 
 // Relais posés sur le test d'action. rsp y est aligné sur 16 octets dans les deux gestionnaires.
@@ -180,7 +207,10 @@ extern "C" void *g_retour_hl = nullptr, *g_suite_hl = nullptr, *g_retour_el = nu
 extern "C" __attribute__((naked)) void corp_relais_hl() {
     __asm__ volatile(
         "cmpl $108, %eax\n\t"
-        "jne 1f\n\t"
+        "jb 1f\n\t"
+        "cmpl $111, %eax\n\t"
+        "ja 1f\n\t"
+        "movl %eax, %r8d\n\t"
         "subq $32, %rsp\n\t"
         "leaq -0x120(%rsi), %rcx\n\t"
         "movq %rbx, %rdx\n\t"
@@ -194,7 +224,10 @@ extern "C" __attribute__((naked)) void corp_relais_hl() {
 extern "C" __attribute__((naked)) void corp_relais_el() {
     __asm__ volatile(
         "cmpl $108, %eax\n\t"
-        "jne 1f\n\t"
+        "jb 1f\n\t"
+        "cmpl $111, %eax\n\t"
+        "ja 1f\n\t"
+        "movl %eax, %r8d\n\t"
         "subq $32, %rsp\n\t"
         "movq %rbx, %rcx\n\t"
         "movq %r14, %rdx\n\t"

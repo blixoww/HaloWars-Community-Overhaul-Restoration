@@ -1,0 +1,15 @@
+{
+  "id": "conditions-victoire",
+  "nom": "Conditions de victoire (nouveaux modes du salon)",
+  "description": "Cahier des charges §4.2 (PLAN G-10). Ajoute des modes de jeu, choisis dans le salon d'escarmouche comme Standard ou Match à mort : ANÉANTISSEMENT (un joueur n'est battu que lorsqu'il ne lui reste ni base ni unité militaire ; plus de compte à rebours après la perte des bases) et ASSAUT DES BASES (perdre toutes ses bases fait perdre en 10 secondes, sauf base en construction). Le reste des règles est celui de l'escarmouche standard.",
+  "version": "0.1.0",
+  "ordre": 92,
+  "dependances": [],
+  "incompatibilites": [],
+  "editions": ["classique-plus", "etendue", "remaniee"],
+  "reglages": {
+    "aneantissement": {"type": "bool", "defaut": true, "description": "Mode ANÉANTISSEMENT"},
+    "assaut_bases": {"type": "bool", "defaut": true, "description": "Mode ASSAUT DES BASES"},
+    "delai_bases": {"type": "int", "defaut": 10, "min": 0, "max": 600, "description": "ASSAUT DES BASES : délai (secondes) entre la perte de la dernière base et la défaite"}
+  }
+}

@@ -26,6 +26,7 @@ Attributs communs aux opérations :
   - `si="reglage"` / `si="!reglage"` : n'appliquer que si le réglage du module est vrai / faux.
 `Scale decimal="true"` garde une valeur décimale même si l'origine est entière.
 `Set` ne touche pas une valeur numériquement égale (« 0 » et « 0.0 »).
+`<Patch target="nouveau" source="fichier du jeu">` crée un fichier à partir d'un fichier du jeu.
 `Add` accepte `position="first"`, `position="last"` (défaut) ou un index entier.
 """
 from __future__ import annotations
@@ -359,6 +360,11 @@ def apply_filter(value, filt: str | None, key: str = "?") -> str:
     raise PatchError(f"{{{{{key}|{filt}}}}} : filtre inconnu (inverse, rgb, sombre)")
 
 
+class Cible(str):
+    """Fichier visé par un <Patch> ; `source` : fichier du jeu dont il part s'il n'existe pas encore."""
+    source: str | None = None
+
+
 def parse_patch_file(text: str, settings: dict | None = None) -> list[tuple[str, list[ET.Element]]]:
     """Lit un fichier de patch ; renvoie [(fichier cible, [opérations])], réglages appliqués.
 
@@ -385,7 +391,9 @@ def parse_patch_file(text: str, settings: dict | None = None) -> list[tuple[str,
         if not condition_ok(p, settings):
             continue
         ops = [op for op in p if isinstance(op.tag, str) and condition_ok(op, settings)]
-        out.append((target.replace("\\", "/"), ops))
+        cible = Cible(target.replace("\\", "/"))
+        cible.source = (p.get("source") or "").replace("\\", "/") or None
+        out.append((cible, ops))
     return out
 
 

@@ -22,8 +22,15 @@ const Faction *faction_de_civ(int civ);     // nullptr si inconnue ou aléatoire
 int choix_emplacement(int empl);            // indice de palette choisi, -1 = origine
 void definir_choix(int empl, int indice);
 uint32_t couleur_interface(int indice);     // 0xRRGGBB (couleur « interface » de la palette)
-struct EmplacementSalon { bool occupe; int equipe; int civ; };
+struct EmplacementSalon { bool occupe; int equipe; int civ; bool ia; };
 void noter_emplacement(int empl, const EmplacementSalon &e);  // mémorisé pour le lancement de la partie
+
+// --- réglages de chaque IA (ia.cpp) ---
+constexpr int kReglagesIa = 3;              // 0 niveau, 1 économie, 2 combat
+bool ia_init();                             // crochet de création des IA (après couleurs_init)
+void ia_joueur_cree(uint8_t *joueur, int id, int empl, bool est_ia);  // appelé à la création des joueurs
+void ia_texte(int empl, int reglage, wchar_t *out, size_t n);         // « Niveau : Cauchemar »…
+void ia_suivant(int empl, int reglage);     // valeur suivante (validation de la ligne)
 
 // --- salon (salon.cpp) ---
 bool salon_init();

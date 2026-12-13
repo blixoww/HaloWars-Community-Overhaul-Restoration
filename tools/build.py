@@ -56,9 +56,10 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
     work: dict[str, tuple[str, object]] = {}
     origin: dict[str, str] = {}
 
+    nouveaux: set[str] = set()  # fichiers créés depuis un autre (<Patch source=…>) : toujours écrits
     boms: set[str] = set()  # fichiers d'origine en UTF-8 avec BOM : sans lui, le jeu lit de l'ANSI (accents cassés)
 
-    def get_tree(rel: str):
+    def get_tree(rel: str, depuis: str | None = None):
         k = _key(rel)
         if k in work:
             name, obj = work[k]
@@ -68,9 +69,12 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
                 obj = load_xml(obj)
                 work[k] = (name, obj)
             return obj
-        if not source.exists(rel):
+        lu = rel if source.exists(rel) else depuis  # nouveau fichier : copie d'un fichier du jeu
+        if not lu or not source.exists(lu):
             raise BuildError(f"fichier cible introuvable dans {source.name} : {rel}")
-        raw = source.read(rel)
+        raw = source.read(lu)
+        if lu != rel:
+            nouveaux.add(k)
         if raw.startswith(BOM):
             boms.add(k)
         tree = load_xml(raw)
@@ -90,8 +94,8 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
         for pf in mod.patches:
             try:
                 for target, ops in parse_patch_file(pf.read_text("utf-8"), settings):
-                    tree = get_tree(target)
-                    changed = 0
+                    tree = get_tree(target, getattr(target, "source", None))
+                    changed = 1 if _key(target) in nouveaux and _key(target) not in origin else 0
                     for op in ops:
                         try:
                             changed += apply_operation(tree.getroot(), op)

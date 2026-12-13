@@ -145,7 +145,7 @@ def install_native(game_dir: Path, root: Path, prev: dict | None, log=print) -> 
             raise InstallError(f"{dst} existe déjà et ne vient pas de ce mod (autre mod ?) : "
                                "retire-le ou décoche « Fonctions en jeu »")
     shutil.copyfile(src, dst)
-    log(f"Fonctions en jeu installées : {dst} (ligne « Couleur » du menu PARAMÈTRES JOUEUR du salon)")
+    log(f"Fonctions en jeu installées : {dst} (couleur et réglages des IA dans le menu des emplacements du salon)")
     return {"chemin": str(dst), "sha256": _sha256(dst)}
 
 

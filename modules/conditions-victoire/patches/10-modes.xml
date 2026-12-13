@@ -1,0 +1,49 @@
+<!--
+Conditions de victoire (cahier des charges §4.2, PLAN G-10) : nouveaux modes de gamemodes.xml, proposés par le
+salon avec les autres (il les énumère tous, 19 au plus). Leur script de joueur part de celui de l'escarmouche
+standard (SkirmishPlayer.triggerscript) :
+  - déclencheur 0 « démarrage » : active 1 (défaite sans unité KeepsInGame) et 4 (compte à rebours après la
+    perte de toutes les bases, variable 25) ;
+  - déclencheur 4 : minuterie de 60 s (variable 36), message 24000 (variable 386).
+-->
+<Patches>
+  <Patch target="data/gamemodes.xml">
+    <Add parent="." si="aneantissement">
+      <GameMode>
+        <Name>CorpAnnihilation</Name>
+        <WorldScript>SkirmishWorld.triggerscript</WorldScript>
+        <PlayerScript>CorpAnnihilationPlayer.triggerscript</PlayerScript>
+        <Tech />
+        <DisplayNameID>60200</DisplayNameID>
+        <DescriptionID>60201</DescriptionID>
+        <LongDescriptionID>60201</LongDescriptionID>
+        <NPC />
+      </GameMode>
+    </Add>
+    <Add parent="." si="assaut_bases">
+      <GameMode>
+        <Name>CorpBaseAssault</Name>
+        <WorldScript>SkirmishWorld.triggerscript</WorldScript>
+        <PlayerScript>CorpBaseAssaultPlayer.triggerscript</PlayerScript>
+        <Tech />
+        <DisplayNameID>60202</DisplayNameID>
+        <DescriptionID>60203</DescriptionID>
+        <LongDescriptionID>60203</LongDescriptionID>
+        <NPC />
+      </GameMode>
+    </Add>
+  </Patch>
+
+  <!-- ANÉANTISSEMENT : le compte à rebours après la perte des bases n'est jamais lancé -->
+  <Patch target="data/triggerscripts/corpannihilationplayer.triggerscript" source="data/triggerscripts/skirmishplayer.triggerscript" si="aneantissement">
+    <Set path="." attribute="Name">CorpAnnihilationPlayer.triggerscript</Set>
+    <Remove path="Triggers/Trigger[@ID='0']/TriggerEffectsOnTrue/Effect[Input='25']" />
+  </Patch>
+
+  <!-- ASSAUT DES BASES : compte à rebours raccourci -->
+  <Patch target="data/triggerscripts/corpbaseassaultplayer.triggerscript" source="data/triggerscripts/skirmishplayer.triggerscript" si="assaut_bases">
+    <Set path="." attribute="Name">CorpBaseAssaultPlayer.triggerscript</Set>
+    <Set path="TriggerVars/TriggerVar[@ID='36']">{{delai_bases}}000</Set>
+    <Set path="TriggerVars/TriggerVar[@ID='386']">60204</Set>
+  </Patch>
+</Patches>

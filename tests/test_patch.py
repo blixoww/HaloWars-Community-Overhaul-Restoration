@@ -248,6 +248,26 @@ class TestBuild(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_fichier_cree_depuis_un_fichier_du_jeu(self):
+        import build as builder
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "_vanilla/data").mkdir(parents=True)
+            (tmp / "_vanilla/data/a.xml").write_text('<R><V ID="1">60000</V></R>', "utf-8")
+            m = tmp / "modules/m1"
+            (m / "patches").mkdir(parents=True)
+            (m / "module.json").write_text(json.dumps({"id": "m1", "nom": "M1"}), "utf-8")
+            (m / "patches/p.xml").write_text('<Patches><Patch target="data/b.xml" source="data/a.xml">'
+                                             '<Set path="V[@ID=\'1\']">10000</Set></Patch>'
+                                             '<Patch target="data/c.xml" source="data/a.xml"><Set path="V">60000</Set></Patch>'
+                                             '</Patches>', "utf-8")
+            builder.build(["m1"], tmp / "build/t", tmp / "_vanilla", {}, root=tmp, log=lambda *_: None)
+            self.assertEqual(ET.parse(tmp / "build/t/data/b.xml").getroot().findtext("V"), "10000")
+            self.assertTrue((tmp / "build/t/data/c.xml").is_file())  # copie conforme : écrite quand même
+            self.assertFalse((tmp / "build/t/data/a.xml").exists())  # l'original n'est pas touché
+        finally:
+            shutil.rmtree(tmp)
+
 
 class ForcesSpeciales(unittest.TestCase):
     def test_chaque_escouade_formable_est_activee(self):

@@ -112,6 +112,7 @@ bool creer_joueurs(ARGS16) {
     associer(j, n, empl_de);
     for (int i = 0; i < n; ++i) {
         int e = empl_de[i], indice = e >= 0 ? g_choix[e] : -1;
+        ia_joueur_cree(j[i].p, j[i].id, e, e >= 0 && g_salon[e].ia);
         const Faction *f = faction_de_civ(j[i].civ);
         bool appliquer = indice >= 0 && dans_faction(f, indice) && j[i].id < 9;
         corp_log("joueur %d (civ %d, équipe %d, palette %d) <- emplacement %d : %s", j[i].id, j[i].civ, j[i].equipe,

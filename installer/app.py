@@ -87,7 +87,7 @@ class App(tk.Tk):
 
         self.natif = tk.BooleanVar(value=inst.native_dll(ROOT) is not None)
         cb = ttk.Checkbutton(fm, variable=self.natif,
-                             text="Fonctions en jeu : couleur des armées choisie dans le salon — ajoute version.dll au dossier du jeu")
+                             text="Fonctions en jeu : couleur des armées et réglages des IA dans le salon — ajoute version.dll au dossier du jeu")
         cb.pack(anchor="w", padx=6, pady=(6, 2))
         if inst.native_dll(ROOT) is None:
             cb.state(["disabled"])
