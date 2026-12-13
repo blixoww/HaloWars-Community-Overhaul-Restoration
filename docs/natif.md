@@ -18,8 +18,8 @@ licence BSD). Journal : `%LOCALAPPDATA%\HaloWars-CORP\natif.log`. Choix enregist
 
 ## Utilisation
 
-Dans le salon d'escarmouche, clic sur un joueur ou une IA → menu PARAMÈTRES JOUEUR → ligne
-« Couleur : … ». Chaque validation passe à la couleur suivante de la faction de l'emplacement
+Dans le salon d'escarmouche (hors ligne ou en ligne), clic sur un joueur ou une IA → ligne « Couleur : … »
+du menu de l'emplacement (sous « Modifier les paramètres » / « Difficulté »). Chaque validation passe à la couleur suivante de la faction de l'emplacement
 (couleurs déjà prises par un autre emplacement sautées), puis revient à « d'origine ». Une pastille de
 couleur est demandée sur l'emplacement. Le choix est oublié si la faction de l'emplacement change.
 
@@ -46,6 +46,9 @@ Couleurs par faction (palette d'escarmouche de `playercolors.xml`) :
 | `0xA9BD0` | menu PARAMÈTRES JOUEUR (écran, membre, emplacement) → bool ; 6 lignes max ; liste `écran+0x808`, nombre `liste+0xD8` ; ligne = `liste->+0x138(n)`, action `+0xA0`, texte `+0x108`, sous-texte `+0x128`, emplacement `+0x120`, puis `0xB2090(écran, ligne, n)` |
 | `0xA7296` | choix d'une ligne : `cmp eax, 0xC` (table de sauts 0..12, au-delà ignoré) ; `rbx` = écran, `r14` = ligne ; sortie `0xA7605` |
 | `0xA8CC0` | rafraîchissement d'un emplacement ; données `écran+0x1B8+e*0x38` (+2 type, 2 = IA ; +8 nom ; +0x2C équipe ; +0x2F civ, -1 aléatoire) ; contrôle `écran+0xB78+e*0x1D0` (`+0x1F8` setPlayerColor, `+0x208` enablePlayerColor) |
+| `0xD6030` | **salon hors ligne** (escarmouche solo) : menu d'un emplacement (écran, emplacement) ; liste `écran+0x7B8` ; ajout `0xDB100(écran, ligne, n, visible)` ; actions 7 à 18 |
+| `0xD4A2D` | hors ligne : `add eax, -7 ; cmp eax, 0xB` sur l'action ; `rbx` = ligne, `rsi` = écran + 0x120 ; sortie `0xD4E5F` |
+| `0xD5CD0` | hors ligne : rafraîchissement d'un emplacement ; données `écran+0x1C8+e*0x38` (+0 actif, +2 type, +0x2E leader, +0x2F civ) ; contrôle `écran+0xAF0+e*0x1D0` |
 | `0x90C50` / `0x6831C0` | chaîne du jeu depuis une chaîne large / libération (allocateur `0x1774910`) |
 | `0x472F6D`, `0x3EF0FD` | lecture de la palette à chaque image via l'indice du joueur |
 
@@ -67,5 +70,6 @@ Si quelque chose ne correspond pas (mise à jour du jeu), la fonction se désact
 ## Vérifié (2026-12-13)
 
 v0.5.0 : plantage au lancement d'une escarmouche (accès mémoire en `0x381EB4`, arguments manquants), corrigé.
-v0.6.0 : jeu lancé, données et crochets posés (UNSC = civ 1, Covenant = civ 2). Restent à vérifier en jeu (T-10) :
+v0.6.0 : la ligne n'apparaissait pas en escarmouche solo (seul le salon en ligne était modifié).
+v0.6.1 : salon hors ligne ajouté ; jeu lancé, données et crochets posés (UNSC = civ 1, Covenant = civ 2). Restent à vérifier en jeu (T-10) :
 la ligne du menu, la pastille, l'association emplacement ↔ joueur et les couleurs en partie.

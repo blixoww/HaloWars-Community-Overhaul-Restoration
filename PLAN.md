@@ -207,7 +207,7 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 
 | ID | Tâche | Statut |
 |---|---|---|
-| U-01 | Modifier l'interface Flash (menu d'escarmouche, couleurs, sous-menus) | 🔧 | Ligne ajoutée au menu PARAMÈTRES JOUEUR du salon par la DLL (code du menu en `0xA9BD0`, actions en `0xA7296`). Pastille de couleur via `setPlayerColor` du contrôle d'emplacement (à confirmer visuellement) |
+| U-01 | Modifier l'interface Flash (menu d'escarmouche, couleurs, sous-menus) | 🔧 | Ligne ajoutée au menu d'emplacement des deux salons par la DLL (hors ligne : `0xD6030` / `0xD4A2D` ; en ligne : `0xA9BD0` / `0xA7296`). Pastille de couleur via `setPlayerColor` du contrôle d'emplacement (à confirmer visuellement) |
 | U-02 | Icônes et portraits des unités ajoutées | ⬜ |
 | N-01 | Partie native : `version.dll` relais (MinHook), garde-fous de version, installation facultative et réversible | ✅ | `native/`, `tools/build_native.py`, `docs/natif.md`. Base pour les réglages en jeu (règles de partie, IA) |
 

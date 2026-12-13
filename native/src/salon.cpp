@@ -1,14 +1,14 @@
-// Salon d'escarmouche (PLAN U-01, G-02) : ligne « Couleur : … » dans le menu PARAMÈTRES JOUEUR de chaque
-// emplacement (clic sur le joueur ou l'IA), et pastille de couleur sur l'emplacement.
+// Salons d'escarmouche (PLAN U-01, G-02) : ligne « Couleur : … » dans le menu d'un emplacement (clic sur le
+// joueur ou l'IA) et pastille de couleur sur l'emplacement. Le jeu a deux salons construits pareil, avec des
+// décalages différents : hors ligne (escarmouche solo) et en ligne (groupe). Voir docs/natif.md.
 //
-//   0xA9BD0  construction du menu PARAMÈTRES JOUEUR (écran, membre, emplacement) -> bool ; 6 lignes au plus,
-//            liste en écran+0x808, nombre de lignes en liste+0xD8. Ligne : liste->+0x138(n), action +0xA0,
-//            texte +0x108, sous-texte +0x128, emplacement +0x120, puis 0xB2090(écran, ligne, n).
-//   0xA7296  choix d'une ligne : « cmp eax, 0xC » sur l'action (table de sauts 0..12, au-delà ignoré). Notre
-//            action (108) y est interceptée ; rbx = écran, r14 = ligne.
-//   0xA8CC0  rafraîchissement d'un emplacement (écran, emplacement) ; données en écran+0x1B8+e*0x38
-//            (+2 type, 2 = IA ; +8 nom ; +0x2C équipe ; +0x2F civilisation, -1 = aléatoire) ;
-//            contrôle affiché en écran+0xB78+e*0x1D0 (+0x1F8 setPlayerColor, +0x208 enablePlayerColor).
+//   menu         construction du menu de l'emplacement ; 6 lignes au plus ; liste->+0x138(n) donne la ligne n,
+//                action +0xA0, texte +0x108, sous-texte +0x128, emplacement +0x120, puis « ajouter » ;
+//                nombre de lignes affichées : liste+0xD8.
+//   choix        test de l'action de la ligne validée (table de sauts) : notre action (108) y est interceptée.
+//   emplacement  rafraîchissement d'un emplacement ; données écran+D+e*0x38 (+0x2C équipe, +0x2E leader,
+//                +0x2F civilisation, -1 = aléatoire) ; contrôle écran+C+e*0x1D0 (+0x1F8 setPlayerColor,
+//                +0x208 enablePlayerColor).
 #include "corp.h"
 
 #include <stdio.h>
@@ -16,10 +16,17 @@
 #include "MinHook.h"
 
 namespace {
-constexpr uintptr_t RVA_MENU = 0xA9BD0, RVA_CHOIX = 0xA7296, RVA_RETOUR = 0xA7605, RVA_EMPLACEMENT = 0xA8CC0;
-constexpr uintptr_t RVA_AJOUTER_LIGNE = 0xB2090, RVA_CHAINE = 0x90C50, RVA_LIBERER = 0x6831C0, RVA_ALLOC = 0x1774910;
+constexpr uintptr_t RVA_CHAINE = 0x90C50, RVA_LIBERER = 0x6831C0, RVA_ALLOC = 0x1774910;
 constexpr uintptr_t RVA_SET_COULEUR = 0x87D70, RVA_ACTIVER_COULEUR = 0x87DF0;
 constexpr int kAction = 108, kLignesMax = 6;
+
+struct Salon {
+    const char *nom;
+    uintptr_t donnees, controles, liste;  // décalages dans l'écran
+    bool hors_ligne;
+};
+const Salon kHorsLigne{"hors ligne", 0x1C8, 0xAF0, 0x7B8, true};
+const Salon kEnLigne{"en ligne", 0x1B8, 0xB78, 0x808, false};
 
 struct Chaine { void *p = nullptr; uint32_t n = 0, r = 0; };  // chaîne du jeu (pointeur, longueur)
 
@@ -31,9 +38,15 @@ void liberer(Chaine &c) {
     c.p = nullptr;
 }
 
-uint8_t *donnees(void *ecran, int e) { return static_cast<uint8_t *>(ecran) + 0x1B8 + e * 0x38; }
-void *controle(void *ecran, int e) { return static_cast<uint8_t *>(ecran) + 0xB78 + e * 0x1D0; }
-int civ_emplacement(void *ecran, int e) { return static_cast<int8_t>(donnees(ecran, e)[0x2F]); }
+uint8_t *donnees(const Salon &s, void *ecran, int e) { return static_cast<uint8_t *>(ecran) + s.donnees + e * 0x38; }
+void *controle(const Salon &s, void *ecran, int e) { return static_cast<uint8_t *>(ecran) + s.controles + e * 0x1D0; }
+int civ_emplacement(const Salon &s, void *ecran, int e) { return static_cast<int8_t>(donnees(s, ecran, e)[0x2F]); }
+
+bool occupe(const Salon &s, void *ecran, int e) {
+    uint8_t *d = donnees(s, ecran, e);
+    if (s.hors_ligne) return d[0] != 0;                     // le menu n'existe que pour ces emplacements
+    return d[2] == 2 || champ<uint16_t>(d, 0x10) > 0;        // IA, ou joueur nommé
+}
 
 void texte_ligne(int e, int civ, wchar_t *out, size_t n) {
     const Faction *f = faction_de_civ(civ);
@@ -44,84 +57,71 @@ void texte_ligne(int e, int civ, wchar_t *out, size_t n) {
     swprintf(out, n, L"Couleur : d'origine");
 }
 
-bool g_pastille[kEmplacements];
+bool g_pastille[2][kEmplacements];
 
-void pastille(void *ecran, int e) {
-    void *ctl = controle(ecran, e);
-    // Le contrôle doit bien être celui des joueurs du salon (table virtuelle attendue), sinon on n'y touche pas.
+void pastille(const Salon &s, void *ecran, int e) {
+    void *ctl = controle(s, ecran, e);
+    // Le contrôle doit bien être celui d'un emplacement (table virtuelle attendue), sinon on n'y touche pas.
     if (vfunc(ctl, 0x1F8) != rva(RVA_SET_COULEUR) || vfunc(ctl, 0x208) != rva(RVA_ACTIVER_COULEUR)) return;
+    bool &vue = g_pastille[s.hors_ligne][e];
     int c = choix_emplacement(e);
     if (c >= 0) {
         reinterpret_cast<void (*)(void *, bool)>(vfunc(ctl, 0x208))(ctl, true);
         reinterpret_cast<void (*)(void *, uint32_t)>(vfunc(ctl, 0x1F8))(ctl, couleur_interface(c));
-        g_pastille[e] = true;
-    } else if (g_pastille[e]) {
+        vue = true;
+    } else if (vue) {
         reinterpret_cast<void (*)(void *, bool)>(vfunc(ctl, 0x208))(ctl, false);
-        g_pastille[e] = false;
+        vue = false;
     }
 }
 
-// --- rafraîchissement d'un emplacement ---
-using Emplacement = void (*)(void *, uintptr_t, void *, void *);
-Emplacement g_emplacement = nullptr;
-
-void emplacement(void *ecran, uintptr_t e8, void *a2, void *a3) {
-    g_emplacement(ecran, e8, a2, a3);
-    int e = static_cast<uint8_t>(e8);
-    if (e >= kEmplacements) return;
-    uint8_t *d = donnees(ecran, e);
-    EmplacementSalon s{d[2] == 2 || champ<uint16_t>(d, 0x10) > 0, champ<uint16_t>(d, 0x2C) & 0xF, civ_emplacement(ecran, e)};
-    noter_emplacement(e, s);
+void apres_rafraichissement(const Salon &s, void *ecran, int e) {
+    if (e < 0 || e >= kEmplacements) return;
+    uint8_t *d = donnees(s, ecran, e);
+    EmplacementSalon info{occupe(s, ecran, e), champ<uint16_t>(d, 0x2C) & 0xF, civ_emplacement(s, ecran, e)};
+    noter_emplacement(e, info);
     int c = choix_emplacement(e);
-    const Faction *f = faction_de_civ(s.civ);
+    const Faction *f = faction_de_civ(info.civ);
     if (c >= 0 && f) {  // faction changée : la couleur choisie n'en fait plus partie
         bool garde = false;
         for (int i = 0; i < kCouleursFaction; ++i) garde |= f->indices[i] == c;
         if (!garde) definir_choix(e, -1);
     }
-    pastille(ecran, e);
+    pastille(s, ecran, e);
 }
 
-// --- construction du menu PARAMÈTRES JOUEUR ---
-using Menu = bool (*)(void *, void *, uintptr_t, void *);
-Menu g_menu = nullptr;
-
-bool menu(void *ecran, void *membre, uintptr_t e8, void *a3) {
-    bool ok = g_menu(ecran, membre, e8, a3);
-    int e = static_cast<int8_t>(e8);
-    if (!ok || e < 0 || e >= kEmplacements) return ok;
-    uint8_t *d = donnees(ecran, e);
-    if (!membre && d[2] != 2) return ok;  // emplacement vide : rien à colorer
-    void *liste = static_cast<uint8_t *>(ecran) + 0x808;
+void ajouter_ligne(const Salon &s, void *ecran, int e) {
+    if (e < 0 || e >= kEmplacements || !occupe(s, ecran, e)) return;
+    void *liste = static_cast<uint8_t *>(ecran) + s.liste;
     int n = champ<int>(liste, 0xD8);
-    if (n < 0 || n >= kLignesMax) return ok;
+    if (n < 0 || n >= kLignesMax) return;
     void *ligne = reinterpret_cast<void *(*)(void *, int)>(vfunc(liste, 0x138))(liste, n);
-    if (!ligne) return ok;
+    if (!ligne) return;
     wchar_t t[64];
-    texte_ligne(e, civ_emplacement(ecran, e), t, 64);
+    texte_ligne(e, civ_emplacement(s, ecran, e), t, 64);
     Chaine texte, vide;
     chaine(texte, t);
     chaine(vide, L"");
     reinterpret_cast<void (*)(void *, int)>(vfunc(ligne, 0xA0))(ligne, kAction);
-    reinterpret_cast<void (*)(void *, Chaine *)>(vfunc(ligne, 0x108))(ligne, &texte);
     reinterpret_cast<void (*)(void *, Chaine *)>(vfunc(ligne, 0x128))(ligne, &vide);
+    reinterpret_cast<void (*)(void *, Chaine *)>(vfunc(ligne, 0x108))(ligne, &texte);
     reinterpret_cast<void (*)(void *, int)>(vfunc(ligne, 0x120))(ligne, e);
-    reinterpret_cast<void (*)(void *, void *, int)>(rva(RVA_AJOUTER_LIGNE))(ecran, ligne, n);
+    if (s.hors_ligne)
+        reinterpret_cast<void (*)(void *, void *, int, bool)>(rva(0xDB100))(ecran, ligne, n, true);
+    else
+        reinterpret_cast<void (*)(void *, void *, int)>(rva(0xB2090))(ecran, ligne, n);
     reinterpret_cast<void (*)(void *, int)>(vfunc(liste, 0x160))(liste, 0);
     liberer(texte);
     liberer(vide);
-    return ok;
 }
-}  // namespace
 
-// --- choix de notre ligne : appelé par le relais assembleur ci-dessous ---
-extern "C" void corp_action_couleur(void *ecran, void *ligne) {
+void choisir(const Salon &s, void *ecran, void *ligne) {
     int e = static_cast<int8_t>(reinterpret_cast<char (*)(void *)>(vfunc(ligne, 0x118))(ligne));
     if (e < 0 || e >= kEmplacements) return;
-    const Faction *f = faction_de_civ(civ_emplacement(ecran, e));
+    const Faction *f = faction_de_civ(civ_emplacement(s, ecran, e));
     if (!f) return;
-    // Couleur suivante de la faction, en sautant celles déjà prises par les autres emplacements ; après la
-    // dernière : retour à la couleur d'origine.
+    // Couleur suivante de la faction, en sautant celles déjà prises par un autre emplacement de la même
+    // faction ; après la dernière : retour à la couleur d'origine.
     int c = choix_emplacement(e), pos = -1;
     for (int i = 0; i < kCouleursFaction; ++i)
         if (f->indices[i] == c) pos = i;
@@ -129,56 +129,130 @@ extern "C" void corp_action_couleur(void *ecran, void *ligne) {
     for (int i = pos + 1; i < kCouleursFaction && suivant < 0; ++i) {
         bool prise = false;
         for (int autre = 0; autre < kEmplacements; ++autre)
-            prise |= autre != e && choix_emplacement(autre) == f->indices[i] && faction_de_civ(civ_emplacement(ecran, autre)) == f;
+            prise |= autre != e && choix_emplacement(autre) == f->indices[i] &&
+                     faction_de_civ(civ_emplacement(s, ecran, autre)) == f;
         if (!prise) suivant = f->indices[i];
     }
     definir_choix(e, suivant);
     wchar_t t[64];
-    texte_ligne(e, civ_emplacement(ecran, e), t, 64);
+    texte_ligne(e, civ_emplacement(s, ecran, e), t, 64);
     Chaine texte;
     chaine(texte, t);
     reinterpret_cast<void (*)(void *, Chaine *)>(vfunc(ligne, 0x108))(ligne, &texte);
     liberer(texte);
-    pastille(ecran, e);
-    corp_log("emplacement %d : palette %d", e + 1, suivant);
+    pastille(s, ecran, e);
+    corp_log("salon %s, emplacement %d : palette %d", s.nom, e + 1, suivant);
 }
 
-extern "C" void *g_corp_retour = nullptr;  // fin du gestionnaire (0xA7605)
-extern "C" void *g_corp_suite = nullptr;   // trampoline : « cmp eax, 0xC ; ja … » d'origine
+// --- crochets : hors ligne ---
+using Fn4 = uintptr_t (*)(void *, uintptr_t, uintptr_t, uintptr_t);
+Fn4 g_menu_hl, g_empl_hl, g_menu_el, g_empl_el;
 
-// rsp est aligné sur 16 octets à cet endroit (5 push + sub 0x60 après l'appel).
-extern "C" __attribute__((naked)) void corp_relais_choix() {
+uintptr_t menu_hl(void *ecran, uintptr_t e, uintptr_t a2, uintptr_t a3) {
+    uintptr_t r = g_menu_hl(ecran, e, a2, a3);
+    ajouter_ligne(kHorsLigne, ecran, static_cast<int>(e));
+    return r;
+}
+uintptr_t empl_hl(void *ecran, uintptr_t e, uintptr_t a2, uintptr_t a3) {
+    uintptr_t r = g_empl_hl(ecran, e, a2, a3);
+    apres_rafraichissement(kHorsLigne, ecran, static_cast<int>(e));
+    return r;
+}
+// --- crochets : en ligne (le menu reçoit le membre du groupe en 2e argument, l'emplacement en 3e) ---
+uintptr_t menu_el(void *ecran, uintptr_t membre, uintptr_t e, uintptr_t a3) {
+    uintptr_t r = g_menu_el(ecran, membre, e, a3);
+    if (r & 0xFF) ajouter_ligne(kEnLigne, ecran, static_cast<int8_t>(e));
+    return r;
+}
+uintptr_t empl_el(void *ecran, uintptr_t e, uintptr_t a2, uintptr_t a3) {
+    uintptr_t r = g_empl_el(ecran, e, a2, a3);
+    apres_rafraichissement(kEnLigne, ecran, static_cast<uint8_t>(e));
+    return r;
+}
+}  // namespace
+
+extern "C" void corp_choix_hl(void *ecran, void *ligne) { choisir(kHorsLigne, ecran, ligne); }
+extern "C" void corp_choix_el(void *ecran, void *ligne) { choisir(kEnLigne, ecran, ligne); }
+extern "C" void *g_retour_hl = nullptr, *g_suite_hl = nullptr, *g_retour_el = nullptr, *g_suite_el = nullptr;
+
+// Relais posés sur le test d'action. rsp y est aligné sur 16 octets dans les deux gestionnaires.
+// Hors ligne (0xD4A2D, « add eax, -7 ; cmp eax, 0xB ») : rbx = ligne, rsi = écran + 0x120.
+extern "C" __attribute__((naked)) void corp_relais_hl() {
+    __asm__ volatile(
+        "cmpl $108, %eax\n\t"
+        "jne 1f\n\t"
+        "subq $32, %rsp\n\t"
+        "leaq -0x120(%rsi), %rcx\n\t"
+        "movq %rbx, %rdx\n\t"
+        "call corp_choix_hl\n\t"
+        "addq $32, %rsp\n\t"
+        "jmpq *g_retour_hl(%rip)\n\t"
+        "1:\n\t"
+        "jmpq *g_suite_hl(%rip)\n\t");
+}
+// En ligne (0xA7296, « cmp eax, 0xC ; ja ») : rbx = écran, r14 = ligne.
+extern "C" __attribute__((naked)) void corp_relais_el() {
     __asm__ volatile(
         "cmpl $108, %eax\n\t"
         "jne 1f\n\t"
         "subq $32, %rsp\n\t"
         "movq %rbx, %rcx\n\t"
         "movq %r14, %rdx\n\t"
-        "call corp_action_couleur\n\t"
+        "call corp_choix_el\n\t"
         "addq $32, %rsp\n\t"
-        "jmpq *g_corp_retour(%rip)\n\t"
+        "jmpq *g_retour_el(%rip)\n\t"
         "1:\n\t"
-        "jmpq *g_corp_suite(%rip)\n\t");
+        "jmpq *g_suite_el(%rip)\n\t");
 }
 
-bool salon_init() {
-    if (!signature(RVA_MENU, "48 8B C4 44 88 40 18 55 41 54 41 55 41 56 41 57") ||
-        !signature(RVA_CHOIX - 6, "FF 90 A8 00 00 00 83 F8 0C 0F 87 66 03 00 00") ||
-        !signature(RVA_EMPLACEMENT, "48 8B C4 55 41 56 41 57 48 8B EC 48 83 EC 60") ||
-        !signature(0xA8CEE, "49 6B C6 38 48 8D B1 B8 01 00 00 48 03 F0 49 69 C6 D0 01 00 00") ||
-        !signature(RVA_CHAINE, "48 89 74 24 18 41 56 48 83 EC 20 49 8B F0") ||
-        !signature(RVA_LIBERER, "48 89 5C 24 08 48 89 74 24 18 57 48") ||
-        !signature(0xAA5E9, "48 8D 0D 20 A3 6C 01") ||          // lea rcx, [allocateur]
-        !signature(0xA2E72, "8B 81 D8 00 00 00") ||             // nombre de lignes : liste+0xD8
-        !signature(0xAA5CC, "49 8B 07 33 D2 49 8B CF FF 90 60 01 00") ||
-        !signature(0xA6B72, "FF 90 18 01 00 00") ||
-        !signature(RVA_SET_COULEUR, "48 83 EC 68 48 C7 44 24 20 FE FF FF") ||
-        !signature(RVA_ACTIVER_COULEUR, "48 83 EC 68 48 C7 44 24 20 FE FF FF"))
+namespace {
+bool poser(uintptr_t off, void *detour, void **original) {
+    void *cible = rva<void>(off);
+    return MH_CreateHook(cible, detour, original) == MH_OK && MH_EnableHook(cible) == MH_OK;
+}
+
+bool communs() {
+    return signature(RVA_CHAINE, "48 89 74 24 18 41 56 48 83 EC 20 49 8B F0") &&
+           signature(RVA_LIBERER, "48 89 5C 24 08 48 89 74 24 18 57 48") &&
+           signature(0xAA5E9, "48 8D 0D 20 A3 6C 01") &&          // lea rcx, [allocateur]
+           signature(0xA2E72, "8B 81 D8 00 00 00") &&             // nombre de lignes : liste+0xD8
+           signature(RVA_SET_COULEUR, "48 83 EC 68 48 C7 44 24 20 FE FF FF") &&
+           signature(RVA_ACTIVER_COULEUR, "48 83 EC 68 48 C7 44 24 20 FE FF FF");
+}
+
+bool hors_ligne() {
+    if (!signature(0xD6030, "48 8B C4 55 41 56 41 57 48 8B EC 48 83 EC 70") ||
+        !signature(0xD4A27, "FF 90 A8 00 00 00 83 C0 F9 83 F8 0B 0F 87 1C 04 00 00") ||
+        !signature(0xD5CD0, "48 8B C4 57 48 83 EC 60 48 C7 40 C8 FE FF FF FF") ||
+        !signature(0xD5CEC, "4C 63 C2 49 6B C0 38 48 8D B9 C8 01 00 00 48 03 F8 49 69 C0 D0 01 00 00") ||
+        !signature(0xD613E, "49 8D B7 B8 07 00 00") ||                         // liste : écran+0x7B8
+        !signature(0xD61B5, "41 B1 01 45 33 C0 48 8B D3 49 8B CF E8 3A 4F 00 00") ||  // 0xDB100(écran, ligne, n, vrai)
+        !signature(0xD4E5F, "B0 01"))
         return false;
-    g_corp_retour = rva<void>(RVA_RETOUR);
-    void *m = rva<void>(RVA_MENU), *c = rva<void>(RVA_CHOIX), *e = rva<void>(RVA_EMPLACEMENT);
-    return MH_CreateHook(m, reinterpret_cast<void *>(&menu), reinterpret_cast<void **>(&g_menu)) == MH_OK &&
-           MH_CreateHook(c, reinterpret_cast<void *>(&corp_relais_choix), &g_corp_suite) == MH_OK &&
-           MH_CreateHook(e, reinterpret_cast<void *>(&emplacement), reinterpret_cast<void **>(&g_emplacement)) == MH_OK &&
-           MH_EnableHook(m) == MH_OK && MH_EnableHook(c) == MH_OK && MH_EnableHook(e) == MH_OK;
+    g_retour_hl = rva<void>(0xD4E5F);
+    return poser(0xD6030, reinterpret_cast<void *>(&menu_hl), reinterpret_cast<void **>(&g_menu_hl)) &&
+           poser(0xD5CD0, reinterpret_cast<void *>(&empl_hl), reinterpret_cast<void **>(&g_empl_hl)) &&
+           poser(0xD4A2D, reinterpret_cast<void *>(&corp_relais_hl), &g_suite_hl);
+}
+
+bool en_ligne() {
+    if (!signature(0xA9BD0, "48 8B C4 44 88 40 18 55 41 54 41 55 41 56 41 57") ||
+        !signature(0xA7290, "FF 90 A8 00 00 00 83 F8 0C 0F 87 66 03 00 00") ||
+        !signature(0xA8CC0, "48 8B C4 55 41 56 41 57 48 8B EC 48 83 EC 60") ||
+        !signature(0xA8CEE, "49 6B C6 38 48 8D B1 B8 01 00 00 48 03 F0 49 69 C6 D0 01 00 00") ||
+        !signature(0xAA5CC, "49 8B 07 33 D2 49 8B CF FF 90 60 01 00") ||
+        !signature(0xA6B72, "FF 90 18 01 00 00"))
+        return false;
+    g_retour_el = rva<void>(0xA7605);
+    return poser(0xA9BD0, reinterpret_cast<void *>(&menu_el), reinterpret_cast<void **>(&g_menu_el)) &&
+           poser(0xA8CC0, reinterpret_cast<void *>(&empl_el), reinterpret_cast<void **>(&g_empl_el)) &&
+           poser(0xA7296, reinterpret_cast<void *>(&corp_relais_el), &g_suite_el);
+}
+}  // namespace
+
+bool salon_init() {
+    if (!communs()) return false;
+    bool hl = hors_ligne(), el = en_ligne();
+    corp_log("salon hors ligne : %s ; salon en ligne : %s", hl ? "oui" : "non", el ? "oui" : "non");
+    return hl || el;
 }
