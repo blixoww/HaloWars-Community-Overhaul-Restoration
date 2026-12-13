@@ -59,14 +59,16 @@ def signatures(dossier: Path) -> dict[str, Signature]:
 class Bloc:
     """Ajoute des variables et des déclencheurs à un script existant, numérotés après les siens."""
 
-    def __init__(self, script: Path, sigs: dict[str, Signature]):
+    def __init__(self, script: Path, sigs: dict[str, Signature], marge: int = 0):
+        """marge : écart laissé après les identifiants du script, pour les ajouts d'un autre module au même
+        script (forces-speciales ajoute ses variables et effets juste après ceux de skirmishai)."""
         root = ET.parse(script).getroot()
         self.sigs = sigs
         ids = [int(v.get("ID")) for v in root.find("TriggerVars")]
-        self.var = max(ids) + 1
-        self.trig = 1 + max(int(t.get("ID")) for t in root.find("Triggers"))
-        self.cond = 1 + max((int(c.get("ID")) for c in root.iter("Condition")), default=-1)
-        self.eff = 1 + max((int(e.get("ID")) for e in root.iter("Effect")), default=-1)
+        self.var = max(ids) + 1 + marge
+        self.trig = 1 + max(int(t.get("ID")) for t in root.find("Triggers")) + marge
+        self.cond = 1 + max((int(c.get("ID")) for c in root.iter("Condition")), default=-1) + marge
+        self.eff = 1 + max((int(e.get("ID")) for e in root.iter("Effect")), default=-1) + marge
         self.vars: list[str] = []
         self.triggers: list[str] = []
         self.noms: dict[str, int] = {}
