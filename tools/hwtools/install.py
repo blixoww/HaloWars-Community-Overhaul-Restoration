@@ -115,8 +115,53 @@ def status() -> Status:
 
 
 # --- Installation -------------------------------------------------------------------------------
+# --- Partie native (PLAN N-01) : version.dll dans le dossier du jeu (panneau F10, couleurs en jeu) ---
+NATIVE_NAME = "version.dll"
+
+
+def native_dll(root: Path) -> Path | None:
+    """DLL embarquée (installeur : <root>/natif) ou compilée (développement : build/natif)."""
+    for p in (root / "natif" / NATIVE_NAME, root / "build" / "natif" / NATIVE_NAME):
+        if p.is_file():
+            return p
+    return None
+
+
+def _sha256(p: Path) -> str:
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def install_native(game_dir: Path, root: Path, prev: dict | None, log=print) -> dict | None:
+    """Copie version.dll à côté de xgameFinal.exe. Refuse d'écraser un version.dll étranger (autre mod)."""
+    src = native_dll(root)
+    if not src:
+        log("Fonctions en jeu : DLL absente de ce paquet, étape ignorée")
+        return None
+    dst = game_dir / NATIVE_NAME
+    if dst.is_file():
+        cur = _sha256(dst)
+        if cur not in ((prev or {}).get("sha256"), _sha256(src)):
+            raise InstallError(f"{dst} existe déjà et ne vient pas de ce mod (autre mod ?) : "
+                               "retire-le ou décoche « Fonctions en jeu »")
+    shutil.copyfile(src, dst)
+    log(f"Fonctions en jeu installées : {dst} (F10 dans le jeu)")
+    return {"chemin": str(dst), "sha256": _sha256(dst)}
+
+
+def remove_native(info: dict | None, log=print) -> None:
+    if not info:
+        return
+    p = Path(info["chemin"])
+    if p.is_file() and p.name.lower() == NATIVE_NAME and _sha256(p) == info.get("sha256"):
+        p.unlink()
+        log(f"Fonctions en jeu retirées : {p}")
+    elif p.is_file():
+        log(f"{p} a été modifié depuis l'installation : laissé en place")
+
+
 def install(selection: list[str], game_dir: Path, root: Path, version: str, overrides: dict | None = None,
-            log=print) -> dict:
+            log=print, natif: bool = True) -> dict:
     """Compile la sélection (édition ou modules) depuis les .era de game_dir et active le mod.
     Réinstaller (autre édition, mise à jour) conserve le ModManifest d'origine sauvegardé."""
     import sys
@@ -160,6 +205,13 @@ def install(selection: list[str], game_dir: Path, root: Path, version: str, over
     GAME_DATA.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_bytes(str(MOD_DIR).encode("utf-8"))
 
+    prev_native = prev.state.get("natif") if prev.installed else None
+    if natif:
+        native = install_native(Path(game_dir), root, prev_native, log) or prev_native
+    else:
+        remove_native(prev_native, log)
+        native = None
+
     state = {
         "version": version,
         "selection": selection,
@@ -169,6 +221,7 @@ def install(selection: list[str], game_dir: Path, root: Path, version: str, over
         "jeu": str(game_dir),
         "manifest_avant": manifest_before,
         "manifest_existait": manifest_existed,
+        "natif": native,
         "date": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
     STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), "utf-8")
@@ -212,6 +265,10 @@ def export(selection: list[str], game_dir: Path, root: Path, version: str, dest:
     info = {"version": version, "selection": selection, "reglages": overrides or {}, "modules": report["modules"],
             "fichiers": sorted(report["fichiers"]), "date": time.strftime("%Y-%m-%d %H:%M:%S")}
     (staging / EXPORT_MARK).write_text(json.dumps(info, indent=1, ensure_ascii=False), "utf-8")
+    dll = native_dll(root)
+    if dll:
+        (staging / "natif").mkdir()
+        shutil.copyfile(dll, staging / "natif" / NATIVE_NAME)
     (staging / "LISEZ-MOI.txt").write_text(manual_readme(version, selection), "utf-8")
     if dest.exists():
         shutil.rmtree(dest)
@@ -230,7 +287,10 @@ def manual_readme(version: str, selection: list[str]) -> str:
             "3. Écris-y le chemin complet de ce dossier, seul sur la ligne, puis enregistre.\n"
             "   Exemple : C:\\Users\\Toi\\Documents\\HaloWars-CORP\n"
             "4. Lance le jeu.\n\n"
-            "Désinstallation : vide ModManifest.txt (ou remets-y le chemin de ton ancien mod).\n"
+            "Fonctions en jeu (facultatif) : copie natif\\version.dll dans le dossier du jeu, à côté de\n"
+            "   xgameFinal.exe. Dans le jeu, F10 ouvre le panneau (couleurs des armées).\n\n"
+            "Désinstallation : vide ModManifest.txt (ou remets-y le chemin de ton ancien mod)\n"
+            "   et supprime version.dll du dossier du jeu si tu l'y avais copié.\n"
             "Ce dossier contient des fichiers dérivés du jeu : ne le publie pas, partage plutôt l'installeur .exe.\n")
 
 
@@ -253,6 +313,7 @@ def uninstall(log=print) -> None:
             log("ModManifest.txt retiré (il n'existait pas avant l'installation)")
     elif st.manifest is not None:
         log("ModManifest.txt pointe vers un autre mod : laissé tel quel")
+    remove_native(st.state.get("natif"), log)
     # Sécurité : on ne supprime que notre propre dossier
     if HOME.name == "HaloWars-CORP" and HOME.parent == LOCAL and HOME.exists():
         shutil.rmtree(HOME)

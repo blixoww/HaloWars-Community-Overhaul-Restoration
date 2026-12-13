@@ -89,7 +89,7 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 | ID | Tâche | Cahier | Statut | Notes |
 |---|---|---|---|---|
 | G-01 | Réglages : ressources de départ, génération, vitesses de construction, de production et de recherche, population, coûts | §4.2 | 🔧 | **Module `regles-partie`** : ravitaillement de départ, vitesse de génération (cadence des plateformes), vitesses de construction, production et recherche, population (départ, maximum, bonus), coûts des unités, bâtiments et améliorations. Neutre par défaut : rien n'est modifié tant qu'on ne règle rien. Réglable dans l'installeur. S'applique aussi à la campagne. **À tester (T-09)**. Réglage depuis le menu du jeu : U-01 |
-| G-02 | Couleur de l'armée du joueur et de chaque IA | §4.1 | 🔧 | **Module `couleurs`** : une couleur par emplacement de joueur (1 à 8) dans `playercolors.xml`, avec sélecteur de couleur dans l'installeur. Vide = couleur d'origine. **À tester (T-10)** : vérifier que l'emplacement correspond bien au joueur |
+| G-02 | Couleur de l'armée du joueur et de chaque IA | §4.1 | 🔧 | **En jeu** : panneau F10 (salon ou partie), palette à la Command & Conquer + couleur libre, joueur par joueur, appliqué à la création des joueurs (DLL native, voir `docs/natif.md`). Module de données `couleurs` conservé (palette par emplacement, exact seulement si une seule civilisation). **À tester (T-10)** |
 | G-03 | Nouvelles unités, variantes et spécialisations | §6.3 | ⬜ | |
 | G-04 | Nouveaux bâtiments, spécialisations, défenses de base | §6.1 | ⬜ | Bâtiments-catégories (R-10) |
 | G-05 | Économie : nouvelles ressources, entretien, contrôle de zones, revenus selon le développement de la base | §6.2 | ⬜ | Modules optionnels et réglables |
@@ -207,8 +207,9 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 
 | ID | Tâche | Statut |
 |---|---|---|
-| U-01 | Modifier l'interface Flash (menu d'escarmouche, couleurs, sous-menus) | ❓ |
+| U-01 | Modifier l'interface Flash (menu d'escarmouche, couleurs, sous-menus) | 🔧 | Remplacé pour les couleurs par un panneau natif superposé (ImGui, F10). Le salon (`gamesetupscreen.gfx`, commandes en `0xA7680`) reste à intégrer : touche dans le salon, pastille de couleur par emplacement |
 | U-02 | Icônes et portraits des unités ajoutées | ⬜ |
+| N-01 | Partie native : `version.dll` relais (ImGui, MinHook), garde-fous de version, installation facultative et réversible | ✅ | `native/`, `tools/build_native.py`, `docs/natif.md`. Base pour les réglages en jeu (règles de partie, IA) |
 
 ## Qualité et diffusion
 
@@ -234,7 +235,7 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 | T-07 | Héros limités à un exemplaire (Alice, Douglas, héros du leader) ; Rhino formable, deux au plus | R-11 | **Prêt à tester** |
 | T-08 | Améliorations des troupes spéciales : visibles en 5 à 7 du sous-menu, dans l'ordre 1 → 2 → 3, effet visible (étoiles de niveau, PV ou dégâts) ; la Horde n'est pas touchée par les améliorations des Grognards | R-20 | **Prêt à tester** |
 | T-09 | Règles de partie : ravitaillement de départ, vitesses (construction, production, recherche, génération), population, coûts et unités interdites conformes aux réglages | G-01, G-11 | **Prêt à tester** |
-| T-10 | Couleurs : l'emplacement 1 colore bien le joueur, les autres les IA ; unités, minicarte et interface | G-02 | **Prêt à tester** |
+| T-10 | Couleurs en jeu : F10 dans le salon ouvre le panneau ; « Joueur 1 » = toi, les suivants = les emplacements dans l'ordre ; couleurs visibles sur unités, minicarte, interface ; changement en pleine partie immédiat ; journal `natif.log` | G-02 | **Prêt à tester** |
 
 ---
 

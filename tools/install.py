@@ -25,6 +25,7 @@ def main() -> int:
     pi.add_argument("selection", nargs="*", default=["etendue"])
     pi.add_argument("--game", type=Path)
     pi.add_argument("--set", dest="sets", action="append", default=[])
+    pi.add_argument("--sans-natif", action="store_true", help="ne pas installer version.dll (panneau F10)")
     pe = sub.add_parser("export", help="installation manuelle : compile le mod dans un dossier")
     pe.add_argument("dossier", type=Path)
     pe.add_argument("selection", nargs="*", default=["etendue"])
@@ -42,7 +43,7 @@ def main() -> int:
                 return 1
             ver = (ROOT / "VERSION").read_text("utf-8").strip()
             if a.cmd == "install":
-                inst.install(a.selection, game, ROOT, ver, parse_overrides(a.sets))
+                inst.install(a.selection, game, ROOT, ver, parse_overrides(a.sets), natif=not a.sans_natif)
             else:
                 inst.export(a.selection, game, ROOT, ver, a.dossier, parse_overrides(a.sets))
         elif a.cmd == "uninstall":

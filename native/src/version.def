@@ -1,0 +1,19 @@
+LIBRARY version.dll
+EXPORTS
+    GetFileVersionInfoA=corp_GetFileVersionInfoA
+    GetFileVersionInfoByHandle=corp_GetFileVersionInfoByHandle
+    GetFileVersionInfoExA=corp_GetFileVersionInfoExA
+    GetFileVersionInfoExW=corp_GetFileVersionInfoExW
+    GetFileVersionInfoSizeA=corp_GetFileVersionInfoSizeA
+    GetFileVersionInfoSizeExA=corp_GetFileVersionInfoSizeExA
+    GetFileVersionInfoSizeExW=corp_GetFileVersionInfoSizeExW
+    GetFileVersionInfoSizeW=corp_GetFileVersionInfoSizeW
+    GetFileVersionInfoW=corp_GetFileVersionInfoW
+    VerFindFileA=corp_VerFindFileA
+    VerFindFileW=corp_VerFindFileW
+    VerInstallFileA=corp_VerInstallFileA
+    VerInstallFileW=corp_VerInstallFileW
+    VerLanguageNameA=corp_VerLanguageNameA
+    VerLanguageNameW=corp_VerLanguageNameW
+    VerQueryValueA=corp_VerQueryValueA
+    VerQueryValueW=corp_VerQueryValueW

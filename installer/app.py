@@ -85,6 +85,13 @@ class App(tk.Tk):
         if not self.modules:
             ttk.Label(fm, text="(aucun module pour l'instant)").pack(anchor="w", padx=6)
 
+        self.natif = tk.BooleanVar(value=inst.native_dll(ROOT) is not None)
+        cb = ttk.Checkbutton(fm, variable=self.natif,
+                             text="Fonctions en jeu : panneau F10 (couleurs des armées) — ajoute version.dll au dossier du jeu")
+        cb.pack(anchor="w", padx=6, pady=(6, 2))
+        if inst.native_dll(ROOT) is None:
+            cb.state(["disabled"])
+
         # Actions
         fa = ttk.Frame(self)
         fa.pack(fill="x", **pad)
@@ -128,6 +135,8 @@ class App(tk.Tk):
         """Reprend la sélection et les réglages de la dernière installation."""
         st = inst.status()
         if st.installed:
+            if "natif" in st.state and inst.native_dll(ROOT) is not None:
+                self.natif.set(bool(st.state["natif"]))
             sel = st.state.get("selection", [])
             ed = next((e for e in self.editions if [e["id"]] == sel), None)
             self.apply_config({"edition": ed["id"] if ed else self.edition.get(),
@@ -217,7 +226,8 @@ class App(tk.Tk):
         target = self.target()
         if target:
             game, selection, over = target
-            self.run(lambda log: inst.install(selection, game, ROOT, version(), over, log=log))
+            natif = self.natif.get()
+            self.run(lambda log: inst.install(selection, game, ROOT, version(), over, log=log, natif=natif))
 
     def target(self):
         """Dossier du jeu et sélection (édition, ou liste exacte des modules si les cases ont été modifiées)."""
@@ -345,7 +355,8 @@ def cli(args: list[str]) -> int:
             game = inst.find_game()
             if not game:
                 raise inst.InstallError("jeu introuvable")
-            inst.install(args[1:] or ["etendue"], game, ROOT, version(), log=log)
+            sel = [a for a in args[1:] if a != "--sans-natif"]
+            inst.install(sel or ["etendue"], game, ROOT, version(), log=log, natif="--sans-natif" not in args)
         elif args[0] == "--exporter":
             game = inst.find_game()
             if not game or len(args) < 2:

@@ -45,6 +45,8 @@ def main() -> int:
         step(f"Compilation de l'édition {ed}", [PY, "tools/build.py", ed, "--out", str(out)])
         step(f"Validation de l'édition {ed}", [PY, "tools/validate.py", str(out)])
 
+    step("Compilation de la partie native (version.dll)", [PY, "tools/build_native.py"])
+
     name = f"HaloWars-CORP-Installateur-{version}"
     work = ROOT / "build" / "_pyinstaller"
     sep = ";" if sys.platform == "win32" else ":"
@@ -55,6 +57,7 @@ def main() -> int:
         "--add-data", f"{ROOT / 'modules'}{sep}modules",
         "--add-data", f"{ROOT / 'editions'}{sep}editions",
         "--add-data", f"{ROOT / 'VERSION'}{sep}.",
+        "--add-data", f"{ROOT / 'build' / 'natif' / 'version.dll'}{sep}natif",
         str(ROOT / "installer" / "app.py"),
     ])
     exe = ROOT / "dist" / f"{name}.exe"
@@ -79,6 +82,8 @@ def main() -> int:
     for ed in sorted(p.stem for p in (ROOT / "editions").glob("*.json")):
         dest = manual / f"HaloWars-CORP-{ed}"
         shutil.copytree(ROOT / "build" / ed, dest)
+        (dest / "natif").mkdir()
+        shutil.copyfile(ROOT / "build" / "natif" / "version.dll", dest / "natif" / "version.dll")
         rep = json.loads((ROOT / "build" / f"{ed}.build.json").read_text("utf-8"))
         (dest / EXPORT_MARK).write_text(json.dumps({"version": version, "selection": [ed], "modules": rep["modules"],
                                                     "fichiers": sorted(rep["fichiers"])}, indent=1,

@@ -1,45 +1,86 @@
-<!-- Couleurs d'escarmouche par emplacement de joueur (§4.1, PLAN G-02) -->
+<!-- Couleurs d'escarmouche par emplacement de joueur (§4.1, PLAN G-02).
+playercolors.xml : <civ> associe chaque emplacement à une couleur de la palette, différente selon la
+civilisation (UNSC joueur 1 → 1, Covenant joueur 1 → 7). On règle donc les deux. Les emplacements 7 et 8
+partagent la même couleur dans les deux civilisations. Sans effet si « Couleurs ami/ennemi » est activé. -->
 <Patches>
   <Patch target="data/playercolors.xml">
+    <!-- joueur 1 : palette UNSC 1, Covenant 7 -->
     <Set path="skirmish/color[@num='1']" attribute="objects" si="joueur1">{{joueur1|rgb}}</Set>
     <Set path="skirmish/color[@num='1']" attribute="selection" si="joueur1">{{joueur1|rgb}}</Set>
     <Set path="skirmish/color[@num='1']" attribute="minimap" si="joueur1">{{joueur1|rgb}}</Set>
     <Set path="skirmish/color[@num='1']" attribute="ui" si="joueur1">{{joueur1|rgb}}</Set>
     <Set path="skirmish/color[@num='1']" attribute="corpse" si="joueur1">{{joueur1|sombre}}</Set>
+    <Set path="skirmish/color[@num='7']" attribute="objects" si="joueur1">{{joueur1|rgb}}</Set>
+    <Set path="skirmish/color[@num='7']" attribute="selection" si="joueur1">{{joueur1|rgb}}</Set>
+    <Set path="skirmish/color[@num='7']" attribute="minimap" si="joueur1">{{joueur1|rgb}}</Set>
+    <Set path="skirmish/color[@num='7']" attribute="ui" si="joueur1">{{joueur1|rgb}}</Set>
+    <Set path="skirmish/color[@num='7']" attribute="corpse" si="joueur1">{{joueur1|sombre}}</Set>
+    <!-- joueur 2 : palette UNSC 2, Covenant 8 -->
     <Set path="skirmish/color[@num='2']" attribute="objects" si="joueur2">{{joueur2|rgb}}</Set>
     <Set path="skirmish/color[@num='2']" attribute="selection" si="joueur2">{{joueur2|rgb}}</Set>
     <Set path="skirmish/color[@num='2']" attribute="minimap" si="joueur2">{{joueur2|rgb}}</Set>
     <Set path="skirmish/color[@num='2']" attribute="ui" si="joueur2">{{joueur2|rgb}}</Set>
     <Set path="skirmish/color[@num='2']" attribute="corpse" si="joueur2">{{joueur2|sombre}}</Set>
+    <Set path="skirmish/color[@num='8']" attribute="objects" si="joueur2">{{joueur2|rgb}}</Set>
+    <Set path="skirmish/color[@num='8']" attribute="selection" si="joueur2">{{joueur2|rgb}}</Set>
+    <Set path="skirmish/color[@num='8']" attribute="minimap" si="joueur2">{{joueur2|rgb}}</Set>
+    <Set path="skirmish/color[@num='8']" attribute="ui" si="joueur2">{{joueur2|rgb}}</Set>
+    <Set path="skirmish/color[@num='8']" attribute="corpse" si="joueur2">{{joueur2|sombre}}</Set>
+    <!-- joueur 3 : palette UNSC 3, Covenant 9 -->
     <Set path="skirmish/color[@num='3']" attribute="objects" si="joueur3">{{joueur3|rgb}}</Set>
     <Set path="skirmish/color[@num='3']" attribute="selection" si="joueur3">{{joueur3|rgb}}</Set>
     <Set path="skirmish/color[@num='3']" attribute="minimap" si="joueur3">{{joueur3|rgb}}</Set>
     <Set path="skirmish/color[@num='3']" attribute="ui" si="joueur3">{{joueur3|rgb}}</Set>
     <Set path="skirmish/color[@num='3']" attribute="corpse" si="joueur3">{{joueur3|sombre}}</Set>
+    <Set path="skirmish/color[@num='9']" attribute="objects" si="joueur3">{{joueur3|rgb}}</Set>
+    <Set path="skirmish/color[@num='9']" attribute="selection" si="joueur3">{{joueur3|rgb}}</Set>
+    <Set path="skirmish/color[@num='9']" attribute="minimap" si="joueur3">{{joueur3|rgb}}</Set>
+    <Set path="skirmish/color[@num='9']" attribute="ui" si="joueur3">{{joueur3|rgb}}</Set>
+    <Set path="skirmish/color[@num='9']" attribute="corpse" si="joueur3">{{joueur3|sombre}}</Set>
+    <!-- joueur 4 : palette UNSC 4, Covenant 10 -->
     <Set path="skirmish/color[@num='4']" attribute="objects" si="joueur4">{{joueur4|rgb}}</Set>
     <Set path="skirmish/color[@num='4']" attribute="selection" si="joueur4">{{joueur4|rgb}}</Set>
     <Set path="skirmish/color[@num='4']" attribute="minimap" si="joueur4">{{joueur4|rgb}}</Set>
     <Set path="skirmish/color[@num='4']" attribute="ui" si="joueur4">{{joueur4|rgb}}</Set>
     <Set path="skirmish/color[@num='4']" attribute="corpse" si="joueur4">{{joueur4|sombre}}</Set>
+    <Set path="skirmish/color[@num='10']" attribute="objects" si="joueur4">{{joueur4|rgb}}</Set>
+    <Set path="skirmish/color[@num='10']" attribute="selection" si="joueur4">{{joueur4|rgb}}</Set>
+    <Set path="skirmish/color[@num='10']" attribute="minimap" si="joueur4">{{joueur4|rgb}}</Set>
+    <Set path="skirmish/color[@num='10']" attribute="ui" si="joueur4">{{joueur4|rgb}}</Set>
+    <Set path="skirmish/color[@num='10']" attribute="corpse" si="joueur4">{{joueur4|sombre}}</Set>
+    <!-- joueur 5 : palette UNSC 5, Covenant 11 -->
     <Set path="skirmish/color[@num='5']" attribute="objects" si="joueur5">{{joueur5|rgb}}</Set>
     <Set path="skirmish/color[@num='5']" attribute="selection" si="joueur5">{{joueur5|rgb}}</Set>
     <Set path="skirmish/color[@num='5']" attribute="minimap" si="joueur5">{{joueur5|rgb}}</Set>
     <Set path="skirmish/color[@num='5']" attribute="ui" si="joueur5">{{joueur5|rgb}}</Set>
     <Set path="skirmish/color[@num='5']" attribute="corpse" si="joueur5">{{joueur5|sombre}}</Set>
+    <Set path="skirmish/color[@num='11']" attribute="objects" si="joueur5">{{joueur5|rgb}}</Set>
+    <Set path="skirmish/color[@num='11']" attribute="selection" si="joueur5">{{joueur5|rgb}}</Set>
+    <Set path="skirmish/color[@num='11']" attribute="minimap" si="joueur5">{{joueur5|rgb}}</Set>
+    <Set path="skirmish/color[@num='11']" attribute="ui" si="joueur5">{{joueur5|rgb}}</Set>
+    <Set path="skirmish/color[@num='11']" attribute="corpse" si="joueur5">{{joueur5|sombre}}</Set>
+    <!-- joueur 6 : palette UNSC 6, Covenant 12 -->
     <Set path="skirmish/color[@num='6']" attribute="objects" si="joueur6">{{joueur6|rgb}}</Set>
     <Set path="skirmish/color[@num='6']" attribute="selection" si="joueur6">{{joueur6|rgb}}</Set>
     <Set path="skirmish/color[@num='6']" attribute="minimap" si="joueur6">{{joueur6|rgb}}</Set>
     <Set path="skirmish/color[@num='6']" attribute="ui" si="joueur6">{{joueur6|rgb}}</Set>
     <Set path="skirmish/color[@num='6']" attribute="corpse" si="joueur6">{{joueur6|sombre}}</Set>
-    <Set path="skirmish/color[@num='7']" attribute="objects" si="joueur7">{{joueur7|rgb}}</Set>
-    <Set path="skirmish/color[@num='7']" attribute="selection" si="joueur7">{{joueur7|rgb}}</Set>
-    <Set path="skirmish/color[@num='7']" attribute="minimap" si="joueur7">{{joueur7|rgb}}</Set>
-    <Set path="skirmish/color[@num='7']" attribute="ui" si="joueur7">{{joueur7|rgb}}</Set>
-    <Set path="skirmish/color[@num='7']" attribute="corpse" si="joueur7">{{joueur7|sombre}}</Set>
-    <Set path="skirmish/color[@num='8']" attribute="objects" si="joueur8">{{joueur8|rgb}}</Set>
-    <Set path="skirmish/color[@num='8']" attribute="selection" si="joueur8">{{joueur8|rgb}}</Set>
-    <Set path="skirmish/color[@num='8']" attribute="minimap" si="joueur8">{{joueur8|rgb}}</Set>
-    <Set path="skirmish/color[@num='8']" attribute="ui" si="joueur8">{{joueur8|rgb}}</Set>
-    <Set path="skirmish/color[@num='8']" attribute="corpse" si="joueur8">{{joueur8|sombre}}</Set>
+    <Set path="skirmish/color[@num='12']" attribute="objects" si="joueur6">{{joueur6|rgb}}</Set>
+    <Set path="skirmish/color[@num='12']" attribute="selection" si="joueur6">{{joueur6|rgb}}</Set>
+    <Set path="skirmish/color[@num='12']" attribute="minimap" si="joueur6">{{joueur6|rgb}}</Set>
+    <Set path="skirmish/color[@num='12']" attribute="ui" si="joueur6">{{joueur6|rgb}}</Set>
+    <Set path="skirmish/color[@num='12']" attribute="corpse" si="joueur6">{{joueur6|sombre}}</Set>
+    <!-- joueur 7 : palette UNSC 13, Covenant 13 -->
+    <Set path="skirmish/color[@num='13']" attribute="objects" si="joueur7">{{joueur7|rgb}}</Set>
+    <Set path="skirmish/color[@num='13']" attribute="selection" si="joueur7">{{joueur7|rgb}}</Set>
+    <Set path="skirmish/color[@num='13']" attribute="minimap" si="joueur7">{{joueur7|rgb}}</Set>
+    <Set path="skirmish/color[@num='13']" attribute="ui" si="joueur7">{{joueur7|rgb}}</Set>
+    <Set path="skirmish/color[@num='13']" attribute="corpse" si="joueur7">{{joueur7|sombre}}</Set>
+    <!-- joueur 8 : palette UNSC 14, Covenant 14 -->
+    <Set path="skirmish/color[@num='14']" attribute="objects" si="joueur8">{{joueur8|rgb}}</Set>
+    <Set path="skirmish/color[@num='14']" attribute="selection" si="joueur8">{{joueur8|rgb}}</Set>
+    <Set path="skirmish/color[@num='14']" attribute="minimap" si="joueur8">{{joueur8|rgb}}</Set>
+    <Set path="skirmish/color[@num='14']" attribute="ui" si="joueur8">{{joueur8|rgb}}</Set>
+    <Set path="skirmish/color[@num='14']" attribute="corpse" si="joueur8">{{joueur8|sombre}}</Set>
   </Patch>
 </Patches>

@@ -23,12 +23,17 @@ build/            mod compilé (généré)
 3. Facultatif : **Réglages…** d'un module (règles de partie, couleurs des armées, troupes spéciales), et **Enregistrer…** / **Charger…** une configuration.
 4. Cliquer sur **Installer / mettre à jour**. Pour revenir au jeu d'origine : **Désinstaller**.
 
+**Dans le jeu** : F10 ouvre le panneau du mod (couleur de chaque joueur et IA, à choisir dans le salon avant de lancer l'escarmouche). Il nécessite la case « Fonctions en jeu », qui ajoute `version.dll` au dossier du jeu (retiré à la désinstallation). Détails : `docs/natif.md`.
+
 **Installation manuelle** : bouton « Exporter (installation manuelle)… » de l'installeur (ou les dossiers prêts de `dist/installation-manuelle/`). Placer le dossier où l'on veut, puis écrire son chemin complet dans `%LOCALAPPDATA%\Halo Wars\ModManifest.txt`. Pour désinstaller, vider ce fichier.
 
 Le jeu Steam est détecté automatiquement. Le mod est compilé sur le PC du joueur à partir de son propre jeu : aucun fichier du jeu n'est distribué et rien n'est écrit dans le dossier du jeu.
 Le mod va dans `%LOCALAPPDATA%\HaloWars-CORP`. L'ancien contenu de `ModManifest.txt` est rétabli à l'identique à la désinstallation.
 
 ## Build automatique (développement)
+
+La partie native se compile avec llvm-mingw (`tools/build_native.py`, variable `HW_LLVM_MINGW` si le compilateur n'est pas trouvé).
+
 
 Double-cliquer sur **`construire.bat`** : tests unitaires, compilation et validation des trois éditions, puis empaquetage de l'installeur dans `dist/`. La moindre erreur arrête tout.
 
@@ -42,7 +47,7 @@ Double-cliquer sur **`construire.bat`** : tests unitaires, compilation et valida
 
 ```powershell
 # Environnement (une fois)
-python -m venv .venv; .venv\Scripts\python -m pip install numpy pyinstaller
+python -m venv .venv; .venv\Scripts\python -m pip install numpy pyinstaller pefile capstone
 
 # Extraire le jeu d'origine
 .venv\Scripts\python tools\extract.py "G:\SteamLibrary\steamapps\common\HaloWarsDE" _vanilla
