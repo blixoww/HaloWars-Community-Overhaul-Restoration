@@ -43,17 +43,18 @@ Chaque point du cahier des charges correspond à au moins une tâche (voir la ta
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
 | M-01 | Format de module `module.json` (dépendances, incompatibilités, éditions, réglages) | ✅ | `tools/hwtools/modules.py`, `editions/*.json` |
-| M-02 | Moteur de patch XML (ajouter, modifier, supprimer, ciblage XPath) | ✅ | `tools/hwtools/patch.py` : Add/Set/Remove/Replace, casse ignorée, réglages `{{x}}` et conditions `si=` ; 16 tests unitaires OK |
+| M-02 | Moteur de patch XML (ajouter, modifier, supprimer, ciblage XPath) | ✅ | `tools/hwtools/patch.py` : Add/Set/Remove/Replace/Copy, casse ignorée, réglages `{{x}}` et conditions `si=` ; 18 tests unitaires OK |
 | M-03 | Compilateur : jeu d'origine + modules → `build/<édition>/` | ✅ | `tools/build.py` ; n'écrit que les fichiers modifiés ou ajoutés |
 | M-04 | Validateur de références croisées (objet, escouade, technologie, icône, chaîne) | 🔧 | `tools/validate.py` : commandes, escouades, effets de tech, chaînes. Reste : icônes, tactics, pouvoirs, capacités |
-| M-05 | Installeur : Steam et Microsoft Store, compilation locale, ModManifest (avec sauvegarde) | ⬜ | Go (exe unique) ou Python empaqueté |
-| M-06 | Choix de l'expérience (Classique+, Étendue, Remaniée) et des modules optionnels | ⬜ | |
-| M-07 | Désinstallation propre | ⬜ | |
-| M-08 | Mise à jour automatique | ⬜ | |
-| M-09 | Textes localisés (FR et EN au minimum) pour tout ajout | ⬜ | |
+| M-05 | Installeur : Steam et Microsoft Store, compilation locale, ModManifest (avec sauvegarde) | ✅ Steam | `dist/HaloWars-CORP-Installateur-<version>.exe` (24 Mo ; fenêtre, plus un mode ligne de commande `--installer`, `--desinstaller`, `--etat`). Détection Steam automatique. Le mod est compilé en ~1 s **directement depuis les .era du joueur** (`hwtools/source.py`, lecture sélective). Rien n'est écrit dans le dossier du jeu ; le mod va dans `%LOCALAPPDATA%\HaloWars-CORP`. Microsoft Store : ⬜ (chemins à relever) |
+| M-05b | **Build automatique** : `construire.bat` → tests, compilation et validation des 3 éditions, empaquetage de l'installeur | ✅ | `tools/package.py` ; s'arrête à la première erreur |
+| M-06 | Choix de l'expérience (Classique+, Étendue, Remaniée) et des modules optionnels | ✅ | Boutons d'expérience et cases à cocher par module. Réglages fins des modules dans l'interface : ⬜ |
+| M-07 | Désinstallation propre | ✅ | ModManifest rétabli à l'octet près (vide, autre mod, ou retiré s'il n'existait pas) ; dossier du mod supprimé. Vérifié par empreinte avant/après |
+| M-08 | Mise à jour automatique | ⬜ | Réinstaller une nouvelle version garde déjà le ModManifest d'origine |
+| M-09 | Textes localisés (FR et EN au minimum) pour tout ajout | 🔧 | `modules/<id>/textes.json` injecté dans les 13 tables de langue (repli sur l'anglais). Identifiants du mod : **60000 et plus** (0 à 59999 réservés par le jeu) |
 | M-10 | **Test : `update="true"` permet-il d'ajouter ou de modifier une entrée sans remplacer le fichier entier ?** | ⬜ | Décisif pour M-02 |
-| M-11 | **Test : un bâtiment peut-il changer de menu par recherche (`TransformProtoUnit`), et revenir en arrière ?** | ⬜ | Remplacé par la bascule par script (M-12, T-05) |
-| M-12 | Greffer la logique du mod au script par joueur des modes de jeu (`gamemodes.xml` → `SkirmishPlayer.triggerscript`) sans perdre la logique d'origine | ⬜ | Nécessaire à R-18 ; lié à J-02 (générateur de triggerscripts) |
+| M-11 | **Test : un bâtiment peut-il changer de menu par recherche, et revenir en arrière ?** | 🔧 | Le jeu le fait déjà : les tourelles UNSC changent de type et reviennent (`TransformUnit` + `UniqueProtoUnitInstance`). Prototype prêt : T-05 |
+| M-12 | Greffer la logique du mod au script par joueur des modes de jeu (`gamemodes.xml` → `SkirmishPlayer.triggerscript`) sans perdre la logique d'origine | ⬜ | Plus nécessaire au sous-menu (S1 se fait uniquement par les données) ; reste utile aux modes de jeu (J-02) |
 
 ## Phase 2 — Restauration du contenu (§5)
 
@@ -61,7 +62,7 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 
 | ID | Tâche | Cahier | Statut | Notes |
 |---|---|---|---|---|
-| R-01 | Élites Needler (2 Élites, boucliers, Needlers) en escarmouche | §5.1 (exemple) | ⬜ | `cpgn_inf_needlerelite_01`, caserne Covenant, emplacement 0, variante Arbiter, 125. **Premier test de bout en bout** |
+| R-01 | Élites Needler (2 Élites, boucliers, Needlers) en escarmouche | §5.1 (exemple) | 🔧 | Module `forces-speciales` : sous-menu de la caserne Covenant, exclusif à l'Arbiter, 125. **À tester en jeu (T-03)** |
 | R-02 | Variantes d'infanterie UNSC et Covenant | §5.1 | ⬜ | Horde de Grognards, Rapaces tireurs d'élite, Spartans nommés |
 | R-03 | Unités exclusives aux missions | §5.1 | ⬜ | Rhino plasma, héros Forge et Anders, Pélican, Esprit |
 | R-04 | Bâtiments de campagne, et rendre certaines structures constructibles | §5.2 | ⬜ | Mégatourelle, tourelles Spectre, boucliers, murs d'énergie |
@@ -72,8 +73,8 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 | R-09 | **Coûts équilibrés** des troupes ajoutées | §6.4 | 🔧 | Modèle √(PV × DPS), R² = 0,83 sur 31 escouades. Reste : types d'armure, portée, capacités |
 | R-10 | Bâtiments-catégories (emplacements 0 et 4 du menu de construction) | §6.1, §6.3 | ⬜ | Laissé de côté au profit des sous-menus ; reste disponible pour de nouveaux bâtiments (G-04) |
 | R-11 | Limiter un héros à un exemplaire : trouver le mécanisme | §5.1 | ✅ | Catégories de population : `gamedata.xml` `<Pops>` + plafonds `<Pop Type Max>` dans `leaders.xml`. Une catégorie par héros. Le Rhino a besoin d'un plafond chez les leaders UNSC |
-| R-18 | **Sous-menu « Forces spéciales »** à l'emplacement 0 des bâtiments de production, **bâtiment par bâtiment** : troupes en 1 à 3, leurs améliorations en 5 à 7, « Retour » en 0 | §5.1, §6.3 | ⬜ | S1 : recherche `UniqueProtoUnitInstance` + `TransformUnit` vers un bâtiment jumeau (mécanisme de l'amélioration de base). Repli : S2 et S3 par script propre au bâtiment. Détail : `docs/integration-troupes.md` §2 |
-| R-19 | **Une unité exclusive par leader**, dans le sous-menu du bâtiment approprié (la base n'est pas modifiée) | §5.1, §6.3 | ⬜ | Jérôme-092 et Anders (caserne UNSC), Forge en Warthog (dépôt), Élites Needler, Horde de Grognards, Rapaces tireurs d'élite (caserne Covenant) |
+| R-18 | **Sous-menu « Forces spéciales »** à l'emplacement 0 des bâtiments de production, **bâtiment par bâtiment** : troupes en 1 à 3, leurs améliorations en 5 à 7, « Retour » en 0 | §5.1, §6.3 | 🔧 | **Prototype : caserne Covenant** (module `forces-speciales`, jumeau `cov_bldg_barracks_01_fs`, recherches `corp_fs_ouvrir_cov_caserne` / `corp_fs_fermer_cov_caserne`). Autres bâtiments après T-05. S1 : recherche `UniqueProtoUnitInstance` + `TransformUnit` vers un bâtiment jumeau (mécanisme de l'amélioration de base). Repli : S2 et S3 par script propre au bâtiment. Détail : `docs/integration-troupes.md` §2 |
+| R-19 | **Une unité exclusive par leader**, dans le sous-menu du bâtiment approprié (la base n'est pas modifiée) | §5.1, §6.3 | 🔧 | Leaders Covenant faits (à tester, T-06) ; leaders UNSC après T-05 et T-07. Jérôme-092 et Anders (caserne UNSC), Forge en Warthog (dépôt), Élites Needler, Horde de Grognards, Rapaces tireurs d'élite (caserne Covenant) |
 | R-20 | Chaînes d'amélioration (3 niveaux) des nouvelles troupes | §6.3 | ⬜ | Emplacements 5 à 7 des sous-menus |
 | R-12 | Objets et éléments interactifs de la campagne | §5.2 | ⬜ | |
 | R-13 | Variantes de bâtiments et d'améliorations | §5.2 | ⬜ | |
@@ -223,12 +224,12 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 
 | ID | Vérification | Lié à | Résultat |
 |---|---|---|---|
-| T-01 | Le jeu charge un mod en fichiers libres depuis ModManifest (modification visible et simple) | M-03 | |
+| T-01 | Le jeu charge le mod posé par l'installeur (bouton en 0 de la caserne Covenant, textes en français) | M-03, M-05 | **Prêt à tester** |
 | T-02 | `update="true"` : ajout d'une escouade sans remplacer `squads.xml` | M-10 | |
-| T-03 | Élites Needler produits à la caserne Covenant avec l'Arbiter | R-01 | |
-| T-04 | Changement de menu d'un bâtiment par recherche, et retour en arrière | M-11 | |
-| T-05 | Sous-menu S1 : « Forces spéciales » transforme **seulement** le bâtiment cliqué ; « Retour » le rétablit ; on peut rouvrir après un aller-retour ; la file de production et les PV sont conservés | R-18 | |
-| T-06 | Unité exclusive : chaque leader voit la sienne, et seulement la sienne, dans le bon sous-menu | R-19 | |
+| T-03 | Élites Needler produits dans le sous-menu de la caserne Covenant avec l'Arbiter (coût 125, sortie de la caserne correcte) | R-01 | **Prêt à tester** |
+| T-04 | Changement de menu d'un bâtiment par recherche, et retour en arrière | M-11 | Couvert par T-05 |
+| T-05 | Sous-menu S1 : « Forces spéciales » transforme **seulement** le bâtiment cliqué ; « Retour » le rétablit ; on peut rouvrir après un aller-retour ; la file de production et les PV sont conservés | R-18 | **Prêt à tester** (caserne Covenant) |
+| T-06 | Unité exclusive : chaque leader voit la sienne, et seulement la sienne, dans le bon sous-menu | R-19 | **Prêt à tester** (leaders Covenant) |
 | T-07 | Nouvelle catégorie de population (`gamedata.xml`) avec plafond de 1 : impossible de former un 2e héros ; le Rhino est formable une fois son plafond ajouté | R-11 | |
 
 ---
@@ -245,6 +246,9 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 - **Recherche propre à un bâtiment** : drapeau `UniqueProtoUnitInstance` + effet `TransformUnit` (amélioration de la base). Base du sous-menu bâtiment par bâtiment.
 - **Limites d'unités** : catégories de population (`gamedata.xml` `<Pops>`) plafonnées par leader (`leaders.xml`) : héros Covenant `Leader` ×1, `Spartan` ×3.
 - **Script propre à un objet** : `<Ability>x.triggerscript</Ability>` ; `BuildingCommand` fait produire un bâtiment précis.
+- **Tourelles UNSC** : `unsc_bldg_turretAI_01` peut rechercher `unsc_turret_upgradeAV` puis revenir. Une même unité se transforme donc plusieurs fois par recherche, ce qui valide le mécanisme du sous-menu S1.
+- **Lecture directe des .era** : déchiffrement possible bloc par bloc (la graine ne dépend que de l'index du bloc). On lit un fichier sans déchiffrer l'archive entière : 0,6 s pour indexer les 13 732 fichiers du jeu.
+- `data/gamedata.xml` vient de `root_update.era` et non de `root.era` : les archives `*_update` sont prioritaires.
 
 ---
 

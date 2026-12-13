@@ -1,0 +1,14 @@
+{
+  "id": "forces-speciales",
+  "nom": "Forces spéciales (sous-menu des bâtiments de production)",
+  "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué, avec des troupes spéciales et leurs améliorations ; « Retour » rétablit le menu normal. Prototype : caserne Covenant, une unité exclusive par leader (Élites Needler pour l'Arbiter, Horde de Grognards pour le Chef Brute, Rapaces tireurs d'élite pour le Prophète). Voir docs/integration-troupes.md.",
+  "version": "0.1.0",
+  "dependances": [],
+  "incompatibilites": [],
+  "editions": ["etendue", "remaniee"],
+  "reglages": {
+    "cout_elites_needler": {"type": "int", "defaut": 125, "description": "Coût des Élites Needler (ravitaillement)"},
+    "cout_horde": {"type": "int", "defaut": 200, "description": "Coût de la Horde de Grognards (ravitaillement)"},
+    "cout_rapaces": {"type": "int", "defaut": 100, "description": "Coût des Rapaces tireurs d'élite (ravitaillement)"}
+  }
+}

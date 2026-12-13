@@ -16,13 +16,17 @@ import json
 import shutil
 import sys
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from hwtools.modules import ModuleError, load_all, load_edition, resolve_order  # noqa: E402
 from hwtools.patch import PatchError, apply_operation, dump_xml, load_xml, parse_patch_file  # noqa: E402
+from hwtools.source import DirSource  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+STRING_ID_MIN = 60000  # 0-59999 réservés par le jeu (index en tête des stringtables)
+STRING_LANGS = ["cs", "de", "en", "es", "fr", "hu", "it", "ja", "ko", "mx", "pl", "ru", "zh"]
 
 
 class BuildError(Exception):
@@ -33,8 +37,11 @@ def _key(rel: str) -> str:
     return rel.replace("\\", "/").lower()  # le jeu ignore la casse des chemins
 
 
-def build(selection: list[str], out: Path, vanilla: Path, overrides: dict, root: Path = ROOT,
-          log=print) -> dict:
+def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path = ROOT,
+          log=print, out_guard: Path | None = None) -> dict:
+    """vanilla : dossier extrait (Path) ou source de hwtools.source (EraSource chez le joueur).
+    out_guard : dossier sous lequel la sortie peut être écrasée (build/ par défaut)."""
+    source = vanilla if hasattr(vanilla, "read") else DirSource(vanilla)
     available = load_all(root / "modules")
     module_ids = []
     for s in selection:
@@ -56,10 +63,9 @@ def build(selection: list[str], out: Path, vanilla: Path, overrides: dict, root:
                 obj = load_xml(obj)
                 work[k] = (name, obj)
             return obj
-        src = vanilla / rel
-        if not src.exists():
-            raise BuildError(f"fichier cible introuvable dans {vanilla.name} : {rel}")
-        tree = load_xml(src.read_bytes())
+        if not source.exists(rel):
+            raise BuildError(f"fichier cible introuvable dans {source.name} : {rel}")
+        tree = load_xml(source.read(rel))
         work[k] = (rel, tree)
         return tree
 
@@ -89,11 +95,39 @@ def build(selection: list[str], out: Path, vanilla: Path, overrides: dict, root:
         report["modules"].append({"id": mod.id, "version": mod.version, "reglages": settings})
         log(f"  {mod.id} {mod.version} : {touched} opérations ou fichiers")
 
+    # Textes des modules (PLAN M-09) : modules/<id>/textes.json = {"60001": {"fr": "...", "en": "..."}}
+    # Ajoutés à toutes les tables de langue ; une langue absente reçoit l'anglais, sinon le français.
+    textes: dict[str, tuple[str, dict]] = {}
+    for mod in order:
+        f = mod.path / "textes.json"
+        if not f.is_file():
+            continue
+        for sid, tr in json.loads(f.read_text("utf-8")).items():
+            if not sid.isdigit() or int(sid) < STRING_ID_MIN:
+                raise BuildError(f"{mod.id}/textes.json : identifiant {sid} hors de la plage du mod (≥ {STRING_ID_MIN})")
+            if sid in textes:
+                raise BuildError(f"{mod.id}/textes.json : identifiant {sid} déjà utilisé par {textes[sid][0]}")
+            textes[sid] = (mod.id, tr)
+    if textes:
+        for lang in STRING_LANGS:
+            rel = f"data/stringtable-{lang}.xml"
+            if not source.exists(rel):
+                continue
+            table = get_tree(rel).getroot()
+            parent = table.find("Language")
+            parent = table if parent is None else parent
+            for sid, (mid, tr) in sorted(textes.items(), key=lambda kv: int(kv[0])):
+                el = ET.SubElement(parent, "String", {"_locID": sid, "category": "Mod", "subtitle": "false"})
+                el.text = tr.get(lang) or tr.get("en") or tr.get("fr") or ""
+            origin.setdefault(_key(rel), "textes")
+        log(f"  textes : {len(textes)} chaînes ajoutées à {len(STRING_LANGS)} langues")
+
     # Écriture : on repart d'une sortie vide (uniquement sous build/, par sécurité)
     out = out.resolve()
     if out.exists():
-        if (root / "build").resolve() not in out.parents:
-            raise BuildError(f"{out} existe et n'est pas sous build/ : refus de l'écraser")
+        guard = (out_guard or root / "build").resolve()
+        if guard not in out.parents:
+            raise BuildError(f"{out} existe et n'est pas sous {guard} : refus de l'écraser")
         shutil.rmtree(out)
     out.mkdir(parents=True)
     for k, (rel, obj) in sorted(work.items()):

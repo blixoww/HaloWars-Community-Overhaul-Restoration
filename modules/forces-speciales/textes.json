@@ -1,0 +1,13 @@
+{
+  "60001": {"fr": "FORCES SPÉCIALES", "en": "SPECIAL FORCES"},
+  "60002": {"fr": "Ouvre le menu des forces spéciales de ce bâtiment : troupes d'élite et leurs améliorations.", "en": "Opens this building's special forces menu: elite troops and their upgrades."},
+  "60003": {"fr": "RETOUR", "en": "BACK"},
+  "60004": {"fr": "Revient au menu normal de ce bâtiment.", "en": "Returns to this building's normal menu."},
+  "60005": {"fr": "CASERNE — FORCES SPÉCIALES", "en": "BARRACKS — SPECIAL FORCES"},
+  "60010": {"fr": "ÉLITES NEEDLER", "en": "NEEDLER ELITES"},
+  "60011": {"fr": "Deux Élites aux boucliers d'énergie armés de Needlers. Leurs projectiles à tête chercheuse explosent en chaîne sur l'infanterie. Exclusif à l'Arbiter.", "en": "Two shielded Elites armed with Needlers. Their homing shards detonate in chains against infantry. Arbiter only."},
+  "60012": {"fr": "HORDE DE GROGNARDS", "en": "GRUNT HORDE"},
+  "60013": {"fr": "Dix Grognards sans chef : faibles seuls, écrasants par le nombre. Exclusif au Chef Brute.", "en": "Ten leaderless Grunts: weak alone, overwhelming in numbers. Brute Chieftain only."},
+  "60014": {"fr": "RAPACES TIREURS D'ÉLITE", "en": "JACKAL SNIPERS"},
+  "60015": {"fr": "Deux Rapaces armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète.", "en": "Two Jackals with beam rifles: deadly at long range against infantry. Prophet only."}
+}

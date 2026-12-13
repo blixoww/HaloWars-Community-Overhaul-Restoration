@@ -87,6 +87,16 @@ class TestOperations(unittest.TestCase):
         o = select(self.root, "Object[@name='unsc_inf_marine_01']")[0][1]
         self.assertEqual(list(o)[0].text, "1")
 
+    def test_copy(self):
+        n = apply_operation(self.root, op('<Copy path="Object[@name=\'cov_bldg_barracks_01\']" '
+                                          'set-name="cov_bldg_barracks_01_fs" set-DBID="60001"/>'))
+        self.assertEqual(n, 1)
+        objs = [o.get("name") for o in self.root.findall("Object")]
+        self.assertEqual(objs[-2:], ["cov_bldg_barracks_01", "cov_bldg_barracks_01_fs"])
+        new = self.root.findall("Object")[-1]
+        self.assertEqual(new.get("dbid"), "60001")  # casse d'origine de l'attribut conservée
+        self.assertEqual(new.find("Command").text, "cov_inf_grunt_01")
+
     def test_erreurs(self):
         with self.assertRaisesRegex(PatchError, "aucune cible"):
             apply_operation(self.root, op("""<Set path="Object[@name='inexistant']/Hitpoints">1</Set>"""))
@@ -174,6 +184,29 @@ class TestBuild(unittest.TestCase):
             self.assertFalse((tmp / "build/t/data/squads.xml").exists())
             self.assertTrue((tmp / "build/t.build.json").exists())
             self.assertEqual((tmp / "_vanilla/data/objects.xml").read_text("utf-8"), DOC)  # lecture seule
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_textes_ajoutes_a_toutes_les_langues(self):
+        import build as builder
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "_vanilla/data").mkdir(parents=True)
+            for lang in ("fr", "en", "de"):
+                (tmp / f"_vanilla/data/stringtable-{lang}.xml").write_text(
+                    '<StringTable version="1"><Language name="x"><String _locID="1">a</String></Language></StringTable>',
+                    "utf-8")
+            m = tmp / "modules/m1"
+            m.mkdir(parents=True)
+            (m / "module.json").write_text(json.dumps({"id": "m1", "nom": "M1"}), "utf-8")
+            (m / "textes.json").write_text(json.dumps({"60001": {"fr": "RETOUR", "en": "BACK"}}), "utf-8")
+            builder.build(["m1"], tmp / "build/t", tmp / "_vanilla", {}, root=tmp, log=lambda *_: None)
+            got = {lang: ET.parse(tmp / f"build/t/data/stringtable-{lang}.xml").getroot()
+                   .find("Language/String[@_locID='60001']").text for lang in ("fr", "en", "de")}
+            self.assertEqual(got, {"fr": "RETOUR", "en": "BACK", "de": "BACK"})  # repli sur l'anglais
+            (m / "textes.json").write_text(json.dumps({"500": {"fr": "x"}}), "utf-8")
+            with self.assertRaisesRegex(builder.BuildError, "hors de la plage"):
+                builder.build(["m1"], tmp / "build/t", tmp / "_vanilla", {}, root=tmp, log=lambda *_: None)
         finally:
             shutil.rmtree(tmp)
 

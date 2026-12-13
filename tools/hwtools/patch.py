@@ -11,6 +11,7 @@ Un fichier `modules/<id>/patches/*.xml` contient une ou plusieurs opérations su
         <Set path="Object[@name='unsc_inf_marine_01']" attribute="dbid">148</Set>
         <Remove path="Object[@name='x']/Flag[.='Repairable']" />
         <Replace path="Object[@name='x']/Visual"><Visual>a\b.vis</Visual></Replace>
+        <Copy path="Object[@name='x']" set-name="x_copie" set-dbid="60001" />
       </Patch>
     </Patches>
 
@@ -270,6 +271,20 @@ def apply_operation(root: ET.Element, op: ET.Element) -> int:
             new.tail = el.tail
             parent.remove(el)
             parent.insert(i, new)
+        return len(targets)
+    if kind == "Copy":
+        # Duplique l'élément ciblé juste après lui ; set-<attr>="v" modifie les attributs de la copie
+        targets = _targets(root, op, "path")
+        for parent, el in targets:
+            if parent is None:
+                raise PatchError("impossible de copier l'élément racine")
+            new = copy.deepcopy(el)
+            for k, v in op.attrib.items():
+                if k.startswith("set-"):
+                    attr = k[4:]
+                    key = next((a for a in new.attrib if a.casefold() == attr.casefold()), attr)
+                    new.set(key, v)
+            parent.insert(list(parent).index(el) + 1, new)
         return len(targets)
     raise PatchError(f"opération inconnue <{kind}>")
 

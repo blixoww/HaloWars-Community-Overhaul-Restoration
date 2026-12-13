@@ -151,19 +151,29 @@ class EraEntry:
 
 
 class EraArchive:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, lazy: bool = False):
+        """lazy=True : ne déchiffre que l'en-tête, puis chaque fichier à la demande (accès direct
+        par lecture positionnée). Sert à l'installeur, qui n'a besoin que de quelques fichiers."""
         self.path = Path(path)
-        self.data = decrypt_file(self.path)
-        sig, hdr_size, _adler, _total, count, _flags, era_id, extra = struct.unpack_from(">IiIihHIH", self.data, 0)
+        self.lazy = lazy
+        if lazy:
+            self._fh = open(self.path, "rb")
+            self._size = self.path.stat().st_size
+            self.data = None
+        else:
+            self.data = decrypt_file(self.path)
+        head = self._get(0, 0x20)
+        sig, hdr_size, _adler, _total, count, _flags, era_id, extra = struct.unpack_from(">IiIihHIH", head, 0)
         if sig != ECF_SIG or era_id != ERA_ID:
             raise ValueError(f"{path.name}: signature ECF/ERA invalide ({sig:08X}/{era_id:08X})")
         if extra != ENTRY_SIZE - 0x18:
             raise ValueError(f"{path.name}: taille d'entrée inattendue {extra}")
         self.entries: list[EraEntry] = []
-        pos = hdr_size
+        table = self._get(hdr_size, count * ENTRY_SIZE)
+        pos = 0
         for _ in range(count):
-            eid, off, size, adler, fl, al, rfl, ftime, full = struct.unpack_from(">QIiIBBHQi", self.data, pos)
-            noff = int.from_bytes(self.data[pos + 0x34:pos + 0x37], "big")
+            eid, off, size, adler, fl, al, rfl, ftime, full = struct.unpack_from(">QIiIBBHQi", table, pos)
+            noff = int.from_bytes(table[pos + 0x34:pos + 0x37], "big")
             self.entries.append(EraEntry(eid, off, size, adler, fl, al, rfl, ftime, full, noff))
             pos += ENTRY_SIZE
         names = self.read(self.entries[0])
@@ -172,8 +182,28 @@ class EraArchive:
             e.name = names[e.name_offset:end].decode("ascii")
         self.files = self.entries[1:]
 
+    def _get(self, off: int, size: int) -> bytes:
+        """Octets déchiffrés [off, off+size) ; le reliquat final (< 64 octets) n'est pas chiffré."""
+        if not self.lazy:
+            return self.data[off:off + size]
+        usable = self._size & ~63
+        a = off & ~63
+        b = min((off + size + 63) & ~63, usable)
+        out = b""
+        if a < b:
+            self._fh.seek(a)
+            out = decrypt_blocks(self._fh.read(b - a), a // 64)
+        if off + size > usable:  # partie en clair
+            self._fh.seek(max(usable, a))
+            out += self._fh.read(off + size - max(usable, a))
+        return out[off - a:off - a + size]
+
+    def close(self) -> None:
+        if self.lazy:
+            self._fh.close()
+
     def read(self, e: EraEntry) -> bytes:
-        raw = self.data[e.offset:e.offset + e.size]
+        raw = self._get(e.offset, e.size)
         if e.compression == 0:
             return raw
         out = _inflate(_compressed_stream_payload(raw) if e.compression == 2 else raw)

@@ -16,11 +16,30 @@ _ref/             sources tierces de référence (non versionnées)
 build/            mod compilé (généré)
 ```
 
+## Installer le mod (joueurs)
+
+1. Lancer `HaloWars-CORP-Installateur-<version>.exe` (dossier `dist/`, produit par `construire.bat`).
+2. Choisir l'expérience (Classique+, Étendue, Remaniée), éventuellement cocher ou décocher des modules.
+3. Cliquer sur **Installer / mettre à jour**. Pour revenir au jeu d'origine : **Désinstaller**.
+
+Le jeu Steam est détecté automatiquement. Le mod est compilé sur le PC du joueur à partir de son propre jeu : aucun fichier du jeu n'est distribué et rien n'est écrit dans le dossier du jeu.
+Le mod va dans `%LOCALAPPDATA%\HaloWars-CORP`. L'ancien contenu de `ModManifest.txt` est rétabli à l'identique à la désinstallation.
+
+## Build automatique (développement)
+
+Double-cliquer sur **`construire.bat`** : tests unitaires, compilation et validation des trois éditions, puis empaquetage de l'installeur dans `dist/`. La moindre erreur arrête tout.
+
+```powershell
+.venv\Scripts\python tools\install.py install etendue   # installer directement (sans .exe)
+.venv\Scripts\python tools\install.py status
+.venv\Scripts\python tools\install.py uninstall
+```
+
 ## Commandes
 
 ```powershell
 # Environnement (une fois)
-python -m venv .venv; .venv\Scripts\python -m pip install numpy
+python -m venv .venv; .venv\Scripts\python -m pip install numpy pyinstaller
 
 # Extraire le jeu d'origine
 .venv\Scripts\python tools\extract.py "G:\SteamLibrary\steamapps\common\HaloWarsDE" _vanilla
@@ -31,7 +50,7 @@ python -m venv .venv; .venv\Scripts\python -m pip install numpy
 
 # Compiler une édition (ou une liste de modules) : seuls les fichiers modifiés ou ajoutés sont écrits
 .venv\Scripts\python tools\build.py etendue --out build\etendue
-.venv\Scripts\python tools\build.py exemple-elites-needler --out build\test --set exemple-elites-needler.cout=150
+.venv\Scripts\python tools\build.py forces-speciales --out build\test --set forces-speciales.cout_horde=250
 
 # Vérifier les références croisées du build (échoue seulement sur les erreurs nouvelles)
 .venv\Scripts\python tools\validate.py build\etendue
