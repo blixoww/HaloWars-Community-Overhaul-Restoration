@@ -1,15 +1,17 @@
 {
   "id": "conditions-victoire",
   "nom": "Conditions de victoire (nouveaux modes du salon)",
-  "description": "Cahier des charges §4.2 (PLAN G-10). Ajoute des modes de jeu, choisis dans le salon d'escarmouche comme Standard ou Match à mort : ANÉANTISSEMENT (un joueur n'est battu que lorsqu'il ne lui reste ni base ni unité militaire ; plus de compte à rebours après la perte des bases) et ASSAUT DES BASES (perdre toutes ses bases fait perdre en 10 secondes, sauf base en construction). Le reste des règles est celui de l'escarmouche standard.",
-  "version": "0.1.0",
+  "description": "Cahier des charges §4.2 (PLAN G-10). Ajoute des modes de jeu, choisis dans le salon d'escarmouche comme Standard ou Match à mort : ANÉANTISSEMENT (guerre d'usure : un nombre limité de renforts pour toute la partie, chaque escouade militaire perdue en consomme un, à zéro le joueur est éliminé) et ROI DE LA COLLINE (zone au centre de la carte ; le chrono d'une équipe ne tourne que si elle seule l'occupe, la première à le vider gagne). Les autres règles de l'escarmouche standard restent (la destruction totale fait toujours perdre). Scripts générés par tools/gen_modes.py.",
+  "version": "0.2.0",
   "ordre": 92,
   "dependances": [],
   "incompatibilites": [],
   "editions": ["classique-plus", "etendue", "remaniee"],
   "reglages": {
-    "aneantissement": {"type": "bool", "defaut": true, "description": "Mode ANÉANTISSEMENT"},
-    "assaut_bases": {"type": "bool", "defaut": true, "description": "Mode ASSAUT DES BASES"},
-    "delai_bases": {"type": "int", "defaut": 10, "min": 0, "max": 600, "description": "ASSAUT DES BASES : délai (secondes) entre la perte de la dernière base et la défaite"}
+    "aneantissement": {"type": "bool", "defaut": true, "description": "Mode ANÉANTISSEMENT (guerre d'usure)"},
+    "renforts": {"type": "int", "defaut": 60, "min": 5, "max": 999, "description": "ANÉANTISSEMENT : renforts de chaque joueur (escouades militaires qu'il peut perdre)"},
+    "roi_colline": {"type": "bool", "defaut": true, "description": "Mode ROI DE LA COLLINE"},
+    "colline_secondes": {"type": "int", "defaut": 180, "min": 30, "max": 1800, "description": "ROI DE LA COLLINE : temps de contrôle à cumuler pour gagner (secondes)"},
+    "colline_rayon": {"type": "int", "defaut": 30, "min": 10, "max": 100, "description": "ROI DE LA COLLINE : rayon de la zone (mètres)"}
   }
 }

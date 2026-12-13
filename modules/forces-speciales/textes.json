@@ -84,8 +84,8 @@
   "en": "JACKAL SNIPERS"
  },
  "60022": {
-  "fr": "Deux Rapaces armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète.",
-  "en": "Two Jackals with beam rifles: deadly at long range against infantry. Prophet only."
+  "fr": "Deux Rapaces à bouclier armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète.",
+  "en": "Two shielded Jackals with beam rifles: deadly at long range against infantry. Prophet only."
  },
  "60023": {
   "fr": "LUNETTES DE VISÉE",
@@ -368,22 +368,214 @@
   "en": "Hit points +25%."
  },
  "60093": {
+  "fr": "ESCARMOUCHEURS",
+  "en": "SKIRMISHERS"
+ },
+ "60094": {
+  "fr": "Quatre Rapaces à bouclier armés de needlers, rapides et harcelants. Exclusif à l'Arbiter.",
+  "en": "Four shielded Jackals with needlers, fast harassers. Arbiter only."
+ },
+ "60095": {
+  "fr": "BOUCLIERS RENFORCÉS",
+  "en": "REINFORCED SHIELDS"
+ },
+ "60096": {
+  "fr": "Boucliers +30 %.",
+  "en": "Shields +30%."
+ },
+ "60097": {
+  "fr": "AIGUILLES EXPLOSIVES",
+  "en": "EXPLOSIVE NEEDLES"
+ },
+ "60098": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "60099": {
+  "fr": "CHASSEURS DE L'ARBITER",
+  "en": "ARBITER'S HUNTERS"
+ },
+ "60100": {
+  "fr": "Dégâts +15 %, vitesse +20 %, points de vie +20 %.",
+  "en": "Damage +15%, speed +20%, hit points +20%."
+ },
+ "60101": {
+  "fr": "MEUTE DE GROGNARDS",
+  "en": "GRUNT PACK"
+ },
+ "60102": {
+  "fr": "Six Grognards armés de needlers et de grenades plasma, lâchés par le Chef Brute. Exclusif au Chef Brute.",
+  "en": "Six Grunts with needlers and plasma grenades, unleashed by the Brute Chieftain. Brute Chieftain only."
+ },
+ "60103": {
+  "fr": "CUIR ÉPAIS",
+  "en": "THICK HIDE"
+ },
+ "60104": {
+  "fr": "Points de vie +25 %.",
+  "en": "Hit points +25%."
+ },
+ "60105": {
+  "fr": "FUREUR DE LA MEUTE",
+  "en": "PACK FURY"
+ },
+ "60106": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "60107": {
+  "fr": "SOUS LE FOUET",
+  "en": "UNDER THE WHIP"
+ },
+ "60108": {
+  "fr": "Dégâts +15 %, vitesse +20 %, points de vie +20 %.",
+  "en": "Damage +15%, speed +20%, hit points +20%."
+ },
+ "60109": {
+  "fr": "PHALANGE DE RAPACES",
+  "en": "JACKAL PHALANX"
+ },
+ "60110": {
+  "fr": "Quatre Rapaces à bouclier, pistolets plasma et grenades : un mur de boucliers devant l'armée. Exclusif au Prophète.",
+  "en": "Four shielded Jackals with plasma pistols and grenades: a shield wall in front of the army. Prophet only."
+ },
+ "60111": {
+  "fr": "BOUCLIERS RENFORCÉS",
+  "en": "REINFORCED SHIELDS"
+ },
+ "60112": {
+  "fr": "Boucliers +30 %.",
+  "en": "Shields +30%."
+ },
+ "60113": {
+  "fr": "PLASMA SURCHARGÉ",
+  "en": "OVERCHARGED PLASMA"
+ },
+ "60114": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "60115": {
+  "fr": "GARDE DU PROPHÈTE",
+  "en": "PROPHET'S GUARD"
+ },
+ "60116": {
+  "fr": "Boucliers +25 %, recharge des boucliers +50 %, dégâts +15 %.",
+  "en": "Shields +25%, shield recharge +50%, damage +15%."
+ },
+ "60117": {
+  "fr": "MILICE COLONIALE",
+  "en": "COLONIAL MILITIA"
+ },
+ "60118": {
+  "fr": "Quatre miliciens de Harvest recrutés par Forge, fusils d'assaut et lance-roquettes. Exclusif à Forge.",
+  "en": "Four Harvest militiamen recruited by Forge, assault rifles and rocket launchers. Forge only."
+ },
+ "60119": {
+  "fr": "GILETS PARE-BALLES",
+  "en": "FLAK VESTS"
+ },
+ "60120": {
+  "fr": "Points de vie +25 %.",
+  "en": "Hit points +25%."
+ },
+ "60121": {
+  "fr": "SURPLUS MILITAIRE",
+  "en": "ARMY SURPLUS"
+ },
+ "60122": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "60123": {
+  "fr": "VÉTÉRANS DE HARVEST",
+  "en": "HARVEST VETERANS"
+ },
+ "60124": {
+  "fr": "Dégâts +15 %, vitesse +15 %, points de vie +25 %.",
+  "en": "Damage +15%, speed +15%, hit points +25%."
+ },
+ "60125": {
+  "fr": "SPARTAN OMÉGA",
+  "en": "OMEGA SPARTAN"
+ },
+ "60126": {
+  "fr": "Spartan de l'équipe Oméga à la mitrailleuse lourde, déposé sur la plateforme par Pélican. Héros : un seul exemplaire. Exclusif au capitaine Cutter.",
+  "en": "Omega Team Spartan with a heavy machine gun, dropped on the pad by Pelican. Hero: only one at a time. Captain Cutter only."
+ },
+ "60127": {
+  "fr": "BOUCLIERS AMÉLIORÉS",
+  "en": "IMPROVED SHIELDS"
+ },
+ "60128": {
+  "fr": "Boucliers +25 %.",
+  "en": "Shields +25%."
+ },
+ "60129": {
+  "fr": "ARMEMENT PERFECTIONNÉ",
+  "en": "REFINED WEAPONRY"
+ },
+ "60130": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "60131": {
+  "fr": "ÉQUIPE OMÉGA",
+  "en": "OMEGA TEAM"
+ },
+ "60132": {
+  "fr": "Dégâts +20 %, points de vie +25 %, recharge des boucliers +50 %.",
+  "en": "Damage +20%, hit points +25%, shield recharge +50%."
+ },
+ "60133": {
+  "fr": "SENTINELLES",
+  "en": "SENTINELS"
+ },
+ "60134": {
+  "fr": "Deux Sentinelles forerunner reprogrammées par le professeur Anders : rayon à énergie, vol. Exclusif au professeur Anders.",
+  "en": "Two Forerunner Sentinels reprogrammed by Professor Anders: energy beam, flight. Professor Anders only."
+ },
+ "60135": {
+  "fr": "BLINDAGE FORERUNNER",
+  "en": "FORERUNNER PLATING"
+ },
+ "60136": {
+  "fr": "Points de vie +25 %.",
+  "en": "Hit points +25%."
+ },
+ "60137": {
+  "fr": "RAYON FOCALISÉ",
+  "en": "FOCUSED BEAM"
+ },
+ "60138": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "60139": {
+  "fr": "PROTOCOLE DE GARDIEN",
+  "en": "CUSTODIAN PROTOCOL"
+ },
+ "60140": {
+  "fr": "Dégâts +15 %, vitesse +20 %, points de vie +20 %.",
+  "en": "Damage +15%, speed +20%, hit points +20%."
+ },
+ "60141": {
   "fr": "HALL — FORCES SPÉCIALES",
   "en": "HALL — SPECIAL FORCES"
  },
- "60094": {
+ "60142": {
   "fr": "SOMMET — FORCES SPÉCIALES",
   "en": "SUMMIT — SPECIAL FORCES"
  },
- "60095": {
+ "60143": {
   "fr": "CASERNE — FORCES SPÉCIALES",
   "en": "BARRACKS — SPECIAL FORCES"
  },
- "60096": {
+ "60144": {
   "fr": "DÉPÔT VÉHIC. — FORCES SPÉCIALES",
   "en": "VEHICLE DEPOT — SPECIAL FORCES"
  },
- "60097": {
+ "60145": {
   "fr": "AÉRODROME — FORCES SPÉCIALES",
   "en": "AIR PAD — SPECIAL FORCES"
  }

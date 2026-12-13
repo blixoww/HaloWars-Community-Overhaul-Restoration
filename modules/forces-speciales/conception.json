@@ -34,6 +34,12 @@
    ],
    "max": 2,
    "existe": true
+  },
+  "CorpOmega": {
+   "leaders": [
+    "Cutter"
+   ],
+   "max": 1
   }
  },
  "escouades": {
@@ -205,18 +211,18 @@
   },
   "rapaces": {
    "nom_interne": "corp_inf_rapacesElite_01",
-   "copie_de": "cpgn_inf_jackalSniper_01",
+   "copie_de": "creep_inf_sniperJackal_01",
    "cout": 100,
    "puissance": 0,
    "temps": 15,
    "naissance": "cov_infanterie",
    "fr": [
     "RAPACES TIREURS D'ÉLITE",
-    "Deux Rapaces armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète."
+    "Deux Rapaces à bouclier armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète."
    ],
    "en": [
     "JACKAL SNIPERS",
-    "Two Jackals with beam rifles: deadly at long range against infantry. Prophet only."
+    "Two shielded Jackals with beam rifles: deadly at long range against infantry. Prophet only."
    ],
    "ameliorations": [
     {
@@ -276,7 +282,8 @@
      "puissance": 3,
      "temps": 60
     }
-   ]
+   ],
+   "_doc_source": "Copie du rapace tireur des créatures de la carte (bouclier, tir fonctionnel) ; celui de la campagne (cpgn_inf_jackalSniper_01) était inachevé : sans bouclier, laisse 0, tir sans dégâts."
   },
   "esprit": {
    "nom_interne": "corp_air_esprit_01",
@@ -436,7 +443,8 @@
      "puissance": 3,
      "temps": 60
     }
-   ]
+   ],
+   "laisse": 35
   },
   "douglas": {
    "nom_interne": "corp_inf_douglas_01",
@@ -520,7 +528,8 @@
      "puissance": 3,
      "temps": 60
     }
-   ]
+   ],
+   "laisse": 35
   },
   "jerome": {
    "nom_interne": "corp_inf_jerome_01",
@@ -604,7 +613,8 @@
      "puissance": 3,
      "temps": 60
     }
-   ]
+   ],
+   "laisse": 35
   },
   "anders": {
    "nom_interne": "corp_inf_anders_01",
@@ -684,7 +694,8 @@
      "puissance": 3,
      "temps": 60
     }
-   ]
+   ],
+   "laisse": 35
   },
   "forge": {
    "nom_interne": "corp_veh_forge_01",
@@ -843,6 +854,10 @@
      "puissance": 3,
      "temps": 60
     }
+   ],
+   "laisse": 20,
+   "types_plus": [
+    "KeepsInGame"
    ]
   },
   "pelican": {
@@ -920,6 +935,508 @@
      "temps": 60
     }
    ]
+  },
+  "escarmoucheurs": {
+   "nom_interne": "corp_inf_escarmoucheurs_01",
+   "copie_de": "creep_inf_needlerJackal_01",
+   "cout": 200,
+   "puissance": 0,
+   "temps": 20,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "ESCARMOUCHEURS",
+    "Quatre Rapaces à bouclier armés de needlers, rapides et harcelants. Exclusif à l'Arbiter."
+   ],
+   "en": [
+    "SKIRMISHERS",
+    "Four shielded Jackals with needlers, fast harassers. Arbiter only."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BOUCLIERS RENFORCÉS",
+      "Boucliers +30 %."
+     ],
+     "en": [
+      "REINFORCED SHIELDS",
+      "Shields +30%."
+     ],
+     "effets": [
+      [
+       "Shieldpoints",
+       1.3
+      ]
+     ],
+     "cout": 100,
+     "puissance": 0,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "AIGUILLES EXPLOSIVES",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "EXPLOSIVE NEEDLES",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 200,
+     "puissance": 1,
+     "temps": 30
+    },
+    {
+     "fr": [
+      "CHASSEURS DE L'ARBITER",
+      "Dégâts +15 %, vitesse +20 %, points de vie +20 %."
+     ],
+     "en": [
+      "ARBITER'S HUNTERS",
+      "Damage +15%, speed +20%, hit points +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.2
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 45
+    }
+   ]
+  },
+  "meute": {
+   "nom_interne": "corp_inf_meuteNeedler_01",
+   "copie_de": "creep_inf_RebelNeedlerGrunt_01",
+   "cout": 175,
+   "puissance": 0,
+   "temps": 18,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "MEUTE DE GROGNARDS",
+    "Six Grognards armés de needlers et de grenades plasma, lâchés par le Chef Brute. Exclusif au Chef Brute."
+   ],
+   "en": [
+    "GRUNT PACK",
+    "Six Grunts with needlers and plasma grenades, unleashed by the Brute Chieftain. Brute Chieftain only."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "CUIR ÉPAIS",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "THICK HIDE",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 0,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "FUREUR DE LA MEUTE",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "PACK FURY",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 200,
+     "puissance": 1,
+     "temps": 30
+    },
+    {
+     "fr": [
+      "SOUS LE FOUET",
+      "Dégâts +15 %, vitesse +20 %, points de vie +20 %."
+     ],
+     "en": [
+      "UNDER THE WHIP",
+      "Damage +15%, speed +20%, hit points +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.2
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 45
+    }
+   ]
+  },
+  "phalange": {
+   "nom_interne": "corp_inf_phalangeRapaces_01",
+   "copie_de": "creep_inf_jackal_01",
+   "cout": 175,
+   "puissance": 0,
+   "temps": 18,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "PHALANGE DE RAPACES",
+    "Quatre Rapaces à bouclier, pistolets plasma et grenades : un mur de boucliers devant l'armée. Exclusif au Prophète."
+   ],
+   "en": [
+    "JACKAL PHALANX",
+    "Four shielded Jackals with plasma pistols and grenades: a shield wall in front of the army. Prophet only."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BOUCLIERS RENFORCÉS",
+      "Boucliers +30 %."
+     ],
+     "en": [
+      "REINFORCED SHIELDS",
+      "Shields +30%."
+     ],
+     "effets": [
+      [
+       "Shieldpoints",
+       1.3
+      ]
+     ],
+     "cout": 100,
+     "puissance": 0,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "PLASMA SURCHARGÉ",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "OVERCHARGED PLASMA",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 200,
+     "puissance": 1,
+     "temps": 30
+    },
+    {
+     "fr": [
+      "GARDE DU PROPHÈTE",
+      "Boucliers +25 %, recharge des boucliers +50 %, dégâts +15 %."
+     ],
+     "en": [
+      "PROPHET'S GUARD",
+      "Shields +25%, shield recharge +50%, damage +15%."
+     ],
+     "effets": [
+      [
+       "Shieldpoints",
+       1.25
+      ],
+      [
+       "ShieldRegenRate",
+       1.5
+      ],
+      [
+       "Damage",
+       1.15
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 45
+    }
+   ]
+  },
+  "milice": {
+   "nom_interne": "corp_inf_milice_01",
+   "copie_de": "creep_rebel_infantry_01",
+   "cout": 175,
+   "puissance": 0,
+   "temps": 18,
+   "naissance": "unsc_infanterie",
+   "fr": [
+    "MILICE COLONIALE",
+    "Quatre miliciens de Harvest recrutés par Forge, fusils d'assaut et lance-roquettes. Exclusif à Forge."
+   ],
+   "en": [
+    "COLONIAL MILITIA",
+    "Four Harvest militiamen recruited by Forge, assault rifles and rocket launchers. Forge only."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "GILETS PARE-BALLES",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "FLAK VESTS",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 0,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "SURPLUS MILITAIRE",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "ARMY SURPLUS",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 200,
+     "puissance": 1,
+     "temps": 30
+    },
+    {
+     "fr": [
+      "VÉTÉRANS DE HARVEST",
+      "Dégâts +15 %, vitesse +15 %, points de vie +25 %."
+     ],
+     "en": [
+      "HARVEST VETERANS",
+      "Damage +15%, speed +15%, hit points +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 45
+    }
+   ]
+  },
+  "omega": {
+   "nom_interne": "corp_inf_spartanOmega_01",
+   "copie_de": "cpgn_inf_spartanOmegaMg_01",
+   "cout": 450,
+   "puissance": 1,
+   "temps": 30,
+   "naissance": "unsc_air",
+   "fr": [
+    "SPARTAN OMÉGA",
+    "Spartan de l'équipe Oméga à la mitrailleuse lourde, déposé sur la plateforme par Pélican. Héros : un seul exemplaire. Exclusif au capitaine Cutter."
+   ],
+   "en": [
+    "OMEGA SPARTAN",
+    "Omega Team Spartan with a heavy machine gun, dropped on the pad by Pelican. Hero: only one at a time. Captain Cutter only."
+   ],
+   "pop": "CorpOmega",
+   "laisse": 35,
+   "ameliorations": [
+    {
+     "fr": [
+      "BOUCLIERS AMÉLIORÉS",
+      "Boucliers +25 %."
+     ],
+     "en": [
+      "IMPROVED SHIELDS",
+      "Shields +25%."
+     ],
+     "effets": [
+      [
+       "Shieldpoints",
+       1.25
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "ARMEMENT PERFECTIONNÉ",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "REFINED WEAPONRY",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 500,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "ÉQUIPE OMÉGA",
+      "Dégâts +20 %, points de vie +25 %, recharge des boucliers +50 %."
+     ],
+     "en": [
+      "OMEGA TEAM",
+      "Damage +20%, hit points +25%, shield recharge +50%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "ShieldRegenRate",
+       1.5
+      ]
+     ],
+     "cout": 750,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  },
+  "sentinelles": {
+   "nom_interne": "corp_air_sentinelles_01",
+   "copie_de": "for_air_sentinel_01",
+   "cout": 300,
+   "puissance": 1,
+   "temps": 25,
+   "naissance": "unsc_air",
+   "fr": [
+    "SENTINELLES",
+    "Deux Sentinelles forerunner reprogrammées par le professeur Anders : rayon à énergie, vol. Exclusif au professeur Anders."
+   ],
+   "en": [
+    "SENTINELS",
+    "Two Forerunner Sentinels reprogrammed by Professor Anders: energy beam, flight. Professor Anders only."
+   ],
+   "nombre": 2,
+   "laisse": 45,
+   "ameliorations": [
+    {
+     "fr": [
+      "BLINDAGE FORERUNNER",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "FORERUNNER PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 150,
+     "puissance": 0,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "RAYON FOCALISÉ",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "FOCUSED BEAM",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 30
+    },
+    {
+     "fr": [
+      "PROTOCOLE DE GARDIEN",
+      "Dégâts +15 %, vitesse +20 %, points de vie +20 %."
+     ],
+     "en": [
+      "CUSTODIAN PROTOCOL",
+      "Damage +15%, speed +20%, hit points +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.2
+      ]
+     ],
+     "cout": 400,
+     "puissance": 2,
+     "temps": 45
+    }
+   ]
   }
  },
  "batiments": [
@@ -938,6 +1455,20 @@
      },
      {
       "escouade": "rapaces",
+      "leader": "covenant_LeaderProphet"
+     }
+    ],
+    "2": [
+     {
+      "escouade": "escarmoucheurs",
+      "leader": "covenant_LeaderArbiter"
+     },
+     {
+      "escouade": "meute",
+      "leader": "covenant_LeaderBrute"
+     },
+     {
+      "escouade": "phalange",
       "leader": "covenant_LeaderProphet"
      }
     ]
@@ -976,6 +1507,10 @@
      {
       "escouade": "anders",
       "leader": "unsc_LeaderAnders"
+     },
+     {
+      "escouade": "milice",
+      "leader": "unsc_LeaderForge"
      }
     ]
    }
@@ -1004,6 +1539,16 @@
     "1": [
      {
       "escouade": "pelican"
+     }
+    ],
+    "2": [
+     {
+      "escouade": "omega",
+      "leader": "unsc_LeaderCutter"
+     },
+     {
+      "escouade": "sentinelles",
+      "leader": "unsc_LeaderAnders"
      }
     ]
    }

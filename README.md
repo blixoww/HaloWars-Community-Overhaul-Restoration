@@ -23,7 +23,7 @@ build/            mod compilé (généré)
 3. Facultatif : **Réglages…** d'un module (règles de partie, conditions de victoire, troupes spéciales), et **Enregistrer…** / **Charger…** une configuration.
 4. Cliquer sur **Installer / mettre à jour**. Pour revenir au jeu d'origine : **Désinstaller**.
 
-**Dans le jeu** (salon d'escarmouche, clic sur un joueur ou une IA) : ligne « Couleur » (couleurs de sa faction) et, pour une IA, lignes « Niveau » (au-delà de Légendaire, jusqu'à Cauchemar), « Économie » et « Combat » ; chaque validation passe à la valeur suivante. Nouveaux modes de jeu dans le choix du mode : ANÉANTISSEMENT et ASSAUT DES BASES. Les lignes du salon demandent la case « Fonctions en jeu », qui ajoute `version.dll` au dossier du jeu (retiré à la désinstallation). Détails : `docs/natif.md`.
+**Dans le jeu** (salon d'escarmouche, clic sur un joueur ou une IA) : ligne « Couleur » (couleurs de sa faction) et, pour une IA, lignes « Niveau » (au-delà de Légendaire, jusqu'à Cauchemar), « Économie » et « Combat » ; chaque validation passe à la valeur suivante. Nouveaux modes de jeu dans le choix du mode : ANÉANTISSEMENT (guerre d'usure : renforts limités, chaque escouade perdue en coûte un) et ROI DE LA COLLINE (tenir seul la zone centrale pour vider son chrono). Les lignes du salon demandent la case « Fonctions en jeu », qui ajoute `version.dll` au dossier du jeu (retiré à la désinstallation). Détails : `docs/natif.md`.
 
 **Installation manuelle** : bouton « Exporter (installation manuelle)… » de l'installeur (ou les dossiers prêts de `dist/installation-manuelle/`). Placer le dossier où l'on veut, puis écrire son chemin complet dans `%LOCALAPPDATA%\Halo Wars\ModManifest.txt`. Pour désinstaller, vider ce fichier.
 

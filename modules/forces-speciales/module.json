@@ -2,7 +2,7 @@
   "id": "forces-speciales",
   "nom": "Forces spéciales (sous-menu des bâtiments de production)",
   "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué (troupes spéciales et, à venir, leurs améliorations) ; « Retour » rétablit le menu normal. Caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant. Une unité exclusive par leader ; héros limités à un exemplaire. Généré depuis conception.json.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "dependances": [],
   "incompatibilites": [],
   "editions": [
@@ -141,6 +141,78 @@
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : PÉLICAN"
+    },
+    "activer_escarmoucheurs": {
+      "type": "bool",
+      "defaut": true,
+      "description": "ESCARMOUCHEURS disponible"
+    },
+    "cout_escarmoucheurs": {
+      "type": "int",
+      "defaut": 200,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : ESCARMOUCHEURS"
+    },
+    "activer_meute": {
+      "type": "bool",
+      "defaut": true,
+      "description": "MEUTE DE GROGNARDS disponible"
+    },
+    "cout_meute": {
+      "type": "int",
+      "defaut": 175,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : MEUTE DE GROGNARDS"
+    },
+    "activer_phalange": {
+      "type": "bool",
+      "defaut": true,
+      "description": "PHALANGE DE RAPACES disponible"
+    },
+    "cout_phalange": {
+      "type": "int",
+      "defaut": 175,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : PHALANGE DE RAPACES"
+    },
+    "activer_milice": {
+      "type": "bool",
+      "defaut": true,
+      "description": "MILICE COLONIALE disponible"
+    },
+    "cout_milice": {
+      "type": "int",
+      "defaut": 175,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : MILICE COLONIALE"
+    },
+    "activer_omega": {
+      "type": "bool",
+      "defaut": true,
+      "description": "SPARTAN OMÉGA disponible"
+    },
+    "cout_omega": {
+      "type": "int",
+      "defaut": 450,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : SPARTAN OMÉGA"
+    },
+    "activer_sentinelles": {
+      "type": "bool",
+      "defaut": true,
+      "description": "SENTINELLES disponible"
+    },
+    "cout_sentinelles": {
+      "type": "int",
+      "defaut": 300,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : SENTINELLES"
     }
   }
 }

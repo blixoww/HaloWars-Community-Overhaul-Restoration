@@ -1,7 +1,11 @@
 {
  "60200": {"fr": "ANÉANTISSEMENT", "en": "ANNIHILATION"},
- "60201": {"fr": "Un joueur n'est battu que lorsqu'il ne lui reste ni base ni unité militaire.", "en": "A player is only defeated once no base and no military unit remain."},
- "60202": {"fr": "ASSAUT DES BASES", "en": "BASE ASSAULT"},
- "60203": {"fr": "Perdre toutes ses bases fait perdre la partie presque aussitôt.", "en": "Losing all your bases loses the game almost immediately."},
- "60204": {"fr": "Dernière base perdue : défaite imminente sauf si une base est demandée.", "en": "Last base lost: defeat is imminent unless a base is claimed."}
+ "60201": {"fr": "Guerre d'usure : chaque armée dispose d'un nombre limité de renforts pour toute la partie. Chaque escouade militaire perdue en consomme un ; à zéro, le joueur est éliminé.", "en": "War of attrition: each army has a limited number of reinforcements for the whole game. Every military squad lost uses one; at zero, the player is eliminated."},
+ "60202": {"fr": "ROI DE LA COLLINE", "en": "KING OF THE HILL"},
+ "60203": {"fr": "Une zone est révélée au centre de la carte. Le chrono d'une équipe ne tourne que si elle seule y a des unités au sol ; la première à le vider gagne.", "en": "A zone is revealed in the middle of the map. A team's clock only runs while it alone has ground units there; the first team to run it down wins."},
+ "60204": {"fr": "Guerre d'usure : chaque escouade militaire perdue coûte un renfort. Plus de renforts, plus d'armée.", "en": "War of attrition: every military squad lost costs one reinforcement. No reinforcements left, no army."},
+ "60205": {"fr": "Plus de renforts : votre armée est anéantie.", "en": "No reinforcements left: your army is annihilated."},
+ "60206": {"fr": "Roi de la colline : tenez seul la zone au centre de la carte pour faire tourner votre chrono.", "en": "King of the hill: hold the zone in the middle of the map alone to run your clock down."},
+ "60207": {"fr": "Colline, équipe 1", "en": "Hill, team 1"},
+ "60208": {"fr": "Colline, équipe 2", "en": "Hill, team 2"}
 }

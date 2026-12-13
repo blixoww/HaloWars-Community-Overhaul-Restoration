@@ -6,6 +6,7 @@
       <Pop>CorpHeros</Pop>
       <Pop>CorpAlice</Pop>
       <Pop>CorpDouglas</Pop>
+      <Pop>CorpOmega</Pop>
     </Add>
   </Patch>
   <Patch target="data/leaders.xml">
@@ -14,6 +15,7 @@
       <Pop Type="CorpAlice" Max="1">1</Pop>
       <Pop Type="CorpDouglas" Max="1">1</Pop>
       <Pop Type="Rhino" Max="2">2</Pop>
+      <Pop Type="CorpOmega" Max="1">1</Pop>
     </Add>
     <Add parent="Leader[@Name='Forge']">
       <Pop Type="CorpHeros" Max="1">1</Pop>

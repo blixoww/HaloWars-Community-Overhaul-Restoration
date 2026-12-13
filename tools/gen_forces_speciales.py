@@ -37,6 +37,9 @@ def q(name: str) -> str:
 SCRIPT_IA = "data/triggerscripts/skirmishai.triggerscript"
 LISTES_IA = {"unsc": "data/aidata/unsctrainlists.ai", "cov": "data/aidata/covtrainlists.ai"}
 DBID_TECH_ACTIVATE = 60
+UNITE_TYPES_RETIRES = ("Creep",)
+ESCOUADE_DRAPEAUX_RETIRES = ("Rebel", "Forerunner", "InstantTrainWithRecharge", "AlwaysAttackReviveUnits")
+LAISSE_MIN = 15
 
 
 def script_ia(vanilla: Path, factions: list[str]) -> str:
@@ -151,10 +154,35 @@ def main() -> int:
             if unit.find("Pop") is None:
                 raise SystemExit(f"{cle} : l'unité {unit.get('name')} n'a pas de <Pop>")
             pop_op = f'\n    <Set path="Object{q(new)}/Pop" attribute="Type">{e["pop"]}</Set>'
+        # Les sources viennent souvent de la campagne ou des créatures neutres de la carte : on retire ce qui
+        # les rattache à ces rôles (type Creep, drapeaux Rebel / formation instantanée…), on leur donne une
+        # laisse de troupe normale (laisse 0 = l'escouade ne va pas au contact) et notre nom.
+        net = [f'\n    <Set path="Object{q(new)}/DisplayNameID">{nom}</Set>' if unit.find("DisplayNameID") is not None else "",
+               f'\n    <Set path="Object{q(new)}/RolloverTextID">{desc}</Set>' if unit.find("RolloverTextID") is not None else ""]
+        for t in UNITE_TYPES_RETIRES:
+            if any((x.text or "").strip() == t for x in unit.findall("ObjectType")):
+                net.append(f'\n    <Remove path="Object{q(new)}/ObjectType[.=\'{t}\']" all="true" />')
+        for t in e.get("types_plus", []):
+            if not any((x.text or "").strip() == t for x in unit.findall("ObjectType")):
+                net.append(f'\n    <Add parent="Object{q(new)}"><ObjectType>{t}</ObjectType></Add>')
+        for tag, val in e.get("unite", {}).items():
+            net.append(f'\n    <Set path="Object{q(new)}/{tag}">{val}</Set>' if unit.find(tag) is not None
+                       else f'\n    <Add parent="Object{q(new)}"><{tag}>{val}</{tag}></Add>')
         obj_ops.append(f"""
-    <Copy path="Object{q(unit.get('name'))}" set-name="{new}" set-dbid="{obj_dbid}" />{pop_op}""")
+    <Copy path="Object{q(unit.get('name'))}" set-name="{new}" set-dbid="{obj_dbid}" />{pop_op}{''.join(net)}""")
+        sq_net = []
+        for f in ESCOUADE_DRAPEAUX_RETIRES:
+            if any((x.text or "").strip() == f for x in src.findall("Flag")):
+                sq_net.append(f'\n    <Remove path="Squad{q(new)}/Flag[.=\'{f}\']" all="true" />')
+        laisse = e.get("laisse", LAISSE_MIN)
+        for tag, mini in (("LeashDistance", laisse), ("LeashDeadzone", 5)):
+            v = src.findtext(tag)
+            if v is not None and float(v) < mini:
+                sq_net.append(f'\n    <Set path="Squad{q(new)}/{tag}">{mini}</Set>')
+        if e.get("nombre"):
+            sq_net.append(f'\n    <Set path="Squad{q(new)}/Units/Unit" attribute="count">{e["nombre"]}</Set>')
         sq_ops.append(f"""
-    <Set path="Squad{q(new)}/Units/Unit">{new}</Set>""")
+    <Set path="Squad{q(new)}/Units/Unit">{new}</Set>{''.join(sq_net)}""")
         obj_dbid += 1
 
         # Améliorations (PLAN R-20) : 3 niveaux chaînés par prérequis
