@@ -24,6 +24,8 @@ Attributs communs aux opérations :
   - `all="true"` : plusieurs cibles permises (sinon exactement une) ;
   - `optional="true"` : aucune cible permise (l'opération ne fait rien) ;
   - `si="reglage"` / `si="!reglage"` : n'appliquer que si le réglage du module est vrai / faux.
+`Scale decimal="true"` garde une valeur décimale même si l'origine est entière.
+`Set` ne touche pas une valeur numériquement égale (« 0 » et « 0.0 »).
 `Add` accepte `position="first"`, `position="last"` (défaut) ou un index entier.
 """
 from __future__ import annotations
@@ -222,6 +224,17 @@ def condition_ok(el: ET.Element, settings: dict) -> bool:
     return bool(ok) != neg
 
 
+def _meme_valeur(old, new: str) -> bool:
+    """Même texte, ou même nombre (« 0 » et « 0.0 ») : un Set neutre ne touche rien."""
+    old = (old or "").strip()
+    if old == new:
+        return True
+    try:
+        return float(old) == float(new)
+    except ValueError:
+        return False
+
+
 def apply_operation(root: ET.Element, op: ET.Element) -> int:
     """Applique une opération ; renvoie le nombre d'éléments touchés."""
     kind = op.tag
@@ -254,11 +267,13 @@ def apply_operation(root: ET.Element, op: ET.Element) -> int:
             if attr:
                 # réutilise la casse existante de l'attribut s'il est déjà présent
                 key = next((k for k in el.attrib if k.casefold() == attr.casefold()), attr)
-                changed += el.get(key) != value
-                el.set(key, value)
+                if not _meme_valeur(el.get(key), value):
+                    changed += 1
+                    el.set(key, value)
             else:
-                changed += (el.text or "").strip() != value
-                el.text = value
+                if not _meme_valeur(el.text, value):
+                    changed += 1
+                    el.text = value
         return changed
     if kind == "Remove":
         targets = _targets(root, op, "path")
@@ -299,7 +314,8 @@ def apply_operation(root: ET.Element, op: ET.Element) -> int:
                 val = float(raw)
             except ValueError as e:
                 raise PatchError(f"<Scale> : « {raw.strip()} » n'est pas un nombre") from e
-            is_int = re.fullmatch(r"\s*-?\d+\s*", raw) is not None
+            # decimal="true" : valeur décimale même si l'origine est entière (courbes, multiplicateurs)
+            is_int = re.fullmatch(r"\s*-?\d+\s*", raw) is not None and not _truthy(op.get("decimal", "false"))
             new = val * factor
             txt = str(max(1, round(new)) if val >= 1 else round(new)) if is_int else repr(round(new, 6))
             if key:

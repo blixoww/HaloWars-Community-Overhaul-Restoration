@@ -96,7 +96,7 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 | G-06 | Équilibrage : statistiques, coûts, rapports de force, compositions | §6.4 | ⬜ | S'appuie sur R-09 ; `damagetypes.xml` pour les rapports de force |
 | G-07 | Assouplir les restrictions de construction, alternatives aux emplacements prédéfinis | §6.1 | ❓ | Voir E-03 |
 | G-08 | Sauvegarder les configurations personnalisées | §4.1 | ✅ | Installeur : « Enregistrer… » et « Charger… » (expérience, modules et réglages en JSON, dans `%APPDATA%\HaloWars-CORP\configurations`, conservés après désinstallation). La dernière configuration installée est reprise au lancement |
-| G-09 | Difficulté et comportement de l'IA réglables | §4.2 | ⬜ | `aidifficultysettings.xml` |
+| G-09 | Difficulté et comportement de l'IA réglables | §4.2 | 🔧 | **Module `difficulte-ia`** : force de chaque niveau du salon (Facile 0, Normal 0,34, Héroïque 0,67, Légendaire 1 dans `gamedata.xml` ; les courbes de `aidifficultysettings.xml` vont jusqu'à 2 → Légendaire à 2 = « Cauchemar »), économie, vitesse, dégâts, résistance et réactivité de l'IA. Neutre par défaut. Le niveau se choisit toujours dans le salon ; ses valeurs se règlent dans l'installeur (un 5e niveau dans le salon demanderait la DLL : le niveau est un indice 0-5, 5 = automatique, texte `0xDA640`). **À tester (T-12)** |
 | G-10 | Conditions de victoire réglables | §4.2 | ⬜ | Avec J-09 |
 | G-11 | Disponibilité de certaines unités et capacités réglable | §4.2 | 🔧 | Unités : Scarab, Spartans, Vautour, héros Covenant (`regles-partie`) et chaque troupe spéciale (`forces-speciales`). Capacités et pouvoirs des leaders : ⬜ |
 | G-12 | Nouvelles capacités et améliorations | §6.3 | ⬜ | |
@@ -235,6 +235,7 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 | T-07 | Héros limités à un exemplaire (Alice, Douglas, héros du leader) ; Rhino formable, deux au plus | R-11 | **Prêt à tester** |
 | T-08 | Améliorations des troupes spéciales : visibles en 5 à 7 du sous-menu, dans l'ordre 1 → 2 → 3, effet visible (étoiles de niveau, PV ou dégâts) ; la Horde n'est pas touchée par les améliorations des Grognards | R-20 | **Prêt à tester** |
 | T-09 | Règles de partie : ravitaillement de départ, vitesses (construction, production, recherche, génération), population, coûts et unités interdites conformes aux réglages | G-01, G-11 | **Prêt à tester** |
+| T-12 | Difficulté : avec Légendaire à 2, une IA légendaire produit et frappe nettement plus fort ; réglages par défaut = jeu d'origine (aucun fichier `aidifficultysettings.xml` installé) | G-09 | **Prêt à tester** |
 | T-11 | IA : en partie longue, une IA UNSC forme Alice, Douglas ou le Rhino, une IA Covenant ses troupes de leader ; les menus des bâtiments du joueur n'ont pas changé | A-05 | **Prêt à tester** |
 | T-10 | Couleurs : dans le salon, clic sur toi puis sur une IA → « Couleur : … » change à chaque validation (couleurs de la faction seulement) ; pastille visible ; en partie, chaque armée a la bonne couleur ; journal `natif.log` (ligne « joueur N … <- emplacement E ») | G-02 | **Prêt à tester** |
 

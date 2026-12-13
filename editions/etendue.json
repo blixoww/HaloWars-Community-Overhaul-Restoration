@@ -4,6 +4,7 @@
   "description": "Davantage d'unités, de contenus et de possibilités.",
   "modules": [
     "forces-speciales",
-    "regles-partie"
+    "regles-partie",
+    "difficulte-ia"
   ]
 }

@@ -3,6 +3,7 @@
   "nom": "Classique+",
   "description": "Le Halo Wars d'origine, simplement enrichi.",
   "modules": [
-    "regles-partie"
+    "regles-partie",
+    "difficulte-ia"
   ]
 }

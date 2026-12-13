@@ -75,6 +75,9 @@ class TestOperations(unittest.TestCase):
         self.assertEqual(o.findtext("Hitpoints"), "800")
         self.assertEqual(o.get("dbid"), "99")  # casse d'attribut existante réutilisée
         self.assertNotIn("DBID", o.attrib)
+        # valeur numériquement égale : rien ne change (réglage neutre)
+        self.assertEqual(apply_operation(self.root, op("""<Set path="Object[@name='unsc_inf_marine_01']/Hitpoints">800.0</Set>""")), 0)
+        self.assertEqual(o.findtext("Hitpoints"), "800")
 
     def test_remove(self):
         apply_operation(self.root, op("""<Remove path="Object/Flag[.='KBAware']" />"""))
@@ -106,6 +109,8 @@ class TestOperations(unittest.TestCase):
         self.assertEqual(select(self.root, "Object[@name='cov_bldg_barracks_01']")[0][1].get("dbid"), "1")  # jamais 0
         with self.assertRaisesRegex(PatchError, "pas un nombre"):
             apply_operation(self.root, op('<Scale path="Object[@name=\'unsc_inf_marine_01\']/Flag[1]" factor="2"/>'))
+        apply_operation(self.root, op('<Scale path="Object[@name=\'unsc_inf_marine_01\']/Hitpoints" decimal="true" factor="0.5"/>'))
+        self.assertEqual(select(self.root, "Object[@name='unsc_inf_marine_01']/Hitpoints")[0][1].text, "540.0")
 
     def test_erreurs(self):
         with self.assertRaisesRegex(PatchError, "aucune cible"):

@@ -4,6 +4,7 @@
   "description": "Nouvelles mécaniques et règles stratégiques.",
   "modules": [
     "forces-speciales",
-    "regles-partie"
+    "regles-partie",
+    "difficulte-ia"
   ]
 }

@@ -20,7 +20,7 @@ build/            mod compilé (généré)
 
 1. Lancer `HaloWars-CORP-Installateur-<version>.exe` (dossier `dist/`, produit par `construire.bat`).
 2. Choisir l'expérience (Classique+, Étendue, Remaniée), éventuellement cocher ou décocher des modules.
-3. Facultatif : **Réglages…** d'un module (règles de partie, couleurs des armées, troupes spéciales), et **Enregistrer…** / **Charger…** une configuration.
+3. Facultatif : **Réglages…** d'un module (règles de partie, difficulté de l'IA, troupes spéciales), et **Enregistrer…** / **Charger…** une configuration.
 4. Cliquer sur **Installer / mettre à jour**. Pour revenir au jeu d'origine : **Désinstaller**.
 
 **Dans le jeu** : couleur de chaque joueur et IA dans le salon d'escarmouche, clic sur un joueur ou une IA → PARAMÈTRES JOUEUR → « Couleur : … » (chaque validation passe à la couleur suivante de sa faction). Il faut la case « Fonctions en jeu », qui ajoute `version.dll` au dossier du jeu (retiré à la désinstallation). Détails : `docs/natif.md`.
