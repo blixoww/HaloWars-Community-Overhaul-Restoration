@@ -3,76 +3,114 @@
 Cahier des charges : §5.1 (unités inutilisées), §6.3 (nouvelles unités et spécialisations), §6.4 (équilibrage), §11 (modularité).
 Données complètes et générées : [troupes.md](troupes.md) (`tools/roster.py`) et [inventaire.md](inventaire.md) (`tools/inventory.py`).
 
-## 1. Fonctionnement des menus (rétro-ingénierie du 13/12/2026)
+**Conception retenue (décision du 13/12/2026) :**
+1. Un **sous-menu « Forces spéciales »** à l'emplacement 0 de chaque bâtiment de production. Il ouvre un menu entièrement nouveau, avec ses troupes et leurs améliorations.
+2. **Une nouvelle unité par leader directement dans le menu de la base**, à côté du Warthog (UNSC) ou du Scarab (Covenant).
 
-- **Menu radial à 8 emplacements** (`Position` 0 à 7) sur chaque bâtiment, déclarés dans `objects.xml` :
-  ```xml
-  <Command Type="TrainSquad" Position="1">unsc_veh_scorpion_01</Command>
-  <Command Type="TrainSquad" Position="1">unsc_veh_grizzly_01</Command>   <!-- même emplacement : variante -->
-  ```
-  Convention du jeu : 1 à 3 pour les unités, 4 pour détruire, 5 à 7 pour les améliorations. Le 0 est libre dans la plupart des bâtiments de production.
-- **Variantes par leader** : un emplacement peut porter plusieurs unités, et une seule est visible.
-  1. La technologie de faction (`unsc_basic`, `cov_basic`, cachée et attribuée à tous) **désactive** les variantes :
-     `<Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="unsc_veh_grizzly_01">`.
-  2. La technologie du leader (`unsc_LeaderForge`, `covenant_LeaderArbiter`…) les **réactive** (`amount="1"`) sur un bâtiment précis (`<Target type="ProtoUnit">`).
-  C'est ainsi que Forge a le Cyclope, Cutter l'Éléphant et l'Arbiter ses Grognards kamikazes.
-- **Menu de construction** (`unsc_bldg_socket_01`, `cov_bldg_socket_01`) : 6 bâtiments sur les emplacements 1, 2, 3, 5, 6, 7.
-  Les **emplacements 0 et 4 sont libres** dans les deux factions.
-- **Aucun sous-menu natif** : la liste complète des types de commande (KSoft.Phoenix `BProtoObjectCommandType`) n'en contient pas.
-- **Fichiers `*_update.xml`** (`objects_update`, `squads_update`, `techs_update`) : le jeu fusionne des entrées marquées `update="true"`.
-  Si ce mécanisme permet d'*ajouter* des unités sans remplacer `objects.xml` en entier, c'est la base idéale pour des modules indépendants (test prioritaire M-10).
+---
 
-## 2. Les « catégories » : cinq techniques
+## 1. Fonctionnement des menus (rétro-ingénierie)
 
-| | Technique | Place gagnée | Risque | Statut |
+- **Menu radial à 8 emplacements** (`Position` 0 à 7), déclarés dans `objects.xml` (`<Command Type="TrainSquad" Position="1">…`).
+- **Variantes par leader** : plusieurs commandes sur un même emplacement.
+  - La technologie de faction (`unsc_basic`, `cov_basic`) les désactive : `subtype="CommandEnable" amount="0"`.
+  - La technologie du leader (`unsc_LeaderForge`…) réactive la sienne : `amount="1"`, sur un bâtiment donné.
+- **Disposition actuelle :**
+
+| Bâtiment | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Base UNSC (QG) | amélioration de la base | Warthog | unité du leader (Cyclope, Gremlin, Éléphant) | Verrouiller | détruire la base | ralliement | améliorations de l'unité du leader | améliorations du Warthog |
+| Base Covenant | amélioration de la base | Scarab | unité du leader (Garde d'honneur, Brute, Grognards kamikazes) | Verrouiller | détruire la base | ralliement | améliorations de l'unité du leader | **libre** |
+| Casernes, dépôt, usines | **libre** | unité | unité | unité | détruire | amélioration | amélioration | amélioration |
+| Base aérienne UNSC | **libre** | Hornet / Faucon | Vautour | **libre** | détruire | **libre** | amélioration | amélioration |
+
+  « Verrouiller » (`TrainLock`) garde les unités formées en garnison dans la base au lieu de les envoyer sur le terrain.
+
+- **Outils de script disponibles pour un sous-menu** (types trouvés dans les triggerscripts du jeu) :
+  - `CustomCommandAdd` ajoute un bouton au menu d'*une unité précise*. Paramètres : `Unit`, `IconPosition`, `IconName`, `Cost`, `Timer`, `Limit`, textes, `Queue`, `CloseMenu`, `Persistent`, `Unavailable`, `AllowCancel`.
+  - `CustomCommandCheck` détecte un clic sur ce bouton ; `CustomCommandRemove` le retire.
+  - `TechActivate` / `TechDeactivate` activent et désactivent une technologie en cours de partie, donc changent les commandes visibles, **dans les deux sens**.
+  - `Transform` transforme une unité en un autre type d'objet.
+  - Précédent : DE utilise déjà `CustomCommandAdd` en escarmouche pour les menus des points de capture.
+- **Point d'accroche** : `gamemodes.xml` attribue à chaque mode un script de monde et un script par joueur (`SkirmishWorld.triggerscript`, `SkirmishPlayer.triggerscript`). Le sous-menu s'y greffe.
+- Il n'y a pas de type de commande « sous-menu » dans `objects.xml` : on le construit par script.
+
+## 2. Le sous-menu « Forces spéciales »
+
+### Disposition
+
+| Emplacement | Menu normal | Sous-menu « Forces spéciales » |
+|---|---|---|
+| 0 | **Forces spéciales ▸** (bouton de script) | **◂ Retour** |
+| 1 à 3 | troupes d'origine | troupes spéciales |
+| 4 | détruire le bâtiment | détruire le bâtiment |
+| 5 à 7 | améliorations d'origine | **améliorations des troupes spéciales** |
+
+Le bouton s'ouvre avec `CloseMenu = false` : le menu reste ouvert et se redessine aussitôt. Ça se comporte comme un sous-menu.
+
+### Deux mises en œuvre, à départager au test T-05
+
+| | Bascule par technologie (recommandée) | Transformation du bâtiment |
+|---|---|---|
+| Principe | Le clic active une technologie du joueur. Elle masque les commandes normales et affiche les spéciales (`CommandEnable`) ; « Retour » la désactive | Le clic transforme *ce* bâtiment en un jumeau (`…_ops`) qui porte le menu spécial ; « Retour » le retransforme |
+| Production | **Commandes natives `TrainSquad`** : file d'attente, population, ralliement et IA fonctionnent normalement | Natives aussi |
+| Limite | La bascule vaut pour **tous** les bâtiments de ce type du joueur. Atténuation : retour automatique quand le bâtiment est désélectionné | Risque de perdre la file de production, les PV ou les animations à la transformation |
+
+Si les deux échouent : boutons entièrement scriptés (`CustomCommandAdd` avec `Cost`, `Timer` et `Queue`, puis création de l'escouade par script). Ça marche toujours, mais la production est moins « native » (population et IA à gérer à la main).
+
+### Contenu proposé des sous-menus
+
+Les troupes des sous-menus sont **accessibles à tous les leaders de la faction**. Les héros sont limités à un exemplaire.
+
+| Bâtiment | 1 | 2 | 3 | Améliorations (5 à 7) |
 |---|---|---|---|---|
-| **A** | Variantes par leader sur un emplacement existant | Illimitée (une variante visible par leader) | Nul : mécanisme d'origine | Prête |
-| **B** | Emplacement libre 0 des bâtiments de production | UNSC : 5 (caserne 0, dépôt 0, base aérienne 0/3/5) ; Covenant : 3 (caserne 0, usine lourde 0, usine légère 0) | Nul | Prête |
-| **C** | **Bâtiments-catégories** : nouveaux bâtiments sur les emplacements libres 0 et 4 du menu de construction | 2 bâtiments × 3 unités par faction | Faible : mêmes données que les bâtiments existants ; il faut un modèle (réutilisation de bâtiments de campagne ou recoloration) | À construire |
-| **D** | Modes de bâtiment : une recherche gratuite transforme le bâtiment (`TransformProtoUnit`) en variante dotée d'un autre menu | Double le menu d'un bâtiment | Inconnu : la transformation est-elle réversible ? | ❓ test M-11 |
-| **E** | Vrai sous-menu dans l'interface Flash (Scaleform) | Illimitée | Élevé : modifier l'interface, voire l'exe | ❓ phases U-01 / E-04 |
+| Caserne UNSC | Spartan Alice-130 (mitrailleuse), 500, limité à 1 | Spartan Douglas-042 (roquettes), 500, limité à 1 | réservé | une chaîne par troupe |
+| Dépôt UNSC | Rhino plasma, 450 | réservé (Cougar…) | réservé | |
+| Base aérienne UNSC | Pélican (transport), 150 | Albatross (transport lourd, unité coupée), 250 | réservé | |
+| Caserne Covenant | Élites Needler, 125 | Horde de Grognards, 200 | Rapaces tireurs d'élite, 100 | |
+| Usine légère Covenant | Esprit (transport), 300 | réservé | réservé | |
+| Usine lourde Covenant | réservé (char Brute…) | réservé | réservé | |
 
-**Recommandation :** utiliser A et B tout de suite (données seules), C pour les nouvelles catégories (héros, forces spéciales, unités créées), D si le test réussit, et E à long terme.
-C'est aussi ce qui correspond au §6.1 du cahier des charges (« nouveaux bâtiments et nouvelles spécialisations »).
+Les emplacements « réservés » accueilleront le contenu coupé à recréer (phase V-03).
 
-## 3. Proposition d'organisation (à valider)
+## 3. Une unité par leader dans le menu de la base
 
-Méthode de calcul des coûts : voir [troupes.md](troupes.md). La valeur de combat V = √(PV × DPS) est ajustée sur les 31 escouades d'escarmouche d'origine (R² = 0,83).
-« Modèle » = coût calculé ; « Proposé » = coût retenu après comparaison avec l'unité d'origine la plus proche.
-**Tout est à confirmer en jeu** (tests T-xx du PLAN).
+L'unité du leader prend **l'emplacement 3 de la base**, sous forme de variante par leader (même mécanisme que l'emplacement 2).
+« Verrouiller », qui occupe cet emplacement, est une option secondaire. Deux possibilités :
+- **(a)** il passe dans le sous-menu de la base, accessible depuis l'emplacement 0 une fois la base au niveau maximum, quand l'amélioration de base disparaît ;
+- **(b)** on le retire.
 
-### Covenant
+**Recommandation : (a).**
 
-| Emplacement | Leader | Troupe | Composition | PV / DPS | Modèle | **Proposé** | Pop | Justification |
-|---|---|---|---|---|---|---|---|---|
-| Caserne, 0 | Arbiter | **Élites Needler** (`cpgn_inf_needlerelite_01`) | 2 Élites, bouclier + Needler | 2 100 / 79 | 125 | **125** | 1 | L'exemple de ton §5.1. Thème Élite de l'Arbiter |
-| Caserne, 0 | Chef Brute | **Horde de Grognards** (`cov_inf_grunthorde_02`) | 10 Grognards | 5 770 / 88 | 200 | **200** | 2 | Masse d'infanterie, thème du nombre |
-| Caserne, 0 | Prophète | **Rapaces tireurs d'élite** (`cpgn_inf_jackalsniper_01`) | 2 Rapaces | 800 / 170 | 100 | **100** | 0,33 | Soutien à distance |
-| Usine légère, 0 | Tous | **Esprit** (`cov_air_spirit_01`), transport | 1 | 5 269 / 0 | — | **300** (+3 Power) | 0 | Coût fixé par les développeurs dans `squads.xml`, conservé |
+| Leader | Unité de base proposée | Composition | Coût | Pourquoi ce choix |
+|---|---|---|---|---|
+| Cutter | **Spartan Jérôme-092** (sniper), limité à 1 | 1 Spartan, 12 000 PV effectifs | 500 | Chef de l'équipe Spartan du *Spirit of Fire*, sous les ordres de Cutter |
+| Forge | **Sergent Forge au volant de son Warthog**, limité à 1 | 10 500 PV, 575 DPS | 450 | Son héros, et à sa place à côté des Warthogs |
+| Anders | **Professeure Anders**, limitée à 1 | 6 030 PV, 80 DPS | 250 | Héroïne de soutien, scientifique |
+| Arbiter | **Élites Needler** | 2 Élites, boucliers, Needlers | 125 | Ton exemple du §5.1 ; thème Élite |
+| Chef Brute | **Horde de Grognards** | 10 Grognards | 200 | Puissance du nombre |
+| Prophète | **Rapaces tireurs d'élite** | 2 Rapaces | 100 | Soutien à distance |
 
-### UNSC
+Les améliorations de ces unités ne tiennent pas dans le menu de la base UNSC (6 et 7 pris). Elles iront à l'**Armurerie**, qui a les emplacements 0 et 3 libres. Côté Covenant, elles iront à l'emplacement 7 de la base, qui est libre.
 
-| Emplacement | Leader | Troupe | Composition | PV / DPS | Modèle | **Proposé** | Pop | Justification |
-|---|---|---|---|---|---|---|---|---|
-| Base aérienne, 3 | Tous | **Pélican** (`unsc_air_pelican_01`), transport | 1 | 6 285 / 0 | — | **150** (+3 Power) | 0 | Coût d'origine des développeurs |
-| Base aérienne, 5 | Cutter | **Albatross** (`unsc_air_albatross_01`), transport lourd | escouade à créer | 2 000 / 0 | — | **250** | 0 | Unité coupée restaurée (§5.1). Thème logistique de Cutter. Capacité de transport à vérifier |
-| Dépôt, 0 | Anders | **Rhino plasma** (`cpgn_veh_scn06rhino_01`) | 1 | 14 070 / 175 | 450 | **450** | 3 | Prototype à technologie Covenant : thème scientifique d'Anders. Le coût de campagne (300) est trop bas pour l'escarmouche |
-| **Nouveau bâtiment « Centre des opérations spéciales »** (construction, 0), emplacement 1 | Cutter / Forge / Anders | **Spartan nommé** : Jérôme-092 (sniper) / Alice-130 (mitrailleuse) / Douglas-042 (roquettes) | 1 | 12 000 / 500 à 600 | 700 à 775 | **500**, limité à 1 | 2 | Le modèle surévalue les héros. Aligné sur les héros Covenant (400) plus une prime de bouclier |
-| Centre des opérations spéciales, 2 | Forge / Anders | **Héros du leader** : Sergent Forge / Anders | 1 | 10 500 / 250 ; 6 030 / 80 | 475 ; 200 | **400 ; 250**, limité à 1 | 1 | Symétrie avec les leaders Covenant, qui ont leur héros. Cutter n'a pas de modèle sur le terrain : son emplacement reste à définir |
-| Centre des opérations spéciales, 3 | — | Réservé | | | | | | Pour les unités créées plus tard (Cougar, Mongoose…) |
+Les leaders UNSC reçoivent des héros parce que les leaders Covenant ont déjà le leur (Arbiter, Chef Brute, Prophète), entraîné au temple. Ça rétablit la symétrie.
 
-Points à résoudre avant d'implémenter :
-1. **Limite d'exemplaires des héros.** Les héros Covenant sont uniques, mais le mécanisme n'apparaît ni dans `squads.xml` ni dans `objects.xml` (piste : leaders.xml ou un code moteur). Tâche R-11.
-2. **Ressource « Power ».** Certaines escouades coûtent aussi du Power (Spartan 1, Scorpion 2, Pélican 3). Son rôle exact en jeu est à confirmer avant de l'utiliser.
-3. **Icônes et noms.** Les unités de campagne ont un nom ; il faut vérifier qu'elles ont une icône de menu et un texte d'aide (U-02, M-09).
-4. **IA.** Chaque troupe ajoutée doit être connue de l'IA d'escarmouche (A-05), sinon seul le joueur l'utilisera.
+## 4. Coûts
 
-### Neutres et Flood (non attribués pour l'instant)
+Méthode : voir [troupes.md](troupes.md). La valeur de combat V = √(PV × DPS) est ajustée sur les 31 escouades d'escarmouche (R² = 0,83).
+Les héros sont alignés sur les héros Covenant (400) plutôt que sur le modèle, qui les surévalue (700 à 775).
+**Tout est à confirmer en jeu.**
 
-- **Rebelles, pirates Jackals, Grunts rebelles** : module « Mercenaires » proposé. Ils seraient recrutables en contrôlant leur base sur la carte, ce qui sert aussi le §6.2 (contrôle de zones stratégiques).
-- **Flood** : 17 escouades complètes. En faire une faction jouable demanderait un leader, une interface et une IA : projet distinct, à évaluer plus tard (scénarios Survie et Défense en priorité).
+## 5. Points à résoudre
 
-### Contenu coupé sans modèle 3D (création nécessaire, phase V-03)
+1. **Limite d'un exemplaire pour les héros** (R-11) : mécanisme à trouver. Sinon, on la fait par script avec le paramètre `Limit` de `CustomCommandAdd`.
+2. **Ressource « Power »** : rôle exact à confirmer.
+3. **Icônes et textes** des boutons et des unités (U-02, M-09).
+4. **IA** : elle doit pouvoir produire ces troupes, même si elle n'utilise pas les menus (A-05).
+5. **Chaînes d'amélioration** des nouvelles troupes : à concevoir (3 niveaux, comme les unités d'origine).
 
-Cougar, Mongoose, Tiger, Falcon, Fox Cannon, char Brute, Elite Rangers, Gargoyle, Gorgon, Grunts lourds, Hydra.
-Ils occuperont les emplacements réservés des bâtiments-catégories.
+## 6. Neutres, Flood et contenu à recréer
+
+- Rebelles, pirates Jackals, Grunts rebelles : module « Mercenaires », recrutables en contrôlant leur base (§6.2).
+- Flood (17 escouades) : faction jouable possible plus tard ; d'abord dans les modes Survie et Défense.
+- Contenu coupé sans modèle (Cougar, Mongoose, Tiger, char Brute, Elite Rangers…) : emplacements réservés des sous-menus.

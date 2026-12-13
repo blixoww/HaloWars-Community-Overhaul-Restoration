@@ -52,7 +52,8 @@ Chaque point du cahier des charges correspond à au moins une tâche (voir la ta
 | M-08 | Mise à jour automatique | ⬜ | |
 | M-09 | Textes localisés (FR et EN au minimum) pour tout ajout | ⬜ | |
 | M-10 | **Test : `update="true"` permet-il d'ajouter ou de modifier une entrée sans remplacer le fichier entier ?** | ⬜ | Décisif pour M-02 |
-| M-11 | **Test : un bâtiment peut-il changer de menu par recherche (`TransformProtoUnit`), et revenir en arrière ?** | ⬜ | Technique D des catégories |
+| M-11 | **Test : un bâtiment peut-il changer de menu par recherche (`TransformProtoUnit`), et revenir en arrière ?** | ⬜ | Remplacé par la bascule par script (M-12, T-05) |
+| M-12 | Greffer la logique du mod au script par joueur des modes de jeu (`gamemodes.xml` → `SkirmishPlayer.triggerscript`) sans perdre la logique d'origine | ⬜ | Nécessaire à R-18 ; lié à J-02 (générateur de triggerscripts) |
 
 ## Phase 2 — Restauration du contenu (§5)
 
@@ -67,10 +68,13 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 | R-05 | Capacités exclusives à la campagne | §5.3 | ⬜ | Inventaire des capacités à faire (F-06) |
 | R-06 | Variantes de véhicules | §5.1 | ⬜ | |
 | R-07 | Unités prévues mais absentes du jeu final (Albatross…) | §5.1 | ⬜ | Albatross : modèle présent, escouade à créer |
-| R-08 | **Intégration aux menus** : variantes par leader, emplacements libres, bâtiments-catégories | §5.1, §6.3 | 🔧 | Mécanisme rétro-ingénieré, proposition rédigée. **En attente de ta validation** |
+| R-08 | **Intégration aux menus** : conception retenue le 13/12 = sous-menu « Forces spéciales » + une unité par leader dans la base | §5.1, §6.3 | ✅ | Conception ; mise en œuvre : R-18, R-19 |
 | R-09 | **Coûts équilibrés** des troupes ajoutées | §6.4 | 🔧 | Modèle √(PV × DPS), R² = 0,83 sur 31 escouades. Reste : types d'armure, portée, capacités |
-| R-10 | Bâtiment-catégorie UNSC « Centre des opérations spéciales » (héros et forces spéciales) | §6.1, §6.3 | ⬜ | Emplacement 0 du menu de construction |
-| R-11 | Limiter un héros à un exemplaire : trouver le mécanisme | §5.1 | ⬜ | Les héros Covenant sont uniques, le mécanisme reste à trouver |
+| R-10 | Bâtiments-catégories (emplacements 0 et 4 du menu de construction) | §6.1, §6.3 | ⬜ | Laissé de côté au profit des sous-menus ; reste disponible pour de nouveaux bâtiments (G-04) |
+| R-11 | Limiter un héros à un exemplaire : trouver le mécanisme | §5.1 | ⬜ | Sinon par script (paramètre `Limit` de `CustomCommandAdd`) |
+| R-18 | **Sous-menu « Forces spéciales »** à l'emplacement 0 des bâtiments de production : troupes en 1 à 3, leurs améliorations en 5 à 7, « Retour » en 0 | §5.1, §6.3 | ⬜ | Bascule par technologie (`TechActivate` / `TechDeactivate`) déclenchée par `CustomCommandAdd`. Détail : `docs/integration-troupes.md` §2 |
+| R-19 | **Une unité par leader dans le menu de la base** (emplacement 3, variante par leader) ; « Verrouiller » déplacé | §5.1, §6.3 | ⬜ | Jérôme-092, Forge en Warthog, Anders, Élites Needler, Horde de Grognards, Rapaces tireurs d'élite |
+| R-20 | Chaînes d'amélioration (3 niveaux) des nouvelles troupes | §6.3 | ⬜ | Armurerie pour les unités de base UNSC, emplacement 7 de la base Covenant |
 | R-12 | Objets et éléments interactifs de la campagne | §5.2 | ⬜ | |
 | R-13 | Variantes de bâtiments et d'améliorations | §5.2 | ⬜ | |
 | R-14 | Mécaniques abandonnées ou inutilisées présentes dans les fichiers | §5.3 | ❓ | |
@@ -223,6 +227,8 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 | T-02 | `update="true"` : ajout d'une escouade sans remplacer `squads.xml` | M-10 | |
 | T-03 | Élites Needler produits à la caserne Covenant avec l'Arbiter | R-01 | |
 | T-04 | Changement de menu d'un bâtiment par recherche, et retour en arrière | M-11 | |
+| T-05 | Sous-menu : le bouton en 0 (`CloseMenu = false`) bascule le menu et « Retour » le rétablit ; la production en cours n'est pas perdue ; comparer bascule par technologie et `Transform` | R-18 | |
+| T-06 | Unité de base par leader : la bonne unité apparaît en 3 pour chaque leader ; « Verrouiller » reste accessible | R-19 | |
 
 ---
 
@@ -233,6 +239,8 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 - Spartans nommés de la campagne et Équipe Oméga, Rhino plasma, Mégatourelle, murs d'énergie, Flood complet.
 - **Menus** : 8 emplacements, variantes par leader activées par technologies, emplacements 0 et 4 libres dans le menu de construction (détails : `docs/integration-troupes.md`).
 - Le jeu fusionne des fichiers `*_update.xml` (`update="true"`) : piste pour des modules qui n'écrasent rien.
+- **Scripts** : `CustomCommandAdd` / `CustomCommandCheck` (boutons de menu par unité, déjà utilisés en escarmouche par les points de capture) et `TechActivate` / `TechDeactivate` (bascules réversibles) rendent possible un vrai sous-menu.
+- Chaque mode de jeu déclare un script de monde et un script par joueur dans `gamemodes.xml`.
 
 ---
 
