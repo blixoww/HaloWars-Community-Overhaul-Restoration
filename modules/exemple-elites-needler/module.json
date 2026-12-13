@@ -1,0 +1,13 @@
+{
+  "id": "exemple-elites-needler",
+  "nom": "Exemple : Élites Needler à la caserne Covenant",
+  "description": "Module de test de la chaîne de build (M-01 à M-04). Ajoute l'escouade de campagne cpgn_inf_needlerElite_01 à l'emplacement 0 de la caserne Covenant. Le vrai design passera par le sous-menu « Forces spéciales » (R-18).",
+  "version": "0.1.0",
+  "dependances": [],
+  "incompatibilites": [],
+  "editions": ["etendue", "remaniee"],
+  "reglages": {
+    "cout": {"type": "int", "defaut": 125, "description": "Coût en ravitaillement de l'escouade"},
+    "temps": {"type": "int", "defaut": 20, "description": "Temps de production (BuildPoints)"}
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patches>
+  <!-- Coût et temps de production : l'escouade de campagne n'en a pas -->
+  <Patch target="data/squads.xml">
+    <Add parent="Squad[@name='cpgn_inf_needlerelite_01']" position="5">
+      <BuildPoints>{{temps}}</BuildPoints>
+      <Cost resourcetype="Supplies">{{cout}}</Cost>
+    </Add>
+  </Patch>
+  <!-- Bouton de production à l'emplacement 0 (libre) de la caserne Covenant -->
+  <Patch target="data/objects.xml">
+    <Add parent="Object[@name='cov_bldg_barracks_01']">
+      <Command Type="TrainSquad" Position="0">cpgn_inf_needlerElite_01</Command>
+    </Add>
+  </Patch>
+</Patches>

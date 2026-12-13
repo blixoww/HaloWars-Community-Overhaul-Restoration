@@ -42,10 +42,10 @@ Chaque point du cahier des charges correspond à au moins une tâche (voir la ta
 
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
-| M-01 | Format de module `module.json` (dépendances, incompatibilités, éditions, réglages) | ⬜ | |
-| M-02 | Moteur de patch XML (ajouter, modifier, supprimer, ciblage XPath) | ⬜ | |
-| M-03 | Compilateur : jeu d'origine + modules → `build/<édition>/` | ⬜ | |
-| M-04 | Validateur de références croisées (objet, escouade, technologie, icône, chaîne) | ⬜ | |
+| M-01 | Format de module `module.json` (dépendances, incompatibilités, éditions, réglages) | ✅ | `tools/hwtools/modules.py`, `editions/*.json` |
+| M-02 | Moteur de patch XML (ajouter, modifier, supprimer, ciblage XPath) | ✅ | `tools/hwtools/patch.py` : Add/Set/Remove/Replace, casse ignorée, réglages `{{x}}` et conditions `si=` ; 16 tests unitaires OK |
+| M-03 | Compilateur : jeu d'origine + modules → `build/<édition>/` | ✅ | `tools/build.py` ; n'écrit que les fichiers modifiés ou ajoutés |
+| M-04 | Validateur de références croisées (objet, escouade, technologie, icône, chaîne) | 🔧 | `tools/validate.py` : commandes, escouades, effets de tech, chaînes. Reste : icônes, tactics, pouvoirs, capacités |
 | M-05 | Installeur : Steam et Microsoft Store, compilation locale, ModManifest (avec sauvegarde) | ⬜ | Go (exe unique) ou Python empaqueté |
 | M-06 | Choix de l'expérience (Classique+, Étendue, Remaniée) et des modules optionnels | ⬜ | |
 | M-07 | Désinstallation propre | ⬜ | |
@@ -68,13 +68,13 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 | R-05 | Capacités exclusives à la campagne | §5.3 | ⬜ | Inventaire des capacités à faire (F-06) |
 | R-06 | Variantes de véhicules | §5.1 | ⬜ | |
 | R-07 | Unités prévues mais absentes du jeu final (Albatross…) | §5.1 | ⬜ | Albatross : modèle présent, escouade à créer |
-| R-08 | **Intégration aux menus** : conception retenue le 13/12 = sous-menu « Forces spéciales » + une unité par leader dans la base | §5.1, §6.3 | ✅ | Conception ; mise en œuvre : R-18, R-19 |
+| R-08 | **Intégration aux menus** : conception retenue le 13/12 = sous-menu « Forces spéciales » propre à chaque bâtiment ; base inchangée ; unité exclusive de chaque leader dans le bâtiment approprié | §5.1, §6.3 | ✅ | Conception ; mise en œuvre : R-18, R-19 |
 | R-09 | **Coûts équilibrés** des troupes ajoutées | §6.4 | 🔧 | Modèle √(PV × DPS), R² = 0,83 sur 31 escouades. Reste : types d'armure, portée, capacités |
 | R-10 | Bâtiments-catégories (emplacements 0 et 4 du menu de construction) | §6.1, §6.3 | ⬜ | Laissé de côté au profit des sous-menus ; reste disponible pour de nouveaux bâtiments (G-04) |
-| R-11 | Limiter un héros à un exemplaire : trouver le mécanisme | §5.1 | ⬜ | Sinon par script (paramètre `Limit` de `CustomCommandAdd`) |
-| R-18 | **Sous-menu « Forces spéciales »** à l'emplacement 0 des bâtiments de production : troupes en 1 à 3, leurs améliorations en 5 à 7, « Retour » en 0 | §5.1, §6.3 | ⬜ | Bascule par technologie (`TechActivate` / `TechDeactivate`) déclenchée par `CustomCommandAdd`. Détail : `docs/integration-troupes.md` §2 |
-| R-19 | **Une unité par leader dans le menu de la base** (emplacement 3, variante par leader) ; « Verrouiller » déplacé | §5.1, §6.3 | ⬜ | Jérôme-092, Forge en Warthog, Anders, Élites Needler, Horde de Grognards, Rapaces tireurs d'élite |
-| R-20 | Chaînes d'amélioration (3 niveaux) des nouvelles troupes | §6.3 | ⬜ | Armurerie pour les unités de base UNSC, emplacement 7 de la base Covenant |
+| R-11 | Limiter un héros à un exemplaire : trouver le mécanisme | §5.1 | ✅ | Catégories de population : `gamedata.xml` `<Pops>` + plafonds `<Pop Type Max>` dans `leaders.xml`. Une catégorie par héros. Le Rhino a besoin d'un plafond chez les leaders UNSC |
+| R-18 | **Sous-menu « Forces spéciales »** à l'emplacement 0 des bâtiments de production, **bâtiment par bâtiment** : troupes en 1 à 3, leurs améliorations en 5 à 7, « Retour » en 0 | §5.1, §6.3 | ⬜ | S1 : recherche `UniqueProtoUnitInstance` + `TransformUnit` vers un bâtiment jumeau (mécanisme de l'amélioration de base). Repli : S2 et S3 par script propre au bâtiment. Détail : `docs/integration-troupes.md` §2 |
+| R-19 | **Une unité exclusive par leader**, dans le sous-menu du bâtiment approprié (la base n'est pas modifiée) | §5.1, §6.3 | ⬜ | Jérôme-092 et Anders (caserne UNSC), Forge en Warthog (dépôt), Élites Needler, Horde de Grognards, Rapaces tireurs d'élite (caserne Covenant) |
+| R-20 | Chaînes d'amélioration (3 niveaux) des nouvelles troupes | §6.3 | ⬜ | Emplacements 5 à 7 des sous-menus |
 | R-12 | Objets et éléments interactifs de la campagne | §5.2 | ⬜ | |
 | R-13 | Variantes de bâtiments et d'améliorations | §5.2 | ⬜ | |
 | R-14 | Mécaniques abandonnées ou inutilisées présentes dans les fichiers | §5.3 | ❓ | |
@@ -104,8 +104,8 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
-| J-01 | Structure des triggerscripts et des modes existants (CapFlag, ScoreRace, WaveAttack) | ⬜ | `dlc01.era` |
-| J-02 | Générateur de triggerscripts en Python | ⬜ | |
+| J-01 | Structure des triggerscripts et des modes existants (CapFlag, ScoreRace, WaveAttack) | 🔧 | Format compris (variables, déclencheurs, conditions et effets avec SigID) ; **catalogue de 637 signatures** : `tools/trigger_catalog.py` → `docs/triggers-catalogue.md` / `.json`. Reste : analyse des modes existants |
+| J-02 | Générateur de triggerscripts en Python | ⬜ | S'appuie sur le catalogue (signatures réelles uniquement) |
 | J-03 | Domination | ⬜ | |
 | J-04 | Défense (vagues) | ⬜ | Basé sur WaveAttack |
 | J-05 | Survie | ⬜ | |
@@ -227,8 +227,9 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 | T-02 | `update="true"` : ajout d'une escouade sans remplacer `squads.xml` | M-10 | |
 | T-03 | Élites Needler produits à la caserne Covenant avec l'Arbiter | R-01 | |
 | T-04 | Changement de menu d'un bâtiment par recherche, et retour en arrière | M-11 | |
-| T-05 | Sous-menu : le bouton en 0 (`CloseMenu = false`) bascule le menu et « Retour » le rétablit ; la production en cours n'est pas perdue ; comparer bascule par technologie et `Transform` | R-18 | |
-| T-06 | Unité de base par leader : la bonne unité apparaît en 3 pour chaque leader ; « Verrouiller » reste accessible | R-19 | |
+| T-05 | Sous-menu S1 : « Forces spéciales » transforme **seulement** le bâtiment cliqué ; « Retour » le rétablit ; on peut rouvrir après un aller-retour ; la file de production et les PV sont conservés | R-18 | |
+| T-06 | Unité exclusive : chaque leader voit la sienne, et seulement la sienne, dans le bon sous-menu | R-19 | |
+| T-07 | Nouvelle catégorie de population (`gamedata.xml`) avec plafond de 1 : impossible de former un 2e héros ; le Rhino est formable une fois son plafond ajouté | R-11 | |
 
 ---
 
@@ -241,6 +242,9 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 - Le jeu fusionne des fichiers `*_update.xml` (`update="true"`) : piste pour des modules qui n'écrasent rien.
 - **Scripts** : `CustomCommandAdd` / `CustomCommandCheck` (boutons de menu par unité, déjà utilisés en escarmouche par les points de capture) et `TechActivate` / `TechDeactivate` (bascules réversibles) rendent possible un vrai sous-menu.
 - Chaque mode de jeu déclare un script de monde et un script par joueur dans `gamemodes.xml`.
+- **Recherche propre à un bâtiment** : drapeau `UniqueProtoUnitInstance` + effet `TransformUnit` (amélioration de la base). Base du sous-menu bâtiment par bâtiment.
+- **Limites d'unités** : catégories de population (`gamedata.xml` `<Pops>`) plafonnées par leader (`leaders.xml`) : héros Covenant `Leader` ×1, `Spartan` ×3.
+- **Script propre à un objet** : `<Ability>x.triggerscript</Ability>` ; `BuildingCommand` fait produire un bâtiment précis.
 
 ---
 

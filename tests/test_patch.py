@@ -1,0 +1,182 @@
+"""Tests du moteur de patch XML, des modules et du compilateur (PLAN M-01 à M-03).
+
+Lancement : .venv\\Scripts\\python -m unittest discover -s tests -v
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+from hwtools.modules import ModuleError, Module, resolve_order  # noqa: E402
+from hwtools.patch import PatchError, apply_operation, dump_xml, load_xml, parse_patch_file, select  # noqa: E402
+
+DOC = """<Objects>
+  <!-- commentaire conservé -->
+  <Object name="Unsc_Inf_Marine_01" dbid="1">
+    <Hitpoints>720</Hitpoints>
+    <Flag>Repairable</Flag>
+    <Flag>KBAware</Flag>
+    <Command Type="TrainSquad" Position="1">unsc_veh_warthog_01</Command>
+  </Object>
+  <Object name="cov_bldg_barracks_01" dbid="2">
+    <Command Type="TrainSquad" Position="1">cov_inf_grunt_01</Command>
+  </Object>
+</Objects>"""
+
+
+def op(xml: str) -> ET.Element:
+    return ET.fromstring(xml)
+
+
+class TestSelect(unittest.TestCase):
+    def setUp(self):
+        self.root = load_xml(DOC.encode()).getroot()
+
+    def test_casse_ignoree_sur_name(self):
+        self.assertEqual(len(select(self.root, "Object[@name='unsc_inf_marine_01']")), 1)
+        self.assertEqual(len(select(self.root, "Object[@NAME='UNSC_INF_MARINE_01']")), 1)
+
+    def test_texte_et_enfant(self):
+        self.assertEqual(len(select(self.root, "Object/Flag[.='repairable']")), 1)
+        self.assertEqual(len(select(self.root, "Object[Hitpoints='720']")), 1)
+
+    def test_index_last_descendant(self):
+        self.assertEqual(select(self.root, "Object[2]")[0][1].get("dbid"), "2")
+        self.assertEqual(select(self.root, "Object[last()]")[0][1].get("dbid"), "2")
+        self.assertEqual(len(select(self.root, "//Command")), 2)
+        self.assertEqual(len(select(self.root, "Object[@name='unsc_inf_marine_01']/Command[@Type='TrainSquad'][@Position='1']")), 1)
+
+    def test_crochets_et_slash_dans_valeur(self):
+        self.assertEqual(select(self.root, "Object[@name='a/b[c]']"), [])
+
+
+class TestOperations(unittest.TestCase):
+    def setUp(self):
+        self.root = load_xml(DOC.encode()).getroot()
+
+    def test_add_last_et_first(self):
+        apply_operation(self.root, op("""<Add parent="Object[@name='cov_bldg_barracks_01']">
+            <Command Type="TrainSquad" Position="0">x</Command></Add>"""))
+        apply_operation(self.root, op("""<Add parent="Object[@name='cov_bldg_barracks_01']" position="first"><Flag>F</Flag></Add>"""))
+        kids = list(select(self.root, "Object[@name='cov_bldg_barracks_01']")[0][1])
+        self.assertEqual(kids[0].tag, "Flag")
+        self.assertEqual(kids[-1].text, "x")
+
+    def test_set_texte_et_attribut(self):
+        apply_operation(self.root, op("""<Set path="Object[@name='unsc_inf_marine_01']/Hitpoints">800</Set>"""))
+        apply_operation(self.root, op("""<Set path="Object[@name='unsc_inf_marine_01']" attribute="DBID">99</Set>"""))
+        o = select(self.root, "Object[@name='unsc_inf_marine_01']")[0][1]
+        self.assertEqual(o.findtext("Hitpoints"), "800")
+        self.assertEqual(o.get("dbid"), "99")  # casse d'attribut existante réutilisée
+        self.assertNotIn("DBID", o.attrib)
+
+    def test_remove(self):
+        apply_operation(self.root, op("""<Remove path="Object/Flag[.='KBAware']" />"""))
+        self.assertEqual(len(select(self.root, "//Flag")), 1)
+        n = apply_operation(self.root, op("""<Remove path="//Command" all="true" />"""))
+        self.assertEqual(n, 2)
+
+    def test_replace(self):
+        apply_operation(self.root, op("""<Replace path="Object[@name='unsc_inf_marine_01']/Hitpoints"><Hitpoints>1</Hitpoints></Replace>"""))
+        o = select(self.root, "Object[@name='unsc_inf_marine_01']")[0][1]
+        self.assertEqual(list(o)[0].text, "1")
+
+    def test_erreurs(self):
+        with self.assertRaisesRegex(PatchError, "aucune cible"):
+            apply_operation(self.root, op("""<Set path="Object[@name='inexistant']/Hitpoints">1</Set>"""))
+        with self.assertRaisesRegex(PatchError, "2 cibles"):
+            apply_operation(self.root, op("""<Set path="Object">1</Set>"""))
+        self.assertEqual(apply_operation(self.root, op("""<Remove path="Object[@name='zz']" optional="true" />""")), 0)
+        with self.assertRaisesRegex(PatchError, "opération inconnue"):
+            apply_operation(self.root, op("""<Delete path="Object" />"""))
+        with self.assertRaisesRegex(PatchError, "exactement un"):
+            apply_operation(self.root, op("""<Replace path="Object[1]"><A/><B/></Replace>"""))
+
+    def test_commentaires_conserves(self):
+        out = dump_xml(ET.ElementTree(self.root)).decode()
+        self.assertIn("commentaire conservé", out)
+        self.assertTrue(out.startswith("<?xml"))
+
+
+class TestFichierDePatch(unittest.TestCase):
+    TXT = """<Patches>
+      <Patch target="data\\objects.xml">
+        <Set path="Object[@name='unsc_inf_marine_01']/Hitpoints">{{pv}}</Set>
+        <Set si="!doux" path="Object[@name='unsc_inf_marine_01']" attribute="dbid">7</Set>
+      </Patch>
+      <Patch target="data/squads.xml" si="doux"><Remove path="Squad" /></Patch>
+    </Patches>"""
+
+    def test_reglages_et_conditions(self):
+        res = parse_patch_file(self.TXT, {"pv": 900, "doux": True})
+        self.assertEqual([t for t, _ in res], ["data/objects.xml", "data/squads.xml"])
+        self.assertEqual(res[0][1][0].text, "900")
+        self.assertEqual(len(res[0][1]), 1)  # l'opération si="!doux" est écartée
+        self.assertEqual(len(parse_patch_file(self.TXT, {"pv": 1, "doux": False})), 1)
+
+    def test_reglage_inconnu(self):
+        with self.assertRaisesRegex(PatchError, "réglage inconnu"):
+            parse_patch_file(self.TXT, {"doux": True})
+
+
+class TestModules(unittest.TestCase):
+    def mods(self, **deps):
+        return {k: Module(id=k, path=Path(k), nom=k, dependances=v) for k, v in deps.items()}
+
+    def test_ordre_des_dependances(self):
+        order = resolve_order(["c", "a", "b"], self.mods(a=["b"], b=[], c=["a"]))
+        self.assertEqual([m.id for m in order], ["b", "a", "c"])
+
+    def test_dependance_absente_et_incompatibilite(self):
+        with self.assertRaisesRegex(ModuleError, "dépend de"):
+            resolve_order(["a"], self.mods(a=["b"], b=[]))
+        m = self.mods(a=[], b=[])
+        m["a"].incompatibilites = ["b"]
+        with self.assertRaisesRegex(ModuleError, "incompatible"):
+            resolve_order(["a", "b"], m)
+
+    def test_cycle(self):
+        with self.assertRaisesRegex(ModuleError, "circulaire"):
+            resolve_order(["a", "b"], self.mods(a=["b"], b=["a"]))
+
+
+class TestBuild(unittest.TestCase):
+    """Build complet sur un faux jeu et un faux projet, dans un dossier temporaire."""
+
+    def test_build_ecrit_seulement_les_fichiers_touches(self):
+        import build as builder
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "_vanilla/data").mkdir(parents=True)
+            (tmp / "_vanilla/data/objects.xml").write_text(DOC, "utf-8")
+            (tmp / "_vanilla/data/squads.xml").write_text("<Squads/>", "utf-8")
+            m = tmp / "modules/m1"
+            (m / "patches").mkdir(parents=True)
+            (m / "files/art").mkdir(parents=True)
+            (m / "files/art/nouveau.txt").write_text("x", "utf-8")
+            (m / "module.json").write_text(json.dumps({"id": "m1", "nom": "M1", "editions": ["etendue"],
+                                                       "reglages": {"pv": {"type": "int", "defaut": 5}}}), "utf-8")
+            (m / "patches/a.xml").write_text("""<Patch target="data/objects.xml">
+                <Set path="Object[@name='unsc_inf_marine_01']/Hitpoints">{{pv}}</Set></Patch>""", "utf-8")
+            (tmp / "editions").mkdir()
+            (tmp / "editions/etendue.json").write_text(json.dumps({"id": "etendue", "modules": ["m1"]}), "utf-8")
+            rep = builder.build(["etendue"], tmp / "build/t", tmp / "_vanilla", {"m1": {"pv": "42"}},
+                                root=tmp, log=lambda *_: None)
+            self.assertEqual(sorted(rep["fichiers"]), ["art/nouveau.txt", "data/objects.xml"])
+            out = ET.parse(tmp / "build/t/data/objects.xml").getroot()
+            self.assertEqual(out.find("Object/Hitpoints").text, "42")
+            self.assertFalse((tmp / "build/t/data/squads.xml").exists())
+            self.assertTrue((tmp / "build/t.build.json").exists())
+            self.assertEqual((tmp / "_vanilla/data/objects.xml").read_text("utf-8"), DOC)  # lecture seule
+        finally:
+            shutil.rmtree(tmp)
+
+
+if __name__ == "__main__":
+    unittest.main()

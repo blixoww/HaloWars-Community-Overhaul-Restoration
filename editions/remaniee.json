@@ -1,0 +1,6 @@
+{
+  "id": "remaniee",
+  "nom": "Remaniée",
+  "description": "Nouvelles mécaniques et règles stratégiques.",
+  "modules": ["exemple-elites-needler"]
+}

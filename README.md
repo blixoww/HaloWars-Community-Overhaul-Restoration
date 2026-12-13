@@ -28,4 +28,17 @@ python -m venv .venv; .venv\Scripts\python -m pip install numpy
 # Inventaire, puis troupes ajoutables et coûts proposés
 .venv\Scripts\python tools\inventory.py _vanilla docs\inventaire.md
 .venv\Scripts\python tools\roster.py _vanilla docs\troupes.md
+
+# Compiler une édition (ou une liste de modules) : seuls les fichiers modifiés ou ajoutés sont écrits
+.venv\Scripts\python tools\build.py etendue --out build\etendue
+.venv\Scripts\python tools\build.py exemple-elites-needler --out build\test --set exemple-elites-needler.cout=150
+
+# Vérifier les références croisées du build (échoue seulement sur les erreurs nouvelles)
+.venv\Scripts\python tools\validate.py build\etendue
+
+# Tests du moteur de patch, des modules et du compilateur
+.venv\Scripts\python -m unittest discover -s tests -v
 ```
+
+Un module = `modules/<id>/module.json` + `patches/*.xml` (opérations `Add`, `Set`, `Remove`, `Replace`, avec des chemins XPath insensibles à la casse) + `files/` (fichiers entiers).
+Le format est décrit en tête de `tools/hwtools/patch.py` et de `tools/hwtools/modules.py`.

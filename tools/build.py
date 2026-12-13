@@ -1,0 +1,143 @@
+"""Compilateur du mod (PLAN M-03).
+
+Usage :
+  python tools/build.py <édition | module...> --out build/<nom> [--vanilla _vanilla]
+                        [--set module.reglage=valeur ...]
+
+Part du jeu d'origine extrait (_vanilla, lecture seule), applique les modules dans l'ordre des
+dépendances, et n'écrit dans la sortie QUE les fichiers ajoutés ou modifiés : le jeu charge ces
+fichiers libres par-dessus ses archives .era (ModManifest.txt). XML écrits en UTF-8.
+Un récapitulatif est écrit à côté de la sortie : build/<nom>.build.json.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from hwtools.modules import ModuleError, load_all, load_edition, resolve_order  # noqa: E402
+from hwtools.patch import PatchError, apply_operation, dump_xml, load_xml, parse_patch_file  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class BuildError(Exception):
+    pass
+
+
+def _key(rel: str) -> str:
+    return rel.replace("\\", "/").lower()  # le jeu ignore la casse des chemins
+
+
+def build(selection: list[str], out: Path, vanilla: Path, overrides: dict, root: Path = ROOT,
+          log=print) -> dict:
+    available = load_all(root / "modules")
+    module_ids = []
+    for s in selection:
+        if (root / "editions" / f"{s}.json").exists():
+            module_ids += [m for m in load_edition(root / "editions", s) if m not in module_ids]
+        elif s not in module_ids:
+            module_ids.append(s)
+    order = resolve_order(module_ids, available)
+
+    # Espace de travail : chemin normalisé -> (chemin d'origine, arbre XML ou octets)
+    work: dict[str, tuple[str, object]] = {}
+    origin: dict[str, str] = {}
+
+    def get_tree(rel: str):
+        k = _key(rel)
+        if k in work:
+            name, obj = work[k]
+            if isinstance(obj, bytes):
+                obj = load_xml(obj)
+                work[k] = (name, obj)
+            return obj
+        src = vanilla / rel
+        if not src.exists():
+            raise BuildError(f"fichier cible introuvable dans {vanilla.name} : {rel}")
+        tree = load_xml(src.read_bytes())
+        work[k] = (rel, tree)
+        return tree
+
+    report = {"modules": [], "fichiers": {}}
+    for mod in order:
+        settings = mod.settings(overrides.get(mod.id))
+        touched = 0
+        if mod.files_dir.is_dir():
+            for f in sorted(p for p in mod.files_dir.rglob("*") if p.is_file()):
+                rel = f.relative_to(mod.files_dir).as_posix()
+                work[_key(rel)] = (rel, f.read_bytes())
+                origin[_key(rel)] = mod.id
+                touched += 1
+        for pf in mod.patches:
+            try:
+                for target, ops in parse_patch_file(pf.read_text("utf-8"), settings):
+                    tree = get_tree(target)
+                    for op in ops:
+                        try:
+                            apply_operation(tree.getroot(), op)
+                        except PatchError as e:
+                            raise BuildError(f"{mod.id}/{pf.name} → {target} : {e}") from e
+                    origin.setdefault(_key(target), mod.id)
+                    touched += len(ops)
+            except PatchError as e:
+                raise BuildError(f"{mod.id}/{pf.name} : {e}") from e
+        report["modules"].append({"id": mod.id, "version": mod.version, "reglages": settings})
+        log(f"  {mod.id} {mod.version} : {touched} opérations ou fichiers")
+
+    # Écriture : on repart d'une sortie vide (uniquement sous build/, par sécurité)
+    out = out.resolve()
+    if out.exists():
+        if (root / "build").resolve() not in out.parents:
+            raise BuildError(f"{out} existe et n'est pas sous build/ : refus de l'écraser")
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    for k, (rel, obj) in sorted(work.items()):
+        data = obj if isinstance(obj, bytes) else dump_xml(obj)
+        dest = out / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+        report["fichiers"][rel] = origin.get(k, "?")
+    report["selection"] = selection
+    report["date"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    out.with_suffix(".build.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), "utf-8")
+    return report
+
+
+def parse_overrides(items: list[str]) -> dict:
+    res: dict[str, dict] = {}
+    for it in items:
+        if "=" not in it or "." not in it.split("=", 1)[0]:
+            raise BuildError(f"--set attend module.reglage=valeur, reçu « {it} »")
+        k, v = it.split("=", 1)
+        mod, key = k.split(".", 1)
+        res.setdefault(mod, {})[key] = v
+    return res
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Compile le mod à partir du jeu d'origine extrait.")
+    ap.add_argument("selection", nargs="+", help="édition (editions/<id>.json) ou identifiants de modules")
+    ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--vanilla", type=Path, default=ROOT / "_vanilla")
+    ap.add_argument("--set", dest="sets", action="append", default=[], metavar="module.reglage=valeur")
+    args = ap.parse_args()
+    try:
+        t = time.time()
+        print(f"Build {' + '.join(args.selection)} -> {args.out}")
+        rep = build(args.selection, args.out, args.vanilla, parse_overrides(args.sets))
+        print(f"{len(rep['fichiers'])} fichiers écrits en {time.time() - t:.1f} s")
+        for rel, mid in rep["fichiers"].items():
+            print(f"  {rel}  ({mid})")
+    except (BuildError, ModuleError) as e:
+        print(f"ERREUR : {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
