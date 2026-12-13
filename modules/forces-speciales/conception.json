@@ -280,6 +280,7 @@
   },
   "esprit": {
    "nom_interne": "corp_air_esprit_01",
+   "ia": 0,
    "copie_de": "cov_air_spirit_01",
    "cout": 300,
    "puissance": 3,
@@ -846,6 +847,7 @@
   },
   "pelican": {
    "nom_interne": "corp_air_pelican_01",
+   "ia": 0,
    "copie_de": "unsc_air_pelican_01",
    "cout": 150,
    "puissance": 3,
@@ -1048,5 +1050,6 @@
   "techs_dbid": 2201,
   "textes": 60001
  },
+ "_doc_ia": "Escouade par escouade, « ia » = nombre visé dans chaque liste de production de l'IA de sa faction (défaut : 1 pour un héros, 2 sinon ; 0 = jamais, ex. transports).",
  "_doc_ameliorations": "3 niveaux par troupe, emplacement 8 - emplacement de la troupe (1->7, 2->6, 3->5), chaînés par prérequis. Effets 'Data' en pourcentage sur l'unité copiée : Damage, Hitpoints, Shieldpoints, MaximumVelocity, ShieldRegenRate (tous utilisés par les améliorations du jeu)."
 }

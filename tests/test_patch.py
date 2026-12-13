@@ -254,6 +254,20 @@ class ForcesSpeciales(unittest.TestCase):
             with self.subTest(cle):
                 self.assertIn(f'subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">{esc["nom_interne"]}<', patch)
 
+    def test_ia_forme_les_troupes_speciales(self):
+        racine = Path(__file__).resolve().parents[1] / "modules/forces-speciales"
+        conception = json.loads((racine / "conception.json").read_text("utf-8"))
+        ia = (racine / "patches/40-ia.xml").read_text("utf-8")
+        batiments = (racine / "patches/10-batiments.xml").read_text("utf-8")
+        self.assertEqual(ia.count('DBID="60"'), 2)  # TechActivate de corp_ia_unsc et corp_ia_cov
+        for cle, esc in conception["escouades"].items():
+            with self.subTest(cle):
+                forme = esc.get("ia", 1 if esc.get("pop") else 2) > 0
+                self.assertEqual(f"<c>{esc['nom_interne']}</c>" in ia, forme)
+                if forme:  # commande cachée du bâtiment de base, désactivée pour tous puis rendue à l'IA
+                    self.assertIn(f'amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="{esc["nom_interne"]}"', batiments)
+                    self.assertIn(f'amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="{esc["nom_interne"]}"', batiments)
+
 
 if __name__ == "__main__":
     unittest.main()

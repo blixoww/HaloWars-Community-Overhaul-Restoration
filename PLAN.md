@@ -120,11 +120,11 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 
 | ID | Tâche | Cahier | Statut |
 |---|---|---|---|
-| A-01 | Cartographier l'IA (`.ai`, `.tactics`, `aidata`, scripts `skirmishai`) | §3 | ⬜ |
+| A-01 | Cartographier l'IA (`.ai`, `.tactics`, `aidata`, scripts `skirmishai`) | §3 | 🔧 | `aidata/*trainlists.ai` : listes de production (escouade, nombre visé) ; `*buildlists.ai` : constructions ; `aidifficultysettings.xml` : courbes selon la difficulté. Script `triggerscripts/skirmishai.triggerscript` (2,3 Mo, effets identifiés par DBID ; noms dans `skirmishai_raw_`) : variable 7 = joueur de l'IA, déclencheur 20 = démarrage, `TechActivate` = DBID 60. Variables numérotées sans trou |
 | A-02 | Adapter les unités à celles de l'adversaire (anti-infanterie, anti-véhicule, anti-aérien) | §3.1, §3.2 | ⬜ |
 | A-03 | Attaques, défenses, contre-attaques, attaques coordonnées | §3.1, §3.2 | ⬜ |
 | A-04 | Gestion des ressources et développement des bases | §3.1 | ⬜ |
-| A-05 | L'IA utilise chaque unité restaurée ou ajoutée | §3, §5 | ⬜ |
+| A-05 | L'IA utilise chaque unité restaurée ou ajoutée | §3, §5 | 🔧 | Troupes spéciales : commande cachée sur le bâtiment de base (CommandEnable 0 pour tous), rendue à l'IA par `corp_ia_unsc` / `corp_ia_cov` activées au démarrage de son script ; ajoutées en fin de chaque liste de production de sa faction (héros 1, autres 2, transports 0) ; troupes de leader activées seulement avec ce leader. **À tester (T-11)** |
 | A-06 | Déplacements et positionnement tactique | §3.1 | ⬜ |
 | A-07 | Cohérence des déplacements et des engagements | §2.4 | ⬜ |
 | A-08 | Gestion des compositions d'armée, cohérence des décisions stratégiques | §3.1 | ⬜ |
@@ -235,6 +235,7 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 | T-07 | Héros limités à un exemplaire (Alice, Douglas, héros du leader) ; Rhino formable, deux au plus | R-11 | **Prêt à tester** |
 | T-08 | Améliorations des troupes spéciales : visibles en 5 à 7 du sous-menu, dans l'ordre 1 → 2 → 3, effet visible (étoiles de niveau, PV ou dégâts) ; la Horde n'est pas touchée par les améliorations des Grognards | R-20 | **Prêt à tester** |
 | T-09 | Règles de partie : ravitaillement de départ, vitesses (construction, production, recherche, génération), population, coûts et unités interdites conformes aux réglages | G-01, G-11 | **Prêt à tester** |
+| T-11 | IA : en partie longue, une IA UNSC forme Alice, Douglas ou le Rhino, une IA Covenant ses troupes de leader ; les menus des bâtiments du joueur n'ont pas changé | A-05 | **Prêt à tester** |
 | T-10 | Couleurs : dans le salon, clic sur toi puis sur une IA → « Couleur : … » change à chaque validation (couleurs de la faction seulement) ; pastille visible ; en partie, chaque armée a la bonne couleur ; journal `natif.log` (ligne « joueur N … <- emplacement E ») | G-02 | **Prêt à tester** |
 
 ---

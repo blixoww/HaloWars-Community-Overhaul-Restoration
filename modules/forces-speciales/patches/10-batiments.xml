@@ -36,6 +36,15 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Add parent="Object[@name='cov_bldg_barracks_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_cov_caserne</Command>
     </Add>
+    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_elites_needler"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="1">corp_inf_needlerElites_01</Command>
+    </Add>
+    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_horde"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="1">corp_inf_hordeGrognards_01</Command>
+    </Add>
+    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_rapaces"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="1">corp_inf_rapacesElite_01</Command>
+    </Add>
     <!-- SOMMET (cov_bldg_lightfactory_01) -->
     <Copy path="Object[@name='cov_bldg_lightfactory_01']" set-name="cov_bldg_lightfactory_01_fs" set-dbid="9913" />
     <Set path="Object[@name='cov_bldg_lightfactory_01_fs']/DisplayNameID">60094</Set>
@@ -88,6 +97,18 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Add parent="Object[@name='unsc_bldg_barracks_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_caserne</Command>
     </Add>
+    <Add parent="Object[@name='unsc_bldg_barracks_01']" si="activer_alice"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="1">corp_inf_alice_01</Command>
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_barracks_01']" si="activer_douglas"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="2">corp_inf_douglas_01</Command>
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_barracks_01']" si="activer_jerome"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="3">corp_inf_jerome_01</Command>
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_barracks_01']" si="activer_anders"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="3">corp_inf_anders_01</Command>
+    </Add>
     <!-- DÉPÔT VÉHIC. (unsc_bldg_vehicledepot_01) -->
     <Copy path="Object[@name='unsc_bldg_vehicledepot_01']" set-name="unsc_bldg_vehicledepot_01_fs" set-dbid="9915" />
     <Set path="Object[@name='unsc_bldg_vehicledepot_01_fs']/DisplayNameID">60096</Set>
@@ -110,6 +131,12 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     </Add>
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_depot</Command>
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_rhino"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="1">corp_veh_rhino_01</Command>
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_forge"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="2">corp_veh_forge_01</Command>
     </Add>
     <!-- AÉRODROME (unsc_bldg_airPad_01) -->
     <Copy path="Object[@name='unsc_bldg_airPad_01']" set-name="unsc_bldg_airPad_01_fs" set-dbid="9916" />
@@ -700,37 +727,40 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       </Tech>
     </Add>
     <!-- Variantes par leader : masquées par défaut (technologie de faction), activées par le leader -->
-    <Add parent="Tech[@name='cov_basic']/Effects">
-      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_air_esprit_01</Target></Effect>
-      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_rapacesElite_01</Target></Effect>
-      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_hordeGrognards_01</Target></Effect>
-      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_needlerElites_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-    </Add>
     <Add parent="Tech[@name='covenant_LeaderArbiter']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_needlerElites_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
     </Add>
+    <Add parent="Tech[@name='cov_basic']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_air_esprit_01</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+    </Add>
     <Add parent="Tech[@name='covenant_LeaderBrute']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_hordeGrognards_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='covenant_LeaderProphet']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_rapacesElite_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
@@ -738,42 +768,74 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     </Add>
     <Add parent="Tech[@name='unsc_basic']/Effects">
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_air_pelican_01</Target></Effect>
-      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_forge_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_rhino_01</Target></Effect>
-      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_anders_01</Target></Effect>
-      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_jerome_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_douglas_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_alice_01</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_alice_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_douglas_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_anders_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_anders_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_rhino_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='unsc_LeaderCutter']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_jerome_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='unsc_LeaderAnders']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_anders_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_anders_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='unsc_LeaderForge']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_forge_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
+    </Add>
+    <!-- IA (PLAN A-05) : troupes spéciales formables depuis le bâtiment de base, pour l'IA seulement -->
+    <Add parent=".">
+      <Tech name="corp_ia_cov" type="Normal">
+        <DBID>2244</DBID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_ia_unsc" type="Normal">
+        <DBID>2245</DBID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_alice_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_douglas_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_anders_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_rhino_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
+        </Effects>
+      </Tech>
     </Add>
   </Patch>
 </Patches>

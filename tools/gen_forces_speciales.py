@@ -34,6 +34,53 @@ def q(name: str) -> str:
     return f"[@name='{name}']"
 
 
+SCRIPT_IA = "data/triggerscripts/skirmishai.triggerscript"
+LISTES_IA = {"unsc": "data/aidata/unsctrainlists.ai", "cov": "data/aidata/covtrainlists.ai"}
+DBID_TECH_ACTIVATE = 60
+
+
+def script_ia(vanilla: Path, factions: list[str]) -> str:
+    """Ajoute au déclencheur de démarrage (ID 20) du script de l'IA une activation de corp_ia_<faction>."""
+    root = ET.parse(vanilla / SCRIPT_IA).getroot()
+    tvars = root.find("TriggerVars")
+    ids = sorted(int(v.get("ID")) for v in tvars)
+    if ids != list(range(len(ids))):
+        raise SystemExit("script de l'IA : identifiants de variables non contigus")
+    moi = tvars[7]  # « MyPlayer » (7e variable du script source, la plus utilisée : 350 fois)
+    if moi.get("Type") != "Player" or root.find("Triggers/Trigger[@ID='20']") is None:
+        raise SystemExit("script de l'IA : structure inattendue (joueur 7, déclencheur 20)")
+    effet = 1 + max(int(e.get("ID")) for e in root.iter("Effect"))
+    var = len(ids)
+    vs, es = [], []
+    for k, f in enumerate(factions):
+        vs.append(f'<TriggerVar ID="{var + k}" Type="Tech" Name="" IsNull="false">corp_ia_{f}</TriggerVar>')
+        es.append(f'<Effect ID="{effet + k}" Type="" DBID="{DBID_TECH_ACTIVATE}" Version="1" CommentOut="false">'
+                  f'<Input Name="" SigID="1" Optional="false">7</Input>'
+                  f'<Input Name="" SigID="2" Optional="false">{var + k}</Input></Effect>')
+    return f"""
+  <Patch target="{SCRIPT_IA}">
+    <Add parent="TriggerVars">
+      {(chr(10) + '      ').join(vs)}
+    </Add>
+    <Add parent="Triggers/Trigger[@ID='20']/TriggerEffectsOnTrue" position="first">
+      {(chr(10) + '      ').join(es)}
+    </Add>
+  </Patch>"""
+
+
+def listes_ia(lignes: dict[str, list[tuple[str, str, int]]]) -> str:
+    out = []
+    for f, rows in sorted(lignes.items()):
+        adds = "".join(f"""
+    <Add parent="Table" all="true" si="activer_{k}">
+      <Row><c>{sq}</c><c>{n}</c></Row>
+    </Add>""" for k, sq, n in rows)
+        out.append(f"""
+  <Patch target="{LISTES_IA[f]}">{adds}
+  </Patch>""")
+    return "".join(out)
+
+
 def main() -> int:
     vanilla = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_vanilla"
     data = vanilla / "data"
@@ -141,6 +188,7 @@ def main() -> int:
 
     # --- Bâtiments --------------------------------------------------------------------------------
     b_ops, t_ops, var_ops = [], [], {}
+    ia_cmds, ia_effets, ia_lignes = {}, {}, {}
     for b in spec["batiments"]:
         orig = objects.get(b["batiment"].lower())
         if orig is None:
@@ -159,10 +207,25 @@ def main() -> int:
                 sq = spec["escouades"][en["escouade"]]["nom_interne"]
                 # Une escouade est indisponible tant qu'une technologie ne l'active pas : le jeu active les
                 # siennes dans unsc_basic / cov_basic (sinon le bouton reste grisé, même conditions remplies).
+                # Escouade d'un leader : activée par la technologie du leader seulement (l'IA, qui la forme
+                # depuis le bâtiment de base, reste ainsi limitée aux troupes de son leader).
                 activer = (f'<Effect type="Data" amount="1" subtype="Enable" relativity="Absolute">'
                            f'<Target type="ProtoSquad">{sq}</Target></Effect>')
-                if activer not in var_ops.get(basic, []):
-                    var_ops.setdefault(basic, []).insert(0, activer)
+                porteur = en.get("leader") or basic
+                if activer not in var_ops.get(porteur, []):
+                    var_ops.setdefault(porteur, []).insert(0, activer)
+                # IA (PLAN A-05) : commande cachée sur le bâtiment de base, désactivée pour tous, activée par
+                # corp_ia_<faction> que le script de l'IA d'escarmouche active pour ses joueurs.
+                faction = "unsc" if basic == "unsc_basic" else "cov"
+                esc = spec["escouades"][en["escouade"]]
+                vise = esc.get("ia", 1 if esc.get("pop") else 2)
+                if vise:
+                    ia_cmds.setdefault(name, []).append((en["escouade"], f'<Command Type="TrainSquad" Position="{pos}">{sq}</Command>'))
+                    ce = (f'<Effect type="Data" amount="{{a}}" subtype="CommandEnable" commandType="TrainSquad" '
+                          f'CommandData="{sq}" relativity="Absolute"><Target type="ProtoUnit">{name}</Target></Effect>')
+                    var_ops.setdefault(basic, []).append(ce.format(a=0))
+                    ia_effets.setdefault(faction, []).append(ce.format(a=1))
+                    ia_lignes.setdefault(faction, []).append((en["escouade"], sq, vise))
                 ups = amel.get(en["escouade"], [])
                 # améliorations : emplacement 8 - emplacement de la troupe (1→7, 2→6, 3→5), comme le jeu
                 tc = [f'      <Command Type="TrainSquad" Position="{pos}">{sq}</Command>']
@@ -190,7 +253,10 @@ def main() -> int:
     </Add>{''.join(troop_adds)}
     <Add parent="Object{q(name)}" position="first">
       <Command Type="Research" Position="0">{t_open}</Command>
-    </Add>""")
+    </Add>""" + "".join(f"""
+    <Add parent="Object{q(name)}" si="activer_{k}"><!-- IA seulement (cachée : CommandEnable 0) -->
+      {c}
+    </Add>""" for k, c in ia_cmds.get(name, [])))
         obj_dbid += 1
         for tname, target, (n, r) in ((t_open, twin, t_ouvrir), (t_close, name, t_fermer)):
             t_ops.append(f"""      <Tech name="{tname}" type="Normal">
@@ -204,6 +270,19 @@ def main() -> int:
         <Effects><Effect type="TransformUnit">{target}</Effect></Effects>
       </Tech>""")
             tech_dbid += 1
+
+    ia_techs = []
+    for faction, effs in ia_effets.items():
+        ia_techs.append(f"""      <Tech name="corp_ia_{faction}" type="Normal">
+        <DBID>{tech_dbid}</DBID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Effects>
+          {(chr(10) + '          ').join(effs)}
+        </Effects>
+      </Tech>""")
+        tech_dbid += 1
+    ia_patch = script_ia(vanilla, sorted(ia_effets)) + listes_ia(ia_lignes)
 
     variants = "".join(f"""
     <Add parent="Tech{q(t)}/Effects">
@@ -248,6 +327,10 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
 {chr(10).join(up_ops)}
     </Add>
     <!-- Variantes par leader : masquées par défaut (technologie de faction), activées par le leader -->{variants}
+    <!-- IA (PLAN A-05) : troupes spéciales formables depuis le bâtiment de base, pour l'IA seulement -->
+    <Add parent=".">
+{chr(10).join(ia_techs)}
+    </Add>
   </Patch>
 </Patches>
 """, "utf-8")
@@ -266,6 +349,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
   </Patch>
   <Patch target="data/leaders.xml">{cap_ops}
   </Patch>
+</Patches>
+""", "utf-8")
+    (pdir / "40-ia.xml").write_text(HEADER + f"""<!--
+IA d'escarmouche (PLAN A-05) : au démarrage, le script de l'IA active corp_ia_unsc et corp_ia_cov pour son
+joueur (les troupes spéciales deviennent formables depuis ses bâtiments de base, celles d'un leader seulement
+avec ce leader) ; chaque liste de production de sa faction les reçoit en fin de liste.
+-->
+<Patches>{ia_patch}
 </Patches>
 """, "utf-8")
     (MOD / "textes.json").write_text(json.dumps(textes, indent=1, ensure_ascii=False) + "\n", "utf-8")

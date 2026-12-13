@@ -1,0 +1,49 @@
+<!-- Généré par tools/gen_forces_speciales.py depuis conception.json : ne pas modifier à la main -->
+<!--
+IA d'escarmouche (PLAN A-05) : au démarrage, le script de l'IA active corp_ia_unsc et corp_ia_cov pour son
+joueur (les troupes spéciales deviennent formables depuis ses bâtiments de base, celles d'un leader seulement
+avec ce leader) ; chaque liste de production de sa faction les reçoit en fin de liste.
+-->
+<Patches>
+  <Patch target="data/triggerscripts/skirmishai.triggerscript">
+    <Add parent="TriggerVars">
+      <TriggerVar ID="3849" Type="Tech" Name="" IsNull="false">corp_ia_cov</TriggerVar>
+      <TriggerVar ID="3850" Type="Tech" Name="" IsNull="false">corp_ia_unsc</TriggerVar>
+    </Add>
+    <Add parent="Triggers/Trigger[@ID='20']/TriggerEffectsOnTrue" position="first">
+      <Effect ID="10079" Type="" DBID="60" Version="1" CommentOut="false"><Input Name="" SigID="1" Optional="false">7</Input><Input Name="" SigID="2" Optional="false">3849</Input></Effect>
+      <Effect ID="10080" Type="" DBID="60" Version="1" CommentOut="false"><Input Name="" SigID="1" Optional="false">7</Input><Input Name="" SigID="2" Optional="false">3850</Input></Effect>
+    </Add>
+  </Patch>
+  <Patch target="data/aidata/covtrainlists.ai">
+    <Add parent="Table" all="true" si="activer_elites_needler">
+      <Row><c>corp_inf_needlerElites_01</c><c>2</c></Row>
+    </Add>
+    <Add parent="Table" all="true" si="activer_horde">
+      <Row><c>corp_inf_hordeGrognards_01</c><c>2</c></Row>
+    </Add>
+    <Add parent="Table" all="true" si="activer_rapaces">
+      <Row><c>corp_inf_rapacesElite_01</c><c>2</c></Row>
+    </Add>
+  </Patch>
+  <Patch target="data/aidata/unsctrainlists.ai">
+    <Add parent="Table" all="true" si="activer_alice">
+      <Row><c>corp_inf_alice_01</c><c>1</c></Row>
+    </Add>
+    <Add parent="Table" all="true" si="activer_douglas">
+      <Row><c>corp_inf_douglas_01</c><c>1</c></Row>
+    </Add>
+    <Add parent="Table" all="true" si="activer_jerome">
+      <Row><c>corp_inf_jerome_01</c><c>1</c></Row>
+    </Add>
+    <Add parent="Table" all="true" si="activer_anders">
+      <Row><c>corp_inf_anders_01</c><c>1</c></Row>
+    </Add>
+    <Add parent="Table" all="true" si="activer_rhino">
+      <Row><c>corp_veh_rhino_01</c><c>2</c></Row>
+    </Add>
+    <Add parent="Table" all="true" si="activer_forge">
+      <Row><c>corp_veh_forge_01</c><c>1</c></Row>
+    </Add>
+  </Patch>
+</Patches>
