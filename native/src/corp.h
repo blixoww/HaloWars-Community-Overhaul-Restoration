@@ -6,24 +6,28 @@
 void corp_log(const char *fmt, ...);
 uintptr_t game_base();
 
-// --- couleurs (game.cpp) ---
-constexpr int kMaxJoueurs = 8;
-struct Couleur {
-    bool active = false;  // false = couleur d'origine
-    uint8_t r = 0, g = 0, b = 0;
-};
-void game_charger();                      // lit les choix enregistrés
-bool game_init();                         // vérifie l'exe et pose le crochet ; false = fonctions désactivées
-const char *game_etat();                  // texte d'état pour le panneau
-Couleur couleur_joueur(int joueur);        // joueur 1..8
-void definir_couleur(int joueur, Couleur c);  // enregistre et applique tout de suite si une partie est en cours
-struct InfoJoueur { int id, civ, equipe, indice; };
-int joueurs_partie(InfoJoueur *out, int max);  // joueurs de la dernière partie lancée (0 si aucune)
+template <class T = uint8_t> inline T *rva(uintptr_t off) { return reinterpret_cast<T *>(game_base() + off); }
+template <class T> inline T &champ(void *obj, uintptr_t off) { return *reinterpret_cast<T *>(static_cast<uint8_t *>(obj) + off); }
+inline void *vfunc(void *obj, uintptr_t off) { return (*reinterpret_cast<void ***>(obj))[off / 8]; }
+
+// Vérifie des octets du jeu ("48 8B ..."). false + journal si différent (version du jeu non reconnue).
+bool signature(uintptr_t off, const char *octets);
+
+// --- couleurs (couleurs.cpp) ---
+constexpr int kEmplacements = 6;            // salon d'escarmouche : 2 équipes × 3
+constexpr int kCouleursFaction = 8;
+struct Faction { int civ; const int *indices; const wchar_t *const *noms; };
+bool couleurs_init();                       // vérifie les données, pose le crochet de création des joueurs
+const Faction *faction_de_civ(int civ);     // nullptr si inconnue ou aléatoire
+int choix_emplacement(int empl);            // indice de palette choisi, -1 = origine
+void definir_choix(int empl, int indice);
+uint32_t couleur_interface(int indice);     // 0xRRGGBB (couleur « interface » de la palette)
+struct EmplacementSalon { bool occupe; int equipe; int civ; };
+void noter_emplacement(int empl, const EmplacementSalon &e);  // mémorisé pour le lancement de la partie
+
+// --- salon (salon.cpp) ---
+bool salon_init();
 
 // --- réglages (main.cpp) ---
-void config_lire_couleurs(Couleur *c);    // c[1..8]
-void config_ecrire_couleur(int joueur, const Couleur &c);
-int config_touche();
-
-// --- panneau (overlay.cpp) ---
-bool overlay_init();
+int config_lire(const wchar_t *section, const wchar_t *cle, int defaut);
+void config_ecrire(const wchar_t *section, const wchar_t *cle, int valeur);

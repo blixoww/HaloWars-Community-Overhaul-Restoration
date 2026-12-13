@@ -225,8 +225,8 @@ class TestBuild(unittest.TestCase):
             (tmp / "_vanilla/data").mkdir(parents=True)
             for lang in ("fr", "en", "de"):
                 (tmp / f"_vanilla/data/stringtable-{lang}.xml").write_text(
-                    '<StringTable version="1"><Language name="x"><String _locID="1">a</String></Language></StringTable>',
-                    "utf-8")
+                    '<StringTable version="1"><Language name="x"><String _locID="1">é</String></Language></StringTable>',
+                    "utf-8-sig")  # UTF-8 avec BOM, comme le jeu
             m = tmp / "modules/m1"
             m.mkdir(parents=True)
             (m / "module.json").write_text(json.dumps({"id": "m1", "nom": "M1"}), "utf-8")
@@ -235,6 +235,8 @@ class TestBuild(unittest.TestCase):
             got = {lang: ET.parse(tmp / f"build/t/data/stringtable-{lang}.xml").getroot()
                    .find("Language/String[@_locID='60001']").text for lang in ("fr", "en", "de")}
             self.assertEqual(got, {"fr": "RETOUR", "en": "BACK", "de": "BACK"})  # repli sur l'anglais
+            # BOM conservé : sans lui le jeu lit le fichier en ANSI et casse tous les accents
+            self.assertTrue((tmp / "build/t/data/stringtable-fr.xml").read_bytes().startswith(b"\xef\xbb\xbf"))
             (m / "textes.json").write_text(json.dumps({"500": {"fr": "x"}}), "utf-8")
             with self.assertRaisesRegex(builder.BuildError, "hors de la plage"):
                 builder.build(["m1"], tmp / "build/t", tmp / "_vanilla", {}, root=tmp, log=lambda *_: None)

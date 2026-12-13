@@ -5,6 +5,7 @@
 #include <shlobj.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string>
 
 static HMODULE g_self;
@@ -45,27 +46,31 @@ uintptr_t game_base() { return reinterpret_cast<uintptr_t>(GetModuleHandleW(null
 // --- réglages : %APPDATA%\HaloWars-CORP\jeu.ini (conservé après désinstallation, comme les configurations) ---
 static std::wstring ini() { return g_dir_roaming + L"\\jeu.ini"; }
 
-void config_lire_couleurs(Couleur *c) {
-    for (int j = 1; j <= kMaxJoueurs; ++j) {
-        wchar_t cle[16], val[32];
-        swprintf(cle, 16, L"joueur%d", j);
-        GetPrivateProfileStringW(L"couleurs", cle, L"", val, 32, ini().c_str());
-        unsigned v;
-        c[j] = Couleur{};
-        if (val[0] == L'#' && swscanf(val + 1, L"%6x", &v) == 1 && wcslen(val) == 7)
-            c[j] = Couleur{true, uint8_t(v >> 16), uint8_t(v >> 8), uint8_t(v)};
+int config_lire(const wchar_t *section, const wchar_t *cle, int defaut) {
+    return GetPrivateProfileIntW(section, cle, defaut, ini().c_str());
+}
+
+void config_ecrire(const wchar_t *section, const wchar_t *cle, int valeur) {
+    wchar_t v[16];
+    swprintf(v, 16, L"%d", valeur);
+    WritePrivateProfileStringW(section, cle, v, ini().c_str());
+}
+
+bool signature(uintptr_t off, const char *octets) {
+    auto *base = reinterpret_cast<const uint8_t *>(game_base());
+    const char *p = octets;
+    for (uintptr_t i = 0; *p; ++i) {
+        char *fin;
+        unsigned v = strtoul(p, &fin, 16);
+        if (fin == p) break;
+        p = fin;
+        if (base[off + i] != v) {
+            corp_log("octets différents en 0x%llx+%llu : version du jeu non reconnue", (unsigned long long)off,
+                     (unsigned long long)i);
+            return false;
+        }
     }
-}
-
-void config_ecrire_couleur(int joueur, const Couleur &c) {
-    wchar_t cle[16], val[16] = L"";
-    swprintf(cle, 16, L"joueur%d", joueur);
-    if (c.active) swprintf(val, 16, L"#%02X%02X%02X", c.r, c.g, c.b);
-    WritePrivateProfileStringW(L"couleurs", cle, val, ini().c_str());
-}
-
-int config_touche() {
-    return GetPrivateProfileIntW(L"general", L"touche_panneau", VK_F10, ini().c_str());
+    return true;
 }
 
 static DWORD WINAPI demarrer(LPVOID) {
@@ -73,10 +78,9 @@ static DWORD WINAPI demarrer(LPVOID) {
     g_dir_roaming = dossier(FOLDERID_RoamingAppData);
     DeleteFileW((g_dir_local + L"\\natif.log").c_str());
     corp_log("HaloWars-CORP natif chargé (base 0x%llx)", (unsigned long long)game_base());
-    game_charger();
-    corp_log("panneau : %s", overlay_init() ? "prêt" : "indisponible");
-    bool ok = game_init();  // attend que le jeu ait chargé ses données
-    corp_log("couleurs en jeu : %s", ok ? "actives" : "désactivées");
+    bool ok = couleurs_init();  // attend que le jeu ait chargé ses données
+    corp_log("couleurs : %s", ok ? "actives" : "désactivées");
+    if (ok) corp_log("salon : %s", salon_init() ? "ligne « Couleur » active" : "désactivé");
     return 0;
 }
 

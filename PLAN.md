@@ -89,7 +89,7 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 | ID | Tâche | Cahier | Statut | Notes |
 |---|---|---|---|---|
 | G-01 | Réglages : ressources de départ, génération, vitesses de construction, de production et de recherche, population, coûts | §4.2 | 🔧 | **Module `regles-partie`** : ravitaillement de départ, vitesse de génération (cadence des plateformes), vitesses de construction, production et recherche, population (départ, maximum, bonus), coûts des unités, bâtiments et améliorations. Neutre par défaut : rien n'est modifié tant qu'on ne règle rien. Réglable dans l'installeur. S'applique aussi à la campagne. **À tester (T-09)**. Réglage depuis le menu du jeu : U-01 |
-| G-02 | Couleur de l'armée du joueur et de chaque IA | §4.1 | 🔧 | **En jeu** : panneau F10 (salon ou partie), palette à la Command & Conquer + couleur libre, joueur par joueur, appliqué à la création des joueurs (DLL native, voir `docs/natif.md`). Module de données `couleurs` conservé (palette par emplacement, exact seulement si une seule civilisation). **À tester (T-10)** |
+| G-02 | Couleur de l'armée du joueur et de chaque IA | §4.1 | 🔧 | **Dans le salon** : ligne « Couleur : … » du menu PARAMÈTRES JOUEUR de chaque emplacement ; seulement les couleurs de la faction (UNSC : palettes 1-6, 13, 14 ; Covenant : 7-12, 13, 14) ; pastille sur l'emplacement ; appliqué à la création des joueurs (DLL native, `docs/natif.md`). Panneau F10 et module de données `couleurs` retirés à la demande de l'utilisateur. **À tester (T-10)** |
 | G-03 | Nouvelles unités, variantes et spécialisations | §6.3 | ⬜ | |
 | G-04 | Nouveaux bâtiments, spécialisations, défenses de base | §6.1 | ⬜ | Bâtiments-catégories (R-10) |
 | G-05 | Économie : nouvelles ressources, entretien, contrôle de zones, revenus selon le développement de la base | §6.2 | ⬜ | Modules optionnels et réglables |
@@ -207,9 +207,9 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 
 | ID | Tâche | Statut |
 |---|---|---|
-| U-01 | Modifier l'interface Flash (menu d'escarmouche, couleurs, sous-menus) | 🔧 | Remplacé pour les couleurs par un panneau natif superposé (ImGui, F10). Le salon (`gamesetupscreen.gfx`, commandes en `0xA7680`) reste à intégrer : touche dans le salon, pastille de couleur par emplacement |
+| U-01 | Modifier l'interface Flash (menu d'escarmouche, couleurs, sous-menus) | 🔧 | Ligne ajoutée au menu PARAMÈTRES JOUEUR du salon par la DLL (code du menu en `0xA9BD0`, actions en `0xA7296`). Pastille de couleur via `setPlayerColor` du contrôle d'emplacement (à confirmer visuellement) |
 | U-02 | Icônes et portraits des unités ajoutées | ⬜ |
-| N-01 | Partie native : `version.dll` relais (ImGui, MinHook), garde-fous de version, installation facultative et réversible | ✅ | `native/`, `tools/build_native.py`, `docs/natif.md`. Base pour les réglages en jeu (règles de partie, IA) |
+| N-01 | Partie native : `version.dll` relais (MinHook), garde-fous de version, installation facultative et réversible | ✅ | `native/`, `tools/build_native.py`, `docs/natif.md`. Base pour les réglages en jeu (règles de partie, IA) |
 
 ## Qualité et diffusion
 
@@ -235,7 +235,7 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 | T-07 | Héros limités à un exemplaire (Alice, Douglas, héros du leader) ; Rhino formable, deux au plus | R-11 | **Prêt à tester** |
 | T-08 | Améliorations des troupes spéciales : visibles en 5 à 7 du sous-menu, dans l'ordre 1 → 2 → 3, effet visible (étoiles de niveau, PV ou dégâts) ; la Horde n'est pas touchée par les améliorations des Grognards | R-20 | **Prêt à tester** |
 | T-09 | Règles de partie : ravitaillement de départ, vitesses (construction, production, recherche, génération), population, coûts et unités interdites conformes aux réglages | G-01, G-11 | **Prêt à tester** |
-| T-10 | Couleurs en jeu : F10 dans le salon ouvre le panneau ; « Joueur 1 » = toi, les suivants = les emplacements dans l'ordre ; couleurs visibles sur unités, minicarte, interface ; changement en pleine partie immédiat ; journal `natif.log` | G-02 | **Prêt à tester** |
+| T-10 | Couleurs : dans le salon, clic sur toi puis sur une IA → « Couleur : … » change à chaque validation (couleurs de la faction seulement) ; pastille visible ; en partie, chaque armée a la bonne couleur ; journal `natif.log` (ligne « joueur N … <- emplacement E ») | G-02 | **Prêt à tester** |
 
 ---
 
@@ -254,6 +254,7 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 - **Tourelles UNSC** : `unsc_bldg_turretAI_01` peut rechercher `unsc_turret_upgradeAV` puis revenir. Une même unité se transforme donc plusieurs fois par recherche, ce qui valide le mécanisme du sous-menu S1.
 - **Lecture directe des .era** : déchiffrement possible bloc par bloc (la graine ne dépend que de l'index du bloc). On lit un fichier sans déchiffrer l'archive entière : 0,6 s pour indexer les 13 732 fichiers du jeu.
 - **« Power » n'est pas une ressource dépensée** (`gamedata.xml` : `Deductable="false"`). C'est un seuil de niveau technologique (réacteurs UNSC, temple Covenant).
+- **Accents** : les fichiers de textes d'origine sont en UTF-8 avec BOM ; sans BOM le jeu les lit en ANSI et tous les accents sont cassés. Le build conserve désormais le BOM.
 - **Génération du ravitaillement** : `WorkRate` de l'action `GatherSupplies` dans la tactique des plateformes (2,5) ; le `Rate` de l'objet n'est pas ce qui compte.
 - `data/gamedata.xml` vient de `root_update.era` et non de `root.era` : les archives `*_update` sont prioritaires.
 

@@ -23,7 +23,7 @@ build/            mod compilé (généré)
 3. Facultatif : **Réglages…** d'un module (règles de partie, couleurs des armées, troupes spéciales), et **Enregistrer…** / **Charger…** une configuration.
 4. Cliquer sur **Installer / mettre à jour**. Pour revenir au jeu d'origine : **Désinstaller**.
 
-**Dans le jeu** : F10 ouvre le panneau du mod (couleur de chaque joueur et IA, à choisir dans le salon avant de lancer l'escarmouche). Il nécessite la case « Fonctions en jeu », qui ajoute `version.dll` au dossier du jeu (retiré à la désinstallation). Détails : `docs/natif.md`.
+**Dans le jeu** : couleur de chaque joueur et IA dans le salon d'escarmouche, clic sur un joueur ou une IA → PARAMÈTRES JOUEUR → « Couleur : … » (chaque validation passe à la couleur suivante de sa faction). Il faut la case « Fonctions en jeu », qui ajoute `version.dll` au dossier du jeu (retiré à la désinstallation). Détails : `docs/natif.md`.
 
 **Installation manuelle** : bouton « Exporter (installation manuelle)… » de l'installeur (ou les dossiers prêts de `dist/installation-manuelle/`). Placer le dossier où l'on veut, puis écrire son chemin complet dans `%LOCALAPPDATA%\Halo Wars\ModManifest.txt`. Pour désinstaller, vider ce fichier.
 

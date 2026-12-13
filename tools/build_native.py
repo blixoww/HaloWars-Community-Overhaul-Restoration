@@ -1,4 +1,4 @@
-"""Compile la partie native (native/ -> build/natif/version.dll) avec llvm-mingw (PLAN N-01).
+"""Compile la partie native (native/ -> build/natif/version.dll : MinHook, sans autre dépendance) avec llvm-mingw (PLAN N-01).
 
 Compilateur cherché dans : variable HW_LLVM_MINGW, puis tools/llvm-mingw du projet, puis
 le projet voisin CS2-FreeParty, puis le PATH. Lancement : python tools/build_native.py
@@ -35,10 +35,8 @@ def build(log=print) -> Path:
     obj = OUT / "obj"
     obj.mkdir(parents=True, exist_ok=True)
     tp = NATIVE / "third_party"
-    inc = [f"-I{NATIVE / 'src'}", f"-I{tp / 'imgui'}", f"-I{tp / 'imgui' / 'backends'}", f"-I{tp / 'minhook' / 'include'}"]
-    srcs = sorted((NATIVE / "src").glob("*.cpp")) + [tp / "imgui" / f for f in
-            ("imgui.cpp", "imgui_draw.cpp", "imgui_tables.cpp", "imgui_widgets.cpp",
-             "backends/imgui_impl_dx11.cpp", "backends/imgui_impl_win32.cpp")]
+    inc = [f"-I{NATIVE / 'src'}", f"-I{tp / 'minhook' / 'include'}"]
+    srcs = sorted((NATIVE / "src").glob("*.cpp"))
     csrcs = [tp / "minhook" / "src" / f for f in ("hook.c", "buffer.c", "trampoline.c", "hde/hde64.c")]
     objs = []
     for s in srcs + csrcs:
@@ -48,15 +46,14 @@ def build(log=print) -> Path:
             continue  # bibliothèques tierces : pas de recompilation inutile
         comp = cxx if s.suffix == ".cpp" else cc
         args = [str(comp), "-c", str(s), "-o", str(o), "-O2", "-DUNICODE", "-D_UNICODE", "-DWIN32_LEAN_AND_MEAN",
-                "-DIMGUI_DISABLE_DEMO_WINDOWS", *inc, "-Wno-unused-function"]
+                *inc, "-Wno-unused-function"]
         if s.suffix == ".cpp":
             args.append("-std=c++17")
         log(f"  {s.name}")
         subprocess.run(args, check=True)
     dll = OUT / "version.dll"
     subprocess.run([str(cxx), "-shared", "-o", str(dll), *map(str, objs), str(NATIVE / "src" / "version.def"),
-                    "-static", "-s", "-ld3d11", "-ldxgi", "-ld3dcompiler_47", "-lole32", "-lshell32", "-luuid",
-                    "-ldwmapi", "-lgdi32", "-limm32"], check=True)
+                    "-static", "-s", "-lole32", "-lshell32", "-luuid"], check=True)
     log(f"version.dll : {dll.stat().st_size // 1024} Ko -> {dll}")
     return dll
 

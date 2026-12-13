@@ -25,7 +25,7 @@ def main() -> int:
     pi.add_argument("selection", nargs="*", default=["etendue"])
     pi.add_argument("--game", type=Path)
     pi.add_argument("--set", dest="sets", action="append", default=[])
-    pi.add_argument("--sans-natif", action="store_true", help="ne pas installer version.dll (panneau F10)")
+    pi.add_argument("--sans-natif", action="store_true", help="ne pas installer version.dll (couleurs choisies dans le salon)")
     pe = sub.add_parser("export", help="installation manuelle : compile le mod dans un dossier")
     pe.add_argument("dossier", type=Path)
     pe.add_argument("selection", nargs="*", default=["etendue"])

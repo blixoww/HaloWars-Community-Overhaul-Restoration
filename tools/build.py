@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from hwtools.modules import ModuleError, load_all, load_edition, resolve_order  # noqa: E402
+BOM = b"\xef\xbb\xbf"
 from hwtools.patch import PatchError, apply_operation, dump_xml, load_xml, parse_patch_file  # noqa: E402
 from hwtools.source import DirSource  # noqa: E402
 
@@ -55,17 +56,24 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
     work: dict[str, tuple[str, object]] = {}
     origin: dict[str, str] = {}
 
+    boms: set[str] = set()  # fichiers d'origine en UTF-8 avec BOM : sans lui, le jeu lit de l'ANSI (accents cassés)
+
     def get_tree(rel: str):
         k = _key(rel)
         if k in work:
             name, obj = work[k]
             if isinstance(obj, bytes):
+                if obj.startswith(BOM):
+                    boms.add(k)
                 obj = load_xml(obj)
                 work[k] = (name, obj)
             return obj
         if not source.exists(rel):
             raise BuildError(f"fichier cible introuvable dans {source.name} : {rel}")
-        tree = load_xml(source.read(rel))
+        raw = source.read(rel)
+        if raw.startswith(BOM):
+            boms.add(k)
+        tree = load_xml(raw)
         work[k] = (rel, tree)
         return tree
 
@@ -136,6 +144,8 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
         if k not in origin:  # lu mais jamais modifié
             continue
         data = obj if isinstance(obj, bytes) else dump_xml(obj)
+        if k in boms and not data.startswith(BOM):
+            data = BOM + data
         dest = out / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)

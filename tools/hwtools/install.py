@@ -115,7 +115,7 @@ def status() -> Status:
 
 
 # --- Installation -------------------------------------------------------------------------------
-# --- Partie native (PLAN N-01) : version.dll dans le dossier du jeu (panneau F10, couleurs en jeu) ---
+# --- Partie native (PLAN N-01) : version.dll dans le dossier du jeu (couleurs choisies dans le salon) ---
 NATIVE_NAME = "version.dll"
 
 
@@ -145,7 +145,7 @@ def install_native(game_dir: Path, root: Path, prev: dict | None, log=print) -> 
             raise InstallError(f"{dst} existe déjà et ne vient pas de ce mod (autre mod ?) : "
                                "retire-le ou décoche « Fonctions en jeu »")
     shutil.copyfile(src, dst)
-    log(f"Fonctions en jeu installées : {dst} (F10 dans le jeu)")
+    log(f"Fonctions en jeu installées : {dst} (ligne « Couleur » du menu PARAMÈTRES JOUEUR du salon)")
     return {"chemin": str(dst), "sha256": _sha256(dst)}
 
 
@@ -288,7 +288,8 @@ def manual_readme(version: str, selection: list[str]) -> str:
             "   Exemple : C:\\Users\\Toi\\Documents\\HaloWars-CORP\n"
             "4. Lance le jeu.\n\n"
             "Fonctions en jeu (facultatif) : copie natif\\version.dll dans le dossier du jeu, à côté de\n"
-            "   xgameFinal.exe. Dans le jeu, F10 ouvre le panneau (couleurs des armées).\n\n"
+            "   xgameFinal.exe. Couleur des armées : dans le salon d'escarmouche, clic sur un joueur\n"
+            "   ou une IA, PARAMÈTRES JOUEUR, ligne « Couleur ».\n\n"
             "Désinstallation : vide ModManifest.txt (ou remets-y le chemin de ton ancien mod)\n"
             "   et supprime version.dll du dossier du jeu si tu l'y avais copié.\n"
             "Ce dossier contient des fichiers dérivés du jeu : ne le publie pas, partage plutôt l'installeur .exe.\n")

@@ -12,10 +12,23 @@ dans le dossier du jeu. Notre `version.dll` relaie ses 17 fonctions vers celle d
 le dossier du jeu. Il est facultatif (case de l'installeur), vérifié par empreinte SHA-256 et retiré
 à la désinstallation. Un `version.dll` étranger (autre mod) n'est jamais écrasé.
 
-Compilation : `python tools/build_native.py` (llvm-mingw, C++17, ImGui 1.91.9 et MinHook en
-`native/third_party`, licences MIT et BSD). Journal : `%LOCALAPPDATA%\HaloWars-CORP\natif.log`.
-Choix enregistrés : `%APPDATA%\HaloWars-CORP\jeu.ini` (`[couleurs] joueurN=#RRGGBB`,
-`[general] touche_panneau=` code de touche virtuelle, F10 par défaut).
+Compilation : `python tools/build_native.py` (llvm-mingw, C++17, MinHook en `native/third_party`,
+licence BSD). Journal : `%LOCALAPPDATA%\HaloWars-CORP\natif.log`. Choix enregistrés :
+`%APPDATA%\HaloWars-CORP\jeu.ini` (`[couleurs] emplacementN=` indice de palette, -1 = d'origine).
+
+## Utilisation
+
+Dans le salon d'escarmouche, clic sur un joueur ou une IA → menu PARAMÈTRES JOUEUR → ligne
+« Couleur : … ». Chaque validation passe à la couleur suivante de la faction de l'emplacement
+(couleurs déjà prises par un autre emplacement sautées), puis revient à « d'origine ». Une pastille de
+couleur est demandée sur l'emplacement. Le choix est oublié si la faction de l'emplacement change.
+
+Couleurs par faction (palette d'escarmouche de `playercolors.xml`) :
+
+| Faction | Indices | Noms |
+|---|---|---|
+| UNSC | 1, 2, 3, 4, 5, 6, 13, 14 | vert olive, orange, bleu acier, rouge brique, anthracite, sable, bordeaux, gris |
+| Covenant | 7, 8, 9, 10, 11, 12, 13, 14 | violet, cyan, rouge, vert sombre, or, ivoire, bordeaux, gris |
 
 ## Rétro-ingénierie (Steam, horodatage PE 0x592EFDFA, adresses en RVA)
 
@@ -28,8 +41,12 @@ Choix enregistrés : `%APPDATA%\HaloWars-CORP\jeu.ini` (`[couleurs] joueurN=#RRG
 | `+0xB898` | attribution `[civilisation][9]` → indice de palette (`<civ>` de playercolors.xml) |
 | `0x14FA250` | pointeur vers le monde : `+0x90` joueurs, `+0x98` nombre (u16), `+0x588` catégorie, `+0xB8` copie de couleur par numéro de joueur |
 | joueur | `+0x2A8` indice de palette, `+0x2AC` numéro, `+0x2B8` civilisation, `+0x2BC` équipe |
-| `0x381CF0` | création des joueurs d'une partie (« Gaia », « Player %d ») : 5 arguments, renvoie un booléen ; appelée par `0x377BE0` |
+| `0x381CF0` | création des joueurs d'une partie (« Gaia », « Player %d ») : **13 arguments** (pile lue jusqu'à `[rsp+0x68]`), renvoie un booléen ; appelée par `0x377BE0`. La v0.5.0 n'en relayait que 5 → plantage au lancement d'une escarmouche |
 | `0xA7680` | commandes du salon (`changeTeamLeft`, `playerOptions`…) ; `0xA8BF0` = emplacement sélectionné (colonne × 3 + ligne) |
+| `0xA9BD0` | menu PARAMÈTRES JOUEUR (écran, membre, emplacement) → bool ; 6 lignes max ; liste `écran+0x808`, nombre `liste+0xD8` ; ligne = `liste->+0x138(n)`, action `+0xA0`, texte `+0x108`, sous-texte `+0x128`, emplacement `+0x120`, puis `0xB2090(écran, ligne, n)` |
+| `0xA7296` | choix d'une ligne : `cmp eax, 0xC` (table de sauts 0..12, au-delà ignoré) ; `rbx` = écran, `r14` = ligne ; sortie `0xA7605` |
+| `0xA8CC0` | rafraîchissement d'un emplacement ; données `écran+0x1B8+e*0x38` (+2 type, 2 = IA ; +8 nom ; +0x2C équipe ; +0x2F civ, -1 aléatoire) ; contrôle `écran+0xB78+e*0x1D0` (`+0x1F8` setPlayerColor, `+0x208` enablePlayerColor) |
+| `0x90C50` / `0x6831C0` | chaîne du jeu depuis une chaîne large / libération (allocateur `0x1774910`) |
 | `0x472F6D`, `0x3EF0FD` | lecture de la palette à chaque image via l'indice du joueur |
 
 **Attribution des couleurs** : un joueur reçoit `attribution[civ][k]`, où `k` est le nombre de joueurs
@@ -38,17 +55,17 @@ scénario peut imposer un indice explicite (enregistrement de joueur : `+0x28`, 
 Conséquence : le module de données `couleurs` (palette par emplacement) n'est exact que si tous les
 joueurs ont la même civilisation. La DLL, elle, agit joueur par joueur après l'attribution.
 
-**Principe de la DLL** : avant `0x381CF0`, palette d'origine restaurée (copie prise au premier appel) ;
-après, pour chaque joueur ayant une couleur choisie (escarmouche seulement, catégorie 0) : écriture de
-son entrée de palette et de sa copie dans le monde. Pendant une partie, changer une couleur réécrit la
-palette globale, lue à chaque image : le changement est immédiat.
+**Principe de la DLL** : après `0x381CF0`, chaque joueur (escarmouche seulement, catégorie 0) est associé à son
+emplacement du salon (par équipe, dans l'ordre ; à défaut dans l'ordre global) ; s'il a un choix valable pour sa
+faction, il reçoit cet indice de palette comme le jeu le fait (`joueur+0x2A8`, copie `monde+0xB8+id*20`,
+`monde+0x220+id`). La palette elle-même n'est jamais modifiée.
 
-**Garde-fous** : octets de code vérifiés aux 4 endroits utilisés ; la table d'attribution doit contenir les
+**Garde-fous** : octets de code vérifiés à chaque endroit utilisé ; table virtuelle du contrôle d'emplacement vérifiée avant chaque appel ; la table d'attribution doit contenir les
 lignes UNSC et Covenant connues ; l'ordre des octets est déduit de la couleur « ami/ennemi : moi ».
 Si quelque chose ne correspond pas (mise à jour du jeu), la fonction se désactive et le journal l'indique.
 
 ## Vérifié (2026-12-13)
 
-Jeu lancé avec la DLL : chargement, panneau attaché à la fenêtre, palette validée (ARGB), interception
-posée. Restent à vérifier en partie (T-10) : correspondance « Joueur N » ↔ emplacement du salon
-(hypothèse : numéro de joueur = ordre des emplacements), saisie souris dans le panneau, couleurs appliquées.
+v0.5.0 : plantage au lancement d'une escarmouche (accès mémoire en `0x381EB4`, arguments manquants), corrigé.
+v0.6.0 : jeu lancé, données et crochets posés (UNSC = civ 1, Covenant = civ 2). Restent à vérifier en jeu (T-10) :
+la ligne du menu, la pastille, l'association emplacement ↔ joueur et les couleurs en partie.
