@@ -63,7 +63,7 @@ def main() -> int:
                                                "Returns to this building's normal menu."))
 
     # --- Escouades -------------------------------------------------------------------------------
-    sq_ops, obj_ops, reglages = [], [], {}
+    sq_ops, obj_ops, up_ops, reglages, amel = [], [], [], {}, {}
     for cle, e in spec["escouades"].items():
         src = squads.get(e["copie_de"].lower())
         if src is None:
@@ -91,19 +91,51 @@ def main() -> int:
       <Birth {battrs}>Trained</Birth>
     </Add>""")
         sq_dbid += 1
-        if e.get("pop"):  # héros : copie de l'unité, avec sa propre catégorie de population
-            units = src.findall("Units/Unit")
-            if len(units) != 1:
-                raise SystemExit(f"{cle} : une seule unité attendue dans {src.get('name')}")
-            unit = objects[units[0].text.strip().lower()]
+        # Copie de l'unité : ses améliorations ne touchent qu'elle (la Horde ne profite pas des
+        # améliorations des Grognards, et inversement). Héros : catégorie de population propre.
+        units = src.findall("Units/Unit")
+        if len(units) != 1:
+            raise SystemExit(f"{cle} : une seule unité attendue dans {src.get('name')}")
+        unit = objects[units[0].text.strip().lower()]
+        pop_op = ""
+        if e.get("pop"):
             if unit.find("Pop") is None:
                 raise SystemExit(f"{cle} : l'unité {unit.get('name')} n'a pas de <Pop>")
-            obj_ops.append(f"""
-    <Copy path="Object{q(unit.get('name'))}" set-name="{new}" set-dbid="{obj_dbid}" />
-    <Set path="Object{q(new)}/Pop" attribute="Type">{e['pop']}</Set>""")
-            sq_ops.append(f"""
+            pop_op = f'\n    <Set path="Object{q(new)}/Pop" attribute="Type">{e["pop"]}</Set>'
+        obj_ops.append(f"""
+    <Copy path="Object{q(unit.get('name'))}" set-name="{new}" set-dbid="{obj_dbid}" />{pop_op}""")
+        sq_ops.append(f"""
     <Set path="Squad{q(new)}/Units/Unit">{new}</Set>""")
-            obj_dbid += 1
+        obj_dbid += 1
+
+        # Améliorations (PLAN R-20) : 3 niveaux chaînés par prérequis
+        amel[cle] = []
+        for i, am in enumerate(e.get("ameliorations", []), 1):
+            tname = f"corp_amel_{cle}_{i}"
+            n, r = texte(am["fr"][0], am["en"][0]), texte(am["fr"][1], am["en"][1])
+            prereq = (f"\n        <Prereqs><TechStatus status=\"Active\">corp_amel_{cle}_{i - 1}</TechStatus></Prereqs>"
+                      if i > 1 else "")
+            power = f'<Cost resourcetype="Power">{am["puissance"]}</Cost>' if am.get("puissance") else ""
+            effs = [f'<Effect type="Data" amount="{i}" subtype="Techlevel" allactions="1" relativity="Absolute">'
+                    f'<Target type="ProtoSquad">{new}</Target></Effect>']
+            for sub, val in am["effets"]:
+                extra = ' allactions="1"' if sub == "Damage" else ""
+                effs.append(f'<Effect type="Data" amount="{val}" subtype="{sub}"{extra} relativity="Percent">'
+                            f'<Target type="ProtoUnit">{new}</Target></Effect>')
+            up_ops.append(f"""      <Tech name="{tname}" type="Normal">
+        <DBID>{tech_dbid}</DBID>
+        <DisplayNameID>{n}</DisplayNameID>
+        <RolloverTextID>{r}</RolloverTextID>
+        <Cost resourcetype="Supplies">{am['cout']}</Cost>{power}
+        <ResearchPoints>{am['temps']}</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>{ICON}</Icon>{prereq}
+        <Effects>
+          {(chr(10) + '          ').join(effs)}
+        </Effects>
+      </Tech>""")
+            tech_dbid += 1
+            amel[cle].append(tname)
 
     # --- Bâtiments --------------------------------------------------------------------------------
     b_ops, t_ops, var_ops = [], [], {}
@@ -121,14 +153,18 @@ def main() -> int:
         for pos, entries in sorted(b["emplacements"].items()):
             for en in entries:
                 sq = spec["escouades"][en["escouade"]]["nom_interne"]
+                ups = amel.get(en["escouade"], [])
                 cmds.append(f'      <Command Type="TrainSquad" Position="{pos}">{sq}</Command>')
+                # améliorations : emplacement 8 - emplacement de la troupe (1→7, 2→6, 3→5), comme le jeu
+                cmds += [f'      <Command Type="Research" Position="{8 - int(pos)}">{u}</Command>' for u in ups]
                 if en.get("leader"):
                     if en["leader"].lower() not in techs:
                         raise SystemExit(f"technologie de leader inconnue : {en['leader']}")
-                    eff = ('<Effect type="Data" amount="{a}" subtype="CommandEnable" commandType="TrainSquad" '
-                           f'CommandData="{sq}" relativity="Absolute"><Target type="ProtoUnit">{twin}</Target></Effect>')
-                    var_ops.setdefault(basic, []).append(eff.format(a=0))
-                    var_ops.setdefault(en["leader"], []).append(eff.format(a=1))
+                    for ctype, data in [("TrainSquad", sq)] + [("Research", u) for u in ups]:
+                        eff = (f'<Effect type="Data" amount="{{a}}" subtype="CommandEnable" commandType="{ctype}" '
+                               f'CommandData="{data}" relativity="Absolute"><Target type="ProtoUnit">{twin}</Target></Effect>')
+                        var_ops.setdefault(basic, []).append(eff.format(a=0))
+                        var_ops.setdefault(en["leader"], []).append(eff.format(a=1))
         cmds.append('      <Command Type="Kill" Position="4" />')
         b_ops.append(f"""
     <!-- {strings['fr'].get(did, name)} ({name}) -->
@@ -192,6 +228,10 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
   <Patch target="data/techs.xml">
     <Add parent=".">
 {chr(10).join(t_ops)}
+    </Add>
+    <!-- Améliorations des troupes spéciales (PLAN R-20) -->
+    <Add parent=".">
+{chr(10).join(up_ops)}
     </Add>
     <!-- Variantes par leader : masquées par défaut (technologie de faction), activées par le leader -->{variants}
   </Patch>

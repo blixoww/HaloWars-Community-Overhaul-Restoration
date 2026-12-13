@@ -1,110 +1,1052 @@
 {
  "_doc": "Source du module forces-speciales. Après modification : python tools/gen_forces_speciales.py (régénère patches/, textes.json et les réglages de module.json). Conception : docs/integration-troupes.md.",
-
  "heros_pops": {
   "_doc": "Catégories de population ajoutées (gamedata.xml) et leur plafond chez les leaders (leaders.xml) : un héros = 1 exemplaire au plus.",
-  "CorpHeros": {"leaders": ["Cutter", "Forge", "Anders"], "max": 1},
-  "CorpAlice": {"leaders": ["Cutter", "Forge", "Anders"], "max": 1},
-  "CorpDouglas": {"leaders": ["Cutter", "Forge", "Anders"], "max": 1},
-  "Rhino": {"leaders": ["Cutter", "Forge", "Anders"], "max": 2, "existe": true}
- },
-
- "escouades": {
-  "elites_needler": {
-   "nom_interne": "corp_inf_needlerElites_01", "copie_de": "cpgn_inf_needlerElite_01",
-   "cout": 125, "puissance": 1, "temps": 20, "naissance": "cov_infanterie",
-   "fr": ["ÉLITES NEEDLER", "Deux Élites aux boucliers d'énergie armés de Needlers. Leurs projectiles à tête chercheuse explosent en chaîne sur l'infanterie. Exclusif à l'Arbiter."],
-   "en": ["NEEDLER ELITES", "Two shielded Elites armed with Needlers. Their homing shards detonate in chains against infantry. Arbiter only."]
+  "CorpHeros": {
+   "leaders": [
+    "Cutter",
+    "Forge",
+    "Anders"
+   ],
+   "max": 1
   },
-  "horde": {
-   "nom_interne": "corp_inf_hordeGrognards_01", "copie_de": "cov_inf_gruntHorde_02",
-   "cout": 200, "puissance": 0, "temps": 20, "naissance": "cov_infanterie",
-   "fr": ["HORDE DE GROGNARDS", "Dix Grognards sans chef : faibles seuls, écrasants par le nombre. Exclusif au Chef Brute."],
-   "en": ["GRUNT HORDE", "Ten leaderless Grunts: weak alone, overwhelming in numbers. Brute Chieftain only."]
+  "CorpAlice": {
+   "leaders": [
+    "Cutter",
+    "Forge",
+    "Anders"
+   ],
+   "max": 1
   },
-  "rapaces": {
-   "nom_interne": "corp_inf_rapacesElite_01", "copie_de": "cpgn_inf_jackalSniper_01",
-   "cout": 100, "puissance": 0, "temps": 15, "naissance": "cov_infanterie",
-   "fr": ["RAPACES TIREURS D'ÉLITE", "Deux Rapaces armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète."],
-   "en": ["JACKAL SNIPERS", "Two Jackals with beam rifles: deadly at long range against infantry. Prophet only."]
+  "CorpDouglas": {
+   "leaders": [
+    "Cutter",
+    "Forge",
+    "Anders"
+   ],
+   "max": 1
   },
-  "esprit": {
-   "nom_interne": "corp_air_esprit_01", "copie_de": "cov_air_spirit_01",
-   "cout": 300, "puissance": 3, "temps": 15, "naissance": "cov_air",
-   "fr": ["ESPRIT", "Transport de troupes Covenant : embarque jusqu'à six escouades d'infanterie et les dépose derrière les lignes ennemies."],
-   "en": ["SPIRIT", "Covenant dropship: carries up to six infantry squads behind enemy lines."]
-  },
-  "alice": {
-   "nom_interne": "corp_inf_alice_01", "copie_de": "cpgn_inf_spartanMg_01", "pop": "CorpAlice",
-   "cout": 500, "puissance": 1, "temps": 30, "naissance": "unsc_infanterie",
-   "fr": ["SPARTAN 130 - ALICE", "Spartan de l'équipe Rouge, armée d'une mitrailleuse lourde. Héroïne : un seul exemplaire."],
-   "en": ["SPARTAN 130 - ALICE", "Red Team Spartan with a heavy machine gun. Hero: only one at a time."]
-  },
-  "douglas": {
-   "nom_interne": "corp_inf_douglas_01", "copie_de": "cpgn_inf_spartanRocket_01", "pop": "CorpDouglas",
-   "cout": 500, "puissance": 1, "temps": 30, "naissance": "unsc_infanterie",
-   "fr": ["SPARTAN 42 - DOUGLAS", "Spartan de l'équipe Rouge, armé d'un lance-roquettes. Héros : un seul exemplaire."],
-   "en": ["SPARTAN 42 - DOUGLAS", "Red Team Spartan with a rocket launcher. Hero: only one at a time."]
-  },
-  "jerome": {
-   "nom_interne": "corp_inf_jerome_01", "copie_de": "cpgn_inf_spartanSniper_01", "pop": "CorpHeros",
-   "cout": 500, "puissance": 1, "temps": 30, "naissance": "unsc_infanterie",
-   "fr": ["SPARTAN 92 - JÉRÔME", "Chef de l'équipe Rouge, tireur d'élite. Héros exclusif au capitaine Cutter : un seul exemplaire."],
-   "en": ["SPARTAN 92 - JEROME", "Red Team leader and sharpshooter. Captain Cutter's hero: only one at a time."]
-  },
-  "anders": {
-   "nom_interne": "corp_inf_anders_01", "copie_de": "cpgn_npc_anders_01", "pop": "CorpHeros",
-   "cout": 250, "puissance": 1, "temps": 20, "naissance": "unsc_infanterie",
-   "fr": ["PROFESSEURE ANDERS", "La scientifique du Spirit of Fire en personne. Héroïne exclusive à Anders : un seul exemplaire."],
-   "en": ["PROFESSOR ANDERS", "The Spirit of Fire's scientist herself. Anders's hero: only one at a time."]
-  },
-  "forge": {
-   "nom_interne": "corp_veh_forge_01", "copie_de": "cpgn_npc_forgeWarthog_01", "pop": "CorpHeros",
-   "cout": 450, "puissance": 1, "temps": 36, "naissance": "unsc_vehicule",
-   "fr": ["SERGENT FORGE", "Forge au volant de son Warthog blindé. Héros exclusif au sergent Forge : un seul exemplaire."],
-   "en": ["SERGEANT FORGE", "Forge behind the wheel of his armored Warthog. Sergeant Forge's hero: only one at a time."]
-  },
-  "rhino": {
-   "nom_interne": "corp_veh_rhino_01", "copie_de": "cpgn_veh_scn06Rhino_01", "copie_unite": false,
-   "cout": 450, "puissance": 2, "temps": 40, "naissance": "unsc_vehicule",
-   "fr": ["RHINO PLASMA", "Char expérimental à canon plasma, conçu à partir de technologie Covenant. Deux au plus."],
-   "en": ["PLASMA RHINO", "Experimental plasma-cannon tank built from Covenant technology. Two at most."]
-  },
-  "pelican": {
-   "nom_interne": "corp_air_pelican_01", "copie_de": "unsc_air_pelican_01",
-   "cout": 150, "puissance": 3, "temps": 18, "naissance": "unsc_air",
-   "fr": ["PÉLICAN", "Transport de troupes UNSC : embarque jusqu'à six escouades et les dépose n'importe où sur la carte."],
-   "en": ["PELICAN", "UNSC dropship: carries up to six squads anywhere on the map."]
+  "Rhino": {
+   "leaders": [
+    "Cutter",
+    "Forge",
+    "Anders"
+   ],
+   "max": 2,
+   "existe": true
   }
  },
-
- "batiments": [
-  {"cle": "cov_caserne", "batiment": "cov_bldg_barracks_01",
-   "emplacements": {"1": [{"escouade": "elites_needler", "leader": "covenant_LeaderArbiter"},
-                          {"escouade": "horde", "leader": "covenant_LeaderBrute"},
-                          {"escouade": "rapaces", "leader": "covenant_LeaderProphet"}]}},
-  {"cle": "cov_usine_legere", "batiment": "cov_bldg_lightfactory_01",
-   "emplacements": {"1": [{"escouade": "esprit"}]}},
-  {"cle": "unsc_caserne", "batiment": "unsc_bldg_barracks_01",
-   "emplacements": {"1": [{"escouade": "alice"}],
-                    "2": [{"escouade": "douglas"}],
-                    "3": [{"escouade": "jerome", "leader": "unsc_LeaderCutter"},
-                          {"escouade": "anders", "leader": "unsc_LeaderAnders"}]}},
-  {"cle": "unsc_depot", "batiment": "unsc_bldg_vehicledepot_01",
-   "emplacements": {"1": [{"escouade": "rhino"}],
-                    "2": [{"escouade": "forge", "leader": "unsc_LeaderForge"}]}},
-  {"cle": "unsc_base_aerienne", "batiment": "unsc_bldg_airPad_01",
-   "emplacements": {"1": [{"escouade": "pelican"}]}}
- ],
-
- "naissances": {
-  "cov_infanterie": {"anim0": "Train", "trainerAnim": "Research", "spawnpoint": "bone_spawnPoint01", "endPoint": "bone_spawnPoint01"},
-  "cov_air": {"anim0": "Train", "trainerAnim": "Research", "spawnpoint": "bone_spawnPoint03"},
-  "unsc_infanterie": {"anim0": "Train", "anim1": "Train", "anim2": "TrainAirlock", "anim3": "ElephantTrain", "trainerAnim": "TrainInfantry", "spawnpoint": "bone_spawnPoint02", "endPoint": "bone_endPoint02"},
-  "unsc_vehicule": {"anim0": "Train", "anim1": "Train", "anim2": "Train", "trainerAnim": "TrainVehicles", "spawnpoint": "bone_spawnPoint01", "endPoint": "bone_endPoint01"},
-  "unsc_air": {"trainerAnim": "TrainAir", "spawnpoint": "bone_spawnPoint03"}
+ "escouades": {
+  "elites_needler": {
+   "nom_interne": "corp_inf_needlerElites_01",
+   "copie_de": "cpgn_inf_needlerElite_01",
+   "cout": 125,
+   "puissance": 1,
+   "temps": 20,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "ÉLITES NEEDLER",
+    "Deux Élites aux boucliers d'énergie armés de Needlers. Leurs projectiles à tête chercheuse explosent en chaîne sur l'infanterie. Exclusif à l'Arbiter."
+   ],
+   "en": [
+    "NEEDLER ELITES",
+    "Two shielded Elites armed with Needlers. Their homing shards detonate in chains against infantry. Arbiter only."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "NEEDLERS SURCHARGÉS",
+      "Dégâts des Needlers +25 %."
+     ],
+     "en": [
+      "SUPERCHARGED NEEDLERS",
+      "Needler damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "BOUCLIERS D'ÉLITE",
+      "Boucliers +30 %, recharge +50 %."
+     ],
+     "en": [
+      "ELITE SHIELDS",
+      "Shields +30%, recharge +50%."
+     ],
+     "effets": [
+      [
+       "Shieldpoints",
+       1.3
+      ],
+      [
+       "ShieldRegenRate",
+       1.5
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "ZÉLOTES",
+      "Dégâts +20 %, points de vie +20 %, vitesse +15 %."
+     ],
+     "en": [
+      "ZEALOTS",
+      "Damage +20%, hit points +20%, speed +15%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.2
+      ],
+      [
+       "MaximumVelocity",
+       1.15
+      ]
+     ],
+     "cout": 450,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  },
+  "horde": {
+   "nom_interne": "corp_inf_hordeGrognards_01",
+   "copie_de": "cov_inf_gruntHorde_02",
+   "cout": 200,
+   "puissance": 0,
+   "temps": 20,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "HORDE DE GROGNARDS",
+    "Dix Grognards sans chef : faibles seuls, écrasants par le nombre. Exclusif au Chef Brute."
+   ],
+   "en": [
+    "GRUNT HORDE",
+    "Ten leaderless Grunts: weak alone, overwhelming in numbers. Brute Chieftain only."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "CHARGES DE PLASMA",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "PLASMA CHARGES",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "MASQUES RENFORCÉS",
+      "Points de vie +30 %."
+     ],
+     "en": [
+      "REINFORCED MASKS",
+      "Hit points +30%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.3
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "FRÉNÉSIE",
+      "Dégâts +20 %, vitesse +20 %."
+     ],
+     "en": [
+      "FRENZY",
+      "Damage +20%, speed +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ],
+      [
+       "MaximumVelocity",
+       1.2
+      ]
+     ],
+     "cout": 450,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  },
+  "rapaces": {
+   "nom_interne": "corp_inf_rapacesElite_01",
+   "copie_de": "cpgn_inf_jackalSniper_01",
+   "cout": 100,
+   "puissance": 0,
+   "temps": 15,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "RAPACES TIREURS D'ÉLITE",
+    "Deux Rapaces armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète."
+   ],
+   "en": [
+    "JACKAL SNIPERS",
+    "Two Jackals with beam rifles: deadly at long range against infantry. Prophet only."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "LUNETTES DE VISÉE",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "SCOPES",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "BOUCLIERS DE POIGNET",
+      "Points de vie +30 %."
+     ],
+     "en": [
+      "WRIST SHIELDS",
+      "Hit points +30%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.3
+      ]
+     ],
+     "cout": 250,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "CHASSEURS DE TÊTES",
+      "Dégâts +30 %."
+     ],
+     "en": [
+      "HEADHUNTERS",
+      "Damage +30%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.3
+      ]
+     ],
+     "cout": 400,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  },
+  "esprit": {
+   "nom_interne": "corp_air_esprit_01",
+   "copie_de": "cov_air_spirit_01",
+   "cout": 300,
+   "puissance": 3,
+   "temps": 15,
+   "naissance": "cov_air",
+   "fr": [
+    "ESPRIT",
+    "Transport de troupes Covenant : embarque jusqu'à six escouades d'infanterie et les dépose derrière les lignes ennemies."
+   ],
+   "en": [
+    "SPIRIT",
+    "Covenant dropship: carries up to six infantry squads behind enemy lines."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "COQUE RENFORCÉE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED HULL",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "PROPULSEURS ANTIGRAVITÉ",
+      "Vitesse +25 %."
+     ],
+     "en": [
+      "ANTI-GRAVITY THRUSTERS",
+      "Speed +25%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.25
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "BLINDAGE LOURD",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "HEAVY PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 450,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  },
+  "alice": {
+   "nom_interne": "corp_inf_alice_01",
+   "copie_de": "cpgn_inf_spartanMg_01",
+   "pop": "CorpAlice",
+   "cout": 500,
+   "puissance": 1,
+   "temps": 30,
+   "naissance": "unsc_infanterie",
+   "fr": [
+    "SPARTAN 130 - ALICE",
+    "Spartan de l'équipe Rouge, armée d'une mitrailleuse lourde. Héroïne : un seul exemplaire."
+   ],
+   "en": [
+    "SPARTAN 130 - ALICE",
+    "Red Team Spartan with a heavy machine gun. Hero: only one at a time."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BOUCLIERS AMÉLIORÉS",
+      "Boucliers +25 %."
+     ],
+     "en": [
+      "IMPROVED SHIELDS",
+      "Shields +25%."
+     ],
+     "effets": [
+      [
+       "Shieldpoints",
+       1.25
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "ARMEMENT PERFECTIONNÉ",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "REFINED WEAPONRY",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 500,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "ÉQUIPE ROUGE",
+      "Dégâts +20 %, points de vie +25 %, recharge des boucliers +50 %."
+     ],
+     "en": [
+      "RED TEAM",
+      "Damage +20%, hit points +25%, shield recharge +50%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "ShieldRegenRate",
+       1.5
+      ]
+     ],
+     "cout": 750,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  },
+  "douglas": {
+   "nom_interne": "corp_inf_douglas_01",
+   "copie_de": "cpgn_inf_spartanRocket_01",
+   "pop": "CorpDouglas",
+   "cout": 500,
+   "puissance": 1,
+   "temps": 30,
+   "naissance": "unsc_infanterie",
+   "fr": [
+    "SPARTAN 42 - DOUGLAS",
+    "Spartan de l'équipe Rouge, armé d'un lance-roquettes. Héros : un seul exemplaire."
+   ],
+   "en": [
+    "SPARTAN 42 - DOUGLAS",
+    "Red Team Spartan with a rocket launcher. Hero: only one at a time."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BOUCLIERS AMÉLIORÉS",
+      "Boucliers +25 %."
+     ],
+     "en": [
+      "IMPROVED SHIELDS",
+      "Shields +25%."
+     ],
+     "effets": [
+      [
+       "Shieldpoints",
+       1.25
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "ARMEMENT PERFECTIONNÉ",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "REFINED WEAPONRY",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 500,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "ÉQUIPE ROUGE",
+      "Dégâts +20 %, points de vie +25 %, recharge des boucliers +50 %."
+     ],
+     "en": [
+      "RED TEAM",
+      "Damage +20%, hit points +25%, shield recharge +50%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "ShieldRegenRate",
+       1.5
+      ]
+     ],
+     "cout": 750,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  },
+  "jerome": {
+   "nom_interne": "corp_inf_jerome_01",
+   "copie_de": "cpgn_inf_spartanSniper_01",
+   "pop": "CorpHeros",
+   "cout": 500,
+   "puissance": 1,
+   "temps": 30,
+   "naissance": "unsc_infanterie",
+   "fr": [
+    "SPARTAN 92 - JÉRÔME",
+    "Chef de l'équipe Rouge, tireur d'élite. Héros exclusif au capitaine Cutter : un seul exemplaire."
+   ],
+   "en": [
+    "SPARTAN 92 - JEROME",
+    "Red Team leader and sharpshooter. Captain Cutter's hero: only one at a time."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BOUCLIERS AMÉLIORÉS",
+      "Boucliers +25 %."
+     ],
+     "en": [
+      "IMPROVED SHIELDS",
+      "Shields +25%."
+     ],
+     "effets": [
+      [
+       "Shieldpoints",
+       1.25
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "ARMEMENT PERFECTIONNÉ",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "REFINED WEAPONRY",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 500,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "ÉQUIPE ROUGE",
+      "Dégâts +20 %, points de vie +25 %, recharge des boucliers +50 %."
+     ],
+     "en": [
+      "RED TEAM",
+      "Damage +20%, hit points +25%, shield recharge +50%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "ShieldRegenRate",
+       1.5
+      ]
+     ],
+     "cout": 750,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  },
+  "anders": {
+   "nom_interne": "corp_inf_anders_01",
+   "copie_de": "cpgn_npc_anders_01",
+   "pop": "CorpHeros",
+   "cout": 250,
+   "puissance": 1,
+   "temps": 20,
+   "naissance": "unsc_infanterie",
+   "fr": [
+    "PROFESSEURE ANDERS",
+    "La scientifique du Spirit of Fire en personne. Héroïne exclusive à Anders : un seul exemplaire."
+   ],
+   "en": [
+    "PROFESSOR ANDERS",
+    "The Spirit of Fire's scientist herself. Anders's hero: only one at a time."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "GILET PARE-BALLES",
+      "Points de vie +30 %."
+     ],
+     "en": [
+      "BODY ARMOR",
+      "Hit points +30%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.3
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "ARME EXPÉRIMENTALE",
+      "Dégâts +50 %."
+     ],
+     "en": [
+      "EXPERIMENTAL WEAPON",
+      "Damage +50%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.5
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "PROTOCOLE D'ÉVASION",
+      "Vitesse +20 %, points de vie +20 %."
+     ],
+     "en": [
+      "EVASION PROTOCOL",
+      "Speed +20%, hit points +20%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.2
+      ]
+     ],
+     "cout": 450,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  },
+  "forge": {
+   "nom_interne": "corp_veh_forge_01",
+   "copie_de": "cpgn_npc_forgeWarthog_01",
+   "pop": "CorpHeros",
+   "cout": 450,
+   "puissance": 1,
+   "temps": 36,
+   "naissance": "unsc_vehicule",
+   "fr": [
+    "SERGENT FORGE",
+    "Forge au volant de son Warthog blindé. Héros exclusif au sergent Forge : un seul exemplaire."
+   ],
+   "en": [
+    "SERGEANT FORGE",
+    "Forge behind the wheel of his armored Warthog. Sergeant Forge's hero: only one at a time."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BLINDAGE DE FORGE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "FORGE'S ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 200,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "CANON GAUSS RÉGLÉ",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "TUNED GAUSS CANNON",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 400,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "TURBO",
+      "Vitesse +20 %, dégâts +20 %."
+     ],
+     "en": [
+      "TURBO",
+      "Speed +20%, damage +20%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 600,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  },
+  "rhino": {
+   "nom_interne": "corp_veh_rhino_01",
+   "copie_de": "cpgn_veh_scn06Rhino_01",
+   "cout": 450,
+   "puissance": 2,
+   "temps": 40,
+   "naissance": "unsc_vehicule",
+   "fr": [
+    "RHINO PLASMA",
+    "Char expérimental à canon plasma, conçu à partir de technologie Covenant. Deux au plus."
+   ],
+   "en": [
+    "PLASMA RHINO",
+    "Experimental plasma-cannon tank built from Covenant technology. Two at most."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BLINDAGE COMPOSITE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "COMPOSITE ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 200,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "CONDENSATEURS PLASMA",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "PLASMA CAPACITORS",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 400,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "SURCHARGE",
+      "Vitesse +20 %, dégâts +20 %."
+     ],
+     "en": [
+      "OVERDRIVE",
+      "Speed +20%, damage +20%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 600,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  },
+  "pelican": {
+   "nom_interne": "corp_air_pelican_01",
+   "copie_de": "unsc_air_pelican_01",
+   "cout": 150,
+   "puissance": 3,
+   "temps": 18,
+   "naissance": "unsc_air",
+   "fr": [
+    "PÉLICAN",
+    "Transport de troupes UNSC : embarque jusqu'à six escouades et les dépose n'importe où sur la carte."
+   ],
+   "en": [
+    "PELICAN",
+    "UNSC dropship: carries up to six squads anywhere on the map."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BLINDAGE TITANIUM-A",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "TITANIUM-A ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "RÉACTEURS AMÉLIORÉS",
+      "Vitesse +25 %."
+     ],
+     "en": [
+      "UPGRADED ENGINES",
+      "Speed +25%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.25
+      ]
+     ],
+     "cout": 200,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "CONTRE-MESURES",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "COUNTERMEASURES",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 300,
+     "puissance": 3,
+     "temps": 60
+    }
+   ]
+  }
  },
-
- "identifiants": {"_doc": "Plages réservées au module (voir PLAN M-09)",
-  "objets_dbid": 9901, "escouades_dbid": 4401, "techs_dbid": 2201, "textes": 60001}
+ "batiments": [
+  {
+   "cle": "cov_caserne",
+   "batiment": "cov_bldg_barracks_01",
+   "emplacements": {
+    "1": [
+     {
+      "escouade": "elites_needler",
+      "leader": "covenant_LeaderArbiter"
+     },
+     {
+      "escouade": "horde",
+      "leader": "covenant_LeaderBrute"
+     },
+     {
+      "escouade": "rapaces",
+      "leader": "covenant_LeaderProphet"
+     }
+    ]
+   }
+  },
+  {
+   "cle": "cov_usine_legere",
+   "batiment": "cov_bldg_lightfactory_01",
+   "emplacements": {
+    "1": [
+     {
+      "escouade": "esprit"
+     }
+    ]
+   }
+  },
+  {
+   "cle": "unsc_caserne",
+   "batiment": "unsc_bldg_barracks_01",
+   "emplacements": {
+    "1": [
+     {
+      "escouade": "alice"
+     }
+    ],
+    "2": [
+     {
+      "escouade": "douglas"
+     }
+    ],
+    "3": [
+     {
+      "escouade": "jerome",
+      "leader": "unsc_LeaderCutter"
+     },
+     {
+      "escouade": "anders",
+      "leader": "unsc_LeaderAnders"
+     }
+    ]
+   }
+  },
+  {
+   "cle": "unsc_depot",
+   "batiment": "unsc_bldg_vehicledepot_01",
+   "emplacements": {
+    "1": [
+     {
+      "escouade": "rhino"
+     }
+    ],
+    "2": [
+     {
+      "escouade": "forge",
+      "leader": "unsc_LeaderForge"
+     }
+    ]
+   }
+  },
+  {
+   "cle": "unsc_base_aerienne",
+   "batiment": "unsc_bldg_airPad_01",
+   "emplacements": {
+    "1": [
+     {
+      "escouade": "pelican"
+     }
+    ]
+   }
+  }
+ ],
+ "naissances": {
+  "cov_infanterie": {
+   "anim0": "Train",
+   "trainerAnim": "Research",
+   "spawnpoint": "bone_spawnPoint01",
+   "endPoint": "bone_spawnPoint01"
+  },
+  "cov_air": {
+   "anim0": "Train",
+   "trainerAnim": "Research",
+   "spawnpoint": "bone_spawnPoint03"
+  },
+  "unsc_infanterie": {
+   "anim0": "Train",
+   "anim1": "Train",
+   "anim2": "TrainAirlock",
+   "anim3": "ElephantTrain",
+   "trainerAnim": "TrainInfantry",
+   "spawnpoint": "bone_spawnPoint02",
+   "endPoint": "bone_endPoint02"
+  },
+  "unsc_vehicule": {
+   "anim0": "Train",
+   "anim1": "Train",
+   "anim2": "Train",
+   "trainerAnim": "TrainVehicles",
+   "spawnpoint": "bone_spawnPoint01",
+   "endPoint": "bone_endPoint01"
+  },
+  "unsc_air": {
+   "trainerAnim": "TrainAir",
+   "spawnpoint": "bone_spawnPoint03"
+  }
+ },
+ "identifiants": {
+  "_doc": "Plages réservées au module (voir PLAN M-09)",
+  "objets_dbid": 9901,
+  "escouades_dbid": 4401,
+  "techs_dbid": 2201,
+  "textes": 60001
+ },
+ "_doc_ameliorations": "3 niveaux par troupe, emplacement 8 - emplacement de la troupe (1->7, 2->6, 3->5), chaînés par prérequis. Effets 'Data' en pourcentage sur l'unité copiée : Damage, Hitpoints, Shieldpoints, MaximumVelocity, ShieldRegenRate (tous utilisés par les améliorations du jeu)."
 }

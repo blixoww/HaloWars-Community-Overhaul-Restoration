@@ -8,66 +8,99 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
 <Patches>
   <Patch target="data/objects.xml">
     <!-- HALL (cov_bldg_barracks_01) -->
-    <Copy path="Object[@name='cov_bldg_barracks_01']" set-name="cov_bldg_barracks_01_fs" set-dbid="9906" />
-    <Set path="Object[@name='cov_bldg_barracks_01_fs']/DisplayNameID">60027</Set>
+    <Copy path="Object[@name='cov_bldg_barracks_01']" set-name="cov_bldg_barracks_01_fs" set-dbid="9912" />
+    <Set path="Object[@name='cov_bldg_barracks_01_fs']/DisplayNameID">60093</Set>
     <Remove path="Object[@name='cov_bldg_barracks_01_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_barracks_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_caserne</Command>
       <Command Type="TrainSquad" Position="1">corp_inf_needlerElites_01</Command>
+      <Command Type="Research" Position="7">corp_amel_elites_needler_1</Command>
+      <Command Type="Research" Position="7">corp_amel_elites_needler_2</Command>
+      <Command Type="Research" Position="7">corp_amel_elites_needler_3</Command>
       <Command Type="TrainSquad" Position="1">corp_inf_hordeGrognards_01</Command>
+      <Command Type="Research" Position="7">corp_amel_horde_1</Command>
+      <Command Type="Research" Position="7">corp_amel_horde_2</Command>
+      <Command Type="Research" Position="7">corp_amel_horde_3</Command>
       <Command Type="TrainSquad" Position="1">corp_inf_rapacesElite_01</Command>
+      <Command Type="Research" Position="7">corp_amel_rapaces_1</Command>
+      <Command Type="Research" Position="7">corp_amel_rapaces_2</Command>
+      <Command Type="Research" Position="7">corp_amel_rapaces_3</Command>
       <Command Type="Kill" Position="4" />
     </Add>
     <Add parent="Object[@name='cov_bldg_barracks_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_cov_caserne</Command>
     </Add>
     <!-- SOMMET (cov_bldg_lightfactory_01) -->
-    <Copy path="Object[@name='cov_bldg_lightfactory_01']" set-name="cov_bldg_lightfactory_01_fs" set-dbid="9907" />
-    <Set path="Object[@name='cov_bldg_lightfactory_01_fs']/DisplayNameID">60028</Set>
+    <Copy path="Object[@name='cov_bldg_lightfactory_01']" set-name="cov_bldg_lightfactory_01_fs" set-dbid="9913" />
+    <Set path="Object[@name='cov_bldg_lightfactory_01_fs']/DisplayNameID">60094</Set>
     <Remove path="Object[@name='cov_bldg_lightfactory_01_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_lightfactory_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_usine_legere</Command>
       <Command Type="TrainSquad" Position="1">corp_air_esprit_01</Command>
+      <Command Type="Research" Position="7">corp_amel_esprit_1</Command>
+      <Command Type="Research" Position="7">corp_amel_esprit_2</Command>
+      <Command Type="Research" Position="7">corp_amel_esprit_3</Command>
       <Command Type="Kill" Position="4" />
     </Add>
     <Add parent="Object[@name='cov_bldg_lightfactory_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_cov_usine_legere</Command>
     </Add>
     <!-- CASERNE (unsc_bldg_barracks_01) -->
-    <Copy path="Object[@name='unsc_bldg_barracks_01']" set-name="unsc_bldg_barracks_01_fs" set-dbid="9908" />
-    <Set path="Object[@name='unsc_bldg_barracks_01_fs']/DisplayNameID">60029</Set>
+    <Copy path="Object[@name='unsc_bldg_barracks_01']" set-name="unsc_bldg_barracks_01_fs" set-dbid="9914" />
+    <Set path="Object[@name='unsc_bldg_barracks_01_fs']/DisplayNameID">60095</Set>
     <Remove path="Object[@name='unsc_bldg_barracks_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_barracks_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_caserne</Command>
       <Command Type="TrainSquad" Position="1">corp_inf_alice_01</Command>
+      <Command Type="Research" Position="7">corp_amel_alice_1</Command>
+      <Command Type="Research" Position="7">corp_amel_alice_2</Command>
+      <Command Type="Research" Position="7">corp_amel_alice_3</Command>
       <Command Type="TrainSquad" Position="2">corp_inf_douglas_01</Command>
+      <Command Type="Research" Position="6">corp_amel_douglas_1</Command>
+      <Command Type="Research" Position="6">corp_amel_douglas_2</Command>
+      <Command Type="Research" Position="6">corp_amel_douglas_3</Command>
       <Command Type="TrainSquad" Position="3">corp_inf_jerome_01</Command>
+      <Command Type="Research" Position="5">corp_amel_jerome_1</Command>
+      <Command Type="Research" Position="5">corp_amel_jerome_2</Command>
+      <Command Type="Research" Position="5">corp_amel_jerome_3</Command>
       <Command Type="TrainSquad" Position="3">corp_inf_anders_01</Command>
+      <Command Type="Research" Position="5">corp_amel_anders_1</Command>
+      <Command Type="Research" Position="5">corp_amel_anders_2</Command>
+      <Command Type="Research" Position="5">corp_amel_anders_3</Command>
       <Command Type="Kill" Position="4" />
     </Add>
     <Add parent="Object[@name='unsc_bldg_barracks_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_caserne</Command>
     </Add>
     <!-- DÉPÔT VÉHIC. (unsc_bldg_vehicledepot_01) -->
-    <Copy path="Object[@name='unsc_bldg_vehicledepot_01']" set-name="unsc_bldg_vehicledepot_01_fs" set-dbid="9909" />
-    <Set path="Object[@name='unsc_bldg_vehicledepot_01_fs']/DisplayNameID">60030</Set>
+    <Copy path="Object[@name='unsc_bldg_vehicledepot_01']" set-name="unsc_bldg_vehicledepot_01_fs" set-dbid="9915" />
+    <Set path="Object[@name='unsc_bldg_vehicledepot_01_fs']/DisplayNameID">60096</Set>
     <Remove path="Object[@name='unsc_bldg_vehicledepot_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_depot</Command>
       <Command Type="TrainSquad" Position="1">corp_veh_rhino_01</Command>
+      <Command Type="Research" Position="7">corp_amel_rhino_1</Command>
+      <Command Type="Research" Position="7">corp_amel_rhino_2</Command>
+      <Command Type="Research" Position="7">corp_amel_rhino_3</Command>
       <Command Type="TrainSquad" Position="2">corp_veh_forge_01</Command>
+      <Command Type="Research" Position="6">corp_amel_forge_1</Command>
+      <Command Type="Research" Position="6">corp_amel_forge_2</Command>
+      <Command Type="Research" Position="6">corp_amel_forge_3</Command>
       <Command Type="Kill" Position="4" />
     </Add>
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_depot</Command>
     </Add>
     <!-- AÉRODROME (unsc_bldg_airPad_01) -->
-    <Copy path="Object[@name='unsc_bldg_airPad_01']" set-name="unsc_bldg_airPad_01_fs" set-dbid="9910" />
-    <Set path="Object[@name='unsc_bldg_airPad_01_fs']/DisplayNameID">60031</Set>
+    <Copy path="Object[@name='unsc_bldg_airPad_01']" set-name="unsc_bldg_airPad_01_fs" set-dbid="9916" />
+    <Set path="Object[@name='unsc_bldg_airPad_01_fs']/DisplayNameID">60097</Set>
     <Remove path="Object[@name='unsc_bldg_airPad_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_airPad_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_base_aerienne</Command>
       <Command Type="TrainSquad" Position="1">corp_air_pelican_01</Command>
+      <Command Type="Research" Position="7">corp_amel_pelican_1</Command>
+      <Command Type="Research" Position="7">corp_amel_pelican_2</Command>
+      <Command Type="Research" Position="7">corp_amel_pelican_3</Command>
       <Command Type="Kill" Position="4" />
     </Add>
     <Add parent="Object[@name='unsc_bldg_airPad_01']" position="first">
@@ -77,7 +110,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
   <Patch target="data/techs.xml">
     <Add parent=".">
       <Tech name="corp_fs_ouvrir_cov_caserne" type="Normal">
-        <DBID>2201</DBID>
+        <DBID>2234</DBID>
         <DisplayNameID>60001</DisplayNameID>
         <RolloverTextID>60002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -87,7 +120,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_barracks_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_cov_caserne" type="Normal">
-        <DBID>2202</DBID>
+        <DBID>2235</DBID>
         <DisplayNameID>60003</DisplayNameID>
         <RolloverTextID>60004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -97,7 +130,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_barracks_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_cov_usine_legere" type="Normal">
-        <DBID>2203</DBID>
+        <DBID>2236</DBID>
         <DisplayNameID>60001</DisplayNameID>
         <RolloverTextID>60002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -107,7 +140,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_lightfactory_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_cov_usine_legere" type="Normal">
-        <DBID>2204</DBID>
+        <DBID>2237</DBID>
         <DisplayNameID>60003</DisplayNameID>
         <RolloverTextID>60004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -117,7 +150,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_lightfactory_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_unsc_caserne" type="Normal">
-        <DBID>2205</DBID>
+        <DBID>2238</DBID>
         <DisplayNameID>60001</DisplayNameID>
         <RolloverTextID>60002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -127,7 +160,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_barracks_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_caserne" type="Normal">
-        <DBID>2206</DBID>
+        <DBID>2239</DBID>
         <DisplayNameID>60003</DisplayNameID>
         <RolloverTextID>60004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -137,7 +170,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_barracks_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_unsc_depot" type="Normal">
-        <DBID>2207</DBID>
+        <DBID>2240</DBID>
         <DisplayNameID>60001</DisplayNameID>
         <RolloverTextID>60002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -147,7 +180,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_vehicledepot_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_depot" type="Normal">
-        <DBID>2208</DBID>
+        <DBID>2241</DBID>
         <DisplayNameID>60003</DisplayNameID>
         <RolloverTextID>60004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -157,7 +190,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_vehicledepot_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_unsc_base_aerienne" type="Normal">
-        <DBID>2209</DBID>
+        <DBID>2242</DBID>
         <DisplayNameID>60001</DisplayNameID>
         <RolloverTextID>60002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -167,7 +200,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_airPad_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_base_aerienne" type="Normal">
-        <DBID>2210</DBID>
+        <DBID>2243</DBID>
         <DisplayNameID>60003</DisplayNameID>
         <RolloverTextID>60004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -177,34 +210,537 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_airPad_01</Effect></Effects>
       </Tech>
     </Add>
+    <!-- Améliorations des troupes spéciales (PLAN R-20) -->
+    <Add parent=".">
+      <Tech name="corp_amel_elites_needler_1" type="Normal">
+        <DBID>2201</DBID>
+        <DisplayNameID>60007</DisplayNameID>
+        <RolloverTextID>60008</RolloverTextID>
+        <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_needlerElites_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_elites_needler_2" type="Normal">
+        <DBID>2202</DBID>
+        <DisplayNameID>60009</DisplayNameID>
+        <RolloverTextID>60010</RolloverTextID>
+        <Cost resourcetype="Supplies">300</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_elites_needler_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_needlerElites_01</Target></Effect>
+          <Effect type="Data" amount="1.3" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
+          <Effect type="Data" amount="1.5" subtype="ShieldRegenRate" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_elites_needler_3" type="Normal">
+        <DBID>2203</DBID>
+        <DisplayNameID>60011</DisplayNameID>
+        <RolloverTextID>60012</RolloverTextID>
+        <Cost resourcetype="Supplies">450</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_elites_needler_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_needlerElites_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
+          <Effect type="Data" amount="1.15" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_horde_1" type="Normal">
+        <DBID>2204</DBID>
+        <DisplayNameID>60015</DisplayNameID>
+        <RolloverTextID>60016</RolloverTextID>
+        <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_hordeGrognards_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_hordeGrognards_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_horde_2" type="Normal">
+        <DBID>2205</DBID>
+        <DisplayNameID>60017</DisplayNameID>
+        <RolloverTextID>60018</RolloverTextID>
+        <Cost resourcetype="Supplies">300</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_horde_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_hordeGrognards_01</Target></Effect>
+          <Effect type="Data" amount="1.3" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_hordeGrognards_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_horde_3" type="Normal">
+        <DBID>2206</DBID>
+        <DisplayNameID>60019</DisplayNameID>
+        <RolloverTextID>60020</RolloverTextID>
+        <Cost resourcetype="Supplies">450</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_horde_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_hordeGrognards_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_hordeGrognards_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_inf_hordeGrognards_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_rapaces_1" type="Normal">
+        <DBID>2207</DBID>
+        <DisplayNameID>60023</DisplayNameID>
+        <RolloverTextID>60024</RolloverTextID>
+        <Cost resourcetype="Supplies">100</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_rapacesElite_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_rapacesElite_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_rapaces_2" type="Normal">
+        <DBID>2208</DBID>
+        <DisplayNameID>60025</DisplayNameID>
+        <RolloverTextID>60026</RolloverTextID>
+        <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_rapaces_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_rapacesElite_01</Target></Effect>
+          <Effect type="Data" amount="1.3" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_rapacesElite_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_rapaces_3" type="Normal">
+        <DBID>2209</DBID>
+        <DisplayNameID>60027</DisplayNameID>
+        <RolloverTextID>60028</RolloverTextID>
+        <Cost resourcetype="Supplies">400</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_rapaces_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_rapacesElite_01</Target></Effect>
+          <Effect type="Data" amount="1.3" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_rapacesElite_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_esprit_1" type="Normal">
+        <DBID>2210</DBID>
+        <DisplayNameID>60031</DisplayNameID>
+        <RolloverTextID>60032</RolloverTextID>
+        <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_air_esprit_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_esprit_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_esprit_2" type="Normal">
+        <DBID>2211</DBID>
+        <DisplayNameID>60033</DisplayNameID>
+        <RolloverTextID>60034</RolloverTextID>
+        <Cost resourcetype="Supplies">300</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_esprit_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_air_esprit_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_air_esprit_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_esprit_3" type="Normal">
+        <DBID>2212</DBID>
+        <DisplayNameID>60035</DisplayNameID>
+        <RolloverTextID>60036</RolloverTextID>
+        <Cost resourcetype="Supplies">450</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_esprit_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_air_esprit_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_esprit_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_alice_1" type="Normal">
+        <DBID>2213</DBID>
+        <DisplayNameID>60039</DisplayNameID>
+        <RolloverTextID>60040</RolloverTextID>
+        <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_alice_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_alice_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_alice_2" type="Normal">
+        <DBID>2214</DBID>
+        <DisplayNameID>60041</DisplayNameID>
+        <RolloverTextID>60042</RolloverTextID>
+        <Cost resourcetype="Supplies">500</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_alice_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_alice_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_alice_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_alice_3" type="Normal">
+        <DBID>2215</DBID>
+        <DisplayNameID>60043</DisplayNameID>
+        <RolloverTextID>60044</RolloverTextID>
+        <Cost resourcetype="Supplies">750</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_alice_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_alice_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_alice_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_alice_01</Target></Effect>
+          <Effect type="Data" amount="1.5" subtype="ShieldRegenRate" relativity="Percent"><Target type="ProtoUnit">corp_inf_alice_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_douglas_1" type="Normal">
+        <DBID>2216</DBID>
+        <DisplayNameID>60047</DisplayNameID>
+        <RolloverTextID>60048</RolloverTextID>
+        <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_douglas_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_douglas_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_douglas_2" type="Normal">
+        <DBID>2217</DBID>
+        <DisplayNameID>60049</DisplayNameID>
+        <RolloverTextID>60050</RolloverTextID>
+        <Cost resourcetype="Supplies">500</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_douglas_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_douglas_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_douglas_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_douglas_3" type="Normal">
+        <DBID>2218</DBID>
+        <DisplayNameID>60051</DisplayNameID>
+        <RolloverTextID>60052</RolloverTextID>
+        <Cost resourcetype="Supplies">750</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_douglas_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_douglas_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_douglas_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_douglas_01</Target></Effect>
+          <Effect type="Data" amount="1.5" subtype="ShieldRegenRate" relativity="Percent"><Target type="ProtoUnit">corp_inf_douglas_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_jerome_1" type="Normal">
+        <DBID>2219</DBID>
+        <DisplayNameID>60055</DisplayNameID>
+        <RolloverTextID>60056</RolloverTextID>
+        <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_jerome_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_jerome_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_jerome_2" type="Normal">
+        <DBID>2220</DBID>
+        <DisplayNameID>60057</DisplayNameID>
+        <RolloverTextID>60058</RolloverTextID>
+        <Cost resourcetype="Supplies">500</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_jerome_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_jerome_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_jerome_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_jerome_3" type="Normal">
+        <DBID>2221</DBID>
+        <DisplayNameID>60059</DisplayNameID>
+        <RolloverTextID>60060</RolloverTextID>
+        <Cost resourcetype="Supplies">750</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_jerome_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_jerome_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_jerome_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_jerome_01</Target></Effect>
+          <Effect type="Data" amount="1.5" subtype="ShieldRegenRate" relativity="Percent"><Target type="ProtoUnit">corp_inf_jerome_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_anders_1" type="Normal">
+        <DBID>2222</DBID>
+        <DisplayNameID>60063</DisplayNameID>
+        <RolloverTextID>60064</RolloverTextID>
+        <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_anders_01</Target></Effect>
+          <Effect type="Data" amount="1.3" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_anders_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_anders_2" type="Normal">
+        <DBID>2223</DBID>
+        <DisplayNameID>60065</DisplayNameID>
+        <RolloverTextID>60066</RolloverTextID>
+        <Cost resourcetype="Supplies">300</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_anders_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_anders_01</Target></Effect>
+          <Effect type="Data" amount="1.5" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_anders_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_anders_3" type="Normal">
+        <DBID>2224</DBID>
+        <DisplayNameID>60067</DisplayNameID>
+        <RolloverTextID>60068</RolloverTextID>
+        <Cost resourcetype="Supplies">450</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_anders_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_anders_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_inf_anders_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_anders_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_forge_1" type="Normal">
+        <DBID>2225</DBID>
+        <DisplayNameID>60071</DisplayNameID>
+        <RolloverTextID>60072</RolloverTextID>
+        <Cost resourcetype="Supplies">200</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_forge_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_forge_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_forge_2" type="Normal">
+        <DBID>2226</DBID>
+        <DisplayNameID>60073</DisplayNameID>
+        <RolloverTextID>60074</RolloverTextID>
+        <Cost resourcetype="Supplies">400</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_forge_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_forge_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_forge_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_forge_3" type="Normal">
+        <DBID>2227</DBID>
+        <DisplayNameID>60075</DisplayNameID>
+        <RolloverTextID>60076</RolloverTextID>
+        <Cost resourcetype="Supplies">600</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_forge_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_forge_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_veh_forge_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_forge_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_rhino_1" type="Normal">
+        <DBID>2228</DBID>
+        <DisplayNameID>60079</DisplayNameID>
+        <RolloverTextID>60080</RolloverTextID>
+        <Cost resourcetype="Supplies">200</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_rhino_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_rhino_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_rhino_2" type="Normal">
+        <DBID>2229</DBID>
+        <DisplayNameID>60081</DisplayNameID>
+        <RolloverTextID>60082</RolloverTextID>
+        <Cost resourcetype="Supplies">400</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_rhino_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_rhino_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_rhino_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_rhino_3" type="Normal">
+        <DBID>2230</DBID>
+        <DisplayNameID>60083</DisplayNameID>
+        <RolloverTextID>60084</RolloverTextID>
+        <Cost resourcetype="Supplies">600</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_rhino_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_rhino_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_veh_rhino_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_rhino_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_pelican_1" type="Normal">
+        <DBID>2231</DBID>
+        <DisplayNameID>60087</DisplayNameID>
+        <RolloverTextID>60088</RolloverTextID>
+        <Cost resourcetype="Supplies">100</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_air_pelican_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_pelican_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_pelican_2" type="Normal">
+        <DBID>2232</DBID>
+        <DisplayNameID>60089</DisplayNameID>
+        <RolloverTextID>60090</RolloverTextID>
+        <Cost resourcetype="Supplies">200</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_pelican_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_air_pelican_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_air_pelican_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_pelican_3" type="Normal">
+        <DBID>2233</DBID>
+        <DisplayNameID>60091</DisplayNameID>
+        <RolloverTextID>60092</RolloverTextID>
+        <Cost resourcetype="Supplies">300</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_pelican_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_air_pelican_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_pelican_01</Target></Effect>
+        </Effects>
+      </Tech>
+    </Add>
     <!-- Variantes par leader : masquées par défaut (technologie de faction), activées par le leader -->
     <Add parent="Tech[@name='cov_basic']/Effects">
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='covenant_LeaderArbiter']/Effects">
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='covenant_LeaderBrute']/Effects">
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='covenant_LeaderProphet']/Effects">
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='unsc_basic']/Effects">
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_anders_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='unsc_LeaderCutter']/Effects">
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='unsc_LeaderAnders']/Effects">
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_anders_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='unsc_LeaderForge']/Effects">
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
     </Add>
   </Patch>
 </Patches>

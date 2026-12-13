@@ -76,7 +76,7 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 | R-11 | Limiter un héros à un exemplaire | §5.1 | 🔧 | Catégories de population `CorpHeros`, `CorpAlice`, `CorpDouglas` (`gamedata.xml`), plafond 1 chez les leaders UNSC (`leaders.xml`) ; Rhino plafonné à 2. **À tester (T-07)** |
 | R-18 | **Sous-menu « Forces spéciales »** à l'emplacement 0 des bâtiments de production, **bâtiment par bâtiment** : troupes en 1 à 3, leurs améliorations en 5 à 7, « Retour » en 0 | §5.1, §6.3 | 🔧 | **Fait pour 5 bâtiments** (caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant), généré depuis `modules/forces-speciales/conception.json` (`tools/gen_forces_speciales.py`). Usine lourde Covenant : en attente de contenu. **À tester (T-05)** |
 | R-19 | **Une unité exclusive par leader**, dans le sous-menu du bâtiment approprié (la base n'est pas modifiée) | §5.1, §6.3 | 🔧 | Fait pour les 6 leaders : Jérôme (Cutter) et Anders (Anders) à la caserne UNSC, Forge en Warthog au dépôt, Élites Needler, Horde de Grognards et Rapaces à la caserne Covenant. **À tester (T-06)** |
-| R-20 | Chaînes d'amélioration (3 niveaux) des nouvelles troupes | §6.3 | ⬜ | Emplacements 5 à 7 des sous-menus |
+| R-20 | Chaînes d'amélioration (3 niveaux) des nouvelles troupes | §6.3 | 🔧 | **Faites** : 33 améliorations (3 par troupe) aux emplacements 5 à 7 des sous-menus, chaînées par prérequis, réservées au bon leader pour les unités exclusives. Effets du jeu : dégâts, PV, boucliers, vitesse, recharge des boucliers. Chaque troupe a sa propre unité, donc ses améliorations ne touchent qu'elle. **À tester (T-08)** |
 | R-12 | Objets et éléments interactifs de la campagne | §5.2 | ⬜ | |
 | R-13 | Variantes de bâtiments et d'améliorations | §5.2 | ⬜ | |
 | R-14 | Mécaniques abandonnées ou inutilisées présentes dans les fichiers | §5.3 | ❓ | |
@@ -232,6 +232,7 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 | T-05 | Sous-menu S1 : « Forces spéciales » transforme **seulement** le bâtiment cliqué ; « Retour » le rétablit ; on peut rouvrir après un aller-retour ; la file de production et les PV sont conservés | R-18 | **Prêt à tester** (caserne Covenant) |
 | T-06 | Unité exclusive : chaque leader voit la sienne, et seulement la sienne, dans le bon sous-menu | R-19 | **Prêt à tester** (6 leaders) |
 | T-07 | Héros limités à un exemplaire (Alice, Douglas, héros du leader) ; Rhino formable, deux au plus | R-11 | **Prêt à tester** |
+| T-08 | Améliorations des troupes spéciales : visibles en 5 à 7 du sous-menu, dans l'ordre 1 → 2 → 3, effet visible (étoiles de niveau, PV ou dégâts) ; la Horde n'est pas touchée par les améliorations des Grognards | R-20 | **Prêt à tester** |
 
 ---
 
