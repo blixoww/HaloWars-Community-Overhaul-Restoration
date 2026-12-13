@@ -157,6 +157,12 @@ def main() -> int:
         for pos, entries in sorted(b["emplacements"].items()):
             for en in entries:
                 sq = spec["escouades"][en["escouade"]]["nom_interne"]
+                # Une escouade est indisponible tant qu'une technologie ne l'active pas : le jeu active les
+                # siennes dans unsc_basic / cov_basic (sinon le bouton reste grisé, même conditions remplies).
+                activer = (f'<Effect type="Data" amount="1" subtype="Enable" relativity="Absolute">'
+                           f'<Target type="ProtoSquad">{sq}</Target></Effect>')
+                if activer not in var_ops.get(basic, []):
+                    var_ops.setdefault(basic, []).insert(0, activer)
                 ups = amel.get(en["escouade"], [])
                 # améliorations : emplacement 8 - emplacement de la troupe (1→7, 2→6, 3→5), comme le jeu
                 tc = [f'      <Command Type="TrainSquad" Position="{pos}">{sq}</Command>']

@@ -244,5 +244,16 @@ class TestBuild(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+class ForcesSpeciales(unittest.TestCase):
+    def test_chaque_escouade_formable_est_activee(self):
+        # Une escouade reste grisée tant qu'une technologie de faction ne l'active pas (Enable sur ProtoSquad).
+        racine = Path(__file__).resolve().parents[1] / "modules/forces-speciales"
+        conception = json.loads((racine / "conception.json").read_text("utf-8"))
+        patch = (racine / "patches/10-batiments.xml").read_text("utf-8")
+        for cle, esc in conception["escouades"].items():
+            with self.subTest(cle):
+                self.assertIn(f'subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">{esc["nom_interne"]}<', patch)
+
+
 if __name__ == "__main__":
     unittest.main()

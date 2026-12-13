@@ -254,6 +254,7 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 - **Tourelles UNSC** : `unsc_bldg_turretAI_01` peut rechercher `unsc_turret_upgradeAV` puis revenir. Une même unité se transforme donc plusieurs fois par recherche, ce qui valide le mécanisme du sous-menu S1.
 - **Lecture directe des .era** : déchiffrement possible bloc par bloc (la graine ne dépend que de l'index du bloc). On lit un fichier sans déchiffrer l'archive entière : 0,6 s pour indexer les 13 732 fichiers du jeu.
 - **« Power » n'est pas une ressource dépensée** (`gamedata.xml` : `Deductable="false"`). C'est un seuil de niveau technologique (réacteurs UNSC, temple Covenant).
+- **Escouades indisponibles par défaut** : une escouade n'est formable qu'après un effet `Enable` (ProtoSquad) d'une technologie ; le jeu active les siennes dans `unsc_basic` / `cov_basic`. Sans lui, le bouton reste grisé même conditions remplies (corrigé en v0.6.2).
 - **Accents** : les fichiers de textes d'origine sont en UTF-8 avec BOM ; sans BOM le jeu les lit en ANSI et tous les accents sont cassés. Le build conserve désormais le BOM.
 - **Génération du ravitaillement** : `WorkRate` de l'action `GatherSupplies` dans la tactique des plateformes (2,5) ; le `Rate` de l'objet n'est pas ce qui compte.
 - `data/gamedata.xml` vient de `root_update.era` et non de `root.era` : les archives `*_update` sont prioritaires.
