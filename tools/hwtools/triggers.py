@@ -96,13 +96,22 @@ class Bloc:
     def _corps(self, s: Signature, args: dict[str, int]) -> str:
         lignes = []
         # Plusieurs noms peuvent désigner le même SigID (FirstInt / FirstCount) : un seul suffit.
+        # Le jeu attend TOUS les paramètres de la signature : un paramètre facultatif non utilisé pointe vers
+        # une variable vide (IsNull="true"), comme dans ses scripts ; absent, il plante (pointeur nul, v0.10.0).
         for balise, table in (("Input", s.entrees), ("Output", s.sorties)):
-            fournis = {table[n][0] for n in args if n in table}
+            vus = {table[n][0] for n in args if n in table}
             for nom, (sid, fac) in table.items():
                 if nom in args:
                     lignes.append(f'<{balise} Name="{nom}" SigID="{sid}" Optional="{str(fac).lower()}">{args[nom]}</{balise}>')
-                elif not fac and sid not in fournis:
+                elif sid in vus:
+                    continue  # autre nom du même SigID (FirstInt / FirstCount)
+                elif not fac:
                     raise ValueError(f"{s.type} : {balise} obligatoire {nom} manquante")
+                else:
+                    if nom not in s.types:
+                        raise ValueError(f"{s.type} : type inconnu pour le paramètre facultatif {nom}")
+                    lignes.append(f'<{balise} Name="{nom}" SigID="{sid}" Optional="true">{self.nul(s.types[nom])}</{balise}>')
+                    vus.add(sid)
         inconnus = set(args) - set(s.entrees) - set(s.sorties)
         if inconnus:
             raise ValueError(f"{s.type} : paramètres inconnus {sorted(inconnus)}")

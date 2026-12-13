@@ -294,5 +294,21 @@ class ForcesSpeciales(unittest.TestCase):
                     self.assertIn(f'amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="{esc["nom_interne"]}"', batiments)
 
 
+
+class Declencheurs(unittest.TestCase):
+    def test_parametres_facultatifs_presents(self):
+        """Le jeu plante si un paramètre facultatif manque : il doit pointer vers une variable vide."""
+        from hwtools.triggers import Bloc, Signature
+        script = Path(tempfile.mkdtemp()) / "s.triggerscript"
+        script.write_text('<TriggerScript><TriggerVars><TriggerVar ID="0" Type="Player" /></TriggerVars>'
+                          '<Triggers><Trigger ID="0" /></Triggers></TriggerScript>', "utf-8")
+        sig = Signature("Effect", "Revealer", 285, 3, {"Owner": (1, False), "LOS": (4, False), "Lifespan": (3, True)},
+                        {"CreatedRevealer": (5, True)}, {"Owner": "Player", "LOS": "Float", "Lifespan": "Time",
+                                                          "CreatedRevealer": "Object"})
+        b = Bloc(script, {"Revealer": sig})
+        e = ET.fromstring(b.e("Revealer", Owner=0, LOS=b.v("Float", 10)))
+        self.assertEqual(sorted(int(x.get("SigID")) for x in e), [1, 3, 4, 5])
+        self.assertEqual(sum('IsNull="true"' in v for v in b.vars), 2)
+
 if __name__ == "__main__":
     unittest.main()
