@@ -656,26 +656,90 @@
   "en": "Damage +20%, range +10%."
  },
  "60165": {
+  "fr": "LANCE D'ÉLITE",
+  "en": "ELITE LANCE"
+ },
+ "60166": {
+  "fr": "Un Élite au fusil plasma mène trois Grognards armés de Needlers : formation prévue par le jeu, jamais proposée. Tous leaders.",
+  "en": "A plasma rifle Elite leads three Needler Grunts: a formation planned in the game files but never offered. All leaders."
+ },
+ "60167": {
+  "fr": "AIGUILLES SURCHARGÉES",
+  "en": "SUPERCHARGED NEEDLES"
+ },
+ "60168": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "60169": {
+  "fr": "ARMURE DE LANCE",
+  "en": "LANCE ARMOR"
+ },
+ "60170": {
+  "fr": "Points de vie +30 %.",
+  "en": "Hit points +30%."
+ },
+ "60171": {
+  "fr": "FERVEUR",
+  "en": "FERVOR"
+ },
+ "60172": {
+  "fr": "Dégâts +15 %, points de vie +20 %, vitesse +15 %.",
+  "en": "Damage +15%, hit points +20%, speed +15%."
+ },
+ "60173": {
+  "fr": "MONITEURS",
+  "en": "MONITORS"
+ },
+ "60174": {
+  "fr": "Deux Moniteurs forerunners asservis par l'Alliance : rayon à énergie, vol, passage par les portails forerunners. Tous leaders.",
+  "en": "Two Forerunner Monitors enslaved by the Covenant: energy beam, flight, travel through Forerunner portals. All leaders."
+ },
+ "60175": {
+  "fr": "BLINDAGE ANCIEN",
+  "en": "ANCIENT PLATING"
+ },
+ "60176": {
+  "fr": "Points de vie +25 %.",
+  "en": "Hit points +25%."
+ },
+ "60177": {
+  "fr": "RAYON FOCALISÉ",
+  "en": "FOCUSED BEAM"
+ },
+ "60178": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "60179": {
+  "fr": "PROTOCOLE DE GARDIEN",
+  "en": "CUSTODIAN PROTOCOL"
+ },
+ "60180": {
+  "fr": "Dégâts +15 %, vitesse +20 %, points de vie +20 %.",
+  "en": "Damage +15%, speed +20%, hit points +20%."
+ },
+ "60181": {
   "fr": "HALL — FORCES SPÉCIALES",
   "en": "HALL — SPECIAL FORCES"
  },
- "60166": {
+ "60182": {
   "fr": "SOMMET — FORCES SPÉCIALES",
   "en": "SUMMIT — SPECIAL FORCES"
  },
- "60167": {
+ "60183": {
   "fr": "USINE — FORCES SPÉCIALES",
   "en": "FACTORY — SPECIAL FORCES"
  },
- "60168": {
+ "60184": {
   "fr": "CASERNE — FORCES SPÉCIALES",
   "en": "BARRACKS — SPECIAL FORCES"
  },
- "60169": {
+ "60185": {
   "fr": "DÉPÔT VÉHIC. — FORCES SPÉCIALES",
   "en": "VEHICLE DEPOT — SPECIAL FORCES"
  },
- "60170": {
+ "60186": {
   "fr": "AÉRODROME — FORCES SPÉCIALES",
   "en": "AIR PAD — SPECIAL FORCES"
  }

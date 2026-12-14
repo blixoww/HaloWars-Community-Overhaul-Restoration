@@ -14,6 +14,7 @@ Le jeu d'origine extrait sert à vérifier les noms et à reprendre le nom des b
 """
 from __future__ import annotations
 
+import itertools
 import json
 import re
 import sys
@@ -298,6 +299,7 @@ def main() -> int:
 
     # --- Escouades -------------------------------------------------------------------------------
     sq_ops, obj_ops, up_ops, reglages, amel = [], [], [], {}, {}
+    copies_par: dict[str, list[str]] = {}
     for cle, e in spec["escouades"].items():
         src = squads.get(e["copie_de"].lower())
         if src is None:
@@ -330,57 +332,71 @@ def main() -> int:
         # Copie de l'unité : ses améliorations ne touchent qu'elle (la Horde ne profite pas des
         # améliorations des Grognards, et inversement). Héros : catégorie de population propre.
         units = src.findall("Units/Unit")
-        if len(units) != 1:
-            raise SystemExit(f"{cle} : une seule unité attendue dans {src.get('name')}")
+        # Une copie par unité distincte de l'escouade (Lance d'Élite : Élite + Grognards) ; la première
+        # porte le nom de l'escouade, les suivantes <nom>_2, <nom>_3…
+        noms_src = list(dict.fromkeys((u.text or "").strip() for u in units))
+        if len(noms_src) > 1 and e.get("unite_source"):
+            raise SystemExit(f"{cle} : « unite_source » demande une escouade d'une seule unité")
         # « unite_source » : copier une autre unité que celle de l'escouade (variante inutilisée du jeu)
-        unit = objects[(e.get("unite_source") or units[0].text).strip().lower()]
-        pop_op = ""
-        if e.get("pop"):
-            if unit.find("Pop") is None:
-                raise SystemExit(f"{cle} : l'unité {unit.get('name')} n'a pas de <Pop>")
-            pop_op = f'\n    <Set path="Object{q(new)}/Pop" attribute="Type">{e["pop"]}</Set>'
-        # Les sources viennent souvent de la campagne ou des créatures neutres de la carte : on retire ce qui
-        # les rattache à ces rôles (type Creep, drapeaux Rebel / formation instantanée…), on leur donne une
-        # laisse de troupe normale (laisse 0 = l'escouade ne va pas au contact) et notre nom.
-        net = [f'\n    <Set path="Object{q(new)}/DisplayNameID">{nom}</Set>' if unit.find("DisplayNameID") is not None else "",
-               f'\n    <Set path="Object{q(new)}/RolloverTextID">{desc}</Set>' if unit.find("RolloverTextID") is not None else ""]
-        for t in UNITE_TYPES_RETIRES:
-            if any((x.text or "").strip() == t for x in unit.findall("ObjectType")):
-                net.append(f'\n    <Remove path="Object{q(new)}/ObjectType[.=\'{t}\']" all="true" />')
-        # Troupe covenante copiée d'une créature (rebelles) : types de la faction (améliorations et pouvoirs
-        # covenants, bouclier du Prophète, analyse de l'IA)
-        cov_types = ["Covenant", "CanBeProtected"] if e.get("naissance", "").startswith("cov") else []
-        for t in e.get("types_plus", []) + cov_types:
-            if not any((x.text or "").strip() == t for x in unit.findall("ObjectType")):
-                net.append(f'\n    <Add parent="Object{q(new)}"><ObjectType>{t}</ObjectType></Add>')
-        for tag, val in e.get("unite", {}).items():
-            net.append(f'\n    <Set path="Object{q(new)}/{tag}">{val}</Set>' if unit.find(tag) is not None
-                       else f'\n    <Add parent="Object{q(new)}"><{tag}>{val}</{tag}></Add>')
-        obj_ops.append(f"""
-    <Copy path="Object{q(unit.get('name'))}" set-name="{new}" set-dbid="{obj_dbid}" />{pop_op}{''.join(net)}""")
-        # « tactiques » : armes et actions propres (copie modifiée d'un fichier .tactics du jeu)
-        tac = e.get("tactiques")
-        # Téléporteurs Forerunner (toutes) et ascenseur gravitationnel covenant (troupes covenantes) : les
-        # tactiques de campagne et de créatures n'ont pas ces actions → l'unité refusait d'y entrer
-        manque = manques_transit(vanilla, tac["source"] if tac else unit.findtext("Tactics"),
-                                 e.get("naissance", "").startswith("cov"), unit.findtext("MovementType") == "Air")
-        if manque and not tac:
-            tac = {"source": unit.findtext("Tactics")}
-        if tac:
-            fichier = f"{new}.tactics"
-            ops = [f'\n    <Set path="{c}">{v}</Set>' for c, v in tac.get("set", [])]
-            ops += [f'\n    <Remove path="{c}" all="true" />' for c in tac.get("remove", [])]
-            for k in manque:
-                a, r = TRANSIT[k]
-                ops.append(f'\n    <Add parent=".">{a}</Add>\n    <Add parent="Tactic" position="first">{r}</Add>')
-            tac_ops.append(f"""
+        copies = [(objects[(e.get("unite_source") or noms_src[0]).lower()], new, noms_src[0])]
+        copies += [(objects[n.lower()], f"{new}_{j}", n) for j, n in enumerate(noms_src[1:], 2)]
+        copies_par[cle] = [c for _, c, _ in copies]
+        sq_net = []
+        for rang, (unit, cop, nom_src) in enumerate(copies):
+            pop_op = ""
+            if e.get("pop") and rang == 0:
+                if unit.find("Pop") is None:
+                    raise SystemExit(f"{cle} : l'unité {unit.get('name')} n'a pas de <Pop>")
+                pop_op = f'\n    <Set path="Object{q(cop)}/Pop" attribute="Type">{e["pop"]}</Set>'
+            # Les sources viennent souvent de la campagne ou des créatures neutres de la carte : on retire ce qui
+            # les rattache à ces rôles (type Creep, drapeaux Rebel / formation instantanée…), on leur donne une
+            # laisse de troupe normale (laisse 0 = l'escouade ne va pas au contact) et notre nom.
+            net = [f'\n    <Set path="Object{q(cop)}/DisplayNameID">{nom}</Set>' if unit.find("DisplayNameID") is not None else "",
+                   f'\n    <Set path="Object{q(cop)}/RolloverTextID">{desc}</Set>' if unit.find("RolloverTextID") is not None else ""]
+            for t in UNITE_TYPES_RETIRES:
+                if any((x.text or "").strip() == t for x in unit.findall("ObjectType")):
+                    net.append(f'\n    <Remove path="Object{q(cop)}/ObjectType[.=\'{t}\']" all="true" />')
+            # Troupe covenante copiée d'une créature (rebelles) : types de la faction (améliorations et pouvoirs
+            # covenants, bouclier du Prophète, analyse de l'IA)
+            cov_types = ["Covenant", "CanBeProtected"] if e.get("naissance", "").startswith("cov") else []
+            for t in e.get("types_plus", []) + cov_types:
+                if not any((x.text or "").strip() == t for x in unit.findall("ObjectType")):
+                    net.append(f'\n    <Add parent="Object{q(cop)}"><ObjectType>{t}</ObjectType></Add>')
+            # « unite » : valeurs de la première unité (le chef pour une lance) ; Pop absente : population
+            # d'unité (Type="Unit"), sinon l'escouade ne compterait pas
+            for tag, val in (e.get("unite", {}).items() if rang == 0 else ()):
+                if unit.find(tag) is not None:
+                    net.append(f'\n    <Set path="Object{q(cop)}/{tag}">{val}</Set>')
+                else:
+                    attr = ' Type="Unit"' if tag == "Pop" else ""
+                    net.append(f'\n    <Add parent="Object{q(cop)}"><{tag}{attr}>{val}</{tag}></Add>')
+            obj_ops.append(f"""
+    <Copy path="Object{q(unit.get('name'))}" set-name="{cop}" set-dbid="{obj_dbid}" />{pop_op}{''.join(net)}""")
+            obj_dbid += 1
+            # « tactiques » : armes et actions propres (copie modifiée d'un fichier .tactics du jeu)
+            tac = e.get("tactiques") if rang == 0 else None
+            # Téléporteurs Forerunner (toutes) et ascenseur gravitationnel covenant (troupes covenantes) : les
+            # tactiques de campagne et de créatures n'ont pas ces actions → l'unité refusait d'y entrer
+            manque = manques_transit(vanilla, tac["source"] if tac else unit.findtext("Tactics"),
+                                     e.get("naissance", "").startswith("cov"), unit.findtext("MovementType") == "Air")
+            if manque and not tac:
+                tac = {"source": unit.findtext("Tactics")}
+            if tac:
+                fichier = f"{cop}.tactics"
+                ops = [f'\n    <Set path="{c}">{v}</Set>' for c, v in tac.get("set", [])]
+                ops += [f'\n    <Remove path="{c}" all="true" />' for c in tac.get("remove", [])]
+                for k in manque:
+                    a, r = TRANSIT[k]
+                    ops.append(f'\n    <Add parent=".">{a}</Add>\n    <Add parent="Tactic" position="first">{r}</Add>')
+                tac_ops.append(f"""
   <!-- {e['fr'][0]} : tactiques propres, d'après {tac['source']} -->
   <Patch target="data/tactics/{fichier}" source="data/tactics/{tac['source']}">{''.join(ops)}
   </Patch>""")
-            obj_ops.append(f'\n    <Set path="Object{q(new)}/Tactics">{fichier}</Set>')
-        modeles.append((cle, e.get("unite", {}).get("Visual") or unit.findtext("Visual"),
-                        tac["source"] if tac else unit.findtext("Tactics")))
-        sq_net = []
+                obj_ops.append(f'\n    <Set path="Object{q(cop)}/Tactics">{fichier}</Set>')
+            modeles.append((cle, (e.get("unite", {}).get("Visual") if rang == 0 else None) or unit.findtext("Visual"),
+                            tac["source"] if tac else unit.findtext("Tactics")))
+            if len(copies) > 1:
+                sq_net.append(f'\n    <Set path="Squad{q(new)}/Units/Unit[.=\'{nom_src}\']">{cop}</Set>')
         for f in ESCOUADE_DRAPEAUX_RETIRES:
             if any((x.text or "").strip() == f for x in src.findall("Flag")):
                 sq_net.append(f'\n    <Remove path="Squad{q(new)}/Flag[.=\'{f}\']" all="true" />')
@@ -389,11 +405,14 @@ def main() -> int:
             v = src.findtext(tag)
             if v is not None and float(v) < mini:
                 sq_net.append(f'\n    <Set path="Squad{q(new)}/{tag}">{mini}</Set>')
+        # « escouade_plus » : champs de l'escouade (icône absente d'une escouade de campagne…)
+        for tag, val in e.get("escouade_plus", {}).items():
+            sq_net.append(f'\n    <Set path="Squad{q(new)}/{tag}">{val}</Set>' if src.find(tag) is not None
+                          else f'\n    <Add parent="Squad{q(new)}"><{tag}>{val}</{tag}></Add>')
         if e.get("nombre"):
             sq_net.append(f'\n    <Set path="Squad{q(new)}/Units/Unit" attribute="count">{e["nombre"]}</Set>')
-        sq_ops.append(f"""
-    <Set path="Squad{q(new)}/Units/Unit">{new}</Set>{''.join(sq_net)}""")
-        obj_dbid += 1
+        un = f'\n    <Set path="Squad{q(new)}/Units/Unit">{new}</Set>' if len(copies) == 1 else ""
+        sq_ops.append(f"""{un}{''.join(sq_net)}""")
 
         # Améliorations (PLAN R-20) : 3 niveaux chaînés par prérequis
         amel[cle] = []
@@ -407,8 +426,9 @@ def main() -> int:
                     f'<Target type="ProtoSquad">{new}</Target></Effect>']
             for sub, val in am["effets"]:
                 extra = ' allactions="1"' if sub in ("Damage", "MaximumRange") else ""
-                effs.append(f'<Effect type="Data" amount="{val}" subtype="{sub}"{extra} relativity="Percent">'
-                            f'<Target type="ProtoUnit">{new}</Target></Effect>')
+                for cop in copies_par[cle]:
+                    effs.append(f'<Effect type="Data" amount="{val}" subtype="{sub}"{extra} relativity="Percent">'
+                                f'<Target type="ProtoUnit">{cop}</Target></Effect>')
             up_ops.append(f"""      <Tech name="{tname}" type="Normal">
         <DBID>{tech_dbid}</DBID>
         <DisplayNameID>{n}</DisplayNameID>
@@ -454,9 +474,9 @@ def main() -> int:
                     var_ops.setdefault(porteur, []).insert(0, activer)
                 # Renfort général des troupes du mod (réglages renfort_pv, renfort_degats), via la technologie
                 # de base de la faction : s'ajoute aux améliorations
-                unite = spec["escouades"][en["escouade"]]["nom_interne"]
-                for sub, reg, extra in (("Hitpoints", "renfort_pv", ""), ("Shieldpoints", "renfort_pv", ""),
-                                        ("Damage", "renfort_degats", ' allactions="1"')):
+                for unite, (sub, reg, extra) in itertools.product(
+                        copies_par[en["escouade"]], (("Hitpoints", "renfort_pv", ""), ("Shieldpoints", "renfort_pv", ""),
+                                                      ("Damage", "renfort_degats", ' allactions="1"'))):
                     r_eff = (f'<Effect type="Data" amount="{{{{{reg}}}}}" subtype="{sub}"{extra} relativity="Percent">'
                              f'<Target type="ProtoUnit">{unite}</Target></Effect>')
                     if r_eff not in var_ops.setdefault(basic, []):

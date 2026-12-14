@@ -1768,6 +1768,183 @@
      "temps": 60
     }
    ]
+  },
+  "lance_elite": {
+   "nom_interne": "corp_inf_lanceElite_01",
+   "copie_de": "cov_inf_needlerGrunt_01",
+   "cout": 125,
+   "puissance": 0,
+   "temps": 15,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "LANCE D'ÉLITE",
+    "Un Élite au fusil plasma mène trois Grognards armés de Needlers : formation prévue par le jeu, jamais proposée. Tous leaders."
+   ],
+   "en": [
+    "ELITE LANCE",
+    "A plasma rifle Elite leads three Needler Grunts: a formation planned in the game files but never offered. All leaders."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "AIGUILLES SURCHARGÉES",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "SUPERCHARGED NEEDLES",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "ARMURE DE LANCE",
+      "Points de vie +30 %."
+     ],
+     "en": [
+      "LANCE ARMOR",
+      "Hit points +30%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.3
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "FERVEUR",
+      "Dégâts +15 %, points de vie +20 %, vitesse +15 %."
+     ],
+     "en": [
+      "FERVOR",
+      "Damage +15%, hit points +20%, speed +15%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.2
+      ],
+      [
+       "MaximumVelocity",
+       1.15
+      ]
+     ],
+     "cout": 450,
+     "puissance": 3,
+     "temps": 60
+    }
+   ],
+   "_doc_source": "Escouade cov_inf_needlerGrunt_01 du jeu (Élite chef + 3 Grognards à Needler), référencée nulle part. Les escouades cov_inf_grunt_02/03 et cov_inf_bruteGrunt_0x ne sont pas inutilisées : ce sont les formes améliorées des Grognards (techs.xml)."
+  },
+  "moniteurs": {
+   "nom_interne": "corp_air_moniteurs_01",
+   "copie_de": "cov_air_monitor_01",
+   "cout": 300,
+   "puissance": 1,
+   "temps": 25,
+   "naissance": "cov_air",
+   "nombre": 2,
+   "laisse": 45,
+   "unite": {
+    "Hitpoints": 1500,
+    "Pop": 1
+   },
+   "escouade_plus": {
+    "PortraitIcon": "ui\\npc\\air\\sentinel\\sentinel"
+   },
+   "fr": [
+    "MONITEURS",
+    "Deux Moniteurs forerunners asservis par l'Alliance : rayon à énergie, vol, passage par les portails forerunners. Tous leaders."
+   ],
+   "en": [
+    "MONITORS",
+    "Two Forerunner Monitors enslaved by the Covenant: energy beam, flight, travel through Forerunner portals. All leaders."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BLINDAGE ANCIEN",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "ANCIENT PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "RAYON FOCALISÉ",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "FOCUSED BEAM",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "PROTOCOLE DE GARDIEN",
+      "Dégâts +15 %, vitesse +20 %, points de vie +20 %."
+     ],
+     "en": [
+      "CUSTODIAN PROTOCOL",
+      "Damage +15%, speed +20%, hit points +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.2
+      ]
+     ],
+     "cout": 450,
+     "puissance": 3,
+     "temps": 60
+    }
+   ],
+   "_doc_source": "Moniteur des fichiers du jeu (cov_air_monitor_01, escouade sans icône ni population) : 1 500 PV au lieu de 500, population 1, icône des Sentinelles."
   }
  },
  "batiments": [
@@ -1802,6 +1979,11 @@
       "escouade": "phalange",
       "leader": "covenant_LeaderProphet"
      }
+    ],
+    "3": [
+     {
+      "escouade": "lance_elite"
+     }
     ]
    }
   },
@@ -1812,6 +1994,11 @@
     "1": [
      {
       "escouade": "esprit"
+     }
+    ],
+    "2": [
+     {
+      "escouade": "moniteurs"
      }
     ]
    }
