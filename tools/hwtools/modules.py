@@ -8,7 +8,7 @@
       "version": "0.1.0",
       "dependances": ["autre-module"],       # doivent être présents dans le build
       "incompatibilites": ["module-x"],      # ne doivent pas l'être
-      "editions": ["classique-plus", "etendue", "remaniee"],
+      "editions": ["remaniee"],
       "ordre": 50,                           # facultatif : ordre d'application (petit = tôt)
       "reglages": {"cle": {"type": "bool|int|float|str|couleur", "defaut": …, "description": "…",
                            "min": …, "max": …}}          # min/max : facultatifs (int, float)
@@ -25,7 +25,9 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-EDITIONS = ("classique-plus", "etendue", "remaniee")
+EDITIONS = ("remaniee",)
+# Éditions retirées le 14/12/2026 (une seule édition, la Remaniée) : anciens noms acceptés
+ANCIENNES = {"classique-plus": "remaniee", "etendue": "remaniee"}
 def _couleur(v) -> str:
     v = str(v).strip()
     if v and not (len(v) == 7 and v[0] == "#" and all(c in "0123456789abcdefABCDEF" for c in v[1:])):
@@ -92,7 +94,7 @@ def load_module(path: Path) -> Module:
             raise ModuleError(f"{meta_path} : champ « {key} » manquant")
     if meta["id"] != path.name:
         raise ModuleError(f"{meta_path} : id « {meta['id']} » différent du dossier « {path.name} »")
-    unknown = set(meta.get("editions", [])) - set(EDITIONS)
+    unknown = set(meta.get("editions", [])) - set(EDITIONS) - set(ANCIENNES)
     if unknown:
         raise ModuleError(f"{meta['id']} : éditions inconnues {sorted(unknown)}")
     for k, spec in meta.get("reglages", {}).items():
@@ -108,7 +110,7 @@ def load_all(modules_dir: Path) -> dict[str, Module]:
 
 
 def load_edition(editions_dir: Path, name: str) -> list[str]:
-    p = editions_dir / f"{name}.json"
+    p = editions_dir / f"{ANCIENNES.get(name, name)}.json"
     if not p.exists():
         raise ModuleError(f"édition inconnue « {name} »")
     return list(json.loads(p.read_text("utf-8")).get("modules", []))

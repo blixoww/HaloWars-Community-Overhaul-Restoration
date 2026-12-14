@@ -2,11 +2,10 @@
   "id": "forces-speciales",
   "nom": "Forces spéciales (sous-menu des bâtiments de production)",
   "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué (troupes spéciales et, à venir, leurs améliorations) ; « Retour » rétablit le menu normal. Caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant. Une unité exclusive par leader ; héros limités à un exemplaire. Généré depuis conception.json.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "dependances": [],
   "incompatibilites": [],
   "editions": [
-    "etendue",
     "remaniee"
   ],
   "reglages": {
@@ -273,6 +272,54 @@
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : MONITEURS"
+    },
+    "activer_warthog_spartan": {
+      "type": "bool",
+      "defaut": true,
+      "description": "WARTHOG SPARTAN disponible"
+    },
+    "cout_warthog_spartan": {
+      "type": "int",
+      "defaut": 450,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : WARTHOG SPARTAN"
+    },
+    "activer_tireurs_rebelles": {
+      "type": "bool",
+      "defaut": true,
+      "description": "TIREURS D'ÉLITE disponible"
+    },
+    "cout_tireurs_rebelles": {
+      "type": "int",
+      "defaut": 150,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : TIREURS D'ÉLITE"
+    },
+    "activer_levee_grognards": {
+      "type": "bool",
+      "defaut": true,
+      "description": "LEVÉE DE GROGNARDS disponible"
+    },
+    "cout_levee_grognards": {
+      "type": "int",
+      "defaut": 75,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : LEVÉE DE GROGNARDS"
+    },
+    "activer_rapaces_aiguilleurs": {
+      "type": "bool",
+      "defaut": true,
+      "description": "RAPACES À NEEDLER disponible"
+    },
+    "cout_rapaces_aiguilleurs": {
+      "type": "int",
+      "defaut": 150,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : RAPACES À NEEDLER"
     },
     "renfort_pv": {
       "type": "float",

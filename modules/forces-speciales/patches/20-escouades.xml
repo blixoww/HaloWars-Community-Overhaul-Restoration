@@ -2,110 +2,134 @@
 <Patches>
   <Patch target="data/objects.xml">
     <Copy path="Object[@name='cpgn_inf_needlerElite_01']" set-name="corp_inf_needlerElites_01" set-dbid="9901" />
-    <Set path="Object[@name='corp_inf_needlerElites_01']/DisplayNameID">60005</Set>
-    <Set path="Object[@name='corp_inf_needlerElites_01']/RolloverTextID">60006</Set>
+    <Set path="Object[@name='corp_inf_needlerElites_01']/DisplayNameID">61005</Set>
+    <Set path="Object[@name='corp_inf_needlerElites_01']/RolloverTextID">61006</Set>
     <Set path="Object[@name='corp_inf_needlerElites_01']/Tactics">corp_inf_needlerElites_01.tactics</Set>
     <Copy path="Object[@name='cov_inf_grunt_01']" set-name="corp_inf_hordeGrognards_01" set-dbid="9902" />
-    <Set path="Object[@name='corp_inf_hordeGrognards_01']/DisplayNameID">60013</Set>
-    <Set path="Object[@name='corp_inf_hordeGrognards_01']/RolloverTextID">60014</Set>
+    <Set path="Object[@name='corp_inf_hordeGrognards_01']/DisplayNameID">61013</Set>
+    <Set path="Object[@name='corp_inf_hordeGrognards_01']/RolloverTextID">61014</Set>
     <Copy path="Object[@name='creep_inf_sniperJackal_01']" set-name="corp_inf_rapacesElite_01" set-dbid="9903" />
-    <Set path="Object[@name='corp_inf_rapacesElite_01']/DisplayNameID">60021</Set>
-    <Set path="Object[@name='corp_inf_rapacesElite_01']/RolloverTextID">60022</Set>
+    <Set path="Object[@name='corp_inf_rapacesElite_01']/DisplayNameID">61021</Set>
+    <Set path="Object[@name='corp_inf_rapacesElite_01']/RolloverTextID">61022</Set>
     <Remove path="Object[@name='corp_inf_rapacesElite_01']/ObjectType[.='Creep']" all="true" />
     <Add parent="Object[@name='corp_inf_rapacesElite_01']"><ObjectType>Covenant</ObjectType></Add>
     <Add parent="Object[@name='corp_inf_rapacesElite_01']"><ObjectType>CanBeProtected</ObjectType></Add>
     <Set path="Object[@name='corp_inf_rapacesElite_01']/Tactics">corp_inf_rapacesElite_01.tactics</Set>
     <Copy path="Object[@name='cov_air_spirit_01']" set-name="corp_air_esprit_01" set-dbid="9904" />
-    <Set path="Object[@name='corp_air_esprit_01']/DisplayNameID">60029</Set>
-    <Set path="Object[@name='corp_air_esprit_01']/RolloverTextID">60030</Set>
+    <Set path="Object[@name='corp_air_esprit_01']/DisplayNameID">61029</Set>
+    <Set path="Object[@name='corp_air_esprit_01']/RolloverTextID">61030</Set>
     <Add parent="Object[@name='corp_air_esprit_01']"><ObjectType>CanBeProtected</ObjectType></Add>
     <Copy path="Object[@name='cpgn_inf_spartanMG_01']" set-name="corp_inf_alice_01" set-dbid="9905" />
     <Set path="Object[@name='corp_inf_alice_01']/Pop" attribute="Type">CorpAlice</Set>
-    <Set path="Object[@name='corp_inf_alice_01']/DisplayNameID">60037</Set>
-    <Set path="Object[@name='corp_inf_alice_01']/RolloverTextID">60038</Set>
+    <Set path="Object[@name='corp_inf_alice_01']/DisplayNameID">61037</Set>
+    <Set path="Object[@name='corp_inf_alice_01']/RolloverTextID">61038</Set>
     <Copy path="Object[@name='cpgn_inf_spartanRocket_01']" set-name="corp_inf_douglas_01" set-dbid="9906" />
     <Set path="Object[@name='corp_inf_douglas_01']/Pop" attribute="Type">CorpDouglas</Set>
-    <Set path="Object[@name='corp_inf_douglas_01']/DisplayNameID">60045</Set>
-    <Set path="Object[@name='corp_inf_douglas_01']/RolloverTextID">60046</Set>
+    <Set path="Object[@name='corp_inf_douglas_01']/DisplayNameID">61045</Set>
+    <Set path="Object[@name='corp_inf_douglas_01']/RolloverTextID">61046</Set>
     <Copy path="Object[@name='cpgn_inf_spartanSniper_01']" set-name="corp_inf_jerome_01" set-dbid="9907" />
     <Set path="Object[@name='corp_inf_jerome_01']/Pop" attribute="Type">CorpHeros</Set>
-    <Set path="Object[@name='corp_inf_jerome_01']/DisplayNameID">60053</Set>
-    <Set path="Object[@name='corp_inf_jerome_01']/RolloverTextID">60054</Set>
+    <Set path="Object[@name='corp_inf_jerome_01']/DisplayNameID">61053</Set>
+    <Set path="Object[@name='corp_inf_jerome_01']/RolloverTextID">61054</Set>
     <Copy path="Object[@name='cpgn_npc_anders_01']" set-name="corp_inf_anders_01" set-dbid="9908" />
     <Set path="Object[@name='corp_inf_anders_01']/Pop" attribute="Type">CorpHeros</Set>
-    <Set path="Object[@name='corp_inf_anders_01']/DisplayNameID">60061</Set>
-    <Set path="Object[@name='corp_inf_anders_01']/RolloverTextID">60062</Set>
+    <Set path="Object[@name='corp_inf_anders_01']/DisplayNameID">61061</Set>
+    <Set path="Object[@name='corp_inf_anders_01']/RolloverTextID">61062</Set>
     <Copy path="Object[@name='cpgn_npc_forgeWarthog_01']" set-name="corp_veh_forge_01" set-dbid="9909" />
     <Set path="Object[@name='corp_veh_forge_01']/Pop" attribute="Type">CorpHeros</Set>
-    <Set path="Object[@name='corp_veh_forge_01']/DisplayNameID">60069</Set>
-    <Set path="Object[@name='corp_veh_forge_01']/RolloverTextID">60070</Set>
+    <Set path="Object[@name='corp_veh_forge_01']/DisplayNameID">61069</Set>
+    <Set path="Object[@name='corp_veh_forge_01']/RolloverTextID">61070</Set>
     <Set path="Object[@name='corp_veh_forge_01']/Tactics">corp_veh_forge_01.tactics</Set>
     <Copy path="Object[@name='cpgn_veh_scn06Rhino_01']" set-name="corp_veh_rhino_01" set-dbid="9910" />
-    <Set path="Object[@name='corp_veh_rhino_01']/DisplayNameID">60077</Set>
-    <Set path="Object[@name='corp_veh_rhino_01']/RolloverTextID">60078</Set>
+    <Set path="Object[@name='corp_veh_rhino_01']/DisplayNameID">61077</Set>
+    <Set path="Object[@name='corp_veh_rhino_01']/RolloverTextID">61078</Set>
     <Add parent="Object[@name='corp_veh_rhino_01']"><ObjectType>KeepsInGame</ObjectType></Add>
     <Copy path="Object[@name='unsc_air_pelican_01']" set-name="corp_air_pelican_01" set-dbid="9911" />
-    <Set path="Object[@name='corp_air_pelican_01']/DisplayNameID">60085</Set>
+    <Set path="Object[@name='corp_air_pelican_01']/DisplayNameID">61085</Set>
     <Copy path="Object[@name='cov_inf_grunt_01']" set-name="corp_inf_essaimGrognards_01" set-dbid="9912" />
-    <Set path="Object[@name='corp_inf_essaimGrognards_01']/DisplayNameID">60093</Set>
-    <Set path="Object[@name='corp_inf_essaimGrognards_01']/RolloverTextID">60094</Set>
+    <Set path="Object[@name='corp_inf_essaimGrognards_01']/DisplayNameID">61093</Set>
+    <Set path="Object[@name='corp_inf_essaimGrognards_01']/RolloverTextID">61094</Set>
     <Copy path="Object[@name='creep_inf_needlerGrunt_01']" set-name="corp_inf_meuteNeedler_01" set-dbid="9913" />
-    <Set path="Object[@name='corp_inf_meuteNeedler_01']/DisplayNameID">60101</Set>
-    <Set path="Object[@name='corp_inf_meuteNeedler_01']/RolloverTextID">60102</Set>
+    <Set path="Object[@name='corp_inf_meuteNeedler_01']/DisplayNameID">61101</Set>
+    <Set path="Object[@name='corp_inf_meuteNeedler_01']/RolloverTextID">61102</Set>
     <Remove path="Object[@name='corp_inf_meuteNeedler_01']/ObjectType[.='Creep']" all="true" />
     <Add parent="Object[@name='corp_inf_meuteNeedler_01']"><ObjectType>Covenant</ObjectType></Add>
     <Add parent="Object[@name='corp_inf_meuteNeedler_01']"><ObjectType>CanBeProtected</ObjectType></Add>
     <Set path="Object[@name='corp_inf_meuteNeedler_01']/Tactics">corp_inf_meuteNeedler_01.tactics</Set>
     <Copy path="Object[@name='creep_inf_jackal_01']" set-name="corp_inf_phalangeRapaces_01" set-dbid="9914" />
-    <Set path="Object[@name='corp_inf_phalangeRapaces_01']/DisplayNameID">60109</Set>
-    <Set path="Object[@name='corp_inf_phalangeRapaces_01']/RolloverTextID">60110</Set>
+    <Set path="Object[@name='corp_inf_phalangeRapaces_01']/DisplayNameID">61109</Set>
+    <Set path="Object[@name='corp_inf_phalangeRapaces_01']/RolloverTextID">61110</Set>
     <Remove path="Object[@name='corp_inf_phalangeRapaces_01']/ObjectType[.='Creep']" all="true" />
     <Add parent="Object[@name='corp_inf_phalangeRapaces_01']"><ObjectType>Covenant</ObjectType></Add>
     <Add parent="Object[@name='corp_inf_phalangeRapaces_01']"><ObjectType>CanBeProtected</ObjectType></Add>
     <Set path="Object[@name='corp_inf_phalangeRapaces_01']/Tactics">corp_inf_phalangeRapaces_01.tactics</Set>
     <Copy path="Object[@name='creep_rebel_infantry_01']" set-name="corp_inf_milice_01" set-dbid="9915" />
-    <Set path="Object[@name='corp_inf_milice_01']/DisplayNameID">60117</Set>
-    <Set path="Object[@name='corp_inf_milice_01']/RolloverTextID">60118</Set>
+    <Set path="Object[@name='corp_inf_milice_01']/DisplayNameID">61117</Set>
+    <Set path="Object[@name='corp_inf_milice_01']/RolloverTextID">61118</Set>
     <Remove path="Object[@name='corp_inf_milice_01']/ObjectType[.='Creep']" all="true" />
     <Copy path="Object[@name='cpgn_inf_spartanMG_01']" set-name="corp_inf_spartanOmega_01" set-dbid="9916" />
     <Set path="Object[@name='corp_inf_spartanOmega_01']/Pop" attribute="Type">CorpOmega</Set>
-    <Set path="Object[@name='corp_inf_spartanOmega_01']/DisplayNameID">60125</Set>
-    <Set path="Object[@name='corp_inf_spartanOmega_01']/RolloverTextID">60126</Set>
+    <Set path="Object[@name='corp_inf_spartanOmega_01']/DisplayNameID">61125</Set>
+    <Set path="Object[@name='corp_inf_spartanOmega_01']/RolloverTextID">61126</Set>
     <Copy path="Object[@name='for_air_sentinel_01']" set-name="corp_air_sentinelles_01" set-dbid="9917" />
-    <Set path="Object[@name='corp_air_sentinelles_01']/DisplayNameID">60133</Set>
-    <Set path="Object[@name='corp_air_sentinelles_01']/RolloverTextID">60134</Set>
+    <Set path="Object[@name='corp_air_sentinelles_01']/DisplayNameID">61133</Set>
+    <Set path="Object[@name='corp_air_sentinelles_01']/RolloverTextID">61134</Set>
     <Remove path="Object[@name='corp_air_sentinelles_01']/ObjectType[.='Creep']" all="true" />
     <Copy path="Object[@name='unsc_veh_elephant_02']" set-name="corp_veh_elephantAssaut_01" set-dbid="9918" />
-    <Set path="Object[@name='corp_veh_elephantAssaut_01']/DisplayNameID">60141</Set>
-    <Set path="Object[@name='corp_veh_elephantAssaut_01']/RolloverTextID">60142</Set>
+    <Set path="Object[@name='corp_veh_elephantAssaut_01']/DisplayNameID">61141</Set>
+    <Set path="Object[@name='corp_veh_elephantAssaut_01']/RolloverTextID">61142</Set>
     <Add parent="Object[@name='corp_veh_elephantAssaut_01']"><ExtendedSoundBank>xtnd_ui_elephant.bnk</ExtendedSoundBank></Add>
     <Set path="Object[@name='corp_veh_elephantAssaut_01']/Hitpoints">13000</Set>
     <Set path="Object[@name='corp_veh_elephantAssaut_01']/Tactics">corp_veh_elephantAssaut_01.tactics</Set>
     <Copy path="Object[@name='unsc_veh_warthogLCE_01']" set-name="corp_veh_warthogReco_01" set-dbid="9919" />
-    <Set path="Object[@name='corp_veh_warthogReco_01']/DisplayNameID">60149</Set>
-    <Set path="Object[@name='corp_veh_warthogReco_01']/RolloverTextID">60150</Set>
+    <Set path="Object[@name='corp_veh_warthogReco_01']/DisplayNameID">61149</Set>
+    <Set path="Object[@name='corp_veh_warthogReco_01']/RolloverTextID">61150</Set>
     <Set path="Object[@name='corp_veh_warthogReco_01']/Hitpoints">3000</Set>
     <Set path="Object[@name='corp_veh_warthogReco_01']/LOS">100</Set>
     <Set path="Object[@name='corp_veh_warthogReco_01']/Tactics">corp_veh_warthogReco_01.tactics</Set>
     <Copy path="Object[@name='cov_veh_wraithLCE_01']" set-name="corp_veh_wraithSiege_01" set-dbid="9920" />
-    <Set path="Object[@name='corp_veh_wraithSiege_01']/DisplayNameID">60157</Set>
-    <Set path="Object[@name='corp_veh_wraithSiege_01']/RolloverTextID">60158</Set>
+    <Set path="Object[@name='corp_veh_wraithSiege_01']/DisplayNameID">61157</Set>
+    <Set path="Object[@name='corp_veh_wraithSiege_01']/RolloverTextID">61158</Set>
     <Set path="Object[@name='corp_veh_wraithSiege_01']/Hitpoints">9500</Set>
     <Set path="Object[@name='corp_veh_wraithSiege_01']/LOS">70</Set>
     <Set path="Object[@name='corp_veh_wraithSiege_01']/Tactics">corp_veh_wraithSiege_01.tactics</Set>
     <Copy path="Object[@name='cov_inf_eliteLeader_01']" set-name="corp_inf_lanceElite_01" set-dbid="9921" />
-    <Set path="Object[@name='corp_inf_lanceElite_01']/DisplayNameID">60165</Set>
-    <Set path="Object[@name='corp_inf_lanceElite_01']/RolloverTextID">60166</Set>
+    <Set path="Object[@name='corp_inf_lanceElite_01']/DisplayNameID">61165</Set>
+    <Set path="Object[@name='corp_inf_lanceElite_01']/RolloverTextID">61166</Set>
     <Copy path="Object[@name='cov_inf_needlerGrunt_01']" set-name="corp_inf_lanceElite_01_2" set-dbid="9922" />
-    <Set path="Object[@name='corp_inf_lanceElite_01_2']/DisplayNameID">60165</Set>
-    <Set path="Object[@name='corp_inf_lanceElite_01_2']/RolloverTextID">60166</Set>
+    <Set path="Object[@name='corp_inf_lanceElite_01_2']/DisplayNameID">61165</Set>
+    <Set path="Object[@name='corp_inf_lanceElite_01_2']/RolloverTextID">61166</Set>
     <Copy path="Object[@name='cov_air_monitor_01']" set-name="corp_air_moniteurs_01" set-dbid="9923" />
-    <Set path="Object[@name='corp_air_moniteurs_01']/DisplayNameID">60173</Set>
-    <Set path="Object[@name='corp_air_moniteurs_01']/RolloverTextID">60174</Set>
+    <Set path="Object[@name='corp_air_moniteurs_01']/DisplayNameID">61173</Set>
+    <Set path="Object[@name='corp_air_moniteurs_01']/RolloverTextID">61174</Set>
     <Add parent="Object[@name='corp_air_moniteurs_01']"><ObjectType>Covenant</ObjectType></Add>
     <Add parent="Object[@name='corp_air_moniteurs_01']"><ObjectType>CanBeProtected</ObjectType></Add>
     <Set path="Object[@name='corp_air_moniteurs_01']/Hitpoints">1500</Set>
     <Add parent="Object[@name='corp_air_moniteurs_01']"><Pop Type="Unit">1</Pop></Add>
+    <Copy path="Object[@name='cpgn_scn10_warthog_01']" set-name="corp_veh_warthogSpartan_01" set-dbid="9924" />
+    <Set path="Object[@name='corp_veh_warthogSpartan_01']/DisplayNameID">61181</Set>
+    <Set path="Object[@name='corp_veh_warthogSpartan_01']/RolloverTextID">61182</Set>
+    <Set path="Object[@name='corp_veh_warthogSpartan_01']/Hitpoints">6500</Set>
+    <Set path="Object[@name='corp_veh_warthogSpartan_01']/Pop">2</Set>
+    <Set path="Object[@name='corp_veh_warthogSpartan_01']/Tactics">corp_veh_warthogSpartan_01.tactics</Set>
+    <Copy path="Object[@name='creep_rebel_sniper_01']" set-name="corp_inf_tireursRebelles_01" set-dbid="9925" />
+    <Set path="Object[@name='corp_inf_tireursRebelles_01']/DisplayNameID">61189</Set>
+    <Set path="Object[@name='corp_inf_tireursRebelles_01']/RolloverTextID">61190</Set>
+    <Remove path="Object[@name='corp_inf_tireursRebelles_01']/ObjectType[.='Creep']" all="true" />
+    <Copy path="Object[@name='creep_inf_grunt_01']" set-name="corp_inf_leveeGrognards_01" set-dbid="9926" />
+    <Set path="Object[@name='corp_inf_leveeGrognards_01']/DisplayNameID">61197</Set>
+    <Set path="Object[@name='corp_inf_leveeGrognards_01']/RolloverTextID">61198</Set>
+    <Remove path="Object[@name='corp_inf_leveeGrognards_01']/ObjectType[.='Creep']" all="true" />
+    <Add parent="Object[@name='corp_inf_leveeGrognards_01']"><ObjectType>Covenant</ObjectType></Add>
+    <Add parent="Object[@name='corp_inf_leveeGrognards_01']"><ObjectType>CanBeProtected</ObjectType></Add>
+    <Set path="Object[@name='corp_inf_leveeGrognards_01']/Tactics">corp_inf_leveeGrognards_01.tactics</Set>
+    <Copy path="Object[@name='creep_inf_needlerJackal_01']" set-name="corp_inf_rapacesAiguilleurs_01" set-dbid="9927" />
+    <Set path="Object[@name='corp_inf_rapacesAiguilleurs_01']/DisplayNameID">61205</Set>
+    <Set path="Object[@name='corp_inf_rapacesAiguilleurs_01']/RolloverTextID">61206</Set>
+    <Remove path="Object[@name='corp_inf_rapacesAiguilleurs_01']/ObjectType[.='Creep']" all="true" />
+    <Add parent="Object[@name='corp_inf_rapacesAiguilleurs_01']"><ObjectType>Covenant</ObjectType></Add>
+    <Add parent="Object[@name='corp_inf_rapacesAiguilleurs_01']"><ObjectType>CanBeProtected</ObjectType></Add>
+    <Set path="Object[@name='corp_inf_rapacesAiguilleurs_01']/Tactics">corp_inf_rapacesAiguilleurs_01.tactics</Set>
   </Patch>
   <Patch target="data/squads.xml">
     <!-- ÉLITES NEEDLER : copie de cpgn_inf_needlerElite_01 -->
@@ -116,8 +140,8 @@
     <Remove path="Squad[@name='corp_inf_needlerElites_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_needlerElites_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_needlerElites_01']">
-      <DisplayNameID>60005</DisplayNameID>
-      <RolloverTextID>60006</RolloverTextID>
+      <DisplayNameID>61005</DisplayNameID>
+      <RolloverTextID>61006</RolloverTextID>
       <BuildPoints>20</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_elites_needler}}</Cost>
       <Cost resourcetype="Power">1</Cost>
@@ -132,8 +156,8 @@
     <Remove path="Squad[@name='corp_inf_hordeGrognards_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_hordeGrognards_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_hordeGrognards_01']">
-      <DisplayNameID>60013</DisplayNameID>
-      <RolloverTextID>60014</RolloverTextID>
+      <DisplayNameID>61013</DisplayNameID>
+      <RolloverTextID>61014</RolloverTextID>
       <BuildPoints>20</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_horde}}</Cost>
       <Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
@@ -147,8 +171,8 @@
     <Remove path="Squad[@name='corp_inf_rapacesElite_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_rapacesElite_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_rapacesElite_01']">
-      <DisplayNameID>60021</DisplayNameID>
-      <RolloverTextID>60022</RolloverTextID>
+      <DisplayNameID>61021</DisplayNameID>
+      <RolloverTextID>61022</RolloverTextID>
       <BuildPoints>15</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_rapaces}}</Cost>
       <Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
@@ -164,8 +188,8 @@
     <Remove path="Squad[@name='corp_air_esprit_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_air_esprit_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_air_esprit_01']">
-      <DisplayNameID>60029</DisplayNameID>
-      <RolloverTextID>60030</RolloverTextID>
+      <DisplayNameID>61029</DisplayNameID>
+      <RolloverTextID>61030</RolloverTextID>
       <BuildPoints>15</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_esprit}}</Cost>
       <Cost resourcetype="Power">3</Cost>
@@ -180,8 +204,8 @@
     <Remove path="Squad[@name='corp_inf_alice_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_alice_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_alice_01']">
-      <DisplayNameID>60037</DisplayNameID>
-      <RolloverTextID>60038</RolloverTextID>
+      <DisplayNameID>61037</DisplayNameID>
+      <RolloverTextID>61038</RolloverTextID>
       <BuildPoints>30</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_alice}}</Cost>
       <Cost resourcetype="Power">1</Cost>
@@ -197,8 +221,8 @@
     <Remove path="Squad[@name='corp_inf_douglas_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_douglas_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_douglas_01']">
-      <DisplayNameID>60045</DisplayNameID>
-      <RolloverTextID>60046</RolloverTextID>
+      <DisplayNameID>61045</DisplayNameID>
+      <RolloverTextID>61046</RolloverTextID>
       <BuildPoints>30</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_douglas}}</Cost>
       <Cost resourcetype="Power">1</Cost>
@@ -214,8 +238,8 @@
     <Remove path="Squad[@name='corp_inf_jerome_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_jerome_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_jerome_01']">
-      <DisplayNameID>60053</DisplayNameID>
-      <RolloverTextID>60054</RolloverTextID>
+      <DisplayNameID>61053</DisplayNameID>
+      <RolloverTextID>61054</RolloverTextID>
       <BuildPoints>30</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_jerome}}</Cost>
       <Cost resourcetype="Power">1</Cost>
@@ -231,8 +255,8 @@
     <Remove path="Squad[@name='corp_inf_anders_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_anders_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_anders_01']">
-      <DisplayNameID>60061</DisplayNameID>
-      <RolloverTextID>60062</RolloverTextID>
+      <DisplayNameID>61061</DisplayNameID>
+      <RolloverTextID>61062</RolloverTextID>
       <BuildPoints>20</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_anders}}</Cost>
       <Cost resourcetype="Power">1</Cost>
@@ -249,8 +273,8 @@
     <Remove path="Squad[@name='corp_veh_forge_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_veh_forge_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_veh_forge_01']">
-      <DisplayNameID>60069</DisplayNameID>
-      <RolloverTextID>60070</RolloverTextID>
+      <DisplayNameID>61069</DisplayNameID>
+      <RolloverTextID>61070</RolloverTextID>
       <BuildPoints>36</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_forge}}</Cost>
       <Cost resourcetype="Power">1</Cost>
@@ -265,8 +289,8 @@
     <Remove path="Squad[@name='corp_veh_rhino_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_veh_rhino_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_veh_rhino_01']">
-      <DisplayNameID>60077</DisplayNameID>
-      <RolloverTextID>60078</RolloverTextID>
+      <DisplayNameID>61077</DisplayNameID>
+      <RolloverTextID>61078</RolloverTextID>
       <BuildPoints>40</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_rhino}}</Cost>
       <Cost resourcetype="Power">2</Cost>
@@ -283,8 +307,8 @@
     <Remove path="Squad[@name='corp_air_pelican_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_air_pelican_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_air_pelican_01']">
-      <DisplayNameID>60085</DisplayNameID>
-      <RolloverTextID>60086</RolloverTextID>
+      <DisplayNameID>61085</DisplayNameID>
+      <RolloverTextID>61086</RolloverTextID>
       <BuildPoints>18</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_pelican}}</Cost>
       <Cost resourcetype="Power">3</Cost>
@@ -299,8 +323,8 @@
     <Remove path="Squad[@name='corp_inf_essaimGrognards_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_essaimGrognards_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_essaimGrognards_01']">
-      <DisplayNameID>60093</DisplayNameID>
-      <RolloverTextID>60094</RolloverTextID>
+      <DisplayNameID>61093</DisplayNameID>
+      <RolloverTextID>61094</RolloverTextID>
       <BuildPoints>20</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_essaim}}</Cost>
       <Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
@@ -314,8 +338,8 @@
     <Remove path="Squad[@name='corp_inf_meuteNeedler_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_meuteNeedler_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_meuteNeedler_01']">
-      <DisplayNameID>60101</DisplayNameID>
-      <RolloverTextID>60102</RolloverTextID>
+      <DisplayNameID>61101</DisplayNameID>
+      <RolloverTextID>61102</RolloverTextID>
       <BuildPoints>18</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_meute}}</Cost>
       <Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
@@ -330,8 +354,8 @@
     <Remove path="Squad[@name='corp_inf_phalangeRapaces_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_phalangeRapaces_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_phalangeRapaces_01']">
-      <DisplayNameID>60109</DisplayNameID>
-      <RolloverTextID>60110</RolloverTextID>
+      <DisplayNameID>61109</DisplayNameID>
+      <RolloverTextID>61110</RolloverTextID>
       <BuildPoints>18</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_phalange}}</Cost>
       <Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
@@ -346,8 +370,8 @@
     <Remove path="Squad[@name='corp_inf_milice_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_milice_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_milice_01']">
-      <DisplayNameID>60117</DisplayNameID>
-      <RolloverTextID>60118</RolloverTextID>
+      <DisplayNameID>61117</DisplayNameID>
+      <RolloverTextID>61118</RolloverTextID>
       <BuildPoints>18</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_milice}}</Cost>
       <Birth anim0="Train" anim1="Train" anim2="TrainAirlock" anim3="ElephantTrain" trainerAnim="TrainInfantry" spawnpoint="bone_spawnPoint02" endPoint="bone_endPoint02">Trained</Birth>
@@ -362,8 +386,8 @@
     <Remove path="Squad[@name='corp_inf_spartanOmega_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_spartanOmega_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_spartanOmega_01']">
-      <DisplayNameID>60125</DisplayNameID>
-      <RolloverTextID>60126</RolloverTextID>
+      <DisplayNameID>61125</DisplayNameID>
+      <RolloverTextID>61126</RolloverTextID>
       <BuildPoints>30</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_omega}}</Cost>
       <Cost resourcetype="Power">1</Cost>
@@ -379,8 +403,8 @@
     <Remove path="Squad[@name='corp_air_sentinelles_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_air_sentinelles_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_air_sentinelles_01']">
-      <DisplayNameID>60133</DisplayNameID>
-      <RolloverTextID>60134</RolloverTextID>
+      <DisplayNameID>61133</DisplayNameID>
+      <RolloverTextID>61134</RolloverTextID>
       <BuildPoints>25</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_sentinelles}}</Cost>
       <Cost resourcetype="Power">1</Cost>
@@ -399,8 +423,8 @@
     <Remove path="Squad[@name='corp_veh_elephantAssaut_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_veh_elephantAssaut_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_veh_elephantAssaut_01']">
-      <DisplayNameID>60141</DisplayNameID>
-      <RolloverTextID>60142</RolloverTextID>
+      <DisplayNameID>61141</DisplayNameID>
+      <RolloverTextID>61142</RolloverTextID>
       <BuildPoints>45</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_elephant_assaut}}</Cost>
       <Cost resourcetype="Power">2</Cost>
@@ -415,8 +439,8 @@
     <Remove path="Squad[@name='corp_veh_warthogReco_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_veh_warthogReco_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_veh_warthogReco_01']">
-      <DisplayNameID>60149</DisplayNameID>
-      <RolloverTextID>60150</RolloverTextID>
+      <DisplayNameID>61149</DisplayNameID>
+      <RolloverTextID>61150</RolloverTextID>
       <BuildPoints>30</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_warthog_reco}}</Cost>
       <Cost resourcetype="Power">1</Cost>
@@ -431,8 +455,8 @@
     <Remove path="Squad[@name='corp_veh_wraithSiege_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_veh_wraithSiege_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_veh_wraithSiege_01']">
-      <DisplayNameID>60157</DisplayNameID>
-      <RolloverTextID>60158</RolloverTextID>
+      <DisplayNameID>61157</DisplayNameID>
+      <RolloverTextID>61158</RolloverTextID>
       <BuildPoints>35</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_wraith_siege}}</Cost>
       <Cost resourcetype="Power">2</Cost>
@@ -447,8 +471,8 @@
     <Remove path="Squad[@name='corp_inf_lanceElite_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_inf_lanceElite_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_inf_lanceElite_01']">
-      <DisplayNameID>60165</DisplayNameID>
-      <RolloverTextID>60166</RolloverTextID>
+      <DisplayNameID>61165</DisplayNameID>
+      <RolloverTextID>61166</RolloverTextID>
       <BuildPoints>15</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_lance_elite}}</Cost>
       <Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
@@ -463,8 +487,8 @@
     <Remove path="Squad[@name='corp_air_moniteurs_01']/DisplayNameID" optional="true" />
     <Remove path="Squad[@name='corp_air_moniteurs_01']/RolloverTextID" optional="true" />
     <Add parent="Squad[@name='corp_air_moniteurs_01']">
-      <DisplayNameID>60173</DisplayNameID>
-      <RolloverTextID>60174</RolloverTextID>
+      <DisplayNameID>61173</DisplayNameID>
+      <RolloverTextID>61174</RolloverTextID>
       <BuildPoints>25</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_moniteurs}}</Cost>
       <Cost resourcetype="Power">1</Cost>
@@ -476,5 +500,72 @@
     <Set path="Squad[@name='corp_air_moniteurs_01']/LeashDistance">45</Set>
     <Add parent="Squad[@name='corp_air_moniteurs_01']"><PortraitIcon>ui\npc\air\sentinel\sentinel</PortraitIcon></Add>
     <Set path="Squad[@name='corp_air_moniteurs_01']/Units/Unit" attribute="count">2</Set>
+    <!-- WARTHOG SPARTAN : copie de unsc_veh_warthog_01 -->
+    <Copy path="Squad[@name='unsc_veh_warthog_01']" set-name="corp_veh_warthogSpartan_01" set-dbid="4423" />
+    <Remove path="Squad[@name='corp_veh_warthogSpartan_01']/Cost" all="true" optional="true" />
+    <Remove path="Squad[@name='corp_veh_warthogSpartan_01']/BuildPoints" optional="true" />
+    <Remove path="Squad[@name='corp_veh_warthogSpartan_01']/Birth" optional="true" />
+    <Remove path="Squad[@name='corp_veh_warthogSpartan_01']/DisplayNameID" optional="true" />
+    <Remove path="Squad[@name='corp_veh_warthogSpartan_01']/RolloverTextID" optional="true" />
+    <Add parent="Squad[@name='corp_veh_warthogSpartan_01']">
+      <DisplayNameID>61181</DisplayNameID>
+      <RolloverTextID>61182</RolloverTextID>
+      <BuildPoints>30</BuildPoints>
+      <Cost resourcetype="Supplies">{{cout_warthog_spartan}}</Cost>
+      <Cost resourcetype="Power">1</Cost>
+      <Birth anim0="Train" trainerAnim="TrainVehicles" spawnpoint="bone_spawnPoint01" endPoint="bone_endPoint01">Trained</Birth>
+    </Add>
+    <Set path="Squad[@name='corp_veh_warthogSpartan_01']/Units/Unit">corp_veh_warthogSpartan_01</Set>
+    <!-- TIREURS D'ÉLITE : copie de creep_rebel_sniper_01 -->
+    <Copy path="Squad[@name='creep_rebel_sniper_01']" set-name="corp_inf_tireursRebelles_01" set-dbid="4424" />
+    <Remove path="Squad[@name='corp_inf_tireursRebelles_01']/Cost" all="true" optional="true" />
+    <Remove path="Squad[@name='corp_inf_tireursRebelles_01']/BuildPoints" optional="true" />
+    <Remove path="Squad[@name='corp_inf_tireursRebelles_01']/Birth" optional="true" />
+    <Remove path="Squad[@name='corp_inf_tireursRebelles_01']/DisplayNameID" optional="true" />
+    <Remove path="Squad[@name='corp_inf_tireursRebelles_01']/RolloverTextID" optional="true" />
+    <Add parent="Squad[@name='corp_inf_tireursRebelles_01']">
+      <DisplayNameID>61189</DisplayNameID>
+      <RolloverTextID>61190</RolloverTextID>
+      <BuildPoints>20</BuildPoints>
+      <Cost resourcetype="Supplies">{{cout_tireurs_rebelles}}</Cost>
+      <Birth anim0="Train" anim1="Train" anim2="TrainAirlock" trainerAnim="TrainVehicles" spawnpoint="bone_spawnPoint01" endPoint="bone_endPoint01">Trained</Birth>
+    </Add>
+    <Set path="Squad[@name='corp_inf_tireursRebelles_01']/Units/Unit">corp_inf_tireursRebelles_01</Set>
+    <Remove path="Squad[@name='corp_inf_tireursRebelles_01']/Flag[.='Rebel']" all="true" />
+    <Set path="Squad[@name='corp_inf_tireursRebelles_01']/LeashDistance">15</Set>
+    <Set path="Squad[@name='corp_inf_tireursRebelles_01']/LeashDeadzone">5</Set>
+    <Set path="Squad[@name='corp_inf_tireursRebelles_01']/Units/Unit" attribute="count">3</Set>
+    <!-- LEVÉE DE GROGNARDS : copie de creep_inf_rebelGrunt_01 -->
+    <Copy path="Squad[@name='creep_inf_rebelGrunt_01']" set-name="corp_inf_leveeGrognards_01" set-dbid="4425" />
+    <Remove path="Squad[@name='corp_inf_leveeGrognards_01']/Cost" all="true" optional="true" />
+    <Remove path="Squad[@name='corp_inf_leveeGrognards_01']/BuildPoints" optional="true" />
+    <Remove path="Squad[@name='corp_inf_leveeGrognards_01']/Birth" optional="true" />
+    <Remove path="Squad[@name='corp_inf_leveeGrognards_01']/DisplayNameID" optional="true" />
+    <Remove path="Squad[@name='corp_inf_leveeGrognards_01']/RolloverTextID" optional="true" />
+    <Add parent="Squad[@name='corp_inf_leveeGrognards_01']">
+      <DisplayNameID>61197</DisplayNameID>
+      <RolloverTextID>61198</RolloverTextID>
+      <BuildPoints>10</BuildPoints>
+      <Cost resourcetype="Supplies">{{cout_levee_grognards}}</Cost>
+      <Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
+    </Add>
+    <Set path="Squad[@name='corp_inf_leveeGrognards_01']/Units/Unit">corp_inf_leveeGrognards_01</Set>
+    <Remove path="Squad[@name='corp_inf_leveeGrognards_01']/Flag[.='Rebel']" all="true" />
+    <!-- RAPACES À NEEDLER : copie de creep_inf_needlerJackal_01 -->
+    <Copy path="Squad[@name='creep_inf_needlerJackal_01']" set-name="corp_inf_rapacesAiguilleurs_01" set-dbid="4426" />
+    <Remove path="Squad[@name='corp_inf_rapacesAiguilleurs_01']/Cost" all="true" optional="true" />
+    <Remove path="Squad[@name='corp_inf_rapacesAiguilleurs_01']/BuildPoints" optional="true" />
+    <Remove path="Squad[@name='corp_inf_rapacesAiguilleurs_01']/Birth" optional="true" />
+    <Remove path="Squad[@name='corp_inf_rapacesAiguilleurs_01']/DisplayNameID" optional="true" />
+    <Remove path="Squad[@name='corp_inf_rapacesAiguilleurs_01']/RolloverTextID" optional="true" />
+    <Add parent="Squad[@name='corp_inf_rapacesAiguilleurs_01']">
+      <DisplayNameID>61205</DisplayNameID>
+      <RolloverTextID>61206</RolloverTextID>
+      <BuildPoints>18</BuildPoints>
+      <Cost resourcetype="Supplies">{{cout_rapaces_aiguilleurs}}</Cost>
+      <Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
+    </Add>
+    <Set path="Squad[@name='corp_inf_rapacesAiguilleurs_01']/Units/Unit">corp_inf_rapacesAiguilleurs_01</Set>
+    <Remove path="Squad[@name='corp_inf_rapacesAiguilleurs_01']/Flag[.='Rebel']" all="true" />
   </Patch>
 </Patches>

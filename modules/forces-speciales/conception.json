@@ -1945,6 +1945,378 @@
     }
    ],
    "_doc_source": "Moniteur des fichiers du jeu (cov_air_monitor_01, escouade sans icône ni population) : 1 500 PV au lieu de 500, population 1, icône des Sentinelles."
+  },
+  "warthog_spartan": {
+   "nom_interne": "corp_veh_warthogSpartan_01",
+   "copie_de": "unsc_veh_warthog_01",
+   "unite_source": "cpgn_scn10_warthog_01",
+   "cout": 450,
+   "puissance": 1,
+   "temps": 30,
+   "naissance": "unsc_qg_vehicule",
+   "unite": {
+    "Hitpoints": 6500,
+    "Pop": 2
+   },
+   "tactiques": {
+    "source": "cpgn_scn10_warthog_01.tactics",
+    "set": [
+     [
+      "Weapon[Name='Machinegun']/DamagePerSecond",
+      150
+     ],
+     [
+      "Weapon[Name='Machinegun']/MaxRange",
+      45
+     ],
+     [
+      "Weapon[Name='GroundToGroundMissileLauncher']/DamagePerSecond",
+      70
+     ],
+     [
+      "Weapon[Name='GroundToGroundMissileLauncher']/MaxRange",
+      55
+     ],
+     [
+      "Weapon[Name='GroundToAirMissileLauncher']/DamagePerSecond",
+      70
+     ],
+     [
+      "Weapon[Name='GroundToAirMissileLauncher']/MaxRange",
+      55
+     ],
+     [
+      "Weapon[Name='Ram']/DamagePerSecond",
+      500
+     ]
+    ]
+   },
+   "fr": [
+    "WARTHOG SPARTAN",
+    "Le Warthog de la campagne avec ses Spartans à bord : mitrailleuse lourde, missiles contre véhicules, bâtiments et appareils, blindage renforcé (6 500 PV). Base, menu Soutien."
+   ],
+   "en": [
+    "SPARTAN WARTHOG",
+    "The campaign Warthog with its Spartans aboard: heavy machine gun, missiles against vehicles, buildings and aircraft, reinforced armor (6,500 HP). Base, Support menu."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "MUNITIONS PERFORANTES",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "PIERCING ROUNDS",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "BLINDAGE SPARTAN",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "SPARTAN PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "PILOTES D'ÉLITE",
+      "Dégâts +15 %, vitesse +15 %, points de vie +20 %."
+     ],
+     "en": [
+      "ELITE DRIVERS",
+      "Damage +15%, speed +15%, hit points +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.2
+      ]
+     ],
+     "cout": 450,
+     "puissance": 3,
+     "temps": 60
+    }
+   ],
+   "_doc_source": "cpgn_scn10_warthog_01 (missions 1, 8 et 15) : modèle spartan_warthog_01, disponible en escarmouche. Valeurs de campagne (30 059 PV, mitrailleuse 800) ramenées à celles d'une troupe."
+  },
+  "tireurs_rebelles": {
+   "nom_interne": "corp_inf_tireursRebelles_01",
+   "copie_de": "creep_rebel_sniper_01",
+   "cout": 150,
+   "puissance": 0,
+   "temps": 20,
+   "naissance": "unsc_qg_infanterie",
+   "nombre": 3,
+   "fr": [
+    "TIREURS D'ÉLITE",
+    "Trois tireurs d'élite ralliés : fusils de précision à longue portée contre l'infanterie. Base, menu Soutien."
+   ],
+   "en": [
+    "SNIPERS",
+    "Three rallied snipers: long-range rifles against infantry. Base, Support menu."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "LUNETTES",
+      "Portée +15 %."
+     ],
+     "en": [
+      "SCOPES",
+      "Range +15%."
+     ],
+     "effets": [
+      [
+       "MaximumRange",
+       1.15
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BALLES PERFORANTES",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "ARMOR-PIERCING ROUNDS",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 200,
+     "puissance": 2,
+     "temps": 30
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +25 %, vitesse +15 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +25%, speed +15%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "MaximumVelocity",
+       1.15
+      ]
+     ],
+     "cout": 300,
+     "puissance": 3,
+     "temps": 45
+    }
+   ]
+  },
+  "levee_grognards": {
+   "nom_interne": "corp_inf_leveeGrognards_01",
+   "copie_de": "creep_inf_rebelgrunt_01",
+   "cout": 75,
+   "puissance": 0,
+   "temps": 10,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "LEVÉE DE GROGNARDS",
+    "Six Grognards enrôlés à la hâte : bon marché et vite formés, pour tenir un point ou capturer. Base, menu Soutien."
+   ],
+   "en": [
+    "GRUNT LEVY",
+    "Six hastily drafted Grunts: cheap and quick to train, to hold or capture a point. Base, Support menu."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "PISTOLETS SURCHARGÉS",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "OVERCHARGED PISTOLS",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "RÉSERVOIRS RENFORCÉS",
+      "Points de vie +30 %."
+     ],
+     "en": [
+      "REINFORCED TANKS",
+      "Hit points +30%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.3
+      ]
+     ],
+     "cout": 200,
+     "puissance": 2,
+     "temps": 30
+    },
+    {
+     "fr": [
+      "FANATISME",
+      "Dégâts +15 %, points de vie +20 %, vitesse +15 %."
+     ],
+     "en": [
+      "FANATICISM",
+      "Damage +15%, hit points +20%, speed +15%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.2
+      ],
+      [
+       "MaximumVelocity",
+       1.15
+      ]
+     ],
+     "cout": 300,
+     "puissance": 3,
+     "temps": 45
+    }
+   ]
+  },
+  "rapaces_aiguilleurs": {
+   "nom_interne": "corp_inf_rapacesAiguilleurs_01",
+   "copie_de": "creep_inf_needlerjackal_01",
+   "cout": 150,
+   "puissance": 0,
+   "temps": 18,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "RAPACES À NEEDLER",
+    "Quatre Rapaces à bouclier armés de Needlers : solides et efficaces contre l'infanterie. Base, menu Soutien."
+   ],
+   "en": [
+    "NEEDLER JACKALS",
+    "Four shielded Jackals with Needlers: sturdy and effective against infantry. Base, Support menu."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "AIGUILLES SURCHARGÉES",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "SUPERCHARGED NEEDLES",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BOUCLIERS RENFORCÉS",
+      "Boucliers +30 %."
+     ],
+     "en": [
+      "REINFORCED SHIELDS",
+      "Shields +30%."
+     ],
+     "effets": [
+      [
+       "Shieldpoints",
+       1.3
+      ]
+     ],
+     "cout": 200,
+     "puissance": 2,
+     "temps": 30
+    },
+    {
+     "fr": [
+      "CHASSEURS",
+      "Dégâts +15 %, points de vie +20 %, vitesse +15 %."
+     ],
+     "en": [
+      "HUNTERS",
+      "Damage +15%, hit points +20%, speed +15%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.2
+      ],
+      [
+       "MaximumVelocity",
+       1.15
+      ]
+     ],
+     "cout": 300,
+     "puissance": 3,
+     "temps": 45
+    }
+   ]
   }
  },
  "batiments": [
@@ -2090,6 +2462,68 @@
      }
     ]
    }
+  },
+  {
+   "cle": "unsc_qg",
+   "batiment": "unsc_bldg_command_01",
+   "variantes": [
+    "unsc_bldg_command_02",
+    "unsc_bldg_command_03"
+   ],
+   "ouvreur": 3,
+   "deplace": "TrainLock",
+   "type_ia": "MainBaseBuilding",
+   "titre": {
+    "fr": "SOUTIEN",
+    "en": "SUPPORT",
+    "aide": [
+     "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
+     "Opens the base support menu: simple, handy troops; the production lock is now there."
+    ]
+   },
+   "emplacements": {
+    "1": [
+     {
+      "escouade": "warthog_spartan"
+     }
+    ],
+    "2": [
+     {
+      "escouade": "tireurs_rebelles"
+     }
+    ]
+   }
+  },
+  {
+   "cle": "cov_qg",
+   "batiment": "cov_bldg_builder_01",
+   "variantes": [
+    "cov_bldg_builder_02",
+    "cov_bldg_builder_03"
+   ],
+   "ouvreur": 3,
+   "deplace": "TrainLock",
+   "type_ia": "MainBaseBuilding",
+   "titre": {
+    "fr": "SOUTIEN",
+    "en": "SUPPORT",
+    "aide": [
+     "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
+     "Opens the base support menu: simple, handy troops; the production lock is now there."
+    ]
+   },
+   "emplacements": {
+    "1": [
+     {
+      "escouade": "levee_grognards"
+     }
+    ],
+    "2": [
+     {
+      "escouade": "rapaces_aiguilleurs"
+     }
+    ]
+   }
   }
  ],
  "naissances": {
@@ -2130,14 +2564,28 @@
    "trainerAnim": "Research",
    "spawnpoint": "bone_spawnPoint04",
    "endPoint": "bone_spawnPoint04"
+  },
+  "unsc_qg_vehicule": {
+   "anim0": "Train",
+   "trainerAnim": "TrainVehicles",
+   "spawnpoint": "bone_spawnPoint01",
+   "endPoint": "bone_endPoint01"
+  },
+  "unsc_qg_infanterie": {
+   "anim0": "Train",
+   "anim1": "Train",
+   "anim2": "TrainAirlock",
+   "trainerAnim": "TrainVehicles",
+   "spawnpoint": "bone_spawnPoint01",
+   "endPoint": "bone_endPoint01"
   }
  },
  "identifiants": {
-  "_doc": "Plages réservées au module (voir PLAN M-09)",
+  "_doc": "Plages réservées au module (voir PLAN M-09) ; textes 61001-61999 (60001-60199 dépassé en v0.19.0)",
   "objets_dbid": 9901,
   "escouades_dbid": 4401,
   "techs_dbid": 2201,
-  "textes": 60001
+  "textes": 61001
  },
  "_doc_ia": "Escouade par escouade, « ia » = nombre visé dans chaque liste de production de l'IA de sa faction (défaut : 1 pour un héros, 2 sinon ; 0 = jamais, ex. transports).",
  "_doc_ameliorations": "3 niveaux par troupe, emplacement 8 - emplacement de la troupe (1->7, 2->6, 3->5), chaînés par prérequis. Effets 'Data' en pourcentage sur l'unité copiée : Damage, Hitpoints, Shieldpoints, MaximumVelocity, ShieldRegenRate (tous utilisés par les améliorations du jeu)."

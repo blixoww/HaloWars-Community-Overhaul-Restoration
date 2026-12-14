@@ -206,12 +206,12 @@ class TestBuild(unittest.TestCase):
             (m / "patches").mkdir(parents=True)
             (m / "files/art").mkdir(parents=True)
             (m / "files/art/nouveau.txt").write_text("x", "utf-8")
-            (m / "module.json").write_text(json.dumps({"id": "m1", "nom": "M1", "editions": ["etendue"],
+            (m / "module.json").write_text(json.dumps({"id": "m1", "nom": "M1", "editions": ["remaniee"],
                                                        "reglages": {"pv": {"type": "int", "defaut": 5}}}), "utf-8")
             (m / "patches/a.xml").write_text("""<Patch target="data/objects.xml">
                 <Set path="Object[@name='unsc_inf_marine_01']/Hitpoints">{{pv}}</Set></Patch>""", "utf-8")
             (tmp / "editions").mkdir()
-            (tmp / "editions/etendue.json").write_text(json.dumps({"id": "etendue", "modules": ["m1"]}), "utf-8")
+            (tmp / "editions/remaniee.json").write_text(json.dumps({"id": "remaniee", "modules": ["m1"]}), "utf-8")
             rep = builder.build(["etendue"], tmp / "build/t", tmp / "_vanilla", {"m1": {"pv": "42"}},
                                 root=tmp, log=lambda *_: None)
             self.assertEqual(sorted(rep["fichiers"]), ["art/nouveau.txt", "data/objects.xml"])

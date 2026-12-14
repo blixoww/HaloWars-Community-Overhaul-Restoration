@@ -1,746 +1,946 @@
 {
- "60001": {
+ "61001": {
   "fr": "FORCES SPÉCIALES",
   "en": "SPECIAL FORCES"
  },
- "60002": {
+ "61002": {
   "fr": "Ouvre le menu des forces spéciales de ce bâtiment : troupes d'élite et leurs améliorations.",
   "en": "Opens this building's special forces menu: elite troops and their upgrades."
  },
- "60003": {
+ "61003": {
   "fr": "RETOUR",
   "en": "BACK"
  },
- "60004": {
+ "61004": {
   "fr": "Revient au menu normal de ce bâtiment.",
   "en": "Returns to this building's normal menu."
  },
- "60005": {
+ "61005": {
   "fr": "ÉLITES NEEDLER",
   "en": "NEEDLER ELITES"
  },
- "60006": {
+ "61006": {
   "fr": "Deux Élites aux boucliers d'énergie armés de Needlers. Leurs projectiles à tête chercheuse explosent en chaîne sur l'infanterie. Exclusif à l'Arbiter.",
   "en": "Two shielded Elites armed with Needlers. Their homing shards detonate in chains against infantry. Arbiter only."
  },
- "60007": {
+ "61007": {
   "fr": "NEEDLERS SURCHARGÉS",
   "en": "SUPERCHARGED NEEDLERS"
  },
- "60008": {
+ "61008": {
   "fr": "Dégâts des Needlers +25 %.",
   "en": "Needler damage +25%."
  },
- "60009": {
+ "61009": {
   "fr": "BOUCLIERS D'ÉLITE",
   "en": "ELITE SHIELDS"
  },
- "60010": {
+ "61010": {
   "fr": "Boucliers +30 %, recharge +50 %.",
   "en": "Shields +30%, recharge +50%."
  },
- "60011": {
+ "61011": {
   "fr": "ZÉLOTES",
   "en": "ZEALOTS"
  },
- "60012": {
+ "61012": {
   "fr": "Dégâts +20 %, points de vie +20 %, vitesse +15 %.",
   "en": "Damage +20%, hit points +20%, speed +15%."
  },
- "60013": {
+ "61013": {
   "fr": "HORDE DE GROGNARDS",
   "en": "GRUNT HORDE"
  },
- "60014": {
+ "61014": {
   "fr": "Dix Grognards sans chef : faibles seuls, écrasants par le nombre. Exclusif au Chef Brute.",
   "en": "Ten leaderless Grunts: weak alone, overwhelming in numbers. Brute Chieftain only."
  },
- "60015": {
+ "61015": {
   "fr": "CHARGES DE PLASMA",
   "en": "PLASMA CHARGES"
  },
- "60016": {
+ "61016": {
   "fr": "Dégâts +20 %.",
   "en": "Damage +20%."
  },
- "60017": {
+ "61017": {
   "fr": "MASQUES RENFORCÉS",
   "en": "REINFORCED MASKS"
  },
- "60018": {
+ "61018": {
   "fr": "Points de vie +30 %.",
   "en": "Hit points +30%."
  },
- "60019": {
+ "61019": {
   "fr": "FRÉNÉSIE",
   "en": "FRENZY"
  },
- "60020": {
+ "61020": {
   "fr": "Dégâts +20 %, vitesse +20 %.",
   "en": "Damage +20%, speed +20%."
  },
- "60021": {
+ "61021": {
   "fr": "RAPACES TIREURS D'ÉLITE",
   "en": "JACKAL SNIPERS"
  },
- "60022": {
+ "61022": {
   "fr": "Deux Rapaces à bouclier armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète.",
   "en": "Two shielded Jackals with beam rifles: deadly at long range against infantry. Prophet only."
  },
- "60023": {
+ "61023": {
   "fr": "LUNETTES DE VISÉE",
   "en": "SCOPES"
  },
- "60024": {
+ "61024": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60025": {
+ "61025": {
   "fr": "BOUCLIERS DE POIGNET",
   "en": "WRIST SHIELDS"
  },
- "60026": {
+ "61026": {
   "fr": "Points de vie +30 %.",
   "en": "Hit points +30%."
  },
- "60027": {
+ "61027": {
   "fr": "CHASSEURS DE TÊTES",
   "en": "HEADHUNTERS"
  },
- "60028": {
+ "61028": {
   "fr": "Dégâts +30 %.",
   "en": "Damage +30%."
  },
- "60029": {
+ "61029": {
   "fr": "ESPRIT",
   "en": "SPIRIT"
  },
- "60030": {
+ "61030": {
   "fr": "Transport de troupes Covenant : embarque jusqu'à six escouades d'infanterie et les dépose derrière les lignes ennemies.",
   "en": "Covenant dropship: carries up to six infantry squads behind enemy lines."
  },
- "60031": {
+ "61031": {
   "fr": "COQUE RENFORCÉE",
   "en": "REINFORCED HULL"
  },
- "60032": {
+ "61032": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "60033": {
+ "61033": {
   "fr": "PROPULSEURS ANTIGRAVITÉ",
   "en": "ANTI-GRAVITY THRUSTERS"
  },
- "60034": {
+ "61034": {
   "fr": "Vitesse +25 %.",
   "en": "Speed +25%."
  },
- "60035": {
+ "61035": {
   "fr": "BLINDAGE LOURD",
   "en": "HEAVY PLATING"
  },
- "60036": {
+ "61036": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "60037": {
+ "61037": {
   "fr": "SPARTAN 130 - ALICE",
   "en": "SPARTAN 130 - ALICE"
  },
- "60038": {
+ "61038": {
   "fr": "Spartan de l'équipe Rouge, armée d'une mitrailleuse lourde. Héroïne : un seul exemplaire.",
   "en": "Red Team Spartan with a heavy machine gun. Hero: only one at a time."
  },
- "60039": {
+ "61039": {
   "fr": "BOUCLIERS AMÉLIORÉS",
   "en": "IMPROVED SHIELDS"
  },
- "60040": {
+ "61040": {
   "fr": "Boucliers +25 %.",
   "en": "Shields +25%."
  },
- "60041": {
+ "61041": {
   "fr": "ARMEMENT PERFECTIONNÉ",
   "en": "REFINED WEAPONRY"
  },
- "60042": {
+ "61042": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60043": {
+ "61043": {
   "fr": "ÉQUIPE ROUGE",
   "en": "RED TEAM"
  },
- "60044": {
+ "61044": {
   "fr": "Dégâts +20 %, points de vie +25 %, recharge des boucliers +50 %.",
   "en": "Damage +20%, hit points +25%, shield recharge +50%."
  },
- "60045": {
+ "61045": {
   "fr": "SPARTAN 42 - DOUGLAS",
   "en": "SPARTAN 42 - DOUGLAS"
  },
- "60046": {
+ "61046": {
   "fr": "Spartan de l'équipe Rouge, armé d'un lance-roquettes. Héros : un seul exemplaire.",
   "en": "Red Team Spartan with a rocket launcher. Hero: only one at a time."
  },
- "60047": {
+ "61047": {
   "fr": "BOUCLIERS AMÉLIORÉS",
   "en": "IMPROVED SHIELDS"
  },
- "60048": {
+ "61048": {
   "fr": "Boucliers +25 %.",
   "en": "Shields +25%."
  },
- "60049": {
+ "61049": {
   "fr": "ARMEMENT PERFECTIONNÉ",
   "en": "REFINED WEAPONRY"
  },
- "60050": {
+ "61050": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60051": {
+ "61051": {
   "fr": "ÉQUIPE ROUGE",
   "en": "RED TEAM"
  },
- "60052": {
+ "61052": {
   "fr": "Dégâts +20 %, points de vie +25 %, recharge des boucliers +50 %.",
   "en": "Damage +20%, hit points +25%, shield recharge +50%."
  },
- "60053": {
+ "61053": {
   "fr": "SPARTAN 92 - JÉRÔME",
   "en": "SPARTAN 92 - JEROME"
  },
- "60054": {
+ "61054": {
   "fr": "Chef de l'équipe Rouge, tireur d'élite. Héros exclusif au capitaine Cutter : un seul exemplaire.",
   "en": "Red Team leader and sharpshooter. Captain Cutter's hero: only one at a time."
  },
- "60055": {
+ "61055": {
   "fr": "BOUCLIERS AMÉLIORÉS",
   "en": "IMPROVED SHIELDS"
  },
- "60056": {
+ "61056": {
   "fr": "Boucliers +25 %.",
   "en": "Shields +25%."
  },
- "60057": {
+ "61057": {
   "fr": "ARMEMENT PERFECTIONNÉ",
   "en": "REFINED WEAPONRY"
  },
- "60058": {
+ "61058": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60059": {
+ "61059": {
   "fr": "ÉQUIPE ROUGE",
   "en": "RED TEAM"
  },
- "60060": {
+ "61060": {
   "fr": "Dégâts +20 %, points de vie +25 %, recharge des boucliers +50 %.",
   "en": "Damage +20%, hit points +25%, shield recharge +50%."
  },
- "60061": {
+ "61061": {
   "fr": "PROFESSEURE ANDERS",
   "en": "PROFESSOR ANDERS"
  },
- "60062": {
+ "61062": {
   "fr": "La scientifique du Spirit of Fire en personne. Héroïne exclusive à Anders : un seul exemplaire.",
   "en": "The Spirit of Fire's scientist herself. Anders's hero: only one at a time."
  },
- "60063": {
+ "61063": {
   "fr": "GILET PARE-BALLES",
   "en": "BODY ARMOR"
  },
- "60064": {
+ "61064": {
   "fr": "Points de vie +30 %.",
   "en": "Hit points +30%."
  },
- "60065": {
+ "61065": {
   "fr": "ARME EXPÉRIMENTALE",
   "en": "EXPERIMENTAL WEAPON"
  },
- "60066": {
+ "61066": {
   "fr": "Dégâts +50 %.",
   "en": "Damage +50%."
  },
- "60067": {
+ "61067": {
   "fr": "PROTOCOLE D'ÉVASION",
   "en": "EVASION PROTOCOL"
  },
- "60068": {
+ "61068": {
   "fr": "Vitesse +20 %, points de vie +20 %.",
   "en": "Speed +20%, hit points +20%."
  },
- "60069": {
+ "61069": {
   "fr": "SERGENT FORGE",
   "en": "SERGEANT FORGE"
  },
- "60070": {
+ "61070": {
   "fr": "Forge au volant de son Warthog blindé. Héros exclusif au sergent Forge : un seul exemplaire.",
   "en": "Forge behind the wheel of his armored Warthog. Sergeant Forge's hero: only one at a time."
  },
- "60071": {
+ "61071": {
   "fr": "BLINDAGE DE FORGE",
   "en": "FORGE'S ARMOR"
  },
- "60072": {
+ "61072": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "60073": {
+ "61073": {
   "fr": "CANON GAUSS RÉGLÉ",
   "en": "TUNED GAUSS CANNON"
  },
- "60074": {
+ "61074": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60075": {
+ "61075": {
   "fr": "TURBO",
   "en": "TURBO"
  },
- "60076": {
+ "61076": {
   "fr": "Vitesse +20 %, dégâts +20 %.",
   "en": "Speed +20%, damage +20%."
  },
- "60077": {
+ "61077": {
   "fr": "RHINO PLASMA",
   "en": "PLASMA RHINO"
  },
- "60078": {
+ "61078": {
   "fr": "Char expérimental à canon plasma, conçu à partir de technologie Covenant. Deux au plus.",
   "en": "Experimental plasma-cannon tank built from Covenant technology. Two at most."
  },
- "60079": {
+ "61079": {
   "fr": "BLINDAGE COMPOSITE",
   "en": "COMPOSITE ARMOR"
  },
- "60080": {
+ "61080": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "60081": {
+ "61081": {
   "fr": "CONDENSATEURS PLASMA",
   "en": "PLASMA CAPACITORS"
  },
- "60082": {
+ "61082": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60083": {
+ "61083": {
   "fr": "SURCHARGE",
   "en": "OVERDRIVE"
  },
- "60084": {
+ "61084": {
   "fr": "Vitesse +20 %, dégâts +20 %.",
   "en": "Speed +20%, damage +20%."
  },
- "60085": {
+ "61085": {
   "fr": "PÉLICAN",
   "en": "PELICAN"
  },
- "60086": {
+ "61086": {
   "fr": "Transport de troupes UNSC : embarque jusqu'à six escouades et les dépose n'importe où sur la carte.",
   "en": "UNSC dropship: carries up to six squads anywhere on the map."
  },
- "60087": {
+ "61087": {
   "fr": "BLINDAGE TITANIUM-A",
   "en": "TITANIUM-A ARMOR"
  },
- "60088": {
+ "61088": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "60089": {
+ "61089": {
   "fr": "RÉACTEURS AMÉLIORÉS",
   "en": "UPGRADED ENGINES"
  },
- "60090": {
+ "61090": {
   "fr": "Vitesse +25 %.",
   "en": "Speed +25%."
  },
- "60091": {
+ "61091": {
   "fr": "CONTRE-MESURES",
   "en": "COUNTERMEASURES"
  },
- "60092": {
+ "61092": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "60093": {
+ "61093": {
   "fr": "ESSAIM DE GROGNARDS",
   "en": "GRUNT SWARM"
  },
- "60094": {
+ "61094": {
   "fr": "Huit Grognards lâchés en masse, comme dans la campagne : faibles seuls, submergeants par le nombre. Exclusif à l'Arbiter.",
   "en": "Eight Grunts unleashed en masse, as in the campaign: weak alone, overwhelming in numbers. Arbiter only."
  },
- "60095": {
+ "61095": {
   "fr": "GRENADES À PLASMA",
   "en": "PLASMA GRENADES"
  },
- "60096": {
+ "61096": {
   "fr": "Dégâts +20 %.",
   "en": "Damage +20%."
  },
- "60097": {
+ "61097": {
   "fr": "RÉSERVOIRS RENFORCÉS",
   "en": "REINFORCED TANKS"
  },
- "60098": {
+ "61098": {
   "fr": "Points de vie +30 %.",
   "en": "Hit points +30%."
  },
- "60099": {
+ "61099": {
   "fr": "FERVEUR DE L'ARBITER",
   "en": "ARBITER'S FERVOR"
  },
- "60100": {
+ "61100": {
   "fr": "Dégâts +15 %, vitesse +20 %, points de vie +20 %.",
   "en": "Damage +15%, speed +20%, hit points +20%."
  },
- "60101": {
+ "61101": {
   "fr": "MEUTE DE GROGNARDS",
   "en": "GRUNT PACK"
  },
- "60102": {
+ "61102": {
   "fr": "Six Grognards armés de needlers et de grenades plasma, lâchés par le Chef Brute. Exclusif au Chef Brute.",
   "en": "Six Grunts with needlers and plasma grenades, unleashed by the Brute Chieftain. Brute Chieftain only."
  },
- "60103": {
+ "61103": {
   "fr": "CUIR ÉPAIS",
   "en": "THICK HIDE"
  },
- "60104": {
+ "61104": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "60105": {
+ "61105": {
   "fr": "FUREUR DE LA MEUTE",
   "en": "PACK FURY"
  },
- "60106": {
+ "61106": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60107": {
+ "61107": {
   "fr": "SOUS LE FOUET",
   "en": "UNDER THE WHIP"
  },
- "60108": {
+ "61108": {
   "fr": "Dégâts +15 %, vitesse +20 %, points de vie +20 %.",
   "en": "Damage +15%, speed +20%, hit points +20%."
  },
- "60109": {
+ "61109": {
   "fr": "PHALANGE DE RAPACES",
   "en": "JACKAL PHALANX"
  },
- "60110": {
+ "61110": {
   "fr": "Quatre Rapaces à bouclier, pistolets plasma et grenades : un mur de boucliers devant l'armée. Exclusif au Prophète.",
   "en": "Four shielded Jackals with plasma pistols and grenades: a shield wall in front of the army. Prophet only."
  },
- "60111": {
+ "61111": {
   "fr": "BOUCLIERS RENFORCÉS",
   "en": "REINFORCED SHIELDS"
  },
- "60112": {
+ "61112": {
   "fr": "Boucliers +30 %.",
   "en": "Shields +30%."
  },
- "60113": {
+ "61113": {
   "fr": "PLASMA SURCHARGÉ",
   "en": "OVERCHARGED PLASMA"
  },
- "60114": {
+ "61114": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60115": {
+ "61115": {
   "fr": "GARDE DU PROPHÈTE",
   "en": "PROPHET'S GUARD"
  },
- "60116": {
+ "61116": {
   "fr": "Boucliers +25 %, recharge des boucliers +50 %, dégâts +15 %.",
   "en": "Shields +25%, shield recharge +50%, damage +15%."
  },
- "60117": {
+ "61117": {
   "fr": "MILICE COLONIALE",
   "en": "COLONIAL MILITIA"
  },
- "60118": {
+ "61118": {
   "fr": "Quatre miliciens de Harvest recrutés par Forge, fusils d'assaut et lance-roquettes. Exclusif à Forge.",
   "en": "Four Harvest militiamen recruited by Forge, assault rifles and rocket launchers. Forge only."
  },
- "60119": {
+ "61119": {
   "fr": "GILETS PARE-BALLES",
   "en": "FLAK VESTS"
  },
- "60120": {
+ "61120": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "60121": {
+ "61121": {
   "fr": "SURPLUS MILITAIRE",
   "en": "ARMY SURPLUS"
  },
- "60122": {
+ "61122": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60123": {
+ "61123": {
   "fr": "VÉTÉRANS DE HARVEST",
   "en": "HARVEST VETERANS"
  },
- "60124": {
+ "61124": {
   "fr": "Dégâts +15 %, vitesse +15 %, points de vie +25 %.",
   "en": "Damage +15%, speed +15%, hit points +25%."
  },
- "60125": {
+ "61125": {
   "fr": "SPARTAN OMÉGA",
   "en": "OMEGA SPARTAN"
  },
- "60126": {
+ "61126": {
   "fr": "Spartan de l'équipe Oméga à la mitrailleuse lourde, déposé sur la plateforme par Pélican. Héros : un seul exemplaire. Exclusif au capitaine Cutter.",
   "en": "Omega Team Spartan with a heavy machine gun, dropped on the pad by Pelican. Hero: only one at a time. Captain Cutter only."
  },
- "60127": {
+ "61127": {
   "fr": "BOUCLIERS AMÉLIORÉS",
   "en": "IMPROVED SHIELDS"
  },
- "60128": {
+ "61128": {
   "fr": "Boucliers +25 %.",
   "en": "Shields +25%."
  },
- "60129": {
+ "61129": {
   "fr": "ARMEMENT PERFECTIONNÉ",
   "en": "REFINED WEAPONRY"
  },
- "60130": {
+ "61130": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60131": {
+ "61131": {
   "fr": "ÉQUIPE OMÉGA",
   "en": "OMEGA TEAM"
  },
- "60132": {
+ "61132": {
   "fr": "Dégâts +20 %, points de vie +25 %, recharge des boucliers +50 %.",
   "en": "Damage +20%, hit points +25%, shield recharge +50%."
  },
- "60133": {
+ "61133": {
   "fr": "SENTINELLES",
   "en": "SENTINELS"
  },
- "60134": {
+ "61134": {
   "fr": "Deux Sentinelles forerunner reprogrammées par le professeur Anders : rayon à énergie, vol. Exclusif au professeur Anders.",
   "en": "Two Forerunner Sentinels reprogrammed by Professor Anders: energy beam, flight. Professor Anders only."
  },
- "60135": {
+ "61135": {
   "fr": "BLINDAGE FORERUNNER",
   "en": "FORERUNNER PLATING"
  },
- "60136": {
+ "61136": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "60137": {
+ "61137": {
   "fr": "RAYON FOCALISÉ",
   "en": "FOCUSED BEAM"
  },
- "60138": {
+ "61138": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60139": {
+ "61139": {
   "fr": "PROTOCOLE DE GARDIEN",
   "en": "CUSTODIAN PROTOCOL"
  },
- "60140": {
+ "61140": {
   "fr": "Dégâts +15 %, vitesse +20 %, points de vie +20 %.",
   "en": "Damage +15%, speed +20%, hit points +20%."
  },
- "60141": {
+ "61141": {
   "fr": "ÉLÉPHANT D'ASSAUT",
   "en": "ASSAULT ELEPHANT"
  },
- "60142": {
+ "61142": {
   "fr": "Variante armée de l'Éléphant, retirée du jeu final. Blindage renforcé (13 000 PV), mitrailleuses à longue portée ; déployé, il forme des troupes et son canon léger sur tourelle (portée 75) pilonne infanterie, véhicules et appareils. Exclusif à Cutter.",
   "en": "Armed Elephant variant cut from the final game. Reinforced armor (13,000 HP), long-range machine guns; locked down, it trains troops and its turret-mounted light cannon (range 75) pounds infantry, vehicles and aircraft. Cutter only."
  },
- "60143": {
+ "61143": {
   "fr": "OBUS PERFORANTS",
   "en": "PIERCING SHELLS"
  },
- "60144": {
+ "61144": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60145": {
+ "61145": {
   "fr": "BLINDAGE RENFORCÉ",
   "en": "REINFORCED ARMOR"
  },
- "60146": {
+ "61146": {
   "fr": "Points de vie +30 %.",
   "en": "Hit points +30%."
  },
- "60147": {
+ "61147": {
   "fr": "FORTERESSE MOBILE",
   "en": "MOBILE FORTRESS"
  },
- "60148": {
+ "61148": {
   "fr": "Dégâts +15 %, vitesse +20 %.",
   "en": "Damage +15%, speed +20%."
  },
- "60149": {
+ "61149": {
   "fr": "WARTHOG DE RECONNAISSANCE",
   "en": "RECON WARTHOG"
  },
- "60150": {
+ "61150": {
   "fr": "Warthog de l'édition collector, jamais utilisé : canon Gauss anti-véhicule et lance-grenades d'emblée, vision étendue (100), châssis renforcé (3 000 PV).",
   "en": "Collector's edition Warthog, never used: anti-vehicle Gauss cannon and grenade launcher from the start, extended sight (100), reinforced chassis (3,000 HP)."
  },
- "60151": {
+ "61151": {
   "fr": "OPTIQUES AVANCÉES",
   "en": "ADVANCED OPTICS"
  },
- "60152": {
+ "61152": {
   "fr": "Portée de tir +15 %.",
   "en": "Weapon range +15%."
  },
- "60153": {
+ "61153": {
   "fr": "BLINDAGE COMPOSITE",
   "en": "COMPOSITE ARMOR"
  },
- "60154": {
+ "61154": {
   "fr": "Points de vie +30 %.",
   "en": "Hit points +30%."
  },
- "60155": {
+ "61155": {
   "fr": "GAUSS SURCHARGÉ",
   "en": "OVERCHARGED GAUSS"
  },
- "60156": {
+ "61156": {
   "fr": "Dégâts +25 %, vitesse +15 %.",
   "en": "Damage +25%, speed +15%."
  },
- "60157": {
+ "61157": {
   "fr": "WRAITH DE SIÈGE",
   "en": "SIEGE WRAITH"
  },
- "60158": {
+ "61158": {
   "fr": "Wraith de l'édition collector, jamais utilisé : mortier à plasma longue portée (90) et plus puissant, vision étendue (70), blindage renforcé (9 500 PV). Idéal contre les bases et les défenses.",
   "en": "Collector's edition Wraith, never used: longer-range (90), stronger plasma mortar, extended sight (70), reinforced armor (9,500 HP). Built to crack bases and defenses."
  },
- "60159": {
+ "61159": {
   "fr": "PLASMA CONCENTRÉ",
   "en": "FOCUSED PLASMA"
  },
- "60160": {
+ "61160": {
   "fr": "Dégâts +20 %.",
   "en": "Damage +20%."
  },
- "60161": {
+ "61161": {
   "fr": "CARAPACE DE SIÈGE",
   "en": "SIEGE SHELL"
  },
- "60162": {
+ "61162": {
   "fr": "Points de vie +25 %, boucliers +25 %.",
   "en": "Hit points +25%, shields +25%."
  },
- "60163": {
+ "61163": {
   "fr": "ARTILLERIE DU CONCLAVE",
   "en": "CONCLAVE ARTILLERY"
  },
- "60164": {
+ "61164": {
   "fr": "Dégâts +20 %, portée +10 %.",
   "en": "Damage +20%, range +10%."
  },
- "60165": {
+ "61165": {
   "fr": "LANCE D'ÉLITE",
   "en": "ELITE LANCE"
  },
- "60166": {
+ "61166": {
   "fr": "Un Élite au fusil plasma mène trois Grognards armés de Needlers : formation prévue par le jeu, jamais proposée. Tous leaders.",
   "en": "A plasma rifle Elite leads three Needler Grunts: a formation planned in the game files but never offered. All leaders."
  },
- "60167": {
+ "61167": {
   "fr": "AIGUILLES SURCHARGÉES",
   "en": "SUPERCHARGED NEEDLES"
  },
- "60168": {
+ "61168": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60169": {
+ "61169": {
   "fr": "ARMURE DE LANCE",
   "en": "LANCE ARMOR"
  },
- "60170": {
+ "61170": {
   "fr": "Points de vie +30 %.",
   "en": "Hit points +30%."
  },
- "60171": {
+ "61171": {
   "fr": "FERVEUR",
   "en": "FERVOR"
  },
- "60172": {
+ "61172": {
   "fr": "Dégâts +15 %, points de vie +20 %, vitesse +15 %.",
   "en": "Damage +15%, hit points +20%, speed +15%."
  },
- "60173": {
+ "61173": {
   "fr": "MONITEURS",
   "en": "MONITORS"
  },
- "60174": {
+ "61174": {
   "fr": "Deux Moniteurs forerunners asservis par l'Alliance : rayon à énergie, vol, passage par les portails forerunners. Tous leaders.",
   "en": "Two Forerunner Monitors enslaved by the Covenant: energy beam, flight, travel through Forerunner portals. All leaders."
  },
- "60175": {
+ "61175": {
   "fr": "BLINDAGE ANCIEN",
   "en": "ANCIENT PLATING"
  },
- "60176": {
+ "61176": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "60177": {
+ "61177": {
   "fr": "RAYON FOCALISÉ",
   "en": "FOCUSED BEAM"
  },
- "60178": {
+ "61178": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "60179": {
+ "61179": {
   "fr": "PROTOCOLE DE GARDIEN",
   "en": "CUSTODIAN PROTOCOL"
  },
- "60180": {
+ "61180": {
   "fr": "Dégâts +15 %, vitesse +20 %, points de vie +20 %.",
   "en": "Damage +15%, speed +20%, hit points +20%."
  },
- "60181": {
+ "61181": {
+  "fr": "WARTHOG SPARTAN",
+  "en": "SPARTAN WARTHOG"
+ },
+ "61182": {
+  "fr": "Le Warthog de la campagne avec ses Spartans à bord : mitrailleuse lourde, missiles contre véhicules, bâtiments et appareils, blindage renforcé (6 500 PV). Base, menu Soutien.",
+  "en": "The campaign Warthog with its Spartans aboard: heavy machine gun, missiles against vehicles, buildings and aircraft, reinforced armor (6,500 HP). Base, Support menu."
+ },
+ "61183": {
+  "fr": "MUNITIONS PERFORANTES",
+  "en": "PIERCING ROUNDS"
+ },
+ "61184": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "61185": {
+  "fr": "BLINDAGE SPARTAN",
+  "en": "SPARTAN PLATING"
+ },
+ "61186": {
+  "fr": "Points de vie +25 %.",
+  "en": "Hit points +25%."
+ },
+ "61187": {
+  "fr": "PILOTES D'ÉLITE",
+  "en": "ELITE DRIVERS"
+ },
+ "61188": {
+  "fr": "Dégâts +15 %, vitesse +15 %, points de vie +20 %.",
+  "en": "Damage +15%, speed +15%, hit points +20%."
+ },
+ "61189": {
+  "fr": "TIREURS D'ÉLITE",
+  "en": "SNIPERS"
+ },
+ "61190": {
+  "fr": "Trois tireurs d'élite ralliés : fusils de précision à longue portée contre l'infanterie. Base, menu Soutien.",
+  "en": "Three rallied snipers: long-range rifles against infantry. Base, Support menu."
+ },
+ "61191": {
+  "fr": "LUNETTES",
+  "en": "SCOPES"
+ },
+ "61192": {
+  "fr": "Portée +15 %.",
+  "en": "Range +15%."
+ },
+ "61193": {
+  "fr": "BALLES PERFORANTES",
+  "en": "ARMOR-PIERCING ROUNDS"
+ },
+ "61194": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "61195": {
+  "fr": "VÉTÉRANS",
+  "en": "VETERANS"
+ },
+ "61196": {
+  "fr": "Dégâts +15 %, points de vie +25 %, vitesse +15 %.",
+  "en": "Damage +15%, hit points +25%, speed +15%."
+ },
+ "61197": {
+  "fr": "LEVÉE DE GROGNARDS",
+  "en": "GRUNT LEVY"
+ },
+ "61198": {
+  "fr": "Six Grognards enrôlés à la hâte : bon marché et vite formés, pour tenir un point ou capturer. Base, menu Soutien.",
+  "en": "Six hastily drafted Grunts: cheap and quick to train, to hold or capture a point. Base, Support menu."
+ },
+ "61199": {
+  "fr": "PISTOLETS SURCHARGÉS",
+  "en": "OVERCHARGED PISTOLS"
+ },
+ "61200": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "61201": {
+  "fr": "RÉSERVOIRS RENFORCÉS",
+  "en": "REINFORCED TANKS"
+ },
+ "61202": {
+  "fr": "Points de vie +30 %.",
+  "en": "Hit points +30%."
+ },
+ "61203": {
+  "fr": "FANATISME",
+  "en": "FANATICISM"
+ },
+ "61204": {
+  "fr": "Dégâts +15 %, points de vie +20 %, vitesse +15 %.",
+  "en": "Damage +15%, hit points +20%, speed +15%."
+ },
+ "61205": {
+  "fr": "RAPACES À NEEDLER",
+  "en": "NEEDLER JACKALS"
+ },
+ "61206": {
+  "fr": "Quatre Rapaces à bouclier armés de Needlers : solides et efficaces contre l'infanterie. Base, menu Soutien.",
+  "en": "Four shielded Jackals with Needlers: sturdy and effective against infantry. Base, Support menu."
+ },
+ "61207": {
+  "fr": "AIGUILLES SURCHARGÉES",
+  "en": "SUPERCHARGED NEEDLES"
+ },
+ "61208": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "61209": {
+  "fr": "BOUCLIERS RENFORCÉS",
+  "en": "REINFORCED SHIELDS"
+ },
+ "61210": {
+  "fr": "Boucliers +30 %.",
+  "en": "Shields +30%."
+ },
+ "61211": {
+  "fr": "CHASSEURS",
+  "en": "HUNTERS"
+ },
+ "61212": {
+  "fr": "Dégâts +15 %, points de vie +20 %, vitesse +15 %.",
+  "en": "Damage +15%, hit points +20%, speed +15%."
+ },
+ "61213": {
   "fr": "HALL — FORCES SPÉCIALES",
   "en": "HALL — SPECIAL FORCES"
  },
- "60182": {
+ "61214": {
   "fr": "SOMMET — FORCES SPÉCIALES",
   "en": "SUMMIT — SPECIAL FORCES"
  },
- "60183": {
+ "61215": {
   "fr": "USINE — FORCES SPÉCIALES",
   "en": "FACTORY — SPECIAL FORCES"
  },
- "60184": {
+ "61216": {
   "fr": "CASERNE — FORCES SPÉCIALES",
   "en": "BARRACKS — SPECIAL FORCES"
  },
- "60185": {
+ "61217": {
   "fr": "DÉPÔT VÉHIC. — FORCES SPÉCIALES",
   "en": "VEHICLE DEPOT — SPECIAL FORCES"
  },
- "60186": {
+ "61218": {
   "fr": "AÉRODROME — FORCES SPÉCIALES",
   "en": "AIR PAD — SPECIAL FORCES"
+ },
+ "61219": {
+  "fr": "BASE DE TIRS — SOUTIEN",
+  "en": "FIREBASE — SUPPORT"
+ },
+ "61220": {
+  "fr": "SOUTIEN",
+  "en": "SUPPORT"
+ },
+ "61221": {
+  "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
+  "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
+ },
+ "61222": {
+  "fr": "STATION — SOUTIEN",
+  "en": "STATION — SUPPORT"
+ },
+ "61223": {
+  "fr": "SOUTIEN",
+  "en": "SUPPORT"
+ },
+ "61224": {
+  "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
+  "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
+ },
+ "61225": {
+  "fr": "FORTERESSE — SOUTIEN",
+  "en": "FORTRESS — SUPPORT"
+ },
+ "61226": {
+  "fr": "SOUTIEN",
+  "en": "SUPPORT"
+ },
+ "61227": {
+  "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
+  "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
+ },
+ "61228": {
+  "fr": "AVANT-POSTE — SOUTIEN",
+  "en": "OUTPOST — SUPPORT"
+ },
+ "61229": {
+  "fr": "SOUTIEN",
+  "en": "SUPPORT"
+ },
+ "61230": {
+  "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
+  "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
+ },
+ "61231": {
+  "fr": "FORT — SOUTIEN",
+  "en": "KEEP — SUPPORT"
+ },
+ "61232": {
+  "fr": "SOUTIEN",
+  "en": "SUPPORT"
+ },
+ "61233": {
+  "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
+  "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
+ },
+ "61234": {
+  "fr": "CITADELLE — SOUTIEN",
+  "en": "CITADEL — SUPPORT"
+ },
+ "61235": {
+  "fr": "SOUTIEN",
+  "en": "SUPPORT"
+ },
+ "61236": {
+  "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
+  "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  }
 }

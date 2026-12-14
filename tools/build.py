@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from hwtools.modules import ModuleError, load_all, load_edition, resolve_order  # noqa: E402
+from hwtools.modules import ANCIENNES, ModuleError, load_all, load_edition, resolve_order  # noqa: E402
 BOM = b"\xef\xbb\xbf"
 from hwtools.patch import PatchError, apply_operation, dump_xml, load_xml, parse_patch_file  # noqa: E402
 from hwtools.source import DirSource  # noqa: E402
@@ -46,7 +46,7 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
     available = load_all(root / "modules")
     module_ids = []
     for s in selection:
-        if (root / "editions" / f"{s}.json").exists():
+        if (root / "editions" / f"{ANCIENNES.get(s, s)}.json").exists():
             module_ids += [m for m in load_edition(root / "editions", s) if m not in module_ids]
         elif s not in module_ids:
             module_ids.append(s)

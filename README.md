@@ -9,7 +9,7 @@ Avancement et feuille de route : **[PLAN.md](PLAN.md)**. Formats rétro-ingénie
 tools/            outillage Python (lecture ERA et XMB, extraction, puis compilation et installation)
   hwtools/        bibliothèque : era.py, xmb.py…
 modules/          modules du mod (patchs et contenu original), un dossier par fonctionnalité
-editions/         listes de modules : classique+, étendue, remaniée
+editions/         liste de modules de l'édition unique (remaniée)
 docs/             notes techniques
 _vanilla/         jeu d'origine extrait (généré, non versionné)
 _ref/             sources tierces de référence (non versionnées)

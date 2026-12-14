@@ -1,6 +1,6 @@
 """Installeur graphique du mod (PLAN M-05, M-06, M-07). Empaqueté en un seul .exe par tools/package.py.
 
-Le joueur choisit une expérience (Classique+, Étendue, Remaniée), ajuste les modules s'il le veut,
+Une seule expérience (la Remaniée) ; le joueur ajuste les modules s'il le veut,
 et clique sur Installer. Désinstaller rend le jeu exactement comme avant.
 """
 from __future__ import annotations
@@ -21,10 +21,11 @@ else:
     sys.path.insert(0, str(ROOT / "tools"))
 
 from hwtools import install as inst  # noqa: E402
+from hwtools import modules as mods  # noqa: E402
 from hwtools.modules import ModuleError, load_all  # noqa: E402
 
 TITLE = "HALO WARS — Community Overhaul & Restoration Project"
-EDITION_ORDER = ["classique-plus", "etendue", "remaniee"]
+EDITION_ORDER = ["remaniee"]
 # Configurations personnalisées (§4.1) : conservées même après désinstallation du mod
 CONFIG_DIR = Path(os.environ.get("APPDATA", Path.home())) / "HaloWars-CORP" / "configurations"
 
@@ -65,8 +66,11 @@ class App(tk.Tk):
         # Expérience
         fe = ttk.LabelFrame(self, text="Expérience")
         fe.pack(fill="x", **pad)
-        self.edition = tk.StringVar(value=self.editions[1]["id"] if len(self.editions) > 1 else self.editions[0]["id"])
-        for ed in self.editions:
+        self.edition = tk.StringVar(value=self.editions[0]["id"])
+        if len(self.editions) == 1:  # une seule édition : sa description, sans bouton de choix
+            ttk.Label(fe, text=f"{self.editions[0]['nom']} — {self.editions[0].get('description', '')}",
+                      wraplength=640).pack(anchor="w", padx=6, pady=1)
+        for ed in self.editions if len(self.editions) > 1 else ():
             ttk.Radiobutton(fe, text=f"{ed['nom']} — {ed.get('description', '')}", value=ed["id"],
                             variable=self.edition, command=self.edition_changed).pack(anchor="w", padx=6, pady=1)
 
@@ -138,6 +142,7 @@ class App(tk.Tk):
             if "natif" in st.state and inst.native_dll(ROOT) is not None:
                 self.natif.set(bool(st.state["natif"]))
             sel = st.state.get("selection", [])
+            sel = [mods.ANCIENNES.get(s, s) for s in sel]  # anciennes éditions (Classique+, Étendue)
             ed = next((e for e in self.editions if [e["id"]] == sel), None)
             self.apply_config({"edition": ed["id"] if ed else self.edition.get(),
                                "modules": ed.get("modules") if ed else sel,
@@ -356,12 +361,12 @@ def cli(args: list[str]) -> int:
             if not game:
                 raise inst.InstallError("jeu introuvable")
             sel = [a for a in args[1:] if a != "--sans-natif"]
-            inst.install(sel or ["etendue"], game, ROOT, version(), log=log, natif="--sans-natif" not in args)
+            inst.install(sel or ["remaniee"], game, ROOT, version(), log=log, natif="--sans-natif" not in args)
         elif args[0] == "--exporter":
             game = inst.find_game()
             if not game or len(args) < 2:
                 raise inst.InstallError("usage : --exporter <dossier> [édition|modules...] (jeu Steam requis)")
-            inst.export(args[2:] or ["etendue"], game, ROOT, version(), Path(args[1]), log=log)
+            inst.export(args[2:] or ["remaniee"], game, ROOT, version(), Path(args[1]), log=log)
         elif args[0] == "--desinstaller":
             inst.uninstall(log=log)
         else:

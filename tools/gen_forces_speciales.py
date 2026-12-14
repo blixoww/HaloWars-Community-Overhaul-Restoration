@@ -448,17 +448,25 @@ def main() -> int:
     b_ops, t_ops, var_ops = [], [], {}
     ia_cmds, ia_effets, ia_lignes, ia_prod, dm_techs = {}, {}, {}, [], {}
     for b in spec["batiments"]:
-        orig = objects.get(b["batiment"].lower())
+      # « variantes » : autres modèles du même bâtiment (niveaux du QG) ; un double de menu par modèle
+      for rang_b, bat_nom in enumerate([b["batiment"]] + b.get("variantes", [])):
+        premier = rang_b == 0
+        orig = objects.get(bat_nom.lower())
         if orig is None:
-            raise SystemExit(f"bâtiment inconnu : {b['batiment']}")
+            raise SystemExit(f"bâtiment inconnu : {bat_nom}")
         name = orig.get("name")
         twin = f"{name}_fs"
         basic = "unsc_basic" if name.lower().startswith("unsc") else "cov_basic"
         did = orig.findtext("DisplayNameID", "").strip()
-        nom = texte(f"{strings['fr'].get(did, name)} — FORCES SPÉCIALES", f"{strings['en'].get(did, name)} — SPECIAL FORCES")
-        t_open, t_close = f"corp_fs_ouvrir_{b['cle']}", f"corp_fs_fermer_{b['cle']}"
+        titre = b.get("titre", {"fr": "FORCES SPÉCIALES", "en": "SPECIAL FORCES"})
+        nom = texte(f"{strings['fr'].get(did, name)} — {titre['fr']}", f"{strings['en'].get(did, name)} — {titre['en']}")
+        suffixe = f"_{rang_b + 1}" if b.get("variantes") else ""
+        t_open, t_close = f"corp_fs_ouvrir_{b['cle']}{suffixe}", f"corp_fs_fermer_{b['cle']}{suffixe}"
+        # « ouvreur » : case du bouton d'ouverture dans le menu normal (0 par défaut) ; « deplace » : commande
+        # du menu normal que ce bouton remplace, reportée en case 4 du sous-menu (QG : VERROUILLER)
+        ouvreur, deplace = b.get("ouvreur", 0), b.get("deplace")
         cmds = [f'      <Command Type="Research" Position="0">{t_close}</Command>',
-                '      <Command Type="Kill" Position="4" />']
+                f'      <Command Type="{deplace or "Kill"}" Position="4" />']
         troop_adds = []
         for pos, entries in sorted(b["emplacements"].items()):
             for en in entries:
@@ -470,7 +478,7 @@ def main() -> int:
                 activer = (f'<Effect type="Data" amount="1" subtype="Enable" relativity="Absolute">'
                            f'<Target type="ProtoSquad">{sq}</Target></Effect>')
                 porteur = en.get("leader") or basic
-                if activer not in var_ops.get(porteur, []):
+                if premier and activer not in var_ops.get(porteur, []):
                     var_ops.setdefault(porteur, []).insert(0, activer)
                 # Renfort général des troupes du mod (réglages renfort_pv, renfort_degats), via la technologie
                 # de base de la faction : s'ajoute aux améliorations
@@ -492,8 +500,9 @@ def main() -> int:
                           f'CommandData="{sq}" relativity="Absolute"><Target type="ProtoUnit">{name}</Target></Effect>')
                     var_ops.setdefault(basic, []).append(ce.format(a=0))
                     ia_effets.setdefault(faction, []).append(ce.format(a=1))
-                    ia_lignes.setdefault(faction, []).append((en["escouade"], sq, vise))
-                    ia_prod.append((en["escouade"], sq, name, vise, en.get("leader")))
+                    if premier:  # QG : n'importe lequel de ses niveaux (type d'objet commun)
+                        ia_lignes.setdefault(faction, []).append((en["escouade"], sq, vise))
+                        ia_prod.append((en["escouade"], sq, b.get("type_ia", name), vise, en.get("leader")))
                 ups = amel.get(en["escouade"], [])
                 for u in ups:
                     if u not in dm_techs.setdefault(faction, []):
@@ -523,13 +532,15 @@ def main() -> int:
 {chr(10).join(cmds)}
     </Add>{''.join(troop_adds)}
     <Add parent="Object{q(name)}" position="first">
-      <Command Type="Research" Position="0">{t_open}</Command>
-    </Add>""" + "".join(f"""
+      <Command Type="Research" Position="{ouvreur}">{t_open}</Command>
+    </Add>""" + (f"""
+    <Remove path="Object{q(name)}/Command[@Type='{deplace}']" all="true" />""" if deplace else "") + "".join(f"""
     <Add parent="Object{q(name)}" si="activer_{k}"><!-- IA seulement (cachée : CommandEnable 0) -->
       {c}
     </Add>""" for k, c in ia_cmds.get(name, [])))
         obj_dbid += 1
-        for tname, target, (n, r) in ((t_open, twin, t_ouvrir), (t_close, name, t_fermer)):
+        ouvrir = (texte(titre["fr"], titre["en"]), texte(*titre["aide"])) if "aide" in titre else t_ouvrir
+        for tname, target, (n, r) in ((t_open, twin, ouvrir), (t_close, name, t_fermer)):
             t_ops.append(f"""      <Tech name="{tname}" type="Normal">
         <DBID>{tech_dbid}</DBID>
         <DisplayNameID>{n}</DisplayNameID>

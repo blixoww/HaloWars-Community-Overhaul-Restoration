@@ -58,4 +58,30 @@
     <Set path="Weapon[Name='PlasmaMortar']/DamagePerSecond">150</Set>
     <Set path="Weapon[Name='PlasmaBurnMortar']/MaxRange">95</Set>
   </Patch>
+  <!-- WARTHOG SPARTAN : tactiques propres, d'après cpgn_scn10_warthog_01.tactics -->
+  <Patch target="data/tactics/corp_veh_warthogSpartan_01.tactics" source="data/tactics/cpgn_scn10_warthog_01.tactics">
+    <Set path="Weapon[Name='Machinegun']/DamagePerSecond">150</Set>
+    <Set path="Weapon[Name='Machinegun']/MaxRange">45</Set>
+    <Set path="Weapon[Name='GroundToGroundMissileLauncher']/DamagePerSecond">70</Set>
+    <Set path="Weapon[Name='GroundToGroundMissileLauncher']/MaxRange">55</Set>
+    <Set path="Weapon[Name='GroundToAirMissileLauncher']/DamagePerSecond">70</Set>
+    <Set path="Weapon[Name='GroundToAirMissileLauncher']/MaxRange">55</Set>
+    <Set path="Weapon[Name='Ram']/DamagePerSecond">500</Set>
+    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
+  </Patch>
+  <!-- LEVÉE DE GROGNARDS : tactiques propres, d'après creep_inf_grunt_01.tactics -->
+  <Patch target="data/tactics/corp_inf_leveeGrognards_01.tactics" source="data/tactics/creep_inf_grunt_01.tactics">
+    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
+    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
+  </Patch>
+  <!-- RAPACES À NEEDLER : tactiques propres, d'après creep_inf_needlerJackal_01.tactics -->
+  <Patch target="data/tactics/corp_inf_rapacesAiguilleurs_01.tactics" source="data/tactics/creep_inf_needlerJackal_01.tactics">
+    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
+    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
+  </Patch>
 </Patches>
