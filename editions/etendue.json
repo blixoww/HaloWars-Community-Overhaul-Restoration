@@ -5,6 +5,7 @@
   "modules": [
     "forces-speciales",
     "regles-partie",
-    "conditions-victoire"
+    "conditions-victoire",
+    "ia-tactique"
   ]
 }

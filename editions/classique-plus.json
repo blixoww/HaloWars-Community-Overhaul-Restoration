@@ -4,6 +4,7 @@
   "description": "Le Halo Wars d'origine, simplement enrichi.",
   "modules": [
     "regles-partie",
-    "conditions-victoire"
+    "conditions-victoire",
+    "ia-tactique"
   ]
 }

@@ -1,0 +1,26 @@
+<!--
+PLAN A-02 : contre-unités de l'IA d'escarmouche (skirmishai.triggerscript, identifiants du script compilé).
+  - Déclencheur 3029 (« eval components ») : la 6e composante d'un candidat (effet 9604) lit CVStarsHeavy au lieu
+    de CVStarsLightArmored (variable 3497, celle de l'effet 9581) : le besoin en anti-blindés légers était faussé.
+  - Déclencheur 1969 : TrnAllowCounterSquads ne passe à vrai qu'après 300 s ; délai réglable (variable 3900).
+  - aidifficultysettings.xml : CntCounterCalculationRate (intervalle des analyses) et CntPercentCounter (force de
+    la réponse), prolongés jusqu'à la difficulté 2 (niveau Cauchemar du salon, DLL native).
+-->
+<Patches>
+  <Patch target="data/triggerscripts/skirmishai.triggerscript">
+    <Set path="Triggers/Trigger[@ID='3029']//Effect[@ID='9604']/Input[@SigID='2']" si="corriger_analyse">3497</Set>
+    <Add parent="TriggerVars">
+      <TriggerVar ID="3900" Type="Time" Name="" IsNull="false">{{contre_debut}}000</TriggerVar>
+    </Add>
+    <Set path="Triggers/Trigger[@ID='1969']//Condition[@ID='1822']/Input[@SigID='2']">3900</Set>
+  </Patch>
+  <Patch target="data/aidifficultysettings.xml">
+    <Set path="AIDifficultySetting[@Name='CntCounterCalculationRate']/PiecewiseFunc/DataPoint[@Input='0.33']" attribute="Output">{{analyse_normal}}</Set>
+    <Add parent="AIDifficultySetting[@Name='CntCounterCalculationRate']/PiecewiseFunc">
+      <DataPoint Input="2" Output="{{analyse_cauchemar}}" Comment="CORP : niveau Cauchemar du salon" />
+    </Add>
+    <Add parent="AIDifficultySetting[@Name='CntPercentCounter']/PiecewiseFunc">
+      <DataPoint Input="2" Output="{{contre_cauchemar}}" Comment="CORP : niveau Cauchemar du salon" />
+    </Add>
+  </Patch>
+</Patches>
