@@ -30,7 +30,7 @@ Couleurs par faction (palette d'escarmouche de `playercolors.xml`) :
 | UNSC | 1, 2, 3, 4, 5, 6, 14 | vert olive, orange, bleu acier, rouge brique, anthracite, sable, gris |
 | Covenant | 7, 8, 9, 10, 11, 12, 14 | violet, cyan, rouge, vert sombre, or, ivoire, gris |
 
-La palette 13 (bordeaux) est celle du joueur des créatures et des rebelles (journal : `joueur 5 … équipe 3, palette 13`) : elle n'est jamais proposée.
+La palette 13 (bordeaux) est celle du joueur des créatures et des rebelles (journal : `joueur 5 … équipe 3, palette 13`) : elle n'est jamais proposée. Les joueurs hors salon (créatures et rebelles de la carte) gardent la couleur du scénario, jamais modifiée, et elle est réservée.
 
 **Une couleur par joueur** : à la création des joueurs, les couleurs choisies sont appliquées d'abord (la première l'emporte en cas de doublon), puis chaque joueur resté « d'origine » garde sa couleur par défaut si elle est libre et n'est pas la 13 (le jeu la donne au 7e joueur), sinon reçoit la première couleur libre de sa faction (journal : `couleur … déjà prise ou réservée -> …`). Dans le salon, le choix saute les couleurs prises par n'importe quel autre emplacement.
 

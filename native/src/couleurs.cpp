@@ -121,9 +121,14 @@ bool creer_joueurs(ARGS16) {
     int empl_de[16];
     associer(j, n, empl_de);
     // Deux joueurs n'ont jamais la même couleur, et personne n'a celle des rebelles (13) :
+    // 0) joueurs hors salon (rebelles de la carte, etc.) : couleur du scénario, jamais modifiée, réservée ;
     // 1) couleurs choisies dans le salon (la première l'emporte en cas de doublon) ;
     // 2) joueurs « d'origine » : leur couleur par défaut si elle est libre, sinon la première libre de leur faction.
     bool prise[kCouleurs] = {};
+    for (int i = 0; i < n; ++i) {
+        int c = champ<int>(j[i].p, J_INDICE);
+        if (empl_de[i] < 0 && c >= 0 && c < kCouleurs) prise[c] = true;
+    }
     bool choisie[16] = {};
     for (int i = 0; i < n; ++i) {
         int e = empl_de[i], indice = e >= 0 ? g_choix[e] : -1;
@@ -137,7 +142,7 @@ bool creer_joueurs(ARGS16) {
         appliquer_couleur(monde, j[i].p, j[i].id, indice);
     }
     for (int i = 0; i < n; ++i) {
-        if (choisie[i] || j[i].id >= 9) continue;
+        if (choisie[i] || j[i].id >= 9 || empl_de[i] < 0) continue;  // hors salon : couleur d'origine
         const Faction *f = faction_de_civ(j[i].civ);
         int actuel = champ<int>(j[i].p, J_INDICE);
         bool libre = actuel >= 0 && actuel < kCouleurs && !prise[actuel] && actuel != kCouleurRebelles;

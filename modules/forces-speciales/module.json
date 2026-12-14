@@ -2,7 +2,7 @@
   "id": "forces-speciales",
   "nom": "Forces spéciales (sous-menu des bâtiments de production)",
   "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué (troupes spéciales et, à venir, leurs améliorations) ; « Retour » rétablit le menu normal. Caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant. Une unité exclusive par leader ; héros limités à un exemplaire. Généré depuis conception.json.",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "dependances": [],
   "incompatibilites": [],
   "editions": [
@@ -142,17 +142,17 @@
       "max": 10000,
       "description": "Coût en ravitaillement : PÉLICAN"
     },
-    "activer_escarmoucheurs": {
+    "activer_essaim": {
       "type": "bool",
       "defaut": true,
-      "description": "ESCARMOUCHEURS disponible"
+      "description": "ESSAIM DE GROGNARDS disponible"
     },
-    "cout_escarmoucheurs": {
+    "cout_essaim": {
       "type": "int",
       "defaut": 200,
       "min": 0,
       "max": 10000,
-      "description": "Coût en ravitaillement : ESCARMOUCHEURS"
+      "description": "Coût en ravitaillement : ESSAIM DE GROGNARDS"
     },
     "activer_meute": {
       "type": "bool",
@@ -250,10 +250,24 @@
       "max": 10000,
       "description": "Coût en ravitaillement : WRAITH DE SIÈGE"
     },
-    "rapport_ia": {
+    "ia_production": {
       "type": "bool",
-      "defaut": false,
-      "description": "Vérification : message à tous la première fois qu'une IA forme chaque troupe du mod"
+      "defaut": true,
+      "description": "IA : formation directe des troupes du mod (en plus de ses listes de production)"
+    },
+    "ia_debut": {
+      "type": "int",
+      "defaut": 300,
+      "min": 0,
+      "max": 1800,
+      "description": "IA : délai avant sa première troupe du mod (secondes)"
+    },
+    "ia_intervalle": {
+      "type": "int",
+      "defaut": 30,
+      "min": 10,
+      "max": 300,
+      "description": "IA : intervalle entre deux commandes de troupes du mod (secondes)"
     }
   }
 }

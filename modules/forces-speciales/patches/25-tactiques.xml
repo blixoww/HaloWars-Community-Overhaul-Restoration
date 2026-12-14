@@ -1,5 +1,38 @@
 <!-- Généré par tools/gen_forces_speciales.py depuis conception.json : ne pas modifier à la main -->
 <Patches>
+  <!-- ÉLITES NEEDLER : tactiques propres, d'après cpgn_inf_needlerElite_01.tactics -->
+  <Patch target="data/tactics/corp_inf_needlerElites_01.tactics" source="data/tactics/cpgn_inf_needlerElite_01.tactics">
+    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
+    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
+  </Patch>
+  <!-- RAPACES TIREURS D'ÉLITE : tactiques propres, d'après creep_inf_sniperJackal_01.tactics -->
+  <Patch target="data/tactics/corp_inf_rapacesElite_01.tactics" source="data/tactics/creep_inf_sniperJackal_01.tactics">
+    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
+    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
+  </Patch>
+  <!-- SERGENT FORGE : tactiques propres, d'après cpgn_npc_forgeWarthog_01.tactics -->
+  <Patch target="data/tactics/corp_veh_forge_01.tactics" source="data/tactics/cpgn_npc_forgeWarthog_01.tactics">
+    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
+  </Patch>
+  <!-- MEUTE DE GROGNARDS : tactiques propres, d'après creep_inf_needlerGrunt_01.tactics -->
+  <Patch target="data/tactics/corp_inf_meuteNeedler_01.tactics" source="data/tactics/creep_inf_needlerGrunt_01.tactics">
+    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
+    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
+  </Patch>
+  <!-- PHALANGE DE RAPACES : tactiques propres, d'après creep_inf_jackal_01.tactics -->
+  <Patch target="data/tactics/corp_inf_phalangeRapaces_01.tactics" source="data/tactics/creep_inf_jackal_01.tactics">
+    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
+    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
+  </Patch>
   <!-- ÉLÉPHANT D'ASSAUT : tactiques propres, d'après unsc_veh_elephant_02.tactics -->
   <Patch target="data/tactics/corp_veh_elephantAssaut_01.tactics" source="data/tactics/unsc_veh_elephant_02.tactics">
     <Set path="Weapon[Name='FrontMG']/MaxRange">60</Set>

@@ -936,35 +936,35 @@
     }
    ]
   },
-  "escarmoucheurs": {
-   "nom_interne": "corp_inf_escarmoucheurs_01",
-   "copie_de": "creep_inf_needlerJackal_01",
+  "essaim": {
+   "nom_interne": "corp_inf_essaimGrognards_01",
+   "copie_de": "cov_inf_gruntHorde_01",
    "cout": 200,
    "puissance": 0,
    "temps": 20,
    "naissance": "cov_infanterie",
    "fr": [
-    "ESCARMOUCHEURS",
-    "Quatre Rapaces à bouclier armés de needlers, rapides et harcelants. Exclusif à l'Arbiter."
+    "ESSAIM DE GROGNARDS",
+    "Huit Grognards lâchés en masse, comme dans la campagne : faibles seuls, submergeants par le nombre. Exclusif à l'Arbiter."
    ],
    "en": [
-    "SKIRMISHERS",
-    "Four shielded Jackals with needlers, fast harassers. Arbiter only."
+    "GRUNT SWARM",
+    "Eight Grunts unleashed en masse, as in the campaign: weak alone, overwhelming in numbers. Arbiter only."
    ],
    "ameliorations": [
     {
      "fr": [
-      "BOUCLIERS RENFORCÉS",
-      "Boucliers +30 %."
+      "GRENADES À PLASMA",
+      "Dégâts +20 %."
      ],
      "en": [
-      "REINFORCED SHIELDS",
-      "Shields +30%."
+      "PLASMA GRENADES",
+      "Damage +20%."
      ],
      "effets": [
       [
-       "Shieldpoints",
-       1.3
+       "Damage",
+       1.2
       ]
      ],
      "cout": 100,
@@ -973,17 +973,17 @@
     },
     {
      "fr": [
-      "AIGUILLES EXPLOSIVES",
-      "Dégâts +25 %."
+      "RÉSERVOIRS RENFORCÉS",
+      "Points de vie +30 %."
      ],
      "en": [
-      "EXPLOSIVE NEEDLES",
-      "Damage +25%."
+      "REINFORCED TANKS",
+      "Hit points +30%."
      ],
      "effets": [
       [
-       "Damage",
-       1.25
+       "Hitpoints",
+       1.3
       ]
      ],
      "cout": 200,
@@ -992,11 +992,11 @@
     },
     {
      "fr": [
-      "CHASSEURS DE L'ARBITER",
+      "FERVEUR DE L'ARBITER",
       "Dégâts +15 %, vitesse +20 %, points de vie +20 %."
      ],
      "en": [
-      "ARBITER'S HUNTERS",
+      "ARBITER'S FERVOR",
       "Damage +15%, speed +20%, hit points +20%."
      ],
      "effets": [
@@ -1791,7 +1791,7 @@
     ],
     "2": [
      {
-      "escouade": "escarmoucheurs",
+      "escouade": "essaim",
       "leader": "covenant_LeaderArbiter"
      },
      {

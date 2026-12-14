@@ -33,11 +33,11 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="Research" Position="7">corp_amel_rapaces_2</Command>
       <Command Type="Research" Position="7">corp_amel_rapaces_3</Command>
     </Add>
-    <Add parent="Object[@name='cov_bldg_barracks_01_fs']" si="activer_escarmoucheurs">
-      <Command Type="TrainSquad" Position="2">corp_inf_escarmoucheurs_01</Command>
-      <Command Type="Research" Position="6">corp_amel_escarmoucheurs_1</Command>
-      <Command Type="Research" Position="6">corp_amel_escarmoucheurs_2</Command>
-      <Command Type="Research" Position="6">corp_amel_escarmoucheurs_3</Command>
+    <Add parent="Object[@name='cov_bldg_barracks_01_fs']" si="activer_essaim">
+      <Command Type="TrainSquad" Position="2">corp_inf_essaimGrognards_01</Command>
+      <Command Type="Research" Position="6">corp_amel_essaim_1</Command>
+      <Command Type="Research" Position="6">corp_amel_essaim_2</Command>
+      <Command Type="Research" Position="6">corp_amel_essaim_3</Command>
     </Add>
     <Add parent="Object[@name='cov_bldg_barracks_01_fs']" si="activer_meute">
       <Command Type="TrainSquad" Position="2">corp_inf_meuteNeedler_01</Command>
@@ -63,8 +63,8 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_rapaces"><!-- IA seulement (cachée : CommandEnable 0) -->
       <Command Type="TrainSquad" Position="1">corp_inf_rapacesElite_01</Command>
     </Add>
-    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_escarmoucheurs"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_inf_escarmoucheurs_01</Command>
+    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_essaim"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="2">corp_inf_essaimGrognards_01</Command>
     </Add>
     <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_meute"><!-- IA seulement (cachée : CommandEnable 0) -->
       <Command Type="TrainSquad" Position="2">corp_inf_meuteNeedler_01</Command>
@@ -837,7 +837,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
           <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_pelican_01</Target></Effect>
         </Effects>
       </Tech>
-      <Tech name="corp_amel_escarmoucheurs_1" type="Normal">
+      <Tech name="corp_amel_essaim_1" type="Normal">
         <DBID>2234</DBID>
         <DisplayNameID>60095</DisplayNameID>
         <RolloverTextID>60096</RolloverTextID>
@@ -846,11 +846,11 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Status>OBTAINABLE</Status>
         <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
         <Effects>
-          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_escarmoucheurs_01</Target></Effect>
-          <Effect type="Data" amount="1.3" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_escarmoucheurs_01</Target></Effect>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_essaimGrognards_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_essaimGrognards_01</Target></Effect>
         </Effects>
       </Tech>
-      <Tech name="corp_amel_escarmoucheurs_2" type="Normal">
+      <Tech name="corp_amel_essaim_2" type="Normal">
         <DBID>2235</DBID>
         <DisplayNameID>60097</DisplayNameID>
         <RolloverTextID>60098</RolloverTextID>
@@ -858,13 +858,13 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <ResearchPoints>30</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
-        <Prereqs><TechStatus status="Active">corp_amel_escarmoucheurs_1</TechStatus></Prereqs>
+        <Prereqs><TechStatus status="Active">corp_amel_essaim_1</TechStatus></Prereqs>
         <Effects>
-          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_escarmoucheurs_01</Target></Effect>
-          <Effect type="Data" amount="1.25" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_escarmoucheurs_01</Target></Effect>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_essaimGrognards_01</Target></Effect>
+          <Effect type="Data" amount="1.3" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_essaimGrognards_01</Target></Effect>
         </Effects>
       </Tech>
-      <Tech name="corp_amel_escarmoucheurs_3" type="Normal">
+      <Tech name="corp_amel_essaim_3" type="Normal">
         <DBID>2236</DBID>
         <DisplayNameID>60099</DisplayNameID>
         <RolloverTextID>60100</RolloverTextID>
@@ -872,12 +872,12 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <ResearchPoints>45</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
-        <Prereqs><TechStatus status="Active">corp_amel_escarmoucheurs_2</TechStatus></Prereqs>
+        <Prereqs><TechStatus status="Active">corp_amel_essaim_2</TechStatus></Prereqs>
         <Effects>
-          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_escarmoucheurs_01</Target></Effect>
-          <Effect type="Data" amount="1.15" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_escarmoucheurs_01</Target></Effect>
-          <Effect type="Data" amount="1.2" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_inf_escarmoucheurs_01</Target></Effect>
-          <Effect type="Data" amount="1.2" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_escarmoucheurs_01</Target></Effect>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_inf_essaimGrognards_01</Target></Effect>
+          <Effect type="Data" amount="1.15" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_essaimGrognards_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_inf_essaimGrognards_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_essaimGrognards_01</Target></Effect>
         </Effects>
       </Tech>
       <Tech name="corp_amel_meute_1" type="Normal">
@@ -1225,16 +1225,16 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     </Add>
     <!-- Variantes par leader : masquées par défaut (technologie de faction), activées par le leader -->
     <Add parent="Tech[@name='covenant_LeaderArbiter']/Effects">
-      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_escarmoucheurs_01</Target></Effect>
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_essaimGrognards_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_needlerElites_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escarmoucheurs_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_escarmoucheurs_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_escarmoucheurs_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_escarmoucheurs_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_essaimGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_essaim_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_essaim_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_essaim_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='cov_basic']/Effects">
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_wraithSiege_01</Target></Effect>
@@ -1254,11 +1254,11 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escarmoucheurs_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escarmoucheurs_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_escarmoucheurs_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_escarmoucheurs_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_escarmoucheurs_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_essaimGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_essaimGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_essaim_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_essaim_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_essaim_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_meuteNeedler_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_meuteNeedler_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_meute_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
@@ -1392,7 +1392,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escarmoucheurs_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_essaimGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_meuteNeedler_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_phalangeRapaces_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_wraithSiege_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>

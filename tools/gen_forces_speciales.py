@@ -72,26 +72,104 @@ def script_ia(vanilla: Path, factions: list[str]) -> str:
   </Patch>"""
 
 
-def rapport_ia(vanilla: Path, troupes: list[tuple[str, int]]) -> str:
-    """Réglage rapport_ia : chaque IA annonce à tous la première fois qu'elle a une escouade de chaque troupe
-    du mod (preuve en partie qu'elle les forme). Déclencheurs ajoutés au script de l'IA après ceux de
-    conditions-victoire (marge 400 ; ia-tactique : variables 3900-3905)."""
+# Actions et règles de cible du Grognard du jeu (cov_inf_grunt_01.tactics) pour les transits
+TRANSIT = {
+    "HotDropPickup": (
+        "<Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim>"
+        "<WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType>"
+        "<Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action>",
+        "<TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action>"
+        "</TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation>"
+        "<TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule>"),
+    "TeleportPickup": (
+        "<Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim>"
+        "<WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType>"
+        "<Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action>",
+        "<TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType>"
+        "<Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability>"
+        "<Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule>"),
+}
+
+
+def manques_transit(vanilla: Path, tactiques: str, covenant: bool, aerien: bool) -> list[str]:
+    if aerien or not tactiques:
+        return []
+    f = vanilla / "data" / "tactics" / tactiques
+    if not f.exists():
+        f = next((x for x in f.parent.iterdir() if x.name.lower() == tactiques.lower()), f)
+    regles = {t.findtext("TargetType") for t in ET.parse(f).getroot().iter("TargetRule")}
+    return [k for k in TRANSIT if (covenant or k != "HotDropPickup") and k not in regles]
+
+
+def production_ia(vanilla: Path, troupes: list, leaders: dict) -> str:
+    """Production directe par l'IA (réglage ia_production). Les listes de production seules ne suffisaient
+    pas : en partie, l'IA ne formait pas les troupes du mod. Toutes les {{ia_intervalle}} s (après
+    {{ia_debut}} s), l'IA essaie les troupes à tour de rôle et commande la première possible à l'un de ses
+    bâtiments, par BuildingCommand (effet que le script de l'IA utilise déjà, déclencheur 3086) : coût payé,
+    temps de formation normal. Possible = leader de la troupe, moins que l'objectif (« ia » de conception.json,
+    en comptant les escouades en formation), bâtiment possédé, réacteurs, ressources et population."""
     sys.path.insert(0, str(Path(__file__).parent))
     from hwtools.triggers import Bloc, signatures
     ts = vanilla / "data" / "triggerscripts"
     b = Bloc(ts / "skirmishai.triggerscript", signatures(ts), marge=400)
-    moi = 7  # MyPlayer (voir script_ia)
-    tous, faux, en_jeu, duree = b.v("PlayerList"), b.v("Bool", False), b.v("PlayerState", "Playing"), b.v("Time", 7000)
-    ids = [b.id_trigger() for _ in troupes]
-    depart = b.id_trigger()
-    b.trigger(depart, "CORP rapport IA : départ", [], [
-        b.e("GetPlayers", IncludeGaia=faux, PlayerState=en_jeu, PlayerList=tous),
-        *(b.e("TriggerActivate", Trigger=b.v("Trigger", i)) for i in ids)], actif=True)
-    for i, (sq, msg) in zip(ids, troupes):
-        b.trigger(i, f"CORP rapport IA : {sq}", [b.c("CanGetSquads", FilterPlayer=moi, FilterProtoSquad=b.v("ProtoSquad", sq))],
-                  [b.e("ShowMessage", PlayerList=tous, Message=b.v("LocStringID", msg), duration=duree)])
-    ops = b.operations().replace('<Add parent="TriggerVars">', '<Add parent="TriggerVars" si="rapport_ia">') \
-                        .replace('<Add parent="Triggers">', '<Add parent="Triggers" si="rapport_ia">')
+    vus, liste = set(), []
+    for t in troupes:
+        if t[1] not in vus:
+            vus.add(t[1])
+            liste.append(t)
+    nom_leader = {(l.findtext("Tech") or "").lower(): n for n, l in leaders.items()}
+    moi, n = 7, len(liste)  # MyPlayer (voir script_ia)
+    faux, vrai = b.v("Bool", False), b.v("Bool", True)
+    inf, inf_egal, sup = b.v("Operator", "LessThan"), b.v("Operator", "LessThanOrEqualTo"), b.v("Operator", "GreaterThan")
+    plus, moins = b.v("MathOperator", "Add"), b.v("MathOperator", "Subtract")
+    zero_f, un_f, un, zero = b.v("Float", 0), b.v("Float", 1), b.v("Integer", 1), b.v("Integer", 0)
+    debut, pas, prochain = b.v("Time", "{{ia_debut}}000"), b.v("Time", "{{ia_intervalle}}000"), b.v("Time")
+    reacteurs, rot, essais, nb = b.v("Float"), b.v("Integer", 0), b.v("Integer"), b.v("Integer", n)
+    hasard, liste_bat, bat, etat = b.v("ListPosition", "Random"), b.v("UnitList"), b.v("Unit"), b.v("BuildingCommandState")
+    T = {k: b.id_trigger() for k in ["init", "tick", *(f"d{i}" for i in range(n)), *(f"t{i}" for i in range(n)),
+                                     *(f"s{i}" for i in range(n))]}
+    act = lambda *ks: [b.e("TriggerActivate", Trigger=b.v("Trigger", T[k])) for k in ks]  # noqa: E731
+    couts = [(b.v("Cost"), b.v("Float")) for _ in liste]
+    b.trigger(T["init"], "CORP IA : troupes du mod, départ", [], [
+        b.e("GetGameTime", DeltaTime=debut, ResultTime=prochain),
+        *(e for (_, sq, *_), (c, r) in zip(liste, couts) for e in (
+            b.e("GetCost", Player=moi, ProtoSquad=b.v("ProtoSquad", sq), Cost=c),
+            b.e("CostToFloat", Cost=c, SupplyCoefficient=zero_f, PowerCoefficient=un_f, ChargesCoefficient=zero_f,
+                Result=r))),
+        *act("tick")], actif=True)
+    b.trigger(T["tick"], "CORP IA : troupes du mod, essai", [b.c("GameTimeReached", TestTime=prochain)], [
+        b.e("GetGameTime", DeltaTime=pas, ResultTime=prochain),
+        b.e("GetPlayerEconomy", Player=moi, Power=reacteurs),
+        b.e("CopyInt", IntSource=nb, IntCopy=essais),
+        *act(*(f"d{i}" for i in range(n)), "tick")])
+    for i, (cle, sq, batiment, vise, leader) in enumerate(liste):
+        suivant = (i + 1) % n
+        b.trigger(T[f"d{i}"], f"CORP IA : départ du tour à {cle}",
+                  [b.c("CompareInteger", FirstInteger=rot, CompareType=b.v("Operator", "EqualTo"), SecondInteger=b.v("Integer", i))],
+                  act(f"t{i}"), conditionnel=True)
+        cond = []
+        if leader:
+            cond.append(b.c("PlayerUsingLeader", Player=moi, Leader=b.v("Leader", nom_leader[leader.lower()])))
+        psq = b.v("ProtoSquad", sq)
+        c, r = couts[i]
+        cond += [
+            b.c("ComparePlayerSquadCount", Player=moi, ProtoSquad=psq, CompareType=inf, CompareCount=b.v("Integer", vise),
+                IncludeTraining=vrai),
+            b.c("CanGetUnits", FilterPlayer=moi, FilterObjectType=b.v("ObjectType", batiment), FoundUnits=liste_bat),
+            b.c("CanGetOneUnit", UnitList=liste_bat, ListPosition=hasard, FoundUnit=bat),
+            b.c("CompareFloat", FirstFloat=r, CompareType=inf_egal, SecondFloat=reacteurs),
+            b.c("CanPayCost", Player=moi, ResourceAmount=c),
+            b.c("CheckPop", Player=moi, ProtoSquad=psq, CheckBids=vrai)]
+        b.trigger(T[f"t{i}"], f"CORP IA : {cle} possible ?", cond, [
+            b.e("BuildingCommand", Unit=bat, ProtoSquad=psq, Count=un, NoCost=faux, Player=moi, BuildingCommandState=etat),
+            b.e("CopyInt", IntSource=b.v("Integer", suivant), IntCopy=rot)], [
+            b.e("MathInt", FirstInt=essais, MathOperator=moins, SecondInt=un, ResultInt=essais), *act(f"s{i}")],
+            conditionnel=True)
+        b.trigger(T[f"s{i}"], f"CORP IA : après {cle}",
+                  [b.c("CompareInteger", FirstInteger=essais, CompareType=sup, SecondInteger=zero)],
+                  act(f"t{suivant}"), conditionnel=True)
+    ops = b.operations().replace('<Add parent="TriggerVars">', '<Add parent="TriggerVars" si="ia_production">') \
+                        .replace('<Add parent="Triggers">', '<Add parent="Triggers" si="ia_production">')
     return f"""
   <Patch target="{SCRIPT_IA}">
 {ops}  </Patch>"""
@@ -227,7 +305,10 @@ def main() -> int:
         for t in UNITE_TYPES_RETIRES:
             if any((x.text or "").strip() == t for x in unit.findall("ObjectType")):
                 net.append(f'\n    <Remove path="Object{q(new)}/ObjectType[.=\'{t}\']" all="true" />')
-        for t in e.get("types_plus", []):
+        # Troupe covenante copiée d'une créature (rebelles) : types de la faction (améliorations et pouvoirs
+        # covenants, bouclier du Prophète, analyse de l'IA)
+        cov_types = ["Covenant", "CanBeProtected"] if e.get("naissance", "").startswith("cov") else []
+        for t in e.get("types_plus", []) + cov_types:
             if not any((x.text or "").strip() == t for x in unit.findall("ObjectType")):
                 net.append(f'\n    <Add parent="Object{q(new)}"><ObjectType>{t}</ObjectType></Add>')
         for tag, val in e.get("unite", {}).items():
@@ -237,10 +318,19 @@ def main() -> int:
     <Copy path="Object{q(unit.get('name'))}" set-name="{new}" set-dbid="{obj_dbid}" />{pop_op}{''.join(net)}""")
         # « tactiques » : armes et actions propres (copie modifiée d'un fichier .tactics du jeu)
         tac = e.get("tactiques")
+        # Téléporteurs Forerunner (toutes) et ascenseur gravitationnel covenant (troupes covenantes) : les
+        # tactiques de campagne et de créatures n'ont pas ces actions → l'unité refusait d'y entrer
+        manque = manques_transit(vanilla, tac["source"] if tac else unit.findtext("Tactics"),
+                                 e.get("naissance", "").startswith("cov"), unit.findtext("MovementType") == "Air")
+        if manque and not tac:
+            tac = {"source": unit.findtext("Tactics")}
         if tac:
             fichier = f"{new}.tactics"
             ops = [f'\n    <Set path="{c}">{v}</Set>' for c, v in tac.get("set", [])]
             ops += [f'\n    <Remove path="{c}" all="true" />' for c in tac.get("remove", [])]
+            for k in manque:
+                a, r = TRANSIT[k]
+                ops.append(f'\n    <Add parent=".">{a}</Add>\n    <Add parent="Tactic" position="first">{r}</Add>')
             tac_ops.append(f"""
   <!-- {e['fr'][0]} : tactiques propres, d'après {tac['source']} -->
   <Patch target="data/tactics/{fichier}" source="data/tactics/{tac['source']}">{''.join(ops)}
@@ -294,7 +384,7 @@ def main() -> int:
 
     # --- Bâtiments --------------------------------------------------------------------------------
     b_ops, t_ops, var_ops = [], [], {}
-    ia_cmds, ia_effets, ia_lignes = {}, {}, {}
+    ia_cmds, ia_effets, ia_lignes, ia_prod = {}, {}, {}, []
     for b in spec["batiments"]:
         orig = objects.get(b["batiment"].lower())
         if orig is None:
@@ -332,6 +422,7 @@ def main() -> int:
                     var_ops.setdefault(basic, []).append(ce.format(a=0))
                     ia_effets.setdefault(faction, []).append(ce.format(a=1))
                     ia_lignes.setdefault(faction, []).append((en["escouade"], sq, vise))
+                    ia_prod.append((en["escouade"], sq, name, vise, en.get("leader")))
                 ups = amel.get(en["escouade"], [])
                 # améliorations : emplacement 8 - emplacement de la troupe (1→7, 2→6, 3→5), comme le jeu
                 tc = [f'      <Command Type="TrainSquad" Position="{pos}">{sq}</Command>']
@@ -388,16 +479,14 @@ def main() -> int:
         </Effects>
       </Tech>""")
         tech_dbid += 1
-    rapport, vus = [], set()
-    for rows in ia_lignes.values():
-        for k, sq, _ in rows:
-            if sq not in vus:
-                vus.add(sq)
-                fr, en_ = spec["escouades"][k]["fr"][0], spec["escouades"][k]["en"][0]
-                rapport.append((sq, texte(f"Rapport IA : une IA a formé {fr}", f"AI report: an AI trained {en_}")))
-    reglages["rapport_ia"] = {"type": "bool", "defaut": False,
-                              "description": "Vérification : message à tous la première fois qu'une IA forme chaque troupe du mod"}
-    ia_patch = script_ia(vanilla, sorted(ia_effets)) + listes_ia(ia_lignes, vanilla) + rapport_ia(vanilla, rapport)
+    reglages["ia_production"] = {"type": "bool", "defaut": True, "description":
+                                 "IA : formation directe des troupes du mod (en plus de ses listes de production)"}
+    reglages["ia_debut"] = {"type": "int", "defaut": 300, "min": 0, "max": 1800,
+                            "description": "IA : délai avant sa première troupe du mod (secondes)"}
+    reglages["ia_intervalle"] = {"type": "int", "defaut": 30, "min": 10, "max": 300,
+                                 "description": "IA : intervalle entre deux commandes de troupes du mod (secondes)"}
+    ia_patch = (script_ia(vanilla, sorted(ia_effets)) + listes_ia(ia_lignes, vanilla)
+                + production_ia(vanilla, ia_prod, leaders))
 
     variants = "".join(f"""
     <Add parent="Tech{q(t)}/Effects">
@@ -469,8 +558,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     (pdir / "40-ia.xml").write_text(HEADER + f"""<!--
 IA d'escarmouche (PLAN A-05) : au démarrage, le script de l'IA active corp_ia_unsc et corp_ia_cov pour son
 joueur (les troupes spéciales deviennent formables depuis ses bâtiments de base, celles d'un leader seulement
-avec ce leader) ; chaque liste de production de sa faction les reçoit au milieu (sinon presque jamais formées). Réglage
-rapport_ia : message à tous la première fois qu'une IA forme chacune (vérification en partie).
+avec ce leader) ; chaque liste de production de sa faction les reçoit au milieu (sinon presque jamais formées).
 -->
 <Patches>{ia_patch}
 </Patches>
