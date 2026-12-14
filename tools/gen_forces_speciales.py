@@ -72,15 +72,24 @@ def script_ia(vanilla: Path, factions: list[str]) -> str:
   </Patch>"""
 
 
-def listes_ia(lignes: dict[str, list[tuple[str, str, int]]]) -> str:
+def listes_ia(lignes: dict[str, list[tuple[str, str, int]]], vanilla: Path) -> str:
+    """Lignes des troupes dans les listes de production de l'IA, au MILIEU de chaque liste.
+    L'IA commande la première ligne non satisfaite (skirmishai, déclencheurs 2317 → 131 → 136) et, quand
+    tout est satisfait, multiplie les quantités et repart du début : en fin de liste, une troupe n'était
+    formée qu'une fois toute l'armée prévue réunie, souvent jamais (population pleine)."""
     out = []
     for f, rows in sorted(lignes.items()):
-        adds = "".join(f"""
-    <Add parent="Table" all="true" si="activer_{k}">
+        tables = ET.parse(vanilla / LISTES_IA[f]).getroot().iter("Table")
+        adds = []
+        for t in tables:
+            milieu = len(t.findall("Row")) // 2
+            # insérées au même index : dans l'ordre inverse pour garder l'ordre de conception.json
+            adds += [f"""
+    <Add parent="Table[@Name='{t.get('Name')}']" position="{milieu}" si="activer_{k}">
       <Row><c>{sq}</c><c>{n}</c></Row>
-    </Add>""" for k, sq, n in rows)
+    </Add>""" for k, sq, n in reversed(rows)]
         out.append(f"""
-  <Patch target="{LISTES_IA[f]}">{adds}
+  <Patch target="{LISTES_IA[f]}">{''.join(adds)}
   </Patch>""")
     return "".join(out)
 
@@ -354,7 +363,7 @@ def main() -> int:
         </Effects>
       </Tech>""")
         tech_dbid += 1
-    ia_patch = script_ia(vanilla, sorted(ia_effets)) + listes_ia(ia_lignes)
+    ia_patch = script_ia(vanilla, sorted(ia_effets)) + listes_ia(ia_lignes, vanilla)
 
     variants = "".join(f"""
     <Add parent="Tech{q(t)}/Effects">
