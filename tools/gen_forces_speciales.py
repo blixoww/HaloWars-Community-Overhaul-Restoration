@@ -35,7 +35,16 @@ def q(name: str) -> str:
     return f"[@name='{name}']"
 
 
-SCRIPT_IA = "data/triggerscripts/skirmishai.triggerscript"
+# Script de l'IA réellement chargé : SkirmishAI_raw_ (nom écrit dans xgameFinal.exe, RVA 0x14E772) ;
+# skirmishai.triggerscript (compilé, sans noms) n'est pas utilisé : nos ajouts y restaient sans effet.
+SCRIPT_IA = "data/triggerscripts/skirmishai_raw_.triggerscript"
+
+
+def mon_joueur(root: ET.Element) -> int:
+    v = [x for x in root.find("TriggerVars") if x.get("Name") == "MyPlayer" and x.get("Type") == "Player"]
+    if len(v) != 1:
+        raise SystemExit("script de l'IA : variable MyPlayer introuvable")
+    return int(v[0].get("ID"))
 LISTES_IA = {"unsc": "data/aidata/unsctrainlists.ai", "cov": "data/aidata/covtrainlists.ai"}
 DBID_TECH_ACTIVATE = 60
 UNITE_TYPES_RETIRES = ("Creep",)
@@ -44,22 +53,19 @@ LAISSE_MIN = 15
 
 
 def script_ia(vanilla: Path, factions: list[str]) -> str:
-    """Ajoute au déclencheur de démarrage (ID 20) du script de l'IA une activation de corp_ia_<faction>."""
+    """Ajoute au déclencheur de démarrage (ID 20, « Start ») du script de l'IA une activation de corp_ia_<faction>."""
     root = ET.parse(vanilla / SCRIPT_IA).getroot()
-    tvars = root.find("TriggerVars")
-    ids = sorted(int(v.get("ID")) for v in tvars)
-    if ids != list(range(len(ids))):
-        raise SystemExit("script de l'IA : identifiants de variables non contigus")
-    moi = tvars[7]  # « MyPlayer » (7e variable du script source, la plus utilisée : 350 fois)
-    if moi.get("Type") != "Player" or root.find("Triggers/Trigger[@ID='20']") is None:
-        raise SystemExit("script de l'IA : structure inattendue (joueur 7, déclencheur 20)")
+    moi = mon_joueur(root)
+    t20 = root.find("Triggers/Trigger[@ID='20']")
+    if t20 is None or t20.get("Name") != "Start" or t20.get("Active") != "true":
+        raise SystemExit("script de l'IA : déclencheur 20 « Start » introuvable")
     effet = 1 + max(int(e.get("ID")) for e in root.iter("Effect"))
-    var = len(ids)
+    var = 1 + max(int(v.get("ID")) for v in root.find("TriggerVars"))
     vs, es = [], []
     for k, f in enumerate(factions):
         vs.append(f'<TriggerVar ID="{var + k}" Type="Tech" Name="" IsNull="false">corp_ia_{f}</TriggerVar>')
         es.append(f'<Effect ID="{effet + k}" Type="" DBID="{DBID_TECH_ACTIVATE}" Version="1" CommentOut="false">'
-                  f'<Input Name="" SigID="1" Optional="false">7</Input>'
+                  f'<Input Name="" SigID="1" Optional="false">{moi}</Input>'
                   f'<Input Name="" SigID="2" Optional="false">{var + k}</Input></Effect>')
     return f"""
   <Patch target="{SCRIPT_IA}">
@@ -101,6 +107,42 @@ def manques_transit(vanilla: Path, tactiques: str, covenant: bool, aerien: bool)
     return [k for k in TRANSIT if (covenant or k != "HotDropPickup") and k not in regles]
 
 
+def match_a_mort(vanilla: Path, techs: dict[str, list[str]]) -> str:
+    """Match à mort : le jeu y donne toutes les améliorations au départ (deathmatchplayer, déclencheurs 9
+    « Cov Player Ready » et 14 « UNSC Player Ready », TechActivate pour le joueur, variable 10) ; on y ajoute
+    celles des troupes du mod (réglage activer_<troupe> respecté : la technologie inutile reste sans effet)."""
+    f = "data/triggerscripts/deathmatchplayer.triggerscript"
+    root = ET.parse(vanilla / f).getroot()
+    tv = {v.get("ID"): v for v in root.find("TriggerVars")}
+    for t, nom in (("9", "Cov Player Ready"), ("14", "UNSC Player Ready")):
+        if root.find(f"Triggers/Trigger[@ID='{t}']").get("Name") != nom:
+            raise SystemExit(f"deathmatchplayer : déclencheur {t} inattendu")
+    if tv["10"].get("Type") != "Player":
+        raise SystemExit("deathmatchplayer : variable 10 (joueur) inattendue")
+    var = 1 + max(int(i) for i in tv)
+    eff = 1 + max(int(e.get("ID")) for e in root.iter("Effect"))
+    vs, adds = [], []
+    for faction, t in (("cov", "9"), ("unsc", "14")):
+        es = []
+        for tech in techs.get(faction, []):
+            vs.append(f'<TriggerVar ID="{var}" Type="Tech" Name="" IsNull="false">{tech}</TriggerVar>')
+            es.append(f'<Effect ID="{eff}" Type="TechActivate" DBID="{DBID_TECH_ACTIVATE}" Version="1" CommentOut="false">'
+                      f'<Input Name="Player" SigID="1" Optional="false">10</Input>'
+                      f'<Input Name="Tech" SigID="2" Optional="false">{var}</Input></Effect>')
+            var, eff = var + 1, eff + 1
+        adds.append(f"""
+    <Add parent="Triggers/Trigger[@ID='{t}']/TriggerEffectsOnTrue">
+      {(chr(10) + '      ').join(es)}
+    </Add>""")
+    return f"""
+  <!-- Match à mort : améliorations des troupes du mod données au départ, comme celles du jeu -->
+  <Patch target="{f}">
+    <Add parent="TriggerVars">
+      {(chr(10) + '      ').join(vs)}
+    </Add>{''.join(adds)}
+  </Patch>"""
+
+
 def production_ia(vanilla: Path, troupes: list, leaders: dict) -> str:
     """Production directe par l'IA (réglage ia_production). Les listes de production seules ne suffisaient
     pas : en partie, l'IA ne formait pas les troupes du mod. Toutes les {{ia_intervalle}} s (après
@@ -111,14 +153,14 @@ def production_ia(vanilla: Path, troupes: list, leaders: dict) -> str:
     sys.path.insert(0, str(Path(__file__).parent))
     from hwtools.triggers import Bloc, signatures
     ts = vanilla / "data" / "triggerscripts"
-    b = Bloc(ts / "skirmishai.triggerscript", signatures(ts), marge=400)
+    b = Bloc(vanilla / SCRIPT_IA, signatures(ts), marge=400)
     vus, liste = set(), []
     for t in troupes:
         if t[1] not in vus:
             vus.add(t[1])
             liste.append(t)
     nom_leader = {(l.findtext("Tech") or "").lower(): n for n, l in leaders.items()}
-    moi, n = 7, len(liste)  # MyPlayer (voir script_ia)
+    moi, n = mon_joueur(ET.parse(vanilla / SCRIPT_IA).getroot()), len(liste)
     faux, vrai = b.v("Bool", False), b.v("Bool", True)
     inf, inf_egal, sup = b.v("Operator", "LessThan"), b.v("Operator", "LessThanOrEqualTo"), b.v("Operator", "GreaterThan")
     plus, moins = b.v("MathOperator", "Add"), b.v("MathOperator", "Subtract")
@@ -384,7 +426,7 @@ def main() -> int:
 
     # --- Bâtiments --------------------------------------------------------------------------------
     b_ops, t_ops, var_ops = [], [], {}
-    ia_cmds, ia_effets, ia_lignes, ia_prod = {}, {}, {}, []
+    ia_cmds, ia_effets, ia_lignes, ia_prod, dm_techs = {}, {}, {}, [], {}
     for b in spec["batiments"]:
         orig = objects.get(b["batiment"].lower())
         if orig is None:
@@ -410,6 +452,15 @@ def main() -> int:
                 porteur = en.get("leader") or basic
                 if activer not in var_ops.get(porteur, []):
                     var_ops.setdefault(porteur, []).insert(0, activer)
+                # Renfort général des troupes du mod (réglages renfort_pv, renfort_degats), via la technologie
+                # de base de la faction : s'ajoute aux améliorations
+                unite = spec["escouades"][en["escouade"]]["nom_interne"]
+                for sub, reg, extra in (("Hitpoints", "renfort_pv", ""), ("Shieldpoints", "renfort_pv", ""),
+                                        ("Damage", "renfort_degats", ' allactions="1"')):
+                    r_eff = (f'<Effect type="Data" amount="{{{{{reg}}}}}" subtype="{sub}"{extra} relativity="Percent">'
+                             f'<Target type="ProtoUnit">{unite}</Target></Effect>')
+                    if r_eff not in var_ops.setdefault(basic, []):
+                        var_ops[basic].append(r_eff)
                 # IA (PLAN A-05) : commande cachée sur le bâtiment de base, désactivée pour tous, activée par
                 # corp_ia_<faction> que le script de l'IA d'escarmouche active pour ses joueurs.
                 faction = "unsc" if basic == "unsc_basic" else "cov"
@@ -424,6 +475,9 @@ def main() -> int:
                     ia_lignes.setdefault(faction, []).append((en["escouade"], sq, vise))
                     ia_prod.append((en["escouade"], sq, name, vise, en.get("leader")))
                 ups = amel.get(en["escouade"], [])
+                for u in ups:
+                    if u not in dm_techs.setdefault(faction, []):
+                        dm_techs[faction].append(u)
                 # améliorations : emplacement 8 - emplacement de la troupe (1→7, 2→6, 3→5), comme le jeu
                 tc = [f'      <Command Type="TrainSquad" Position="{pos}">{sq}</Command>']
                 tc += [f'      <Command Type="Research" Position="{8 - int(pos)}">{u}</Command>' for u in ups]
@@ -479,12 +533,17 @@ def main() -> int:
         </Effects>
       </Tech>""")
         tech_dbid += 1
+    reglages["renfort_pv"] = {"type": "float", "defaut": 1.2, "min": 0.5, "max": 3.0,
+                              "description": "Points de vie et boucliers des troupes du mod (multiplicateur)"}
+    reglages["renfort_degats"] = {"type": "float", "defaut": 1.15, "min": 0.5, "max": 3.0,
+                                  "description": "Dégâts des troupes du mod (multiplicateur)"}
     reglages["ia_production"] = {"type": "bool", "defaut": True, "description":
                                  "IA : formation directe des troupes du mod (en plus de ses listes de production)"}
     reglages["ia_debut"] = {"type": "int", "defaut": 300, "min": 0, "max": 1800,
                             "description": "IA : délai avant sa première troupe du mod (secondes)"}
     reglages["ia_intervalle"] = {"type": "int", "defaut": 30, "min": 10, "max": 300,
                                  "description": "IA : intervalle entre deux commandes de troupes du mod (secondes)"}
+    dm_patch = match_a_mort(vanilla, dm_techs)
     ia_patch = (script_ia(vanilla, sorted(ia_effets)) + listes_ia(ia_lignes, vanilla)
                 + production_ia(vanilla, ia_prod, leaders))
 
@@ -560,7 +619,7 @@ IA d'escarmouche (PLAN A-05) : au démarrage, le script de l'IA active corp_ia_u
 joueur (les troupes spéciales deviennent formables depuis ses bâtiments de base, celles d'un leader seulement
 avec ce leader) ; chaque liste de production de sa faction les reçoit au milieu (sinon presque jamais formées).
 -->
-<Patches>{ia_patch}
+<Patches>{ia_patch}{dm_patch}
 </Patches>
 """, "utf-8")
     if tac_ops:

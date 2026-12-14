@@ -2,7 +2,7 @@
   "id": "ia-tactique",
   "nom": "IA tactique (contre-unités, cibles prioritaires)",
   "description": "Cahier des charges §3.1 et §3.2 (PLAN A-02). L'IA d'escarmouche a un système de contre-unités : elle analyse l'armée adverse (infanterie, véhicules, blindés légers, aérien, lourd, bâtiments) et forme ce qui la contre. Il était bridé : actif seulement après 5 minutes, réévalué toutes les 150 s en Facile et Normal, et faussé par une erreur d'origine (le besoin en anti-blindés légers était calculé avec la catégorie « lourd »). Le module corrige l'erreur, l'active plus tôt, le rend plus réactif et prolonge ses courbes aux niveaux Cauchemar du salon. Il ajoute aussi des cibles prioritaires : l'IA concentre ses tirs sur les héros ennemis (Spartans, Arbiter, Chef Brute, Prophète), puis sur le Scarab et le Vautour.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "ordre": 94,
   "dependances": [],
   "incompatibilites": [],

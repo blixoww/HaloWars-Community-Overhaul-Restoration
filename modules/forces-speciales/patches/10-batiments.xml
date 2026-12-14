@@ -1239,36 +1239,60 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Add parent="Tech[@name='cov_basic']/Effects">
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_wraithSiege_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_air_esprit_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_hordeGrognards_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_hordeGrognards_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_hordeGrognards_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_rapacesElite_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_rapacesElite_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_rapacesElite_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_rapacesElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_rapaces_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_essaimGrognards_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_essaimGrognards_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_essaimGrognards_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_essaimGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_essaimGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_essaim_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_essaim_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_essaim_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_meuteNeedler_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_meuteNeedler_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_meuteNeedler_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_meuteNeedler_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_meuteNeedler_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_meute_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_meute_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_meute_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_phalangeRapaces_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_phalangeRapaces_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_phalangeRapaces_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_phalangeRapaces_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_phalangeRapaces_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_phalange_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_phalange_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_phalange_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_esprit_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_esprit_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_air_esprit_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithSiege_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithSiege_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithSiege_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_wraithSiege_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
     </Add>
     <Add parent="Tech[@name='covenant_LeaderBrute']/Effects">
@@ -1301,40 +1325,76 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_rhino_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_douglas_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_alice_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_alice_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_alice_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_alice_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_alice_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_douglas_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_douglas_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_douglas_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_douglas_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_jerome_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_jerome_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_jerome_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_jerome_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_anders_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_anders_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_anders_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_anders_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_anders_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_anders_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_milice_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_milice_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_milice_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_milice_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_milice_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_milice_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_milice_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_milice_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_rhino_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_rhino_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_rhino_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_rhino_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogReco_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogReco_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogReco_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogReco_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_forge_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_forge_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_forge_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_elephantAssaut_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_elephantAssaut_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_elephantAssaut_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_elephantAssaut_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_elephantAssaut_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elephant_assaut_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elephant_assaut_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elephant_assaut_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_pelican_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_pelican_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_air_pelican_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_spartanOmega_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_spartanOmega_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_spartanOmega_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_spartanOmega_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_spartanOmega_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_omega_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_omega_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_omega_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01_fs</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_sentinelles_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_sentinelles_01</Target></Effect>
+      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_air_sentinelles_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_sentinelles_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_sentinelles_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_sentinelles_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01_fs</Target></Effect>

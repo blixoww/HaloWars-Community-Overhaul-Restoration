@@ -284,7 +284,11 @@ class ForcesSpeciales(unittest.TestCase):
         conception = json.loads((racine / "conception.json").read_text("utf-8"))
         ia = (racine / "patches/40-ia.xml").read_text("utf-8")
         batiments = (racine / "patches/10-batiments.xml").read_text("utf-8")
-        self.assertEqual(ia.count('DBID="60"'), 2)  # TechActivate de corp_ia_unsc et corp_ia_cov
+        # le jeu charge SkirmishAI_raw_ (pas skirmishai.triggerscript, compilé et inutilisé)
+        self.assertNotIn('target="data/triggerscripts/skirmishai.triggerscript"', ia)
+        script = ia.split("Match à mort")[0]
+        self.assertIn('target="data/triggerscripts/skirmishai_raw_.triggerscript"', script)
+        self.assertEqual(script.count('DBID="60"'), 2)  # TechActivate de corp_ia_unsc et corp_ia_cov
         for cle, esc in conception["escouades"].items():
             with self.subTest(cle):
                 forme = esc.get("ia", 1 if esc.get("pop") else 2) > 0

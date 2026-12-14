@@ -14,7 +14,7 @@ perdre). Les déclencheurs sont écrits avec hwtools.triggers, d'après les sign
       (R : distance du centre aux bases de l'équipe 1) ; cycle : zone centrale, zone décalée, sa symétrique.
       Pause sans zone, annonce 10 s avant (flèche, icône grise), zone active ; l'équipe seule dans la zone marque
       3, 2 puis 1 pt/s selon ce qu'elle y a déjà pris. Score en direct ; victoire à {{colline_victoire}} points.
-  IA (skirmishai.triggerscript) — chaque IA cherche ces marqueurs au début de la partie :
+  IA (SkirmishAI_raw_.triggerscript, le script que le jeu charge) — chaque IA cherche ces marqueurs au début de la partie :
       colline : toutes les 15 s, si la zone est vide ou tenue par l'ennemi (sinon toutes les 45 s, pour la garder),
           elle demande à son décideur une mission sur la zone, par le mécanisme du jeu (SpecialMission =
           « CreateMissionAtLocation », comme le mode drapeau) : le décideur y envoie ses réserves ;
@@ -24,6 +24,7 @@ perdre). Les déclencheurs sont écrits avec hwtools.triggers, d'après les sign
 from __future__ import annotations
 
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -40,15 +41,22 @@ COLLINE_MARQUEUR = "corp_colline_marqueur"
 BALISE = "corp_colline_balise"  # petite icône grise permanente : zone en cours ou prochaine zone
 PALIERS = (30, 75)  # points déjà pris par une équipe dans la zone : 3 pts/s en dessous de 30, 2 jusqu'à 75, puis 1
 
-# Variables du script compilé de l'IA (skirmishai.triggerscript ; les noms ne sont que dans skirmishai_raw_,
-# dont les identifiants diffèrent) : relevées d'après leurs usages (déclencheurs 32, 2519, 2824, 2833, 2953).
-IA_JOUEUR = 7               # MyPlayer
-IA_MISSION_SPECIALE = 2588  # SpecialMission (String)
-IA_PAS_DE_MISSION = 2587    # « NotSet »
-IA_MISSION_LIEU = 3192      # « CreateMissionAtLocation »
-IA_LIEU_MISSION = 3194      # SpecialTargetLocation
-IA_MISSIONS_DECIDEUR = 3213 # NumDeciderMissions
-IA_DECROISSANCE = 226       # DecreasePerSecond (seuil de lancement des attaques)
+# Script de l'IA réellement chargé (nom écrit dans xgameFinal.exe) : SkirmishAI_raw_, aux variables nommées.
+# skirmishai.triggerscript (compilé) n'est pas utilisé : la v0.15 y ajoutait ces déclencheurs sans effet.
+SCRIPT_IA = "skirmishai_raw_.triggerscript"
+IA_NOMS = {"joueur": "MyPlayer", "mission": "SpecialMission", "lieu": "SpecialTargetLocation",
+           "missions": "NumDeciderMissions", "decroissance": "DecreasePerSecond"}
+
+
+def variables_ia(script: Path) -> dict[str, int]:
+    tv = ET.parse(script).getroot().find("TriggerVars")
+    out = {}
+    for k, nom in IA_NOMS.items():
+        v = [x for x in tv if x.get("Name") == nom]
+        if len(v) != 1:
+            raise SystemExit(f"script de l'IA : variable {nom} introuvable ou en double")
+        out[k] = int(v[0].get("ID"))
+    return out
 
 
 def usure(b: Bloc) -> None:
@@ -391,9 +399,12 @@ def colline(b: Bloc) -> None:
         b.e("SetPlayerState", Player=p_gagne, PlayerState=gagne), *act("gagne")], conditionnel=True)
 
 
-def ia(b: Bloc) -> None:
+def ia(b: Bloc, iv: dict[str, int]) -> None:
     """Ajouts au script de l'IA d'escarmouche (une instance par joueur IA)."""
-    moi = IA_JOUEUR
+    moi = iv["joueur"]
+    IA_DECROISSANCE, IA_MISSION_SPECIALE, IA_LIEU_MISSION, IA_MISSIONS_DECIDEUR = (
+        iv["decroissance"], iv["mission"], iv["lieu"], iv["missions"])
+    IA_PAS_DE_MISSION, IA_MISSION_LIEU = b.v("String", "NotSet"), b.v("String", "CreateMissionAtLocation")
     sup_egal, inf_egal, egal = (b.v("Operator", "GreaterThanOrEqualTo"), b.v("Operator", "LessThanOrEqualTo"),
                                 b.v("Operator", "EqualTo"))
     cinq, dix, minute = b.v("Time", 5000), b.v("Time", 10000), b.v("Time", 60000)
@@ -529,8 +540,8 @@ def main() -> int:
     usure(b_usure)
     b_colline = Bloc(monde, sigs)
     colline(b_colline)
-    b_ia = Bloc(vanilla / TS / "skirmishai.triggerscript", sigs, marge=200)
-    ia(b_ia)
+    b_ia = Bloc(vanilla / TS / SCRIPT_IA, sigs, marge=200)
+    ia(b_ia, variables_ia(vanilla / TS / SCRIPT_IA))
 
     out = HEADER + """<!--
 Conditions de victoire (cahier des charges §4.2, PLAN G-10) : modes ajoutés à gamemodes.xml, proposés par le salon
@@ -555,7 +566,7 @@ Voir tools/gen_modes.py.
 """ + b_colline.operations() + """  </Patch>
 
   <!-- IA : jouer l'objectif du mode (sans effet dans les autres modes : les marqueurs n'y existent pas) -->
-  <Patch target="data/triggerscripts/skirmishai.triggerscript">
+  <Patch target="data/triggerscripts/skirmishai_raw_.triggerscript">
 """ + b_ia.operations() + """  </Patch>
 </Patches>
 """
