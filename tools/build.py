@@ -91,6 +91,19 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
                 work[_key(rel)] = (rel, f.read_bytes())
                 origin[_key(rel)] = mod.id
                 touched += 1
+        # copies.txt : fichiers du jeu recopiés tels quels (modèles de la campagne absents de l'escarmouche),
+        # lus dans les archives du joueur : rien de Microsoft n'est distribué
+        copies = mod.path / "copies.txt"
+        if copies.is_file():
+            for ligne in copies.read_text("utf-8").splitlines():
+                rel = ligne.strip()
+                if not rel or rel.startswith("#"):
+                    continue
+                if not source.exists(rel):
+                    raise BuildError(f"{mod.id}/copies.txt : fichier introuvable dans {source.name} : {rel}")
+                work[_key(rel)] = (rel, source.read(rel))
+                origin[_key(rel)] = mod.id
+                touched += 1
         for pf in mod.patches:
             try:
                 for target, ops in parse_patch_file(pf.read_text("utf-8"), settings):

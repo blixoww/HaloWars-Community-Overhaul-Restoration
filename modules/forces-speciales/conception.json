@@ -1442,20 +1442,21 @@
    "nom_interne": "corp_veh_elephantAssaut_01",
    "copie_de": "unsc_veh_elephant_01",
    "unite_source": "unsc_veh_elephant_02",
-   "cout": 550,
-   "puissance": 1,
+   "cout": 600,
+   "puissance": 2,
    "temps": 45,
    "naissance": "unsc_vehicule",
    "unite": {
-    "ExtendedSoundBank": "xtnd_ui_elephant.bnk"
+    "ExtendedSoundBank": "xtnd_ui_elephant.bnk",
+    "Hitpoints": 13000
    },
    "fr": [
     "ÉLÉPHANT D'ASSAUT",
-    "Variante armée de l'Éléphant, retirée du jeu final : une fois déployé, il forme des troupes et son canon léger sur tourelle tire sur l'infanterie, les véhicules et les appareils. Exclusif à Cutter."
+    "Variante armée de l'Éléphant, retirée du jeu final. Blindage renforcé (13 000 PV), mitrailleuses à longue portée ; déployé, il forme des troupes et son canon léger sur tourelle (portée 75) pilonne infanterie, véhicules et appareils. Exclusif à Cutter."
    ],
    "en": [
     "ASSAULT ELEPHANT",
-    "Armed Elephant variant cut from the final game: once locked down, it trains troops and its turret-mounted light cannon fires on infantry, vehicles and aircraft. Cutter only."
+    "Armed Elephant variant cut from the final game. Reinforced armor (13,000 HP), long-range machine guns; locked down, it trains troops and its turret-mounted light cannon (range 75) pounds infantry, vehicles and aircraft. Cutter only."
    ],
    "ameliorations": [
     {
@@ -1519,6 +1520,253 @@
      "puissance": 3,
      "temps": 60
     }
+   ],
+   "tactiques": {
+    "source": "unsc_veh_elephant_02.tactics",
+    "set": [
+     [
+      "Weapon[Name='FrontMG']/MaxRange",
+      60
+     ],
+     [
+      "Weapon[Name='RightMG']/MaxRange",
+      60
+     ],
+     [
+      "Weapon[Name='LeftMG']/MaxRange",
+      60
+     ],
+     [
+      "Weapon[Name='FrontMG']/DamagePerSecond",
+      80
+     ],
+     [
+      "Weapon[Name='RightMG']/DamagePerSecond",
+      80
+     ],
+     [
+      "Weapon[Name='LeftMG']/DamagePerSecond",
+      80
+     ],
+     [
+      "Weapon[Name='LightCannon']/DamagePerSecond",
+      500
+     ],
+     [
+      "Weapon[Name='LightCannon']/MaxRange",
+      75
+     ],
+     [
+      "Weapon[Name='LightCannon']/Accuracy",
+      0.8
+     ]
+    ]
+   }
+  },
+  "warthog_reco": {
+   "nom_interne": "corp_veh_warthogReco_01",
+   "copie_de": "unsc_veh_warthog_01",
+   "unite_source": "unsc_veh_warthogLCE_01",
+   "cout": 300,
+   "puissance": 1,
+   "temps": 30,
+   "naissance": "unsc_vehicule",
+   "unite": {
+    "Hitpoints": 3000,
+    "LOS": 100
+   },
+   "tactiques": {
+    "source": "unsc_veh_warthog_01.tactics",
+    "remove": [
+     "Action[Name='GaussCannonAttackAction']/StartDisabled",
+     "Action[Name='GrenadeLauncherAttackAction']/StartDisabled"
+    ],
+    "set": [
+     [
+      "Tactic/TargetRule[Action='MachinegunAttackAction']/Action",
+      "GaussCannonAttackAction"
+     ],
+     [
+      "Weapon[Name='GaussCannon']/MaxRange",
+      55
+     ]
+    ]
+   },
+   "fr": [
+    "WARTHOG DE RECONNAISSANCE",
+    "Warthog de l'édition collector, jamais utilisé : canon Gauss anti-véhicule et lance-grenades d'emblée, vision étendue (100), châssis renforcé (3 000 PV)."
+   ],
+   "en": [
+    "RECON WARTHOG",
+    "Collector's edition Warthog, never used: anti-vehicle Gauss cannon and grenade launcher from the start, extended sight (100), reinforced chassis (3,000 HP)."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "OPTIQUES AVANCÉES",
+      "Portée de tir +15 %."
+     ],
+     "en": [
+      "ADVANCED OPTICS",
+      "Weapon range +15%."
+     ],
+     "effets": [
+      [
+       "MaximumRange",
+       1.15
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "BLINDAGE COMPOSITE",
+      "Points de vie +30 %."
+     ],
+     "en": [
+      "COMPOSITE ARMOR",
+      "Hit points +30%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.3
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 35
+    },
+    {
+     "fr": [
+      "GAUSS SURCHARGÉ",
+      "Dégâts +25 %, vitesse +15 %."
+     ],
+     "en": [
+      "OVERCHARGED GAUSS",
+      "Damage +25%, speed +15%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ],
+      [
+       "MaximumVelocity",
+       1.15
+      ]
+     ],
+     "cout": 400,
+     "puissance": 2,
+     "temps": 50
+    }
+   ]
+  },
+  "wraith_siege": {
+   "nom_interne": "corp_veh_wraithSiege_01",
+   "copie_de": "cov_veh_wraith_01",
+   "unite_source": "cov_veh_wraithLCE_01",
+   "cout": 450,
+   "puissance": 2,
+   "temps": 35,
+   "naissance": "cov_vehicule",
+   "unite": {
+    "Hitpoints": 9500,
+    "LOS": 70
+   },
+   "tactiques": {
+    "source": "cov_veh_wraith_01.tactics",
+    "set": [
+     [
+      "Weapon[Name='PlasmaMortar']/MaxRange",
+      90
+     ],
+     [
+      "Weapon[Name='PlasmaMortar']/DamagePerSecond",
+      150
+     ],
+     [
+      "Weapon[Name='PlasmaBurnMortar']/MaxRange",
+      95
+     ]
+    ]
+   },
+   "fr": [
+    "WRAITH DE SIÈGE",
+    "Wraith de l'édition collector, jamais utilisé : mortier à plasma longue portée (90) et plus puissant, vision étendue (70), blindage renforcé (9 500 PV). Idéal contre les bases et les défenses."
+   ],
+   "en": [
+    "SIEGE WRAITH",
+    "Collector's edition Wraith, never used: longer-range (90), stronger plasma mortar, extended sight (70), reinforced armor (9,500 HP). Built to crack bases and defenses."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "PLASMA CONCENTRÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "FOCUSED PLASMA",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 200,
+     "puissance": 1,
+     "temps": 30
+    },
+    {
+     "fr": [
+      "CARAPACE DE SIÈGE",
+      "Points de vie +25 %, boucliers +25 %."
+     ],
+     "en": [
+      "SIEGE SHELL",
+      "Hit points +25%, shields +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "Shieldpoints",
+       1.25
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 40
+    },
+    {
+     "fr": [
+      "ARTILLERIE DU CONCLAVE",
+      "Dégâts +20 %, portée +10 %."
+     ],
+     "en": [
+      "CONCLAVE ARTILLERY",
+      "Damage +20%, range +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ],
+      [
+       "MaximumRange",
+       1.1
+      ]
+     ],
+     "cout": 450,
+     "puissance": 3,
+     "temps": 60
+    }
    ]
   }
  },
@@ -1569,6 +1817,17 @@
    }
   },
   {
+   "cle": "cov_usine_lourde",
+   "batiment": "cov_bldg_heavyfactory_01",
+   "emplacements": {
+    "1": [
+     {
+      "escouade": "wraith_siege"
+     }
+    ]
+   }
+  },
+  {
    "cle": "unsc_caserne",
    "batiment": "unsc_bldg_barracks_01",
    "emplacements": {
@@ -1609,11 +1868,14 @@
     ],
     "2": [
      {
-      "escouade": "forge",
-      "leader": "unsc_LeaderForge"
+      "escouade": "warthog_reco"
      }
     ],
     "3": [
+     {
+      "escouade": "forge",
+      "leader": "unsc_LeaderForge"
+     },
      {
       "escouade": "elephant_assaut",
       "leader": "unsc_LeaderCutter"
@@ -1675,6 +1937,12 @@
   "unsc_air": {
    "trainerAnim": "TrainAir",
    "spawnpoint": "bone_spawnPoint03"
+  },
+  "cov_vehicule": {
+   "anim0": "Train",
+   "trainerAnim": "Research",
+   "spawnpoint": "bone_spawnPoint04",
+   "endPoint": "bone_spawnPoint04"
   }
  },
  "identifiants": {

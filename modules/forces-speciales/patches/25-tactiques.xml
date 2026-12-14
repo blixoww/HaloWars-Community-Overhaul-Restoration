@@ -1,0 +1,28 @@
+<!-- Généré par tools/gen_forces_speciales.py depuis conception.json : ne pas modifier à la main -->
+<Patches>
+  <!-- ÉLÉPHANT D'ASSAUT : tactiques propres, d'après unsc_veh_elephant_02.tactics -->
+  <Patch target="data/tactics/corp_veh_elephantAssaut_01.tactics" source="data/tactics/unsc_veh_elephant_02.tactics">
+    <Set path="Weapon[Name='FrontMG']/MaxRange">60</Set>
+    <Set path="Weapon[Name='RightMG']/MaxRange">60</Set>
+    <Set path="Weapon[Name='LeftMG']/MaxRange">60</Set>
+    <Set path="Weapon[Name='FrontMG']/DamagePerSecond">80</Set>
+    <Set path="Weapon[Name='RightMG']/DamagePerSecond">80</Set>
+    <Set path="Weapon[Name='LeftMG']/DamagePerSecond">80</Set>
+    <Set path="Weapon[Name='LightCannon']/DamagePerSecond">500</Set>
+    <Set path="Weapon[Name='LightCannon']/MaxRange">75</Set>
+    <Set path="Weapon[Name='LightCannon']/Accuracy">0.8</Set>
+  </Patch>
+  <!-- WARTHOG DE RECONNAISSANCE : tactiques propres, d'après unsc_veh_warthog_01.tactics -->
+  <Patch target="data/tactics/corp_veh_warthogReco_01.tactics" source="data/tactics/unsc_veh_warthog_01.tactics">
+    <Set path="Tactic/TargetRule[Action='MachinegunAttackAction']/Action">GaussCannonAttackAction</Set>
+    <Set path="Weapon[Name='GaussCannon']/MaxRange">55</Set>
+    <Remove path="Action[Name='GaussCannonAttackAction']/StartDisabled" all="true" />
+    <Remove path="Action[Name='GrenadeLauncherAttackAction']/StartDisabled" all="true" />
+  </Patch>
+  <!-- WRAITH DE SIÈGE : tactiques propres, d'après cov_veh_wraith_01.tactics -->
+  <Patch target="data/tactics/corp_veh_wraithSiege_01.tactics" source="data/tactics/cov_veh_wraith_01.tactics">
+    <Set path="Weapon[Name='PlasmaMortar']/MaxRange">90</Set>
+    <Set path="Weapon[Name='PlasmaMortar']/DamagePerSecond">150</Set>
+    <Set path="Weapon[Name='PlasmaBurnMortar']/MaxRange">95</Set>
+  </Patch>
+</Patches>

@@ -564,8 +564,8 @@
   "en": "ASSAULT ELEPHANT"
  },
  "60142": {
-  "fr": "Variante armée de l'Éléphant, retirée du jeu final : une fois déployé, il forme des troupes et son canon léger sur tourelle tire sur l'infanterie, les véhicules et les appareils. Exclusif à Cutter.",
-  "en": "Armed Elephant variant cut from the final game: once locked down, it trains troops and its turret-mounted light cannon fires on infantry, vehicles and aircraft. Cutter only."
+  "fr": "Variante armée de l'Éléphant, retirée du jeu final. Blindage renforcé (13 000 PV), mitrailleuses à longue portée ; déployé, il forme des troupes et son canon léger sur tourelle (portée 75) pilonne infanterie, véhicules et appareils. Exclusif à Cutter.",
+  "en": "Armed Elephant variant cut from the final game. Reinforced armor (13,000 HP), long-range machine guns; locked down, it trains troops and its turret-mounted light cannon (range 75) pounds infantry, vehicles and aircraft. Cutter only."
  },
  "60143": {
   "fr": "OBUS PERFORANTS",
@@ -592,22 +592,90 @@
   "en": "Damage +15%, speed +20%."
  },
  "60149": {
+  "fr": "WARTHOG DE RECONNAISSANCE",
+  "en": "RECON WARTHOG"
+ },
+ "60150": {
+  "fr": "Warthog de l'édition collector, jamais utilisé : canon Gauss anti-véhicule et lance-grenades d'emblée, vision étendue (100), châssis renforcé (3 000 PV).",
+  "en": "Collector's edition Warthog, never used: anti-vehicle Gauss cannon and grenade launcher from the start, extended sight (100), reinforced chassis (3,000 HP)."
+ },
+ "60151": {
+  "fr": "OPTIQUES AVANCÉES",
+  "en": "ADVANCED OPTICS"
+ },
+ "60152": {
+  "fr": "Portée de tir +15 %.",
+  "en": "Weapon range +15%."
+ },
+ "60153": {
+  "fr": "BLINDAGE COMPOSITE",
+  "en": "COMPOSITE ARMOR"
+ },
+ "60154": {
+  "fr": "Points de vie +30 %.",
+  "en": "Hit points +30%."
+ },
+ "60155": {
+  "fr": "GAUSS SURCHARGÉ",
+  "en": "OVERCHARGED GAUSS"
+ },
+ "60156": {
+  "fr": "Dégâts +25 %, vitesse +15 %.",
+  "en": "Damage +25%, speed +15%."
+ },
+ "60157": {
+  "fr": "WRAITH DE SIÈGE",
+  "en": "SIEGE WRAITH"
+ },
+ "60158": {
+  "fr": "Wraith de l'édition collector, jamais utilisé : mortier à plasma longue portée (90) et plus puissant, vision étendue (70), blindage renforcé (9 500 PV). Idéal contre les bases et les défenses.",
+  "en": "Collector's edition Wraith, never used: longer-range (90), stronger plasma mortar, extended sight (70), reinforced armor (9,500 HP). Built to crack bases and defenses."
+ },
+ "60159": {
+  "fr": "PLASMA CONCENTRÉ",
+  "en": "FOCUSED PLASMA"
+ },
+ "60160": {
+  "fr": "Dégâts +20 %.",
+  "en": "Damage +20%."
+ },
+ "60161": {
+  "fr": "CARAPACE DE SIÈGE",
+  "en": "SIEGE SHELL"
+ },
+ "60162": {
+  "fr": "Points de vie +25 %, boucliers +25 %.",
+  "en": "Hit points +25%, shields +25%."
+ },
+ "60163": {
+  "fr": "ARTILLERIE DU CONCLAVE",
+  "en": "CONCLAVE ARTILLERY"
+ },
+ "60164": {
+  "fr": "Dégâts +20 %, portée +10 %.",
+  "en": "Damage +20%, range +10%."
+ },
+ "60165": {
   "fr": "HALL — FORCES SPÉCIALES",
   "en": "HALL — SPECIAL FORCES"
  },
- "60150": {
+ "60166": {
   "fr": "SOMMET — FORCES SPÉCIALES",
   "en": "SUMMIT — SPECIAL FORCES"
  },
- "60151": {
+ "60167": {
+  "fr": "USINE — FORCES SPÉCIALES",
+  "en": "FACTORY — SPECIAL FORCES"
+ },
+ "60168": {
   "fr": "CASERNE — FORCES SPÉCIALES",
   "en": "BARRACKS — SPECIAL FORCES"
  },
- "60152": {
+ "60169": {
   "fr": "DÉPÔT VÉHIC. — FORCES SPÉCIALES",
   "en": "VEHICLE DEPOT — SPECIAL FORCES"
  },
- "60153": {
+ "60170": {
   "fr": "AÉRODROME — FORCES SPÉCIALES",
   "en": "AIR PAD — SPECIAL FORCES"
  }

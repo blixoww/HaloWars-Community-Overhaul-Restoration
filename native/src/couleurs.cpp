@@ -68,6 +68,15 @@ bool dans_faction(const Faction *f, int indice) {
 
 struct Joueur { uint8_t *p; int id, civ, equipe; };
 
+constexpr int kCouleurRebelles = 13;
+
+// Comme le jeu (0x38304D) : indice du joueur, copie de l'entrée de palette dans le monde.
+void appliquer_couleur(uint8_t *monde, uint8_t *joueur, int id, int indice) {
+    champ<int>(joueur, J_INDICE) = indice;
+    memcpy(monde + M_COPIE + id * kTailleEntree, entree_palette(indice), kTailleEntree);
+    champ<uint8_t>(monde, M_INDICE + id) = uint8_t(indice);
+}
+
 // Associe les joueurs créés aux emplacements du salon : par équipe, dans l'ordre (emplacement croissant,
 // numéro de joueur croissant). À défaut (équipes incohérentes), dans l'ordre global.
 void associer(Joueur *j, int n, int *empl_de) {
@@ -111,18 +120,36 @@ bool creer_joueurs(ARGS16) {
     AcquireSRWLockShared(&g_lock);
     int empl_de[16];
     associer(j, n, empl_de);
+    // Deux joueurs n'ont jamais la même couleur, et personne n'a celle des rebelles (13) :
+    // 1) couleurs choisies dans le salon (la première l'emporte en cas de doublon) ;
+    // 2) joueurs « d'origine » : leur couleur par défaut si elle est libre, sinon la première libre de leur faction.
+    bool prise[kCouleurs] = {};
+    bool choisie[16] = {};
     for (int i = 0; i < n; ++i) {
         int e = empl_de[i], indice = e >= 0 ? g_choix[e] : -1;
         ia_joueur_cree(j[i].p, j[i].id, e, e >= 0 && g_salon[e].ia);
         const Faction *f = faction_de_civ(j[i].civ);
-        bool appliquer = indice >= 0 && dans_faction(f, indice) && j[i].id < 9;
+        choisie[i] = indice >= 0 && indice < kCouleurs && dans_faction(f, indice) && j[i].id < 9 && !prise[indice];
         corp_log("joueur %d (civ %d, équipe %d, palette %d) <- emplacement %d : %s", j[i].id, j[i].civ, j[i].equipe,
-                 champ<int>(j[i].p, J_INDICE), e + 1, appliquer ? "couleur choisie" : "origine");
-        if (!appliquer) continue;
-        // Comme le jeu (0x38304D) : indice du joueur, copie de l'entrée de palette dans le monde.
-        champ<int>(j[i].p, J_INDICE) = indice;
-        memcpy(monde + M_COPIE + j[i].id * kTailleEntree, entree_palette(indice), kTailleEntree);
-        champ<uint8_t>(monde, M_INDICE + j[i].id) = uint8_t(indice);
+                 champ<int>(j[i].p, J_INDICE), e + 1, choisie[i] ? "couleur choisie" : "origine");
+        if (!choisie[i]) continue;
+        prise[indice] = true;
+        appliquer_couleur(monde, j[i].p, j[i].id, indice);
+    }
+    for (int i = 0; i < n; ++i) {
+        if (choisie[i] || j[i].id >= 9) continue;
+        const Faction *f = faction_de_civ(j[i].civ);
+        int actuel = champ<int>(j[i].p, J_INDICE);
+        bool libre = actuel >= 0 && actuel < kCouleurs && !prise[actuel] && actuel != kCouleurRebelles;
+        int indice = libre ? actuel : -1;
+        for (int k = 0; f && indice < 0 && k < kCouleursFaction; ++k)
+            if (!prise[f->indices[k]]) indice = f->indices[k];
+        if (indice < 0) continue;  // plus de couleur libre dans la faction : on laisse celle du jeu
+        prise[indice] = true;
+        if (indice != actuel) {
+            corp_log("joueur %d : couleur %d déjà prise ou réservée -> %d", j[i].id, actuel, indice);
+            appliquer_couleur(monde, j[i].p, j[i].id, indice);
+        }
     }
     ReleaseSRWLockShared(&g_lock);
     return ok;

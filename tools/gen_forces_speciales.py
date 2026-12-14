@@ -15,6 +15,7 @@ Le jeu d'origine extrait sert à vérifier les noms et à reprendre le nom des b
 from __future__ import annotations
 
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -84,11 +85,40 @@ def listes_ia(lignes: dict[str, list[tuple[str, str, int]]]) -> str:
     return "".join(out)
 
 
+def ecrire_copies(vanilla: Path, objects: dict, modeles: list) -> None:
+    """copies.txt : fichiers graphiques des troupes absents des archives de l'escarmouche (modèles de la
+    campagne, animations des créatures de certaines cartes). L'installeur les recopie depuis le jeu du joueur :
+    sans eux, l'unité est invisible ou sans animation (le Rhino l'était)."""
+    from art_deps import Index
+    ix = Index(vanilla)
+    tactiques = vanilla / "data" / "tactics"
+    lignes, total = [], set()
+    for cle, vis, tac in modeles:
+        visuels = [vis] if vis else []
+        t = tactiques / (tac or "")
+        if tac and t.is_file():  # projectiles des armes : leurs modèles aussi
+            for proj in set(re.findall(r"<Projectile>([^<]+)<", t.read_text("utf-8", "replace"))):
+                o = objects.get(proj.strip().lower())
+                if o is not None and o.findtext("Visual"):
+                    visuels.append(o.findtext("Visual"))
+        manque = sorted({m for v in visuels for m in ix.manquants("art/" + v.replace("\\", "/").lower())} - total)
+        if manque:
+            lignes.append(f"# {cle}")
+            lignes += manque
+            total.update(manque)
+    (MOD / "copies.txt").write_text(
+        "# Généré par tools/gen_forces_speciales.py : fichiers du jeu recopiés tels quels par l'installeur\n"
+        "# (absents des archives chargées en escarmouche)\n" + "\n".join(lignes) + "\n", "utf-8")
+    print(f"copies : {len(total)} fichiers graphiques à recopier")
+
+
 def main() -> int:
     vanilla = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_vanilla"
     data = vanilla / "data"
     spec = json.loads((MOD / "conception.json").read_text("utf-8"))
     objects = index(data / "objects.xml", "Object")
+    modeles: list = []
+    tac_ops: list = []
     squads = index(data / "squads.xml", "Squad")
     techs = index(data / "techs.xml", "Tech")
     leaders = index(data / "leaders.xml", "Leader", "Name")
@@ -171,6 +201,19 @@ def main() -> int:
                        else f'\n    <Add parent="Object{q(new)}"><{tag}>{val}</{tag}></Add>')
         obj_ops.append(f"""
     <Copy path="Object{q(unit.get('name'))}" set-name="{new}" set-dbid="{obj_dbid}" />{pop_op}{''.join(net)}""")
+        # « tactiques » : armes et actions propres (copie modifiée d'un fichier .tactics du jeu)
+        tac = e.get("tactiques")
+        if tac:
+            fichier = f"{new}.tactics"
+            ops = [f'\n    <Set path="{c}">{v}</Set>' for c, v in tac.get("set", [])]
+            ops += [f'\n    <Remove path="{c}" all="true" />' for c in tac.get("remove", [])]
+            tac_ops.append(f"""
+  <!-- {e['fr'][0]} : tactiques propres, d'après {tac['source']} -->
+  <Patch target="data/tactics/{fichier}" source="data/tactics/{tac['source']}">{''.join(ops)}
+  </Patch>""")
+            obj_ops.append(f'\n    <Set path="Object{q(new)}/Tactics">{fichier}</Set>')
+        modeles.append((cle, e.get("unite", {}).get("Visual") or unit.findtext("Visual"),
+                        tac["source"] if tac else unit.findtext("Tactics")))
         sq_net = []
         for f in ESCOUADE_DRAPEAUX_RETIRES:
             if any((x.text or "").strip() == f for x in src.findall("Flag")):
@@ -197,7 +240,7 @@ def main() -> int:
             effs = [f'<Effect type="Data" amount="{i}" subtype="Techlevel" allactions="1" relativity="Absolute">'
                     f'<Target type="ProtoSquad">{new}</Target></Effect>']
             for sub, val in am["effets"]:
-                extra = ' allactions="1"' if sub == "Damage" else ""
+                extra = ' allactions="1"' if sub in ("Damage", "MaximumRange") else ""
                 effs.append(f'<Effect type="Data" amount="{val}" subtype="{sub}"{extra} relativity="Percent">'
                             f'<Target type="ProtoUnit">{new}</Target></Effect>')
             up_ops.append(f"""      <Tech name="{tname}" type="Normal">
@@ -388,6 +431,9 @@ avec ce leader) ; chaque liste de production de sa faction les reçoit en fin de
 <Patches>{ia_patch}
 </Patches>
 """, "utf-8")
+    if tac_ops:
+        (pdir / "25-tactiques.xml").write_text(HEADER + "<Patches>" + "".join(tac_ops) + "\n</Patches>\n", "utf-8")
+    ecrire_copies(vanilla, objects, modeles)
     (MOD / "textes.json").write_text(json.dumps(textes, indent=1, ensure_ascii=False) + "\n", "utf-8")
     mj = json.loads((MOD / "module.json").read_text("utf-8"))
     mj["reglages"] = reglages

@@ -8,8 +8,8 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
 <Patches>
   <Patch target="data/objects.xml">
     <!-- HALL (cov_bldg_barracks_01) -->
-    <Copy path="Object[@name='cov_bldg_barracks_01']" set-name="cov_bldg_barracks_01_fs" set-dbid="9919" />
-    <Set path="Object[@name='cov_bldg_barracks_01_fs']/DisplayNameID">60149</Set>
+    <Copy path="Object[@name='cov_bldg_barracks_01']" set-name="cov_bldg_barracks_01_fs" set-dbid="9921" />
+    <Set path="Object[@name='cov_bldg_barracks_01_fs']/DisplayNameID">60165</Set>
     <Remove path="Object[@name='cov_bldg_barracks_01_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_barracks_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_caserne</Command>
@@ -73,8 +73,8 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="2">corp_inf_phalangeRapaces_01</Command>
     </Add>
     <!-- SOMMET (cov_bldg_lightfactory_01) -->
-    <Copy path="Object[@name='cov_bldg_lightfactory_01']" set-name="cov_bldg_lightfactory_01_fs" set-dbid="9920" />
-    <Set path="Object[@name='cov_bldg_lightfactory_01_fs']/DisplayNameID">60150</Set>
+    <Copy path="Object[@name='cov_bldg_lightfactory_01']" set-name="cov_bldg_lightfactory_01_fs" set-dbid="9922" />
+    <Set path="Object[@name='cov_bldg_lightfactory_01_fs']/DisplayNameID">60166</Set>
     <Remove path="Object[@name='cov_bldg_lightfactory_01_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_lightfactory_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_usine_legere</Command>
@@ -89,9 +89,29 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Add parent="Object[@name='cov_bldg_lightfactory_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_cov_usine_legere</Command>
     </Add>
+    <!-- USINE (cov_bldg_heavyfactory_01) -->
+    <Copy path="Object[@name='cov_bldg_heavyfactory_01']" set-name="cov_bldg_heavyfactory_01_fs" set-dbid="9923" />
+    <Set path="Object[@name='cov_bldg_heavyfactory_01_fs']/DisplayNameID">60167</Set>
+    <Remove path="Object[@name='cov_bldg_heavyfactory_01_fs']/Command" all="true" />
+    <Add parent="Object[@name='cov_bldg_heavyfactory_01_fs']" position="first">
+      <Command Type="Research" Position="0">corp_fs_fermer_cov_usine_lourde</Command>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='cov_bldg_heavyfactory_01_fs']" si="activer_wraith_siege">
+      <Command Type="TrainSquad" Position="1">corp_veh_wraithSiege_01</Command>
+      <Command Type="Research" Position="7">corp_amel_wraith_siege_1</Command>
+      <Command Type="Research" Position="7">corp_amel_wraith_siege_2</Command>
+      <Command Type="Research" Position="7">corp_amel_wraith_siege_3</Command>
+    </Add>
+    <Add parent="Object[@name='cov_bldg_heavyfactory_01']" position="first">
+      <Command Type="Research" Position="0">corp_fs_ouvrir_cov_usine_lourde</Command>
+    </Add>
+    <Add parent="Object[@name='cov_bldg_heavyfactory_01']" si="activer_wraith_siege"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="1">corp_veh_wraithSiege_01</Command>
+    </Add>
     <!-- CASERNE (unsc_bldg_barracks_01) -->
-    <Copy path="Object[@name='unsc_bldg_barracks_01']" set-name="unsc_bldg_barracks_01_fs" set-dbid="9921" />
-    <Set path="Object[@name='unsc_bldg_barracks_01_fs']/DisplayNameID">60151</Set>
+    <Copy path="Object[@name='unsc_bldg_barracks_01']" set-name="unsc_bldg_barracks_01_fs" set-dbid="9924" />
+    <Set path="Object[@name='unsc_bldg_barracks_01_fs']/DisplayNameID">60168</Set>
     <Remove path="Object[@name='unsc_bldg_barracks_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_barracks_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_caserne</Command>
@@ -146,8 +166,8 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="3">corp_inf_milice_01</Command>
     </Add>
     <!-- DÉPÔT VÉHIC. (unsc_bldg_vehicledepot_01) -->
-    <Copy path="Object[@name='unsc_bldg_vehicledepot_01']" set-name="unsc_bldg_vehicledepot_01_fs" set-dbid="9922" />
-    <Set path="Object[@name='unsc_bldg_vehicledepot_01_fs']/DisplayNameID">60152</Set>
+    <Copy path="Object[@name='unsc_bldg_vehicledepot_01']" set-name="unsc_bldg_vehicledepot_01_fs" set-dbid="9925" />
+    <Set path="Object[@name='unsc_bldg_vehicledepot_01_fs']/DisplayNameID">60169</Set>
     <Remove path="Object[@name='unsc_bldg_vehicledepot_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_depot</Command>
@@ -159,11 +179,17 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="Research" Position="7">corp_amel_rhino_2</Command>
       <Command Type="Research" Position="7">corp_amel_rhino_3</Command>
     </Add>
+    <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fs']" si="activer_warthog_reco">
+      <Command Type="TrainSquad" Position="2">corp_veh_warthogReco_01</Command>
+      <Command Type="Research" Position="6">corp_amel_warthog_reco_1</Command>
+      <Command Type="Research" Position="6">corp_amel_warthog_reco_2</Command>
+      <Command Type="Research" Position="6">corp_amel_warthog_reco_3</Command>
+    </Add>
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fs']" si="activer_forge">
-      <Command Type="TrainSquad" Position="2">corp_veh_forge_01</Command>
-      <Command Type="Research" Position="6">corp_amel_forge_1</Command>
-      <Command Type="Research" Position="6">corp_amel_forge_2</Command>
-      <Command Type="Research" Position="6">corp_amel_forge_3</Command>
+      <Command Type="TrainSquad" Position="3">corp_veh_forge_01</Command>
+      <Command Type="Research" Position="5">corp_amel_forge_1</Command>
+      <Command Type="Research" Position="5">corp_amel_forge_2</Command>
+      <Command Type="Research" Position="5">corp_amel_forge_3</Command>
     </Add>
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fs']" si="activer_elephant_assaut">
       <Command Type="TrainSquad" Position="3">corp_veh_elephantAssaut_01</Command>
@@ -177,15 +203,18 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_rhino"><!-- IA seulement (cachée : CommandEnable 0) -->
       <Command Type="TrainSquad" Position="1">corp_veh_rhino_01</Command>
     </Add>
+    <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_warthog_reco"><!-- IA seulement (cachée : CommandEnable 0) -->
+      <Command Type="TrainSquad" Position="2">corp_veh_warthogReco_01</Command>
+    </Add>
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_forge"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_veh_forge_01</Command>
+      <Command Type="TrainSquad" Position="3">corp_veh_forge_01</Command>
     </Add>
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_elephant_assaut"><!-- IA seulement (cachée : CommandEnable 0) -->
       <Command Type="TrainSquad" Position="3">corp_veh_elephantAssaut_01</Command>
     </Add>
     <!-- AÉRODROME (unsc_bldg_airPad_01) -->
-    <Copy path="Object[@name='unsc_bldg_airPad_01']" set-name="unsc_bldg_airPad_01_fs" set-dbid="9923" />
-    <Set path="Object[@name='unsc_bldg_airPad_01_fs']/DisplayNameID">60153</Set>
+    <Copy path="Object[@name='unsc_bldg_airPad_01']" set-name="unsc_bldg_airPad_01_fs" set-dbid="9926" />
+    <Set path="Object[@name='unsc_bldg_airPad_01_fs']/DisplayNameID">60170</Set>
     <Remove path="Object[@name='unsc_bldg_airPad_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_airPad_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_base_aerienne</Command>
@@ -222,7 +251,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
   <Patch target="data/techs.xml">
     <Add parent=".">
       <Tech name="corp_fs_ouvrir_cov_caserne" type="Normal">
-        <DBID>2255</DBID>
+        <DBID>2261</DBID>
         <DisplayNameID>60001</DisplayNameID>
         <RolloverTextID>60002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -232,7 +261,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_barracks_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_cov_caserne" type="Normal">
-        <DBID>2256</DBID>
+        <DBID>2262</DBID>
         <DisplayNameID>60003</DisplayNameID>
         <RolloverTextID>60004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -242,7 +271,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_barracks_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_cov_usine_legere" type="Normal">
-        <DBID>2257</DBID>
+        <DBID>2263</DBID>
         <DisplayNameID>60001</DisplayNameID>
         <RolloverTextID>60002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -252,7 +281,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_lightfactory_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_cov_usine_legere" type="Normal">
-        <DBID>2258</DBID>
+        <DBID>2264</DBID>
         <DisplayNameID>60003</DisplayNameID>
         <RolloverTextID>60004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -261,8 +290,28 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Flag>UniqueProtoUnitInstance</Flag>
         <Effects><Effect type="TransformUnit">cov_bldg_lightfactory_01</Effect></Effects>
       </Tech>
+      <Tech name="corp_fs_ouvrir_cov_usine_lourde" type="Normal">
+        <DBID>2265</DBID>
+        <DisplayNameID>60001</DisplayNameID>
+        <RolloverTextID>60002</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">cov_bldg_heavyfactory_01_fs</Effect></Effects>
+      </Tech>
+      <Tech name="corp_fs_fermer_cov_usine_lourde" type="Normal">
+        <DBID>2266</DBID>
+        <DisplayNameID>60003</DisplayNameID>
+        <RolloverTextID>60004</RolloverTextID>
+        <ResearchPoints>0</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects><Effect type="TransformUnit">cov_bldg_heavyfactory_01</Effect></Effects>
+      </Tech>
       <Tech name="corp_fs_ouvrir_unsc_caserne" type="Normal">
-        <DBID>2259</DBID>
+        <DBID>2267</DBID>
         <DisplayNameID>60001</DisplayNameID>
         <RolloverTextID>60002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -272,7 +321,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_barracks_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_caserne" type="Normal">
-        <DBID>2260</DBID>
+        <DBID>2268</DBID>
         <DisplayNameID>60003</DisplayNameID>
         <RolloverTextID>60004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -282,7 +331,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_barracks_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_unsc_depot" type="Normal">
-        <DBID>2261</DBID>
+        <DBID>2269</DBID>
         <DisplayNameID>60001</DisplayNameID>
         <RolloverTextID>60002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -292,7 +341,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_vehicledepot_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_depot" type="Normal">
-        <DBID>2262</DBID>
+        <DBID>2270</DBID>
         <DisplayNameID>60003</DisplayNameID>
         <RolloverTextID>60004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -302,7 +351,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_vehicledepot_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_unsc_base_aerienne" type="Normal">
-        <DBID>2263</DBID>
+        <DBID>2271</DBID>
         <DisplayNameID>60001</DisplayNameID>
         <RolloverTextID>60002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -312,7 +361,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_airPad_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_base_aerienne" type="Normal">
-        <DBID>2264</DBID>
+        <DBID>2272</DBID>
         <DisplayNameID>60003</DisplayNameID>
         <RolloverTextID>60004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1088,6 +1137,91 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
           <Effect type="Data" amount="1.2" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_veh_elephantAssaut_01</Target></Effect>
         </Effects>
       </Tech>
+      <Tech name="corp_amel_warthog_reco_1" type="Normal">
+        <DBID>2255</DBID>
+        <DisplayNameID>60151</DisplayNameID>
+        <RolloverTextID>60152</RolloverTextID>
+        <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>25</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_warthogReco_01</Target></Effect>
+          <Effect type="Data" amount="1.15" subtype="MaximumRange" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogReco_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_warthog_reco_2" type="Normal">
+        <DBID>2256</DBID>
+        <DisplayNameID>60153</DisplayNameID>
+        <RolloverTextID>60154</RolloverTextID>
+        <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>35</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_warthog_reco_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_warthogReco_01</Target></Effect>
+          <Effect type="Data" amount="1.3" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogReco_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_warthog_reco_3" type="Normal">
+        <DBID>2257</DBID>
+        <DisplayNameID>60155</DisplayNameID>
+        <RolloverTextID>60156</RolloverTextID>
+        <Cost resourcetype="Supplies">400</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>50</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_warthog_reco_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_warthogReco_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogReco_01</Target></Effect>
+          <Effect type="Data" amount="1.15" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogReco_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_wraith_siege_1" type="Normal">
+        <DBID>2258</DBID>
+        <DisplayNameID>60159</DisplayNameID>
+        <RolloverTextID>60160</RolloverTextID>
+        <Cost resourcetype="Supplies">200</Cost><Cost resourcetype="Power">1</Cost>
+        <ResearchPoints>30</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Effects>
+          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_wraithSiege_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithSiege_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_wraith_siege_2" type="Normal">
+        <DBID>2259</DBID>
+        <DisplayNameID>60161</DisplayNameID>
+        <RolloverTextID>60162</RolloverTextID>
+        <Cost resourcetype="Supplies">300</Cost><Cost resourcetype="Power">2</Cost>
+        <ResearchPoints>40</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_wraith_siege_1</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_wraithSiege_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithSiege_01</Target></Effect>
+          <Effect type="Data" amount="1.25" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithSiege_01</Target></Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_amel_wraith_siege_3" type="Normal">
+        <DBID>2260</DBID>
+        <DisplayNameID>60163</DisplayNameID>
+        <RolloverTextID>60164</RolloverTextID>
+        <Cost resourcetype="Supplies">450</Cost><Cost resourcetype="Power">3</Cost>
+        <ResearchPoints>60</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Prereqs><TechStatus status="Active">corp_amel_wraith_siege_2</TechStatus></Prereqs>
+        <Effects>
+          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_wraithSiege_01</Target></Effect>
+          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithSiege_01</Target></Effect>
+          <Effect type="Data" amount="1.1" subtype="MaximumRange" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithSiege_01</Target></Effect>
+        </Effects>
+      </Tech>
     </Add>
     <!-- Variantes par leader : masquées par défaut (technologie de faction), activées par le leader -->
     <Add parent="Tech[@name='covenant_LeaderArbiter']/Effects">
@@ -1103,6 +1237,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="1" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_escarmoucheurs_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
     </Add>
     <Add parent="Tech[@name='cov_basic']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_wraithSiege_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_air_esprit_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
@@ -1134,6 +1269,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_phalange_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_phalange_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_phalange_3" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_wraithSiege_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
     </Add>
     <Add parent="Tech[@name='covenant_LeaderBrute']/Effects">
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_meuteNeedler_01</Target></Effect>
@@ -1161,6 +1297,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     </Add>
     <Add parent="Tech[@name='unsc_basic']/Effects">
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_air_pelican_01</Target></Effect>
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_warthogReco_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_rhino_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_douglas_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_alice_01</Target></Effect>
@@ -1182,6 +1319,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_milice_2" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_milice_3" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_rhino_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
+      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogReco_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_forge_1" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01_fs</Target></Effect>
@@ -1247,7 +1385,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <!-- IA (PLAN A-05) : troupes spéciales formables depuis le bâtiment de base, pour l'IA seulement -->
     <Add parent=".">
       <Tech name="corp_ia_cov" type="Normal">
-        <DBID>2265</DBID>
+        <DBID>2273</DBID>
         <ResearchPoints>0</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Effects>
@@ -1257,10 +1395,11 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escarmoucheurs_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_meuteNeedler_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_phalangeRapaces_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_wraithSiege_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
         </Effects>
       </Tech>
       <Tech name="corp_ia_unsc" type="Normal">
-        <DBID>2266</DBID>
+        <DBID>2274</DBID>
         <ResearchPoints>0</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Effects>
@@ -1270,6 +1409,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_anders_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_milice_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_rhino_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
+          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogReco_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_forge_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_elephantAssaut_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_spartanOmega_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>

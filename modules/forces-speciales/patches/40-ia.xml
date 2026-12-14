@@ -34,6 +34,9 @@ avec ce leader) ; chaque liste de production de sa faction les reçoit en fin de
     <Add parent="Table" all="true" si="activer_phalange">
       <Row><c>corp_inf_phalangeRapaces_01</c><c>2</c></Row>
     </Add>
+    <Add parent="Table" all="true" si="activer_wraith_siege">
+      <Row><c>corp_veh_wraithSiege_01</c><c>2</c></Row>
+    </Add>
   </Patch>
   <Patch target="data/aidata/unsctrainlists.ai">
     <Add parent="Table" all="true" si="activer_alice">
@@ -53,6 +56,9 @@ avec ce leader) ; chaque liste de production de sa faction les reçoit en fin de
     </Add>
     <Add parent="Table" all="true" si="activer_rhino">
       <Row><c>corp_veh_rhino_01</c><c>2</c></Row>
+    </Add>
+    <Add parent="Table" all="true" si="activer_warthog_reco">
+      <Row><c>corp_veh_warthogReco_01</c><c>2</c></Row>
     </Add>
     <Add parent="Table" all="true" si="activer_forge">
       <Row><c>corp_veh_forge_01</c><c>1</c></Row>

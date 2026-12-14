@@ -221,10 +221,34 @@
     },
     "cout_elephant_assaut": {
       "type": "int",
-      "defaut": 550,
+      "defaut": 600,
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : ÉLÉPHANT D'ASSAUT"
+    },
+    "activer_warthog_reco": {
+      "type": "bool",
+      "defaut": true,
+      "description": "WARTHOG DE RECONNAISSANCE disponible"
+    },
+    "cout_warthog_reco": {
+      "type": "int",
+      "defaut": 300,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : WARTHOG DE RECONNAISSANCE"
+    },
+    "activer_wraith_siege": {
+      "type": "bool",
+      "defaut": true,
+      "description": "WRAITH DE SIÈGE disponible"
+    },
+    "cout_wraith_siege": {
+      "type": "int",
+      "defaut": 450,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : WRAITH DE SIÈGE"
     }
   }
 }

@@ -150,8 +150,8 @@ void choisir(const Salon &s, void *ecran, void *ligne, int action) {
     }
     const Faction *f = faction_de_civ(civ_emplacement(s, ecran, e));
     if (!f) return;
-    // Couleur suivante de la faction, en sautant celles déjà prises par un autre emplacement de la même
-    // faction ; après la dernière : retour à la couleur d'origine.
+    // Couleur suivante de la faction, en sautant celles déjà prises par un autre emplacement (toutes
+    // factions) ; après la dernière : retour à la couleur d'origine.
     int c = choix_emplacement(e), pos = -1;
     for (int i = 0; i < kCouleursFaction; ++i)
         if (f->indices[i] == c) pos = i;
@@ -159,8 +159,7 @@ void choisir(const Salon &s, void *ecran, void *ligne, int action) {
     for (int i = pos + 1; i < kCouleursFaction && suivant < 0; ++i) {
         bool prise = false;
         for (int autre = 0; autre < kEmplacements; ++autre)
-            prise |= autre != e && choix_emplacement(autre) == f->indices[i] &&
-                     faction_de_civ(civ_emplacement(s, ecran, autre)) == f;
+            prise |= autre != e && choix_emplacement(autre) == f->indices[i];  // toutes factions (le gris est commun)
         if (!prise) suivant = f->indices[i];
     }
     definir_choix(e, suivant);

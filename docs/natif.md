@@ -32,6 +32,8 @@ Couleurs par faction (palette d'escarmouche de `playercolors.xml`) :
 
 La palette 13 (bordeaux) est celle du joueur des créatures et des rebelles (journal : `joueur 5 … équipe 3, palette 13`) : elle n'est jamais proposée.
 
+**Une couleur par joueur** : à la création des joueurs, les couleurs choisies sont appliquées d'abord (la première l'emporte en cas de doublon), puis chaque joueur resté « d'origine » garde sa couleur par défaut si elle est libre et n'est pas la 13 (le jeu la donne au 7e joueur), sinon reçoit la première couleur libre de sa faction (journal : `couleur … déjà prise ou réservée -> …`). Dans le salon, le choix saute les couleurs prises par n'importe quel autre emplacement.
+
 ## Réglages de chaque IA
 
 Menu d'un emplacement d'IA : « Niveau », « Économie », « Combat » (actions 109 à 111, après « Couleur », 108).
