@@ -9,10 +9,11 @@ perdre). Les déclencheurs sont écrits avec hwtools.triggers, d'après les sign
   ANÉANTISSEMENT (guerre d'usure) — script de joueur : chaque seconde, les escouades militaires disparues depuis la
       seconde précédente sont décomptées des renforts du joueur ({{renforts}} au départ, affichés en haut de l'écran).
       À zéro : défaite. Un marqueur invisible (corp_usure_marqueur) signale le mode au script de l'IA.
-  ROI DE LA COLLINE — script du monde : zone au centre des bases de départ ({{colline_rayon}} m), révélée à tous,
-      marquée par une flèche (corp_colline_fleche) et une icône de minicarte dont la couleur suit l'état de la zone
-      (libre, équipe 1, équipe 2, contestée). Chaque équipe a un chrono ({{colline_secondes}} s) qui ne tourne que
-      lorsqu'elle seule a des unités au sol dans la zone. Chrono à zéro : l'équipe gagne, l'autre perd.
+  ROI DE LA COLLINE — script du monde : zones successives ({{colline_rayon}} m) sur les emplacements de base de la
+      carte (accessibles aux véhicules ; ceux des bases de départ exclus) : la plus proche du centre, puis une au
+      hasard et la plus proche de son symétrique, etc. Pause sans zone, annonce 10 s avant (flèche, icône grise),
+      zone active ; l'équipe seule dans la zone marque 3, 2 puis 1 pt/s selon ce qu'elle y a déjà pris.
+      Score en direct (barre de l'Épreuve de force + textes) ; victoire à {{colline_victoire}} points.
   IA (skirmishai.triggerscript) — chaque IA cherche ces marqueurs au début de la partie :
       colline : toutes les 15 s, si la zone est vide ou tenue par l'ennemi (sinon toutes les 45 s, pour la garder),
           elle demande à son décideur une mission sur la zone, par le mécanisme du jeu (SpecialMission =
@@ -123,6 +124,12 @@ def colline(b: Bloc) -> None:
     type_base, militaire = b.v("ObjectType", "MainBaseBuilding"), b.v("ObjectType", "Military")
     rayon, vue = b.v("Float", "{{colline_rayon}}"), b.v("Float", "{{colline_rayon}}")
     distance, portee, moitie, repli = b.v("Float"), b.v("Float"), b.v("Float", 0.5), b.v("Float", 60)
+    # Lieux possibles : emplacements de base de la carte (on y construit : accessibles aux véhicules), sauf ceux
+    # des bases de départ. Repli s'il n'y en a pas : lieu au hasard praticable pour un char.
+    type_socle, socles, sites = b.v("ObjectType", "game_base_Socket_01"), b.v("UnitList"), b.v("UnitList")
+    it_socle, socle, site, lieu_socle = b.v("Iterator"), b.v("Unit"), b.v("Unit"), b.v("Vector")
+    exclusion, char = b.v("Float", 50), b.v("ProtoSquad", "unsc_veh_scorpion_01")
+    premier, au_hasard, faux_liste = b.v("ListPosition", "First"), b.v("ListPosition", "Random"), b.v("Bool", False)
     victoire = b.v("Integer", "{{colline_victoire}}")
     d_zone, d_pause, d_premiere = (b.v("Time", "{{colline_duree}}000"), b.v("Time", "{{colline_pause}}000"),
                                    b.v("Time", "{{colline_premiere}}000"))
@@ -166,7 +173,8 @@ def colline(b: Bloc) -> None:
     idx = [b.v("MessageIndex", i) for i in range(1, 8)]
 
     T = {n: b.id_trigger() for n in (
-        "init", "portee", "tick", "ph0", "ph1", "ph2", "annonce", "lieu0", "lieu_par", "miroir", "montrer", "vue",
+        "init", "portee", "tri", "tri_base", "tick", "ph0", "ph1", "ph2", "annonce", "lieu0", "lieu_par",
+        "hasard_site", "hasard_libre", "l0_site", "miroir", "miroir_site", "montrer", "vue",
         "activer", "p1", "p2", "etat", "change", "c0", "c1", "c2", "c3", "st0", "st3", "g1", "g1b", "g1c", "g2",
         "g2b", "g2c", "ajout1", "ajout2", "fermer", "ui", "fin1", "fin2", "perd", "gagne")}
     tv = {n: b.v("Trigger", i) for n, i in T.items()}
@@ -200,7 +208,15 @@ def colline(b: Bloc) -> None:
         b.e("MathTime", FirstTime=d_premiere, MathOperator=moins, SecondTime=d_annonce, ResultTime=delta),
         b.e("GetGameTime", DeltaTime=delta, ResultTime=t_annonce),
         b.e("GetGameTime", ResultTime=prochain),
-        *act("portee", "tick", "ui", "fin1", "fin2")], actif=True)
+        b.e("GetUnits", FilterObjectType=type_socle, FoundUnits=socles),
+        b.e("IteratorUnitList", UnitList=socles, InitializedIterator=it_socle),
+        *act("portee", "tri", "tick", "ui", "fin1", "fin2")], actif=True)
+    # Tri des emplacements de base : on écarte ceux des bases de départ
+    b.trigger(T["tri"], "Colline : emplacements de base", [b.c("NextUnit", UnitIterator=it_socle, NextUnit=socle)], [
+        b.e("GetLocation", Unit=socle, OutputLocation=lieu_socle), *act("tri_base", "tri")], conditionnel=True)
+    b.trigger(T["tri_base"], "Colline : base de départ ?",
+              [b.c("CanGetUnits", FilterObjectType=type_base, FilterLocation=lieu_socle, FilterDistance=exclusion)], [],
+              [b.e("UnitListAdd", AddUnit=socle, DestList=sites, ClearExisting=faux_liste)], conditionnel=True)
     # Portée des lieux au hasard : moitié de la distance entre le centre et les bases de l'équipe 1
     b.trigger(T["portee"], "Colline : portée des zones",
               [b.c("CanGetUnits", FilterPlayerList=j1, FilterObjectType=type_base, FoundUnits=bases1)], [
@@ -221,17 +237,31 @@ def colline(b: Bloc) -> None:
     # Annonce (10 s avant) : choix du lieu, flèche, icône grise, zone révélée, signal sur la minicarte
     b.trigger(T["annonce"], "Colline : annonce ?", [b.c("GameTimeReached", TestTime=t_annonce)], act("lieu0"),
               conditionnel=True)
-    b.trigger(T["lieu0"], "Colline : première zone au centre", [est(k, n0)],
-              [b.e("CopyLocation", LocationSource=centre, LocationCopy=zone), *act("montrer")],
-              act("lieu_par"), conditionnel=True)
-    b.trigger(T["lieu_par"], "Colline : lieu au hasard", [est(par, n1)], [
-        b.e("RandomLocation", OrigLocation=centre, OuterRadius=portee, TestPathing=vrai, RandLocation=hasard),
+    a_site = lambda pos: b.c("CanGetOneUnit", UnitList=sites, ListPosition=pos, FoundUnit=site)  # noqa: E731
+    vers_site = [b.e("GetLocation", Unit=site, OutputLocation=zone)]
+    # 1re zone : l'emplacement de base le plus proche du centre
+    b.trigger(T["lieu0"], "Colline : première zone", [est(k, n0)], act("l0_site"), act("lieu_par"), conditionnel=True)
+    b.trigger(T["l0_site"], "Colline : emplacement central", [a_site(premier)], [
+        b.e("GetClosestUnit", UnitList=sites, TestLocation=centre, ClosestUnit=site), *vers_site, *act("montrer")],
+        [b.e("CopyLocation", LocationSource=centre, LocationCopy=zone), *act("montrer")], conditionnel=True)
+    # Puis, tour à tour : un emplacement au hasard, et l'emplacement le plus proche de son symétrique
+    b.trigger(T["lieu_par"], "Colline : lieu au hasard ?", [est(par, n1)], act("hasard_site"), act("miroir"),
+              conditionnel=True)
+    b.trigger(T["hasard_site"], "Colline : emplacement au hasard", [a_site(au_hasard)], [
+        *vers_site, b.e("CopyLocation", LocationSource=zone, LocationCopy=hasard),
+        b.e("CopyInt", IntSource=n0, IntCopy=par), *act("montrer")], act("hasard_libre"), conditionnel=True)
+    b.trigger(T["hasard_libre"], "Colline : lieu au hasard (sans emplacement)", [], [
+        b.e("RandomLocation", OrigLocation=centre, OuterRadius=portee, TestObstructions=vrai, TestPathing=vrai,
+            TestProtoSquad=char, RandLocation=hasard),
         b.e("CopyLocation", LocationSource=hasard, LocationCopy=zone),
-        b.e("CopyInt", IntSource=n0, IntCopy=par), *act("montrer")], act("miroir"), conditionnel=True)
+        b.e("CopyInt", IntSource=n0, IntCopy=par), *act("montrer")])
     b.trigger(T["miroir"], "Colline : lieu symétrique", [], [
         b.e("MathLocation", FirstLocation=centre, MathOperator=moins, SecondLocation=hasard, ResultLocation=ecart),
         b.e("MathLocation", FirstLocation=centre, MathOperator=plus, SecondLocation=ecart, ResultLocation=zone),
-        b.e("CopyInt", IntSource=n1, IntCopy=par), *act("montrer")])
+        b.e("CopyInt", IntSource=n1, IntCopy=par), *act("miroir_site")])
+    b.trigger(T["miroir_site"], "Colline : emplacement symétrique", [a_site(premier)], [
+        b.e("GetClosestUnit", UnitList=sites, TestLocation=zone, ClosestUnit=site), *vers_site, *act("montrer")],
+        act("montrer"), conditionnel=True)
     b.trigger(T["montrer"], "Colline : montrer la zone", [], [
         b.e("CreateObject", ProtoObject=fleche_type, Player=gaia, Location=zone, Object=fleche),
         b.e("CreateIconObject", IconType=icone_type, Player=gaia, Location=zone, IconColor=couleurs[4],
@@ -243,7 +273,7 @@ def colline(b: Bloc) -> None:
         b.e("MathInt", FirstInt=k, MathOperator=plus, SecondInt=n1, ResultInt=k),
         *act("vue")])
     b.trigger(T["vue"], "Colline : zone révélée", [b.c("NextPlayer", PlayerIterator=it_vue, NextPlayer=p_vue)], [
-        b.e("Revealer", Owner=p_vue, Location=zone, LOS=vue, AddToObjectList=revelateurs),
+        b.e("Revealer", Owner=p_vue, Location=zone, LOS=vue, AddToObjectList=revelateurs, ClearExisting=faux_liste),
         b.e("FlareMinimapNormal", FlaringPlayer=p_vue, FlareLocation=zone),
         *act("vue")], conditionnel=True)
     # Activation à la fin du compte à rebours
