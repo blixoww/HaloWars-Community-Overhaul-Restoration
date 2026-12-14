@@ -130,8 +130,8 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 | A-08 | Gestion des compositions d'armée, cohérence des décisions stratégiques | §3.1 | ⬜ |
 | A-09 | Parties contre plusieurs adversaires | §3.1 | ⬜ |
 | A-10 | Répartition des unités selon leur spécialisation | §3.2 | ⬜ |
-| A-11 | Protection des unités importantes | §3.2 | ⬜ |
-| A-12 | Réaction aux menaces prioritaires | §3.2 | ⬜ |
+| A-11 | Protection des unités importantes | §3.2 | 🔧 | Volet offensif fait (module `ia-tactique`) : l'IA vise d'abord les héros adverses (type `Hero` : Spartans, Arbiter, Chef Brute, Prophète, héros du mod), multiplicateur de valeur de cible ×3 réglable. Reste : protéger ses propres héros (escorte, retrait quand ils faiblissent) |
+| A-12 | Réaction aux menaces prioritaires | §3.2 | 🔧 | **Module `ia-tactique`** : `AISetAssetMultipliers` (DBID 878) pour tout le joueur au démarrage (déclencheur 20, mission nulle) et dans chaque mission dont le jeu fixe ses « cibles détestées » (déclencheur 1306, ajout après son Clear) : héros ×3, Scarab et Vautour ×1,5 (réglables). Le jeu ne s'en servait que pour des bâtiments (réacteurs, emplacements de ravitaillement, bases), seulement dans certaines stratégies. **À tester (T-16)** |
 | A-13 | Banc d'essai IA contre IA automatisé | — | ❓ |
 
 ## Phase 6 — Audio (§2.1)
@@ -241,7 +241,7 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 | T-15 | Colline : 1re zone après 3 min (annonce 10 s avant : flèche + icône grise sur la minicarte), zones suivantes ailleurs, pauses sans zone ; icône permanente tant que la zone existe, couleur selon l'état ; points 3 → 2 → 1 par seconde ; barre de score de l'Épreuve de force et scores chiffrés en haut de l'écran ; les IA vont sur la zone dès l'annonce et la reprennent. Usure : les IA attaquent moins souvent mais plus fort | G-10 | **Prêt à tester** |
 | T-11 | IA : en partie longue, une IA UNSC forme Alice, Douglas ou le Rhino, une IA Covenant ses troupes de leader ; les menus des bâtiments du joueur n'ont pas changé | A-05 | **Prêt à tester** |
 | T-10 | Couleurs : dans le salon, clic sur toi puis sur une IA → « Couleur : … » change à chaque validation (couleurs de la faction seulement) ; pastille visible ; en partie, chaque armée a la bonne couleur ; journal `natif.log` (ligne « joueur N … <- emplacement E ») | G-02 | **Prêt à tester** |
-| T-16 | IA tactique : contre une armée surtout aérienne, une IA Héroïque ou plus forme des anti-aériens dès 2 à 3 min (Wolverines, Cyclopes, Vampires…) ; contre des véhicules, des anti-véhicules ; une IA Normale s'adapte elle aussi en moins d'une minute | A-02 | **Prêt à tester** |
+| T-16 | IA tactique : contre une armée surtout aérienne, une IA Héroïque ou plus forme des anti-aériens dès 2 à 3 min (Wolverines, Cyclopes, Vampires…) ; contre des véhicules, des anti-véhicules ; une IA Normale s'adapte elle aussi en moins d'une minute ; en combat, les IA concentrent leurs tirs sur les héros (Spartans, chefs Covenant), puis sur le Scarab et le Vautour | A-02 | **Prêt à tester** |
 
 ---
 

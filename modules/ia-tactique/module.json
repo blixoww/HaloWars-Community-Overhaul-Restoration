@@ -1,17 +1,68 @@
 {
   "id": "ia-tactique",
-  "nom": "IA tactique (contre-unités selon l'armée adverse)",
-  "description": "Cahier des charges §3.1 et §3.2 (PLAN A-02). L'IA d'escarmouche a un système de contre-unités : elle analyse l'armée adverse (infanterie, véhicules, blindés légers, aérien, lourd, bâtiments) et forme ce qui la contre. Il était bridé : actif seulement après 5 minutes, réévalué toutes les 150 s en Facile et Normal, et faussé par une erreur d'origine (le besoin en anti-blindés légers était calculé avec la catégorie « lourd »). Le module corrige l'erreur, l'active plus tôt, le rend plus réactif et prolonge ses courbes aux niveaux Cauchemar du salon.",
-  "version": "0.1.0",
+  "nom": "IA tactique (contre-unités, cibles prioritaires)",
+  "description": "Cahier des charges §3.1 et §3.2 (PLAN A-02). L'IA d'escarmouche a un système de contre-unités : elle analyse l'armée adverse (infanterie, véhicules, blindés légers, aérien, lourd, bâtiments) et forme ce qui la contre. Il était bridé : actif seulement après 5 minutes, réévalué toutes les 150 s en Facile et Normal, et faussé par une erreur d'origine (le besoin en anti-blindés légers était calculé avec la catégorie « lourd »). Le module corrige l'erreur, l'active plus tôt, le rend plus réactif et prolonge ses courbes aux niveaux Cauchemar du salon. Il ajoute aussi des cibles prioritaires : l'IA concentre ses tirs sur les héros ennemis (Spartans, Arbiter, Chef Brute, Prophète), puis sur le Scarab et le Vautour.",
+  "version": "0.2.0",
   "ordre": 94,
   "dependances": [],
   "incompatibilites": [],
-  "editions": ["classique-plus", "etendue", "remaniee"],
+  "editions": [
+    "classique-plus",
+    "etendue",
+    "remaniee"
+  ],
   "reglages": {
-    "corriger_analyse": {"type": "bool", "defaut": true, "description": "Corriger l'erreur d'origine : besoin en anti-blindés légers calculé avec la catégorie « lourd »"},
-    "contre_debut": {"type": "int", "defaut": 120, "min": 0, "max": 900, "description": "Délai avant que l'IA adapte ses unités à l'adversaire (secondes ; jeu d'origine : 300)"},
-    "analyse_normal": {"type": "int", "defaut": 45, "min": 10, "max": 300, "description": "IA Normale : intervalle entre deux analyses de l'armée adverse (secondes ; jeu d'origine : 150)"},
-    "analyse_cauchemar": {"type": "int", "defaut": 8, "min": 5, "max": 60, "description": "IA Cauchemar (niveau 2 du salon) : intervalle entre deux analyses (secondes ; Héroïque et Légendaire : 15)"},
-    "contre_cauchemar": {"type": "float", "defaut": 1.4, "min": 1.0, "max": 3.0, "description": "IA Cauchemar : force de la réponse aux unités adverses (Légendaire : 1,1)"}
+    "corriger_analyse": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Corriger l'erreur d'origine : besoin en anti-blindés légers calculé avec la catégorie « lourd »"
+    },
+    "contre_debut": {
+      "type": "int",
+      "defaut": 120,
+      "min": 0,
+      "max": 900,
+      "description": "Délai avant que l'IA adapte ses unités à l'adversaire (secondes ; jeu d'origine : 300)"
+    },
+    "analyse_normal": {
+      "type": "int",
+      "defaut": 45,
+      "min": 10,
+      "max": 300,
+      "description": "IA Normale : intervalle entre deux analyses de l'armée adverse (secondes ; jeu d'origine : 150)"
+    },
+    "analyse_cauchemar": {
+      "type": "int",
+      "defaut": 8,
+      "min": 5,
+      "max": 60,
+      "description": "IA Cauchemar (niveau 2 du salon) : intervalle entre deux analyses (secondes ; Héroïque et Légendaire : 15)"
+    },
+    "contre_cauchemar": {
+      "type": "float",
+      "defaut": 1.4,
+      "min": 1.0,
+      "max": 3.0,
+      "description": "IA Cauchemar : force de la réponse aux unités adverses (Légendaire : 1,1)"
+    },
+    "cibles_prioritaires": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Cibles prioritaires : l'IA vise d'abord les héros (Spartans, chefs Covenant), puis le Scarab et le Vautour"
+    },
+    "priorite_heros": {
+      "type": "float",
+      "defaut": 3.0,
+      "min": 1.0,
+      "max": 10,
+      "description": "Priorité des héros ennemis (multiplicateur de valeur de cible)"
+    },
+    "priorite_lourds": {
+      "type": "float",
+      "defaut": 1.5,
+      "min": 1.0,
+      "max": 10,
+      "description": "Priorité du Scarab et du Vautour ennemis (multiplicateur de valeur de cible)"
+    }
   }
 }

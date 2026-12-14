@@ -1,0 +1,26 @@
+<!--
+PLAN A-11 / A-12 : cibles prioritaires de l'IA (AISetAssetMultipliers, DBID 878 : valeur d'une cible multipliée
+pour ce type d'objet, dans le choix des cibles et pendant les combats).
+  - Pour tout le joueur (mission nulle, variable 70) au démarrage de l'IA (déclencheur 20).
+  - Dans chaque mission dont le jeu fixe déjà les priorités (déclencheur 1306 : « cibles détestées » de certaines
+    stratégies, posées avec Clear=vrai ; on ajoute les nôtres après, Clear=faux).
+Héros (type Hero : Spartans, Arbiter, Chef Brute, Prophète, et les héros du mod copiés d'eux) ; Scarab et Vautour.
+Identifiants réservés : variables 3901 à 3905, effets 10090 à 10091.
+-->
+<Patches>
+  <Patch target="data/triggerscripts/skirmishai.triggerscript">
+    <Add parent="TriggerVars" si="cibles_prioritaires">
+      <TriggerVar ID="3901" Type="ObjectType" Name="" IsNull="false">Hero</TriggerVar>
+      <TriggerVar ID="3902" Type="Float" Name="" IsNull="false">{{priorite_heros}}</TriggerVar>
+      <TriggerVar ID="3903" Type="ObjectType" Name="" IsNull="false">cov_veh_scarab_01</TriggerVar>
+      <TriggerVar ID="3904" Type="Float" Name="" IsNull="false">{{priorite_lourds}}</TriggerVar>
+      <TriggerVar ID="3905" Type="ObjectType" Name="" IsNull="false">unsc_air_vulture_01</TriggerVar>
+    </Add>
+    <Add parent="Triggers/Trigger[@ID='20']/TriggerEffectsOnTrue" si="cibles_prioritaires">
+      <Effect ID="10090" Type="" DBID="878" Version="1" CommentOut="false"><Input Name="" SigID="9" Optional="false">7</Input><Input Name="" SigID="1" Optional="true">70</Input><Input Name="" SigID="10" Optional="true">165</Input><Input Name="" SigID="2" Optional="true">3901</Input><Input Name="" SigID="3" Optional="true">3902</Input><Input Name="" SigID="4" Optional="true">3903</Input><Input Name="" SigID="5" Optional="true">3904</Input><Input Name="" SigID="6" Optional="true">3905</Input><Input Name="" SigID="7" Optional="true">3904</Input></Effect>
+    </Add>
+    <Add parent="Triggers/Trigger[@ID='1306']/TriggerEffectsOnTrue" si="cibles_prioritaires">
+      <Effect ID="10091" Type="" DBID="878" Version="1" CommentOut="false"><Input Name="" SigID="9" Optional="false">7</Input><Input Name="" SigID="1" Optional="true">48</Input><Input Name="" SigID="10" Optional="true">165</Input><Input Name="" SigID="2" Optional="true">3901</Input><Input Name="" SigID="3" Optional="true">3902</Input><Input Name="" SigID="4" Optional="true">3903</Input><Input Name="" SigID="5" Optional="true">3904</Input><Input Name="" SigID="6" Optional="true">3905</Input><Input Name="" SigID="7" Optional="true">3904</Input></Effect>
+    </Add>
+  </Patch>
+</Patches>
