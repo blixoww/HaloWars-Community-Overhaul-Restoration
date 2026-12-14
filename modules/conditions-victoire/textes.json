@@ -12,8 +12,8 @@
   "en": "KING OF THE HILL"
  },
  "60203": {
-  "fr": "Une zone au centre de la carte est marquée d'une flèche et d'une icône sur la minicarte : blanche si libre, bleue pour l'équipe 1, rouge pour l'équipe 2, orange si contestée. Le chrono d'une équipe ne tourne que si elle seule y a des unités au sol ; la première à le vider gagne.",
-  "en": "A zone in the middle of the map is marked by an arrow and a minimap icon: white when free, blue for team 1, red for team 2, orange when contested. A team's clock only runs while it alone has ground units there; the first team to run it down wins."
+  "fr": "Des zones apparaissent tour à tour sur la carte, annoncées 10 secondes avant, avec des pauses sans zone entre elles. L'équipe seule dans la zone marque des points chaque seconde : 3, puis 2, puis 1 à mesure qu'elle la domine. La première équipe à l'objectif gagne.",
+  "en": "Zones appear one after another on the map, announced 10 seconds ahead, with breaks without a zone in between. The team alone in the zone scores every second: 3, then 2, then 1 point as it dominates it. The first team to reach the target wins."
  },
  "60204": {
   "fr": "Guerre d'usure : chaque escouade militaire perdue coûte un renfort. Plus de renforts, plus d'armée.",
@@ -24,15 +24,27 @@
   "en": "No reinforcements left: your army is annihilated."
  },
  "60206": {
-  "fr": "Roi de la colline : tenez seul la zone marquée au centre de la carte (flèche, icône de la minicarte) pour faire tourner votre chrono.",
-  "en": "King of the hill: hold the marked zone in the middle of the map alone (arrow, minimap icon) to run your clock down."
+  "fr": "Roi de la colline : des zones vont apparaître sur la carte. Tenez-les seul pour marquer des points ; plus votre camp domine une zone, moins elle rapporte.",
+  "en": "King of the hill: zones will appear on the map. Hold them alone to score; the more your side dominates a zone, the less it yields."
  },
  "60207": {
-  "fr": "Colline, équipe 1",
-  "en": "Hill, team 1"
+  "fr": "PROCHAINE ZONE",
+  "en": "NEXT ZONE"
  },
  "60208": {
-  "fr": "Colline, équipe 2",
-  "en": "Hill, team 2"
+  "fr": "FIN DE LA ZONE",
+  "en": "ZONE CLOSES"
+ },
+ "60209": {
+  "fr": "Nouvelle zone dans 10 secondes : elle est marquée sur la minicarte.",
+  "en": "New zone in 10 seconds: it is marked on the minimap."
+ },
+ "60210": {
+  "fr": "La zone est active : tenez-la seul pour marquer des points !",
+  "en": "The zone is active: hold it alone to score!"
+ },
+ "60211": {
+  "fr": "Zone fermée. Une nouvelle zone apparaîtra bientôt.",
+  "en": "Zone closed. A new zone will appear soon."
  }
 }

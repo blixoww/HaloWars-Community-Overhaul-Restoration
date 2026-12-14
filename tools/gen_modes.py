@@ -35,6 +35,8 @@ HEADER = "<!-- Généré par tools/gen_modes.py : ne pas modifier à la main -->
 
 # Objets du module (identifiants 9980 et plus ; forces-speciales utilise 9901 et suivants)
 FLECHE, ICONE, MARQUEUR = "corp_colline_fleche", "corp_colline_icone", "corp_usure_marqueur"
+COLLINE_MARQUEUR = "corp_colline_marqueur"
+PALIERS = (30, 75)  # points déjà pris par une équipe dans la zone : 3 pts/s en dessous de 30, 2 jusqu'à 75, puis 1
 
 # Variables du script compilé de l'IA (skirmishai.triggerscript ; les noms ne sont que dans skirmishai_raw_,
 # dont les identifiants diffèrent) : relevées d'après leurs usages (déclencheurs 32, 2519, 2824, 2833, 2953).
@@ -109,115 +111,228 @@ def usure(b: Bloc) -> None:
 
 
 def colline(b: Bloc) -> None:
+    """Zones successives : pause sans zone → annonce (10 s) → zone active → fermeture, et ainsi de suite.
+    Lieux : centre des bases, puis un lieu au hasard et son symétrique par rapport au centre (équité), etc.
+    Points par seconde à l'équipe seule dans la zone, dégressifs selon ce qu'elle y a déjà pris (domination)."""
     eq1, eq2 = b.v("Team", 1), b.v("Team", 2)
     j1, j2, tous = b.v("PlayerList"), b.v("PlayerList"), b.v("PlayerList")
     faux, vrai = b.v("Bool", False), b.v("Bool", True)
     en_jeu, battu, gagne = b.v("PlayerState", "Playing"), b.v("PlayerState", "Defeated"), b.v("PlayerState", "Won")
-    bases, zone = b.v("UnitList"), b.v("Vector")
+    bases, bases1, centre, base1, zone, hasard, ecart = (b.v("UnitList"), b.v("UnitList"), b.v("Vector"),
+                                                        b.v("Vector"), b.v("Vector"), b.v("Vector"), b.v("Vector"))
     type_base, militaire = b.v("ObjectType", "MainBaseBuilding"), b.v("ObjectType", "Military")
-    rayon = b.v("Float", "{{colline_rayon}}")
-    duree = b.v("Time", "{{colline_secondes}}000")
-    prochain, plus = b.v("Time"), b.v("MathOperator", "Add")
-    zero_t = b.v("Time", 0)
-    chrono1, chrono2 = b.v("Integer"), b.v("Integer")
-    lib1, lib2 = b.v("LocStringID", 60207), b.v("LocStringID", 60208)
-    msg, msg_duree = b.v("LocStringID", 60206), b.v("Time", 12000)
-    sup_egal, egal, different = (b.v("Operator", "GreaterThanOrEqualTo"), b.v("Operator", "EqualTo"),
-                                 b.v("Operator", "NotEqualTo"))
-    seconde, trois = b.v("Time", 1000), b.v("Time", 3000)
+    rayon, vue = b.v("Float", "{{colline_rayon}}"), b.v("Float", "{{colline_rayon}}")
+    distance, portee, moitie, repli = b.v("Float"), b.v("Float"), b.v("Float", 0.5), b.v("Float", 60)
+    victoire = b.v("Integer", "{{colline_victoire}}")
+    d_zone, d_pause, d_premiere = (b.v("Time", "{{colline_duree}}000"), b.v("Time", "{{colline_pause}}000"),
+                                   b.v("Time", "{{colline_premiere}}000"))
+    d_annonce, delta = b.v("Time", 10000), b.v("Time")
+    zero_t, seconde, trois = b.v("Time", 0), b.v("Time", 1000), b.v("Time", 3000)
+    prochain, t_annonce = b.v("Time"), b.v("Time")
+    plus, moins, mult = b.v("MathOperator", "Add"), b.v("MathOperator", "Subtract"), b.v("MathOperator", "Multiply")
+    sup_egal, egal, different, inf = (b.v("Operator", "GreaterThanOrEqualTo"), b.v("Operator", "EqualTo"),
+                                      b.v("Operator", "NotEqualTo"), b.v("Operator", "LessThan"))
+    chrono_pause, chrono_zone = b.v("Integer"), b.v("Integer")
+    lib_pause, lib_zone = b.v("LocStringID", 60207), b.v("LocStringID", 60208)
+    msg_intro, msg_annonce, msg_active, msg_fermee = (b.v("LocStringID", 60206), b.v("LocStringID", 60209),
+                                                      b.v("LocStringID", 60210), b.v("LocStringID", 60211))
+    msg_duree = b.v("Time", 8000)
     it_vue, it_perd, it_gagne = b.v("Iterator"), b.v("Iterator"), b.v("Iterator")
     p_vue, p_perd, p_gagne = b.v("Player"), b.v("Player"), b.v("Player")
-    vue = b.v("Float", "{{colline_rayon}}")
     gaia = b.v("Player", 0)
-    fleche, icone_type = b.v("ProtoObject", FLECHE), b.v("IconType", ICONE)
-    icone = b.v("Object")
-    # État de la zone : 0 libre, 1 équipe 1 seule, 2 équipe 2 seule, 3 contestée
-    p1, p2, nouvel, etat = b.v("Integer", 0), b.v("Integer", 0), b.v("Integer", 0), b.v("Integer", -1)
+    fleche_type, marqueur_type, icone_type = (b.v("ProtoObject", FLECHE), b.v("ProtoObject", COLLINE_MARQUEUR),
+                                              b.v("IconType", ICONE))
+    fleche, icone, revelateurs = b.v("Object"), b.v("Object"), b.v("ObjectList")
+    # phase : 0 pas de zone, 1 zone annoncée, 2 zone active ; k : numéro de zone ; par : 1 = lieu au hasard
+    phase, k, par = b.v("Integer", 0), b.v("Integer", 0), b.v("Integer", 1)
     n0, n1, n2, n3 = b.v("Integer", 0), b.v("Integer", 1), b.v("Integer", 2), b.v("Integer", 3)
-    mult = b.v("MathOperator", "Multiply")
-    deux_p2 = b.v("Integer")
-    couleurs = [b.v("Color", c) for c in ("252,252,252", "10,171,240", "188,18,18", "250,155,40")]
+    p1, p2, deux_p2, nouvel, etat = b.v("Integer", 0), b.v("Integer", 0), b.v("Integer"), b.v("Integer", 0), b.v("Integer", -1)
+    s1, s2, dom1, dom2, gain = b.v("Integer", 0), b.v("Integer", 0), b.v("Integer", 0), b.v("Integer", 0), b.v("Integer", 0)
+    palier1, palier2 = b.v("Integer", PALIERS[0]), b.v("Integer", PALIERS[1])
+    tmp, aff1, aff2 = b.v("Integer"), b.v("Integer"), b.v("Integer")
+    couleurs = [b.v("Color", c) for c in ("252,252,252", "10,171,240", "188,18,18", "250,155,40", "140,140,140")]
+    blanc, bleu, rouge, jaune = couleurs[0], couleurs[1], couleurs[2], b.v("Color", "245,214,3")
+    # Affichage en haut de l'écran (UserMessage : emplacements 1 à 7)
+    txt1, txt2, txtv, statut = b.v("String"), b.v("String"), b.v("String"), b.v("String", "PAS DE ZONE")
+    etiq1, etiq2, etiqv = b.v("String", "ÉQUIPE 1"), b.v("String", "ÉQUIPE 2"), b.v("String", "OBJECTIF")
+    statuts = {k_: b.v("String", t) for k_, t in (("libre", "ZONE LIBRE"), ("contestee", "ZONE CONTESTÉE"),
+                                                  ("attente", "PAS DE ZONE"), ("annonce", "ZONE À VENIR"),
+                                                  *((f"e{e}r{r}", f"ÉQUIPE {e} : +{r} PTS/S") for e in (1, 2) for r in (3, 2, 1)))}
+    y, y2 = b.v("Float", 27), b.v("Float", 52)
+    xs = {k_: b.v("Float", x) for k_, x in (("e1", 500), ("n1", 510), ("e2", 680), ("n2", 690), ("ev", 860),
+                                            ("nv", 870), ("st", 640))}
+    droite, gauche, centre_j, point = (b.v("MessageJustify", 2), b.v("MessageJustify", 0), b.v("MessageJustify", 1),
+                                       b.v("MessagePoint", 12))
+    idx = [b.v("MessageIndex", i) for i in range(1, 8)]
 
-    ids = {k: b.id_trigger() for k in ("init", "vue", "tick", "p1", "p2", "etat", "change", "c0", "c1", "c2", "c3",
-                                       "fin1", "fin2", "perd", "gagne")}
-    tv = {k: b.v("Trigger", i) for k, i in ids.items()}
+    T = {n: b.id_trigger() for n in (
+        "init", "portee", "tick", "ph0", "ph1", "ph2", "annonce", "lieu0", "lieu_par", "miroir", "montrer", "vue",
+        "activer", "p1", "p2", "etat", "change", "c0", "c1", "c2", "c3", "st0", "st3", "g1", "g1b", "g1c", "g2",
+        "g2b", "g2c", "ajout1", "ajout2", "fermer", "ui", "fin1", "fin2", "perd", "gagne")}
+    tv = {n: b.v("Trigger", i) for n, i in T.items()}
+    act = lambda *ns: [b.e("TriggerActivate", Trigger=tv[n]) for n in ns]  # noqa: E731
 
-    def chrono(sortie, libelle):
-        return [b.e("TimerCreate", CountUp=faux, StartTime=duree, StopTime=zero_t, Label=libelle, PlayerList=tous,
-                    TimerID=sortie),
-                b.e("TimerSetPaused", TimerID=sortie, Paused=vrai)]
+    def message(index, texte, x, yy, justif, couleur):
+        return b.e("UserMessage", PlayerList=tous, String=texte, MessageIndex=idx[index - 1], XPos=xs[x], YPos=yy,
+                   MessageJustify=justif, MessagePoint=point, Color=couleur, Enabled=vrai)
 
-    b.trigger(ids["init"], "Colline : départ", [b.c("TriggerActiveTime", CompareType=sup_egal, CompareTime=trois)], [
+    def icone_couleur(c):
+        return [b.e("Destroy", Object=icone),
+                b.e("CreateIconObject", IconType=icone_type, Player=gaia, Location=zone, IconColor=couleurs[c],
+                    VisibleToAll=vrai, IconObject=icone)]
+
+    # --- Départ -------------------------------------------------------------------------------------------
+    b.trigger(T["init"], "Colline : départ", [b.c("TriggerActiveTime", CompareType=sup_egal, CompareTime=trois)], [
         b.e("GetTeamPlayers", Team=eq1, PlayerList=j1),
         b.e("GetTeamPlayers", Team=eq2, PlayerList=j2),
         b.e("GetPlayers", IncludeGaia=faux, PlayerState=en_jeu, PlayerList=tous),
         b.e("GetUnits", FilterObjectType=type_base, FoundUnits=bases),
-        b.e("GetMeanLocation", UnitList=bases, MeanLocation=zone),
-        b.e("CreateObject", ProtoObject=fleche, Player=gaia, Location=zone),
-        b.e("CreateIconObject", IconType=icone_type, Player=gaia, Location=zone, IconColor=couleurs[0],
-            VisibleToAll=vrai, IconObject=icone),
-        *chrono(chrono1, lib1), *chrono(chrono2, lib2),
-        b.e("ShowMessage", PlayerList=tous, Message=msg, duration=msg_duree),
-        b.e("IteratorPlayerList", PlayerList=tous, InitializedIterator=it_vue),
+        b.e("GetMeanLocation", UnitList=bases, MeanLocation=centre),
+        # marqueur permanent du mode (lu par le script de l'IA)
+        b.e("CreateObject", ProtoObject=marqueur_type, Player=gaia, Location=centre),
+        b.e("TowSetVisible", visible=vrai),
+        b.e("AsString", Int=victoire, String=txtv),
+        message(1, etiq1, "e1", y, droite, bleu), message(3, etiq2, "e2", y, droite, rouge),
+        message(5, etiqv, "ev", y, droite, blanc), message(6, txtv, "nv", y, gauche, blanc),
+        b.e("ShowMessage", PlayerList=tous, Message=msg_intro, duration=msg_duree),
+        b.e("TimerCreate", CountUp=faux, StartTime=d_premiere, StopTime=zero_t, Label=lib_pause, PlayerList=tous,
+            TimerID=chrono_pause),
+        b.e("MathTime", FirstTime=d_premiere, MathOperator=moins, SecondTime=d_annonce, ResultTime=delta),
+        b.e("GetGameTime", DeltaTime=delta, ResultTime=t_annonce),
         b.e("GetGameTime", ResultTime=prochain),
-        b.e("TriggerActivate", Trigger=tv["vue"]),
-        b.e("TriggerActivate", Trigger=tv["tick"]),
-        b.e("TriggerActivate", Trigger=tv["fin1"]),
-        b.e("TriggerActivate", Trigger=tv["fin2"])], actif=True)
-    # La zone est révélée à chaque joueur, et signalée sur sa minicarte
-    b.trigger(ids["vue"], "Colline : zone visible", [b.c("NextPlayer", PlayerIterator=it_vue, NextPlayer=p_vue)], [
-        b.e("Revealer", Owner=p_vue, Location=zone, LOS=vue),
-        b.e("FlareMinimapNormal", FlaringPlayer=p_vue, FlareLocation=zone),
-        b.e("TriggerActivate", Trigger=tv["vue"])], conditionnel=True)
-    b.trigger(ids["tick"], "Colline : chaque seconde", [b.c("GameTimeReached", TestTime=prochain)], [
-        b.e("MathTime", FirstTime=prochain, MathOperator=plus, SecondTime=seconde, ResultTime=prochain),
-        b.e("TriggerActivate", Trigger=tv["p1"]),
-        b.e("TriggerActivate", Trigger=tv["tick"])])
+        *act("portee", "tick", "ui", "fin1", "fin2")], actif=True)
+    # Portée des lieux au hasard : moitié de la distance entre le centre et les bases de l'équipe 1
+    b.trigger(T["portee"], "Colline : portée des zones",
+              [b.c("CanGetUnits", FilterPlayerList=j1, FilterObjectType=type_base, FoundUnits=bases1)], [
+        b.e("GetMeanLocation", UnitList=bases1, MeanLocation=base1),
+        b.e("GetDistanceLocationLocation", Location1=centre, Location2=base1, Distance=distance),
+        b.e("MathFloat", FirstFloat=distance, MathOperator=mult, SecondFloat=moitie, ResultFloat=portee)],
+        [b.e("CopyFloat", FloatSource=repli, FloatCopy=portee)], conditionnel=True)
 
+    # --- Chaque seconde : phase en cours, puis affichage -----------------------------------------------------
+    b.trigger(T["tick"], "Colline : chaque seconde", [b.c("GameTimeReached", TestTime=prochain)], [
+        b.e("MathTime", FirstTime=prochain, MathOperator=plus, SecondTime=seconde, ResultTime=prochain),
+        *act("ph0", "ph1", "ph2", "ui", "tick")])
+    est = lambda v, n: b.c("CompareInteger", FirstInteger=v, CompareType=egal, SecondInteger=n)  # noqa: E731
+    b.trigger(T["ph0"], "Colline : pas de zone", [est(phase, n0)], act("annonce"), conditionnel=True)
+    b.trigger(T["ph1"], "Colline : zone annoncée", [est(phase, n1)], act("activer"), conditionnel=True)
+    b.trigger(T["ph2"], "Colline : zone active", [est(phase, n2)], act("p1", "fermer"), conditionnel=True)
+
+    # Annonce (10 s avant) : choix du lieu, flèche, icône grise, zone révélée, signal sur la minicarte
+    b.trigger(T["annonce"], "Colline : annonce ?", [b.c("GameTimeReached", TestTime=t_annonce)], act("lieu0"),
+              conditionnel=True)
+    b.trigger(T["lieu0"], "Colline : première zone au centre", [est(k, n0)],
+              [b.e("CopyLocation", LocationSource=centre, LocationCopy=zone), *act("montrer")],
+              act("lieu_par"), conditionnel=True)
+    b.trigger(T["lieu_par"], "Colline : lieu au hasard", [est(par, n1)], [
+        b.e("RandomLocation", OrigLocation=centre, OuterRadius=portee, TestPathing=vrai, RandLocation=hasard),
+        b.e("CopyLocation", LocationSource=hasard, LocationCopy=zone),
+        b.e("CopyInt", IntSource=n0, IntCopy=par), *act("montrer")], act("miroir"), conditionnel=True)
+    b.trigger(T["miroir"], "Colline : lieu symétrique", [], [
+        b.e("MathLocation", FirstLocation=centre, MathOperator=moins, SecondLocation=hasard, ResultLocation=ecart),
+        b.e("MathLocation", FirstLocation=centre, MathOperator=plus, SecondLocation=ecart, ResultLocation=zone),
+        b.e("CopyInt", IntSource=n1, IntCopy=par), *act("montrer")])
+    b.trigger(T["montrer"], "Colline : montrer la zone", [], [
+        b.e("CreateObject", ProtoObject=fleche_type, Player=gaia, Location=zone, Object=fleche),
+        b.e("CreateIconObject", IconType=icone_type, Player=gaia, Location=zone, IconColor=couleurs[4],
+            VisibleToAll=vrai, IconObject=icone),
+        b.e("IteratorPlayerList", PlayerList=tous, InitializedIterator=it_vue),
+        b.e("ShowMessage", PlayerList=tous, Message=msg_annonce, duration=msg_duree),
+        b.e("CopyString", StringSource=statuts["annonce"], StringCopy=statut),
+        b.e("CopyInt", IntSource=n1, IntCopy=phase),
+        b.e("MathInt", FirstInt=k, MathOperator=plus, SecondInt=n1, ResultInt=k),
+        *act("vue")])
+    b.trigger(T["vue"], "Colline : zone révélée", [b.c("NextPlayer", PlayerIterator=it_vue, NextPlayer=p_vue)], [
+        b.e("Revealer", Owner=p_vue, Location=zone, LOS=vue, AddToObjectList=revelateurs),
+        b.e("FlareMinimapNormal", FlaringPlayer=p_vue, FlareLocation=zone),
+        *act("vue")], conditionnel=True)
+    # Activation à la fin du compte à rebours
+    b.trigger(T["activer"], "Colline : activer la zone", [b.c("TimerIsDone", TimerID=chrono_pause)], [
+        b.e("TimerDestroy", TimerID=chrono_pause),
+        b.e("TimerCreate", CountUp=faux, StartTime=d_zone, StopTime=zero_t, Label=lib_zone, PlayerList=tous,
+            TimerID=chrono_zone),
+        *icone_couleur(0),
+        b.e("CopyInt", IntSource=n0, IntCopy=dom1), b.e("CopyInt", IntSource=n0, IntCopy=dom2),
+        b.e("CopyInt", IntSource=n0, IntCopy=etat),
+        b.e("CopyString", StringSource=statuts["libre"], StringCopy=statut),
+        b.e("ShowMessage", PlayerList=tous, Message=msg_active, duration=msg_duree),
+        b.e("CopyInt", IntSource=n2, IntCopy=phase)], conditionnel=True)
+
+    # --- Zone active : présence, état (0 libre, 1 équipe 1, 2 équipe 2, 3 contestée), points -------------------
     def present(joueurs):
         return b.c("CanGetSquads", FilterPlayerList=joueurs, FilterLocation=zone, FilterRadius=rayon,
                    FilterObjectType=militaire, IgnoreAirUnits=vrai)
 
-    # Présence de chaque équipe, puis état = p1 + 2 × p2
-    b.trigger(ids["p1"], "Colline : équipe 1 présente ?", [present(j1)],
-              [b.e("CopyInt", IntSource=n1, IntCopy=p1), b.e("TriggerActivate", Trigger=tv["p2"])],
-              [b.e("CopyInt", IntSource=n0, IntCopy=p1), b.e("TriggerActivate", Trigger=tv["p2"])], conditionnel=True)
-    b.trigger(ids["p2"], "Colline : équipe 2 présente ?", [present(j2)],
-              [b.e("CopyInt", IntSource=n1, IntCopy=p2), b.e("TriggerActivate", Trigger=tv["etat"])],
-              [b.e("CopyInt", IntSource=n0, IntCopy=p2), b.e("TriggerActivate", Trigger=tv["etat"])], conditionnel=True)
-    b.trigger(ids["etat"], "Colline : état", [], [
+    b.trigger(T["p1"], "Colline : équipe 1 présente ?", [present(j1)],
+              [b.e("CopyInt", IntSource=n1, IntCopy=p1), *act("p2")],
+              [b.e("CopyInt", IntSource=n0, IntCopy=p1), *act("p2")], conditionnel=True)
+    b.trigger(T["p2"], "Colline : équipe 2 présente ?", [present(j2)],
+              [b.e("CopyInt", IntSource=n1, IntCopy=p2), *act("etat")],
+              [b.e("CopyInt", IntSource=n0, IntCopy=p2), *act("etat")], conditionnel=True)
+    b.trigger(T["etat"], "Colline : état", [], [
         b.e("MathInt", FirstInt=p2, MathOperator=mult, SecondInt=n2, ResultInt=deux_p2),
         b.e("MathInt", FirstInt=p1, MathOperator=plus, SecondInt=deux_p2, ResultInt=nouvel),
-        b.e("TriggerActivate", Trigger=tv["change"])])
-    b.trigger(ids["change"], "Colline : l'état change ?",
+        *act("change", "st0", "st3", "g1", "g2")])
+    b.trigger(T["change"], "Colline : l'état change ?",
               [b.c("CompareInteger", FirstInteger=nouvel, CompareType=different, SecondInteger=etat)], [
-        b.e("CopyInt", IntSource=nouvel, IntCopy=etat),
-        b.e("Destroy", Object=icone),
-        b.e("TimerSetPaused", TimerID=chrono1, Paused=vrai),
-        b.e("TimerSetPaused", TimerID=chrono2, Paused=vrai),
-        *[b.e("TriggerActivate", Trigger=tv[f"c{k}"]) for k in range(4)]], conditionnel=True)
-    for k, n in enumerate((n0, n1, n2, n3)):
-        effets = [b.e("CreateIconObject", IconType=icone_type, Player=gaia, Location=zone, IconColor=couleurs[k],
-                      VisibleToAll=vrai, IconObject=icone)]
-        if k in (1, 2):
-            effets.append(b.e("TimerSetPaused", TimerID=chrono1 if k == 1 else chrono2, Paused=faux))
-        b.trigger(ids[f"c{k}"], f"Colline : état {k}",
-                  [b.c("CompareInteger", FirstInteger=etat, CompareType=egal, SecondInteger=n)], effets, conditionnel=True)
+        b.e("CopyInt", IntSource=nouvel, IntCopy=etat), *act("c0", "c1", "c2", "c3")], conditionnel=True)
+    for c, n in enumerate((n0, n1, n2, n3)):
+        b.trigger(T[f"c{c}"], f"Colline : couleur {c}", [est(etat, n)], icone_couleur(c), conditionnel=True)
+    b.trigger(T["st0"], "Colline : libre", [est(nouvel, n0)],
+              [b.e("CopyString", StringSource=statuts["libre"], StringCopy=statut)], conditionnel=True)
+    b.trigger(T["st3"], "Colline : contestée", [est(nouvel, n3)],
+              [b.e("CopyString", StringSource=statuts["contestee"], StringCopy=statut)], conditionnel=True)
+    # Gain : 3 pts/s tant que l'équipe a pris moins de palier1 points dans cette zone, puis 2, puis 1
+    for e, n, dom, score in ((1, n1, dom1, s1), (2, n2, dom2, s2)):
+        def taux(r, suite):
+            return [b.e("CopyInt", IntSource={3: n3, 2: n2, 1: n1}[r], IntCopy=gain),
+                    b.e("CopyString", StringSource=statuts[f"e{e}r{r}"], StringCopy=statut), *act(suite)]
+        b.trigger(T[f"g{e}"], f"Colline : équipe {e} seule ?", [est(nouvel, n)], act(f"g{e}b"), conditionnel=True)
+        b.trigger(T[f"g{e}b"], f"Colline : équipe {e}, palier 1",
+                  [b.c("CompareInteger", FirstInteger=dom, CompareType=inf, SecondInteger=palier1)],
+                  taux(3, f"ajout{e}"), act(f"g{e}c"), conditionnel=True)
+        b.trigger(T[f"g{e}c"], f"Colline : équipe {e}, palier 2",
+                  [b.c("CompareInteger", FirstInteger=dom, CompareType=inf, SecondInteger=palier2)],
+                  taux(2, f"ajout{e}"), taux(1, f"ajout{e}"), conditionnel=True)
+        b.trigger(T[f"ajout{e}"], f"Colline : points équipe {e}", [], [
+            b.e("MathInt", FirstInt=score, MathOperator=plus, SecondInt=gain, ResultInt=score),
+            b.e("MathInt", FirstInt=dom, MathOperator=plus, SecondInt=gain, ResultInt=dom)])
+    # Fermeture : flèche, icône et révélateurs retirés, pause jusqu'à la zone suivante
+    b.trigger(T["fermer"], "Colline : fermer la zone ?", [b.c("TimerIsDone", TimerID=chrono_zone)], [
+        b.e("TimerDestroy", TimerID=chrono_zone),
+        b.e("Destroy", Object=fleche), b.e("Destroy", Object=icone), b.e("Destroy", ObjectList=revelateurs),
+        b.e("TimerCreate", CountUp=faux, StartTime=d_pause, StopTime=zero_t, Label=lib_pause, PlayerList=tous,
+            TimerID=chrono_pause),
+        b.e("MathTime", FirstTime=d_pause, MathOperator=moins, SecondTime=d_annonce, ResultTime=delta),
+        b.e("GetGameTime", DeltaTime=delta, ResultTime=t_annonce),
+        b.e("CopyString", StringSource=statuts["attente"], StringCopy=statut),
+        b.e("ShowMessage", PlayerList=tous, Message=msg_fermee, duration=msg_duree),
+        b.e("CopyInt", IntSource=n0, IntCopy=phase)], conditionnel=True)
 
-    for k, ch, gagnants, perdants, autre in (("fin1", chrono1, j1, j2, "fin2"), ("fin2", chrono2, j2, j1, "fin1")):
-        b.trigger(ids[k], f"Colline : victoire {k}", [b.c("TimerIsDone", TimerID=ch)], [
+    # --- Affichage : barre de l'Épreuve de force (écart, comme ce mode) + scores et état en haut de l'écran ----
+    b.trigger(T["ui"], "Colline : affichage", [], [
+        b.e("MathInt", FirstInt=victoire, MathOperator=moins, SecondInt=s1, ResultInt=tmp),
+        b.e("MathInt", FirstInt=tmp, MathOperator=plus, SecondInt=s2, ResultInt=aff1),
+        b.e("MathInt", FirstInt=victoire, MathOperator=plus, SecondInt=s1, ResultInt=tmp),
+        b.e("MathInt", FirstInt=tmp, MathOperator=moins, SecondInt=s2, ResultInt=aff2),
+        b.e("TowSetScore", alphaScore=aff2, bravoScore=aff1, totalScore=victoire),
+        b.e("AsString", Int=s1, String=txt1), b.e("AsString", Int=s2, String=txt2),
+        message(2, txt1, "n1", y, gauche, bleu), message(4, txt2, "n2", y, gauche, rouge),
+        message(7, statut, "st", y2, centre_j, jaune)])
+
+    # --- Victoire ----------------------------------------------------------------------------------------------
+    for f, score, gagnants, perdants, autre in (("fin1", s1, j1, j2, "fin2"), ("fin2", s2, j2, j1, "fin1")):
+        b.trigger(T[f], f"Colline : victoire {f}",
+                  [b.c("CompareInteger", FirstInteger=score, CompareType=sup_egal, SecondInteger=victoire)], [
             b.e("TriggerDeactivate", Trigger=tv["tick"]),
             b.e("TriggerDeactivate", Trigger=tv[autre]),
             b.e("IteratorPlayerList", PlayerList=perdants, InitializedIterator=it_perd),
             b.e("IteratorPlayerList", PlayerList=gagnants, InitializedIterator=it_gagne),
-            b.e("TriggerActivate", Trigger=tv["perd"]),
-            b.e("TriggerActivate", Trigger=tv["gagne"])])
-    b.trigger(ids["perd"], "Colline : perdants", [b.c("NextPlayer", PlayerIterator=it_perd, NextPlayer=p_perd)], [
-        b.e("SetPlayerState", Player=p_perd, PlayerState=battu),
-        b.e("TriggerActivate", Trigger=tv["perd"])], conditionnel=True)
-    b.trigger(ids["gagne"], "Colline : gagnants", [b.c("NextPlayer", PlayerIterator=it_gagne, NextPlayer=p_gagne)], [
-        b.e("SetPlayerState", Player=p_gagne, PlayerState=gagne),
-        b.e("TriggerActivate", Trigger=tv["gagne"])], conditionnel=True)
+            *act("ui", "perd", "gagne")])
+    b.trigger(T["perd"], "Colline : perdants", [b.c("NextPlayer", PlayerIterator=it_perd, NextPlayer=p_perd)], [
+        b.e("SetPlayerState", Player=p_perd, PlayerState=battu), *act("perd")], conditionnel=True)
+    b.trigger(T["gagne"], "Colline : gagnants", [b.c("NextPlayer", PlayerIterator=it_gagne, NextPlayer=p_gagne)], [
+        b.e("SetPlayerState", Player=p_gagne, PlayerState=gagne), *act("gagne")], conditionnel=True)
 
 
 def ia(b: Bloc) -> None:
@@ -225,62 +340,68 @@ def ia(b: Bloc) -> None:
     moi = IA_JOUEUR
     sup_egal, inf_egal, egal = (b.v("Operator", "GreaterThanOrEqualTo"), b.v("Operator", "LessThanOrEqualTo"),
                                 b.v("Operator", "EqualTo"))
-    cinq, quinze, minute = b.v("Time", 5000), b.v("Time", 15000), b.v("Time", 60000)
+    cinq, dix, minute = b.v("Time", 5000), b.v("Time", 10000), b.v("Time", 60000)
     vrai, faux = b.v("Bool", True), b.v("Bool", False)
     en_jeu = b.v("PlayerState", "Playing")
     ennemi, allie = b.v("Diplomacy", "Enemy"), b.v("Diplomacy", "Ally")
-    fleche, marqueur = b.v("ProtoObject", FLECHE), b.v("ProtoObject", MARQUEUR)
+    fleche, mode_colline, mode_usure = (b.v("ProtoObject", FLECHE), b.v("ProtoObject", COLLINE_MARQUEUR),
+                                        b.v("ProtoObject", MARQUEUR))
     objets, marqueurs, colline, ennemis, allies = (b.v("ObjectList"), b.v("ObjectList"), b.v("Vector"),
                                                    b.v("PlayerList"), b.v("PlayerList"))
     rayon = b.v("Float", "{{colline_rayon}}")
     militaire = b.v("ObjectType", "Military")
-    garde, trois, zero, deux = b.v("Integer", 0), b.v("Integer", 3), b.v("Integer", 0), b.v("Integer", 2)
+    garde, quatre, zero, deux = b.v("Integer", 0), b.v("Integer", 4), b.v("Integer", 0), b.v("Integer", 2)
     demi, mult = b.v("Float", 0.5), b.v("MathOperator", "Multiply")
 
-    ids = {k: b.id_trigger() for k in ("attente", "cherche", "usure", "encore", "tick", "besoin", "garde", "mission")}
+    ids = {k: b.id_trigger() for k in ("attente", "cherche", "usure", "encore", "tick", "zone", "besoin", "garde",
+                                       "mission")}
     tv = {k: b.v("Trigger", i) for k, i in ids.items()}
 
-    # Recherche des marqueurs toutes les 5 s pendant la première minute (ensuite : partie ordinaire, rien ne tourne)
+    # Recherche des marqueurs de mode toutes les 5 s pendant la première minute (partie ordinaire : rien ensuite)
     b.trigger(ids["attente"], "CORP : attente des marqueurs de mode",
               [b.c("TriggerActiveTime", CompareType=sup_egal, CompareTime=cinq)],
               [b.e("TriggerActivate", Trigger=tv["cherche"])], actif=True)
-    b.trigger(ids["cherche"], "CORP : colline ?", [b.c("CanGetObjects", FilterProtoObject=fleche, FoundObjects=objets)], [
-        b.e("GetMeanLocation", ObjectList=objets, MeanLocation=colline),
+    b.trigger(ids["cherche"], "CORP : roi de la colline ?",
+              [b.c("CanGetObjects", FilterProtoObject=mode_colline, FoundObjects=marqueurs)], [
         b.e("GetPlayers2", IncludeGaia=faux, IncludeSelf=faux, PlayerState=en_jeu, TestPlayer=moi, RelationType=ennemi,
             PlayerList=ennemis),
         b.e("GetPlayers2", IncludeGaia=faux, IncludeSelf=vrai, PlayerState=en_jeu, TestPlayer=moi, RelationType=allie,
             PlayerList=allies),
         b.e("TriggerActivate", Trigger=tv["tick"])],
         [b.e("TriggerActivate", Trigger=tv["usure"])], conditionnel=True)
-    b.trigger(ids["usure"], "CORP : guerre d'usure ?", [b.c("CanGetObjects", FilterProtoObject=marqueur, FilterPlayer=moi, FoundObjects=marqueurs)], [
+    b.trigger(ids["usure"], "CORP : guerre d'usure ?",
+              [b.c("CanGetObjects", FilterProtoObject=mode_usure, FilterPlayer=moi, FoundObjects=marqueurs)], [
         # Attaques lancées deux fois moins vite : l'IA attend un meilleur rapport de force (chaque perte compte)
         b.e("MathFloat", FirstFloat=IA_DECROISSANCE, MathOperator=mult, SecondFloat=demi, ResultFloat=IA_DECROISSANCE)],
         [b.e("TriggerActivate", Trigger=tv["encore"])], conditionnel=True)
     b.trigger(ids["encore"], "CORP : chercher encore ?", [b.c("GameTime", CompareType=inf_egal, CompareTime=minute)],
               [b.e("TriggerActivate", Trigger=tv["attente"])], conditionnel=True)
 
-    # Colline : toutes les 15 s
-    b.trigger(ids["tick"], "CORP : colline, toutes les 15 s",
-              [b.c("TriggerActiveTime", CompareType=sup_egal, CompareTime=quinze)], [
+    # Colline : toutes les 10 s, s'il y a une zone (annoncée ou active : l'IA s'y place dès l'annonce)
+    b.trigger(ids["tick"], "CORP : colline, toutes les 10 s",
+              [b.c("TriggerActiveTime", CompareType=sup_egal, CompareTime=dix)], [
         b.e("TriggerActivate", Trigger=tv["tick"]),
-        b.e("TriggerActivate", Trigger=tv["besoin"])])
+        b.e("TriggerActivate", Trigger=tv["zone"])])
+    b.trigger(ids["zone"], "CORP : zone en cours ?", [b.c("CanGetObjects", FilterProtoObject=fleche, FoundObjects=objets)], [
+        b.e("GetMeanLocation", ObjectList=objets, MeanLocation=colline),
+        b.e("TriggerActivate", Trigger=tv["besoin"])], conditionnel=True)
 
     def present(joueurs, invert=False):
         return b.c("CanGetSquads", invert=invert, FilterPlayerList=joueurs, FilterLocation=colline, FilterRadius=rayon,
                    FilterObjectType=militaire, IgnoreAirUnits=vrai)
 
-    # Zone tenue par l'ennemi ou vide : y aller ; tenue par notre camp : y renvoyer des troupes toutes les 45 s
-    b.trigger(ids["besoin"], "CORP : colline à prendre ?", [present(ennemis), present(allies, invert=True)], [
+    # Zone ennemie ou vide : y aller ; tenue par notre camp : y renvoyer des troupes toutes les 40 s
+    b.trigger(ids["besoin"], "CORP : zone à prendre ?", [present(ennemis), present(allies, invert=True)], [
         b.e("CopyInt", IntSource=zero, IntCopy=garde),
         b.e("TriggerActivate", Trigger=tv["mission"])], [
         b.e("IntIncrement", OriginalInt=garde, IncrementedInt=garde),
         b.e("TriggerActivate", Trigger=tv["garde"])], conditionnel=True, ou=True)
-    b.trigger(ids["garde"], "CORP : renforcer la colline ?",
-              [b.c("CompareInteger", FirstInteger=garde, CompareType=sup_egal, SecondInteger=trois)], [
+    b.trigger(ids["garde"], "CORP : renforcer la zone ?",
+              [b.c("CompareInteger", FirstInteger=garde, CompareType=sup_egal, SecondInteger=quatre)], [
         b.e("CopyInt", IntSource=zero, IntCopy=garde),
         b.e("TriggerActivate", Trigger=tv["mission"])], conditionnel=True)
     # Mission demandée au décideur comme le fait le jeu (déclencheurs 2833 / 2824 / 2746), s'il est libre
-    b.trigger(ids["mission"], "CORP : mission sur la colline", [
+    b.trigger(ids["mission"], "CORP : mission sur la zone", [
         b.c("CompareString", FirstString=IA_PAS_DE_MISSION, CompareType=egal, SecondString=IA_MISSION_SPECIALE),
         b.c("CompareInteger", FirstInteger=IA_MISSIONS_DECIDEUR, CompareType=inf_egal, SecondInteger=deux)], [
         b.e("CopyString", StringSource=IA_MISSION_LIEU, StringCopy=IA_MISSION_SPECIALE),
@@ -288,21 +409,32 @@ def ia(b: Bloc) -> None:
 
 
 def objets() -> str:
-    """Objets du module : flèche et icône de la colline, marqueur de la guerre d'usure."""
+    """Objets du module : flèche, icône et marqueur de la colline, marqueur de la guerre d'usure."""
     return f"""  <Patch target="data/objects.xml">
-    <!-- Flèche au centre de la colline (celle des tutoriels), rattachée à Gaïa, visible de tous -->
+    <!-- Flèche au centre de la zone (celle des tutoriels), rattachée à Gaïa, aussi sur la minicarte -->
     <Copy path="Object[@name='fx_vertArrowPointer_01']" set-name="{FLECHE}" set-dbid="9980" si="roi_colline" />
+    <Add parent="Object[@name='{FLECHE}']" si="roi_colline">
+      <MinimapIcon size="10">Circle</MinimapIcon>
+      <MinimapColor Red="1" Green="0.85" Blue="0.1" />
+      <MinimapIconName>capture point :stat</MinimapIconName>
+    </Add>
     <!-- Icône de minicarte « point de capture » animée, visible de tous (couleur donnée par le script) -->
     <Copy path="Object[@name='sys_icon_2_01']" set-name="{ICONE}" set-dbid="9981" si="roi_colline" />
     <Remove path="Object[@name='{ICONE}']/Flag[.='VisibleForOwnerOnly']" si="roi_colline" />
     <Set path="Object[@name='{ICONE}']/MinimapIcon" attribute="size" si="roi_colline">14</Set>
-    <!-- Marqueur invisible de la guerre d'usure (lu par le script de l'IA) -->
+    <!-- Marqueurs invisibles des modes (lus par le script de l'IA) -->
     <Copy path="Object[@name='fx_creepDisruptionPowerNullRing']" set-name="{MARQUEUR}" set-dbid="9982" si="aneantissement" />
     <Remove path="Object[@name='{MARQUEUR}']/Lifespan" si="aneantissement" />
     <Add parent="Object[@name='{MARQUEUR}']" si="aneantissement">
       <ObjectClass>Object</ObjectClass>
       <Flag>NonCollideable</Flag>
       <Flag>VisibleForOwnerOnly</Flag>
+    </Add>
+    <Copy path="Object[@name='fx_creepDisruptionPowerNullRing']" set-name="{COLLINE_MARQUEUR}" set-dbid="9983" si="roi_colline" />
+    <Remove path="Object[@name='{COLLINE_MARQUEUR}']/Lifespan" si="roi_colline" />
+    <Add parent="Object[@name='{COLLINE_MARQUEUR}']" si="roi_colline">
+      <ObjectClass>Object</ObjectClass>
+      <Flag>NonCollideable</Flag>
     </Add>
   </Patch>
 """

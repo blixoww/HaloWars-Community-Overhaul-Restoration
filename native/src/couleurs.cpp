@@ -1,5 +1,6 @@
 // Couleurs des armées (cahier des charges §4.1, PLAN G-02) : chaque emplacement du salon peut prendre
-// une des couleurs de SA faction (palette du jeu, playercolors.xml : UNSC 1-6, 13, 14 ; Covenant 7-12, 13, 14).
+// une des couleurs de SA faction (palette du jeu, playercolors.xml : UNSC 1-6, 14 ; Covenant 7-12, 14). La 13 (bordeaux)
+// est celle du joueur des créatures et des rebelles : jamais proposée.
 // Le choix est appliqué au lancement, en donnant au joueur l'indice de palette voulu, exactement comme le
 // jeu le fait lui-même. Voir docs/natif.md pour les adresses.
 #include "corp.h"
@@ -16,12 +17,12 @@ constexpr int M_JOUEURS = 0x90, M_NB = 0x98, M_CATEGORIE = 0x588, M_COPIE = 0xB8
 constexpr int J_INDICE = 0x2A8, J_ID = 0x2AC, J_CIV = 0x2B8, J_EQUIPE = 0x2BC;
 constexpr int kCouleurs = 16, kTailleEntree = 20;
 
-const int kUnsc[kCouleursFaction] = {1, 2, 3, 4, 5, 6, 13, 14};
-const int kCov[kCouleursFaction] = {7, 8, 9, 10, 11, 12, 13, 14};
+const int kUnsc[kCouleursFaction] = {1, 2, 3, 4, 5, 6, 14};
+const int kCov[kCouleursFaction] = {7, 8, 9, 10, 11, 12, 14};
 const wchar_t *const kNomsUnsc[kCouleursFaction] = {L"Vert olive", L"Orange", L"Bleu acier", L"Rouge brique",
-                                                    L"Anthracite", L"Sable", L"Bordeaux", L"Gris"};
+                                                    L"Anthracite", L"Sable", L"Gris"};
 const wchar_t *const kNomsCov[kCouleursFaction] = {L"Violet", L"Cyan", L"Rouge", L"Vert sombre",
-                                                   L"Or", L"Ivoire", L"Bordeaux", L"Gris"};
+                                                   L"Or", L"Ivoire", L"Gris"};
 Faction g_unsc{-1, kUnsc, kNomsUnsc}, g_cov{-1, kCov, kNomsCov};
 
 SRWLOCK g_lock = SRWLOCK_INIT;

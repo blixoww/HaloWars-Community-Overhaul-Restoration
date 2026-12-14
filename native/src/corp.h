@@ -15,7 +15,7 @@ bool signature(uintptr_t off, const char *octets);
 
 // --- couleurs (couleurs.cpp) ---
 constexpr int kEmplacements = 6;            // salon d'escarmouche : 2 équipes × 3
-constexpr int kCouleursFaction = 8;
+constexpr int kCouleursFaction = 7;
 struct Faction { int civ; const int *indices; const wchar_t *const *noms; };
 bool couleurs_init();                       // vérifie les données, pose le crochet de création des joueurs
 const Faction *faction_de_civ(int civ);     // nullptr si inconnue ou aléatoire

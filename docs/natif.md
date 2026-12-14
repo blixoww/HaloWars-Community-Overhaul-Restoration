@@ -27,8 +27,10 @@ Couleurs par faction (palette d'escarmouche de `playercolors.xml`) :
 
 | Faction | Indices | Noms |
 |---|---|---|
-| UNSC | 1, 2, 3, 4, 5, 6, 13, 14 | vert olive, orange, bleu acier, rouge brique, anthracite, sable, bordeaux, gris |
-| Covenant | 7, 8, 9, 10, 11, 12, 13, 14 | violet, cyan, rouge, vert sombre, or, ivoire, bordeaux, gris |
+| UNSC | 1, 2, 3, 4, 5, 6, 14 | vert olive, orange, bleu acier, rouge brique, anthracite, sable, gris |
+| Covenant | 7, 8, 9, 10, 11, 12, 14 | violet, cyan, rouge, vert sombre, or, ivoire, gris |
+
+La palette 13 (bordeaux) est celle du joueur des créatures et des rebelles (journal : `joueur 5 … équipe 3, palette 13`) : elle n'est jamais proposée.
 
 ## Réglages de chaque IA
 
