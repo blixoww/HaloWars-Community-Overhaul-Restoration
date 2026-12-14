@@ -37,6 +37,7 @@ HEADER = "<!-- Généré par tools/gen_modes.py : ne pas modifier à la main -->
 # Objets du module (identifiants 9980 et plus ; forces-speciales utilise 9901 et suivants)
 FLECHE, ICONE, MARQUEUR = "corp_colline_fleche", "corp_colline_icone", "corp_usure_marqueur"
 COLLINE_MARQUEUR = "corp_colline_marqueur"
+BALISE = "corp_colline_balise"  # petite icône grise permanente : zone en cours ou prochaine zone
 PALIERS = (30, 75)  # points déjà pris par une équipe dans la zone : 3 pts/s en dessous de 30, 2 jusqu'à 75, puis 1
 
 # Variables du script compilé de l'IA (skirmishai.triggerscript ; les noms ne sont que dans skirmishai_raw_,
@@ -150,6 +151,9 @@ def colline(b: Bloc) -> None:
     fleche_type, marqueur_type, icone_type = (b.v("ProtoObject", FLECHE), b.v("ProtoObject", COLLINE_MARQUEUR),
                                               b.v("IconType", ICONE))
     fleche, icone, revelateurs = b.v("Object"), b.v("Object"), b.v("ObjectList")
+    balise_type, balise, gris_balise = b.v("IconType", BALISE), b.v("Object"), b.v("Color", "170,170,170")
+    choisi = b.v("Integer", 0)
+    attente_tri = b.v("Time", 5000)
     # phase : 0 pas de zone, 1 zone annoncée, 2 zone active ; k : numéro de zone ; par : 1 = lieu au hasard
     phase, k, par = b.v("Integer", 0), b.v("Integer", 0), b.v("Integer", 1)
     n0, n1, n2, n3 = b.v("Integer", 0), b.v("Integer", 1), b.v("Integer", 2), b.v("Integer", 3)
@@ -173,7 +177,7 @@ def colline(b: Bloc) -> None:
     idx = [b.v("MessageIndex", i) for i in range(1, 8)]
 
     T = {n: b.id_trigger() for n in (
-        "init", "portee", "tri", "tri_base", "tick", "ph0", "ph1", "ph2", "annonce", "lieu0", "lieu_par",
+        "init", "portee", "tri", "tri_base", "tick", "ph0", "choix", "balise", "ph1", "ph2", "annonce", "lieu0", "lieu_par",
         "hasard_site", "hasard_libre", "l0_site", "miroir", "miroir_site", "montrer", "vue",
         "activer", "p1", "p2", "etat", "change", "c0", "c1", "c2", "c3", "st0", "st3", "g1", "g1b", "g1c", "g2",
         "g2b", "g2c", "ajout1", "ajout2", "fermer", "ui", "fin1", "fin2", "perd", "gagne")}
@@ -207,7 +211,7 @@ def colline(b: Bloc) -> None:
             TimerID=chrono_pause),
         b.e("MathTime", FirstTime=d_premiere, MathOperator=moins, SecondTime=d_annonce, ResultTime=delta),
         b.e("GetGameTime", DeltaTime=delta, ResultTime=t_annonce),
-        b.e("GetGameTime", ResultTime=prochain),
+        b.e("GetGameTime", DeltaTime=attente_tri, ResultTime=prochain),  # laisse le tri des emplacements finir
         b.e("GetUnits", FilterObjectType=type_socle, FoundUnits=socles),
         b.e("IteratorUnitList", UnitList=socles, InitializedIterator=it_socle),
         *act("portee", "tri", "tick", "ui", "fin1", "fin2")], actif=True)
@@ -230,38 +234,45 @@ def colline(b: Bloc) -> None:
         b.e("MathTime", FirstTime=prochain, MathOperator=plus, SecondTime=seconde, ResultTime=prochain),
         *act("ph0", "ph1", "ph2", "ui", "tick")])
     est = lambda v, n: b.c("CompareInteger", FirstInteger=v, CompareType=egal, SecondInteger=n)  # noqa: E731
-    b.trigger(T["ph0"], "Colline : pas de zone", [est(phase, n0)], act("annonce"), conditionnel=True)
+    b.trigger(T["ph0"], "Colline : pas de zone", [est(phase, n0)], act("choix", "annonce"), conditionnel=True)
+    # Lieu de la prochaine zone choisi dès le début de la pause : balise discrète permanente sur la minicarte
+    b.trigger(T["choix"], "Colline : choisir la prochaine zone", [est(choisi, n0)],
+              [b.e("CopyInt", IntSource=n1, IntCopy=choisi), *act("lieu0")], conditionnel=True)
+    b.trigger(T["balise"], "Colline : balise de la zone", [], [
+        b.e("Destroy", Object=balise),
+        b.e("CreateIconObject", IconType=balise_type, Player=gaia, Location=zone, IconColor=gris_balise,
+            VisibleToAll=vrai, IconObject=balise)])
     b.trigger(T["ph1"], "Colline : zone annoncée", [est(phase, n1)], act("activer"), conditionnel=True)
     b.trigger(T["ph2"], "Colline : zone active", [est(phase, n2)], act("p1", "fermer"), conditionnel=True)
 
     # Annonce (10 s avant) : choix du lieu, flèche, icône grise, zone révélée, signal sur la minicarte
-    b.trigger(T["annonce"], "Colline : annonce ?", [b.c("GameTimeReached", TestTime=t_annonce)], act("lieu0"),
+    b.trigger(T["annonce"], "Colline : annonce ?", [b.c("GameTimeReached", TestTime=t_annonce)], act("montrer"),
               conditionnel=True)
     a_site = lambda pos: b.c("CanGetOneUnit", UnitList=sites, ListPosition=pos, FoundUnit=site)  # noqa: E731
     vers_site = [b.e("GetLocation", Unit=site, OutputLocation=zone)]
     # 1re zone : l'emplacement de base le plus proche du centre
     b.trigger(T["lieu0"], "Colline : première zone", [est(k, n0)], act("l0_site"), act("lieu_par"), conditionnel=True)
     b.trigger(T["l0_site"], "Colline : emplacement central", [a_site(premier)], [
-        b.e("GetClosestUnit", UnitList=sites, TestLocation=centre, ClosestUnit=site), *vers_site, *act("montrer")],
-        [b.e("CopyLocation", LocationSource=centre, LocationCopy=zone), *act("montrer")], conditionnel=True)
+        b.e("GetClosestUnit", UnitList=sites, TestLocation=centre, ClosestUnit=site), *vers_site, *act("balise")],
+        [b.e("CopyLocation", LocationSource=centre, LocationCopy=zone), *act("balise")], conditionnel=True)
     # Puis, tour à tour : un emplacement au hasard, et l'emplacement le plus proche de son symétrique
     b.trigger(T["lieu_par"], "Colline : lieu au hasard ?", [est(par, n1)], act("hasard_site"), act("miroir"),
               conditionnel=True)
     b.trigger(T["hasard_site"], "Colline : emplacement au hasard", [a_site(au_hasard)], [
         *vers_site, b.e("CopyLocation", LocationSource=zone, LocationCopy=hasard),
-        b.e("CopyInt", IntSource=n0, IntCopy=par), *act("montrer")], act("hasard_libre"), conditionnel=True)
+        b.e("CopyInt", IntSource=n0, IntCopy=par), *act("balise")], act("hasard_libre"), conditionnel=True)
     b.trigger(T["hasard_libre"], "Colline : lieu au hasard (sans emplacement)", [], [
         b.e("RandomLocation", OrigLocation=centre, OuterRadius=portee, TestObstructions=vrai, TestPathing=vrai,
             TestProtoSquad=char, RandLocation=hasard),
         b.e("CopyLocation", LocationSource=hasard, LocationCopy=zone),
-        b.e("CopyInt", IntSource=n0, IntCopy=par), *act("montrer")])
+        b.e("CopyInt", IntSource=n0, IntCopy=par), *act("balise")])
     b.trigger(T["miroir"], "Colline : lieu symétrique", [], [
         b.e("MathLocation", FirstLocation=centre, MathOperator=moins, SecondLocation=hasard, ResultLocation=ecart),
         b.e("MathLocation", FirstLocation=centre, MathOperator=plus, SecondLocation=ecart, ResultLocation=zone),
         b.e("CopyInt", IntSource=n1, IntCopy=par), *act("miroir_site")])
     b.trigger(T["miroir_site"], "Colline : emplacement symétrique", [a_site(premier)], [
-        b.e("GetClosestUnit", UnitList=sites, TestLocation=zone, ClosestUnit=site), *vers_site, *act("montrer")],
-        act("montrer"), conditionnel=True)
+        b.e("GetClosestUnit", UnitList=sites, TestLocation=zone, ClosestUnit=site), *vers_site, *act("balise")],
+        act("balise"), conditionnel=True)
     b.trigger(T["montrer"], "Colline : montrer la zone", [], [
         b.e("CreateObject", ProtoObject=fleche_type, Player=gaia, Location=zone, Object=fleche),
         b.e("CreateIconObject", IconType=icone_type, Player=gaia, Location=zone, IconColor=couleurs[4],
@@ -337,7 +348,7 @@ def colline(b: Bloc) -> None:
         b.e("GetGameTime", DeltaTime=delta, ResultTime=t_annonce),
         b.e("CopyString", StringSource=statuts["attente"], StringCopy=statut),
         b.e("ShowMessage", PlayerList=tous, Message=msg_fermee, duration=msg_duree),
-        b.e("CopyInt", IntSource=n0, IntCopy=phase)], conditionnel=True)
+        b.e("CopyInt", IntSource=n0, IntCopy=choisi), b.e("CopyInt", IntSource=n0, IntCopy=phase)], conditionnel=True)
 
     # --- Affichage : barre de l'Épreuve de force (écart, comme ce mode) + scores et état en haut de l'écran ----
     b.trigger(T["ui"], "Colline : affichage", [], [
@@ -450,6 +461,10 @@ def objets() -> str:
     </Add>
     <!-- Icône de minicarte « point de capture » animée, visible de tous (couleur donnée par le script) -->
     <Copy path="Object[@name='sys_icon_2_01']" set-name="{ICONE}" set-dbid="9981" si="roi_colline" />
+    <!-- Balise discrète permanente (zone en cours ou prochaine zone) : petite icône fixe, visible de tous -->
+    <Copy path="Object[@name='sys_icon_1_01']" set-name="{BALISE}" set-dbid="9984" si="roi_colline" />
+    <Remove path="Object[@name='{BALISE}']/Flag[.='VisibleForOwnerOnly']" si="roi_colline" />
+    <Set path="Object[@name='{BALISE}']/MinimapIcon" attribute="size" si="roi_colline">7</Set>
     <Remove path="Object[@name='{ICONE}']/Flag[.='VisibleForOwnerOnly']" si="roi_colline" />
     <Set path="Object[@name='{ICONE}']/MinimapIcon" attribute="size" si="roi_colline">14</Set>
     <!-- Marqueurs invisibles des modes (lus par le script de l'IA) -->
