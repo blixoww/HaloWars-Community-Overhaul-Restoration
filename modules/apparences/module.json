@@ -1,0 +1,14 @@
+{
+  "id": "apparences",
+  "nom": "Apparences inutilisées (Warthog et Wraith de l'édition collector)",
+  "description": "PLAN R-06. Le jeu contient deux apparences jamais utilisées, prévues pour l'édition collector : un Warthog et un Wraith au modèle et aux textures propres (unsc_veh_warthogLCE_01, cov_veh_wraithLCE_01). Les cocher remplace l'apparence de tous les Warthogs et Wraiths de l'escarmouche ; leurs caractéristiques ne changent pas.",
+  "version": "0.1.0",
+  "ordre": 96,
+  "dependances": [],
+  "incompatibilites": [],
+  "editions": ["classique-plus", "etendue", "remaniee"],
+  "reglages": {
+    "warthog_collector": {"type": "bool", "defaut": false, "description": "Warthog de l'édition collector"},
+    "wraith_collector": {"type": "bool", "defaut": false, "description": "Wraith de l'édition collector"}
+  }
+}

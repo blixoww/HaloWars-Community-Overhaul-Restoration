@@ -5,6 +5,7 @@
   "modules": [
     "regles-partie",
     "conditions-victoire",
-    "ia-tactique"
+    "ia-tactique",
+    "apparences"
   ]
 }

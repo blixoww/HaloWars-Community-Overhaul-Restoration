@@ -213,6 +213,18 @@
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : SENTINELLES"
+    },
+    "activer_elephant_assaut": {
+      "type": "bool",
+      "defaut": true,
+      "description": "ÉLÉPHANT D'ASSAUT disponible"
+    },
+    "cout_elephant_assaut": {
+      "type": "int",
+      "defaut": 550,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : ÉLÉPHANT D'ASSAUT"
     }
   }
 }

@@ -1,0 +1,7 @@
+<!-- PLAN R-06 : apparences de l'édition collector, présentes dans le jeu (art\...\*LCE_01.vis) mais jamais utilisées -->
+<Patches>
+  <Patch target="data/objects.xml">
+    <Set path="Object[@name='unsc_veh_warthog_01']/Visual" si="warthog_collector">unsc\vehicle\warthog_01\warthogLCE_01.vis</Set>
+    <Set path="Object[@name='cov_veh_wraith_01']/Visual" si="wraith_collector">covenant\vehicle\wraith_01\wraithLCE_01.vis</Set>
+  </Patch>
+</Patches>

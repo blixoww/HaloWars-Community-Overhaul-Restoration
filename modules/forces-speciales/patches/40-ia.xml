@@ -57,6 +57,9 @@ avec ce leader) ; chaque liste de production de sa faction les reçoit en fin de
     <Add parent="Table" all="true" si="activer_forge">
       <Row><c>corp_veh_forge_01</c><c>1</c></Row>
     </Add>
+    <Add parent="Table" all="true" si="activer_elephant_assaut">
+      <Row><c>corp_veh_elephantAssaut_01</c><c>2</c></Row>
+    </Add>
     <Add parent="Table" all="true" si="activer_omega">
       <Row><c>corp_inf_spartanOmega_01</c><c>1</c></Row>
     </Add>

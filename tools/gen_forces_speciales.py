@@ -148,7 +148,8 @@ def main() -> int:
         units = src.findall("Units/Unit")
         if len(units) != 1:
             raise SystemExit(f"{cle} : une seule unité attendue dans {src.get('name')}")
-        unit = objects[units[0].text.strip().lower()]
+        # « unite_source » : copier une autre unité que celle de l'escouade (variante inutilisée du jeu)
+        unit = objects[(e.get("unite_source") or units[0].text).strip().lower()]
         pop_op = ""
         if e.get("pop"):
             if unit.find("Pop") is None:

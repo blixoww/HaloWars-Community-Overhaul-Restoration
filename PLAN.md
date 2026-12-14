@@ -68,7 +68,7 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 | R-03 | Unités exclusives aux missions | §5.1 | 🔧 | Faits (à tester) : Rhino plasma (×2), Forge en Warthog, Anders, Spartans Alice, Douglas et Jérôme, Pélican, Esprit. Module `forces-speciales` |
 | R-04 | Bâtiments de campagne, et rendre certaines structures constructibles | §5.2 | ⬜ | Mégatourelle, tourelles Spectre, boucliers, murs d'énergie |
 | R-05 | Capacités exclusives à la campagne | §5.3 | ⬜ | Inventaire des capacités à faire (F-06) |
-| R-06 | Variantes de véhicules | §5.1 | ⬜ | |
+| R-06 | Variantes de véhicules | §5.1 | 🔧 | Inventaire : trois variantes jamais utilisées, modèles présents dans les archives. **Éléphant d'assaut** (`unsc_veh_elephant_02` : canon léger sur tourelle qui tire une fois l'Éléphant déployé, tactiques `unsc_veh_elephant_02.tactics`) : troupe spéciale de Cutter, dépôt de véhicules emplacement 3, 550 + 1 énergie, 3 améliorations (`forces-speciales`, option `unite_source` du générateur). **Warthog et Wraith de l'édition collector** (`*LCE_01.vis`, modèle seul) : module `apparences`, désactivés par défaut. **À tester (T-17)** |
 | R-07 | Unités prévues mais absentes du jeu final (Albatross…) | §5.1 | ⬜ | Albatross : modèle présent, escouade à créer |
 | R-08 | **Intégration aux menus** : conception retenue le 13/12 = sous-menu « Forces spéciales » propre à chaque bâtiment ; base inchangée ; unité exclusive de chaque leader dans le bâtiment approprié | §5.1, §6.3 | ✅ | Conception ; mise en œuvre : R-18, R-19 |
 | R-09 | **Coûts équilibrés** des troupes ajoutées | §6.4 | 🔧 | Modèle √(PV × DPS), R² = 0,83 sur 31 escouades. Reste : types d'armure, portée, capacités |
@@ -242,6 +242,7 @@ Règle du cahier des charges : proposer de nouvelles expériences, pas reproduir
 | T-11 | IA : en partie longue, une IA UNSC forme Alice, Douglas ou le Rhino, une IA Covenant ses troupes de leader ; les menus des bâtiments du joueur n'ont pas changé | A-05 | **Prêt à tester** |
 | T-10 | Couleurs : dans le salon, clic sur toi puis sur une IA → « Couleur : … » change à chaque validation (couleurs de la faction seulement) ; pastille visible ; en partie, chaque armée a la bonne couleur ; journal `natif.log` (ligne « joueur N … <- emplacement E ») | G-02 | **Prêt à tester** |
 | T-16 | IA tactique : contre une armée surtout aérienne, une IA Héroïque ou plus forme des anti-aériens dès 2 à 3 min (Wolverines, Cyclopes, Vampires…) ; contre des véhicules, des anti-véhicules ; une IA Normale s'adapte elle aussi en moins d'une minute ; en combat, les IA concentrent leurs tirs sur les héros (Spartans, chefs Covenant), puis sur le Scarab et le Vautour | A-02 | **Prêt à tester** |
+| T-17 | Éléphant d'assaut : avec Cutter, dépôt de véhicules → Forces spéciales → emplacement 3 ; modèle avec canon ; déployé, le canon tire et l'Éléphant forme ses troupes ; améliorations 1 → 3. Apparences collector (réglages du module `apparences`) : Warthog et Wraith au nouveau modèle, sans texture manquante | R-06 | **Prêt à tester** |
 
 ---
 

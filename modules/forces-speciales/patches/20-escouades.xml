@@ -64,6 +64,10 @@
     <Set path="Object[@name='corp_air_sentinelles_01']/DisplayNameID">60133</Set>
     <Set path="Object[@name='corp_air_sentinelles_01']/RolloverTextID">60134</Set>
     <Remove path="Object[@name='corp_air_sentinelles_01']/ObjectType[.='Creep']" all="true" />
+    <Copy path="Object[@name='unsc_veh_elephant_02']" set-name="corp_veh_elephantAssaut_01" set-dbid="9918" />
+    <Set path="Object[@name='corp_veh_elephantAssaut_01']/DisplayNameID">60141</Set>
+    <Set path="Object[@name='corp_veh_elephantAssaut_01']/RolloverTextID">60142</Set>
+    <Add parent="Object[@name='corp_veh_elephantAssaut_01']"><ExtendedSoundBank>xtnd_ui_elephant.bnk</ExtendedSoundBank></Add>
   </Patch>
   <Patch target="data/squads.xml">
     <!-- ÉLITES NEEDLER : copie de cpgn_inf_needlerElite_01 -->
@@ -350,5 +354,21 @@
     <Remove path="Squad[@name='corp_air_sentinelles_01']/Flag[.='InstantTrainWithRecharge']" all="true" />
     <Remove path="Squad[@name='corp_air_sentinelles_01']/Flag[.='AlwaysAttackReviveUnits']" all="true" />
     <Set path="Squad[@name='corp_air_sentinelles_01']/Units/Unit" attribute="count">2</Set>
+    <!-- ÉLÉPHANT D'ASSAUT : copie de unsc_veh_elephant_01 -->
+    <Copy path="Squad[@name='unsc_veh_elephant_01']" set-name="corp_veh_elephantAssaut_01" set-dbid="4418" />
+    <Remove path="Squad[@name='corp_veh_elephantAssaut_01']/Cost" all="true" optional="true" />
+    <Remove path="Squad[@name='corp_veh_elephantAssaut_01']/BuildPoints" optional="true" />
+    <Remove path="Squad[@name='corp_veh_elephantAssaut_01']/Birth" optional="true" />
+    <Remove path="Squad[@name='corp_veh_elephantAssaut_01']/DisplayNameID" optional="true" />
+    <Remove path="Squad[@name='corp_veh_elephantAssaut_01']/RolloverTextID" optional="true" />
+    <Add parent="Squad[@name='corp_veh_elephantAssaut_01']">
+      <DisplayNameID>60141</DisplayNameID>
+      <RolloverTextID>60142</RolloverTextID>
+      <BuildPoints>45</BuildPoints>
+      <Cost resourcetype="Supplies">{{cout_elephant_assaut}}</Cost>
+      <Cost resourcetype="Power">1</Cost>
+      <Birth anim0="Train" anim1="Train" anim2="Train" trainerAnim="TrainVehicles" spawnpoint="bone_spawnPoint01" endPoint="bone_endPoint01">Trained</Birth>
+    </Add>
+    <Set path="Squad[@name='corp_veh_elephantAssaut_01']/Units/Unit">corp_veh_elephantAssaut_01</Set>
   </Patch>
 </Patches>
