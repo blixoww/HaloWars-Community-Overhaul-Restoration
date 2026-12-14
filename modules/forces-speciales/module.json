@@ -2,7 +2,7 @@
   "id": "forces-speciales",
   "nom": "Forces spéciales (sous-menu des bâtiments de production)",
   "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué (troupes spéciales et, à venir, leurs améliorations) ; « Retour » rétablit le menu normal. Caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant. Une unité exclusive par leader ; héros limités à un exemplaire. Généré depuis conception.json.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "dependances": [],
   "incompatibilites": [],
   "editions": [
@@ -249,6 +249,11 @@
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : WRAITH DE SIÈGE"
+    },
+    "rapport_ia": {
+      "type": "bool",
+      "defaut": false,
+      "description": "Vérification : message à tous la première fois qu'une IA forme chaque troupe du mod"
     }
   }
 }

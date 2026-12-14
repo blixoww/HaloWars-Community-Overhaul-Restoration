@@ -155,6 +155,10 @@ def colline(b: Bloc) -> None:
                                               b.v("IconType", ICONE))
     fleche, icone, revelateurs = b.v("Object"), b.v("Object"), b.v("ObjectList")
     balise_type, balise, gris_balise = b.v("IconType", BALISE), b.v("Object"), b.v("Color", "170,170,170")
+    # Comme la capture du drapeau du jeu (capflagworld) : une icône de minicarte n'est dessinée que si le lieu est
+    # vu ; petits révélateurs (10 m) pour chaque joueur sous la balise, sinon elle reste cachée par le brouillard
+    rev_balise, vue_balise, it_bal, p_bal, vider = (b.v("ObjectList"), b.v("Float", 10), b.v("Iterator"),
+                                                    b.v("Player"), b.v("Bool", True))
     choisi = b.v("Integer", 0)
     attente_tri = b.v("Time", 5000)
     # phase : 0 pas de zone, 1 zone annoncée, 2 zone active ; k : numéro de zone ; par : 1 = lieu au hasard
@@ -180,7 +184,7 @@ def colline(b: Bloc) -> None:
     idx = [b.v("MessageIndex", i) for i in range(1, 8)]
 
     T = {n: b.id_trigger() for n in (
-        "init", "portee", "rayons", "tick", "ph0", "choix", "balise", "ph1", "ph2", "annonce", "lieu0", "essai",
+        "init", "portee", "rayons", "tick", "ph0", "choix", "balise", "balise_vue", "ph1", "ph2", "annonce", "lieu0", "essai",
         "e_centre", "e_zone", "e_miroir", "verif", "epuise", "garde_hasard", "cycle_suiv", "cycle_raz", "montrer", "vue",
         "activer", "p1", "p2", "etat", "change", "c0", "c1", "c2", "c3", "st0", "st3", "g1", "g1b", "g1c", "g2",
         "g2b", "g2c", "ajout1", "ajout2", "fermer", "ui", "fin1", "fin2", "perd", "gagne")}
@@ -237,9 +241,14 @@ def colline(b: Bloc) -> None:
     b.trigger(T["choix"], "Colline : choisir la prochaine zone", [est(choisi, n0)],
               [b.e("CopyInt", IntSource=n1, IntCopy=choisi), *act("lieu0")], conditionnel=True)
     b.trigger(T["balise"], "Colline : balise de la zone", [], [
-        b.e("Destroy", Object=balise),
+        b.e("Destroy", Object=balise), b.e("Destroy", ObjectList=rev_balise),
         b.e("CreateIconObject", IconType=balise_type, Player=gaia, Location=zone, IconColor=gris_balise,
-            VisibleToAll=vrai, IconObject=balise)])
+            VisibleToAll=vrai, IconObject=balise),
+        b.e("CopyBool", BoolSource=vrai, BoolCopy=vider),
+        b.e("IteratorPlayerList", PlayerList=tous, InitializedIterator=it_bal), *act("balise_vue")])
+    b.trigger(T["balise_vue"], "Colline : balise vue de tous", [b.c("NextPlayer", PlayerIterator=it_bal, NextPlayer=p_bal)], [
+        b.e("Revealer", Owner=p_bal, Location=zone, LOS=vue_balise, AddToObjectList=rev_balise, ClearExisting=vider),
+        b.e("CopyBool", BoolSource=faux, BoolCopy=vider), *act("balise_vue")], conditionnel=True)
     b.trigger(T["ph1"], "Colline : zone annoncée", [est(phase, n1)], act("activer"), conditionnel=True)
     b.trigger(T["ph2"], "Colline : zone active", [est(phase, n2)], act("p1", "fermer"), conditionnel=True)
 
@@ -473,6 +482,10 @@ def objets() -> str:
     <Set path="Object[@name='{BALISE}']/MinimapIcon" attribute="size" si="roi_colline">7</Set>
     <Remove path="Object[@name='{ICONE}']/Flag[.='VisibleForOwnerOnly']" si="roi_colline" />
     <Set path="Object[@name='{ICONE}']/MinimapIcon" attribute="size" si="roi_colline">14</Set>
+    <!-- Drapeau du moteur (inutilisé par le jeu de base) : dessinées sur la minicarte même dans le brouillard -->
+    <Add parent="Object[@name='{BALISE}']" si="roi_colline"><Flag>AlwaysVisibleOnMinimap</Flag></Add>
+    <Add parent="Object[@name='{ICONE}']" si="roi_colline"><Flag>AlwaysVisibleOnMinimap</Flag></Add>
+    <Add parent="Object[@name='{FLECHE}']" si="roi_colline"><Flag>AlwaysVisibleOnMinimap</Flag></Add>
     <!-- Marqueurs invisibles des modes (lus par le script de l'IA) -->
     <Copy path="Object[@name='fx_creepDisruptionPowerNullRing']" set-name="{MARQUEUR}" set-dbid="9982" si="aneantissement" />
     <Remove path="Object[@name='{MARQUEUR}']/Lifespan" si="aneantissement" />

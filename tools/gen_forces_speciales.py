@@ -72,6 +72,31 @@ def script_ia(vanilla: Path, factions: list[str]) -> str:
   </Patch>"""
 
 
+def rapport_ia(vanilla: Path, troupes: list[tuple[str, int]]) -> str:
+    """Réglage rapport_ia : chaque IA annonce à tous la première fois qu'elle a une escouade de chaque troupe
+    du mod (preuve en partie qu'elle les forme). Déclencheurs ajoutés au script de l'IA après ceux de
+    conditions-victoire (marge 400 ; ia-tactique : variables 3900-3905)."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    from hwtools.triggers import Bloc, signatures
+    ts = vanilla / "data" / "triggerscripts"
+    b = Bloc(ts / "skirmishai.triggerscript", signatures(ts), marge=400)
+    moi = 7  # MyPlayer (voir script_ia)
+    tous, faux, en_jeu, duree = b.v("PlayerList"), b.v("Bool", False), b.v("PlayerState", "Playing"), b.v("Time", 7000)
+    ids = [b.id_trigger() for _ in troupes]
+    depart = b.id_trigger()
+    b.trigger(depart, "CORP rapport IA : départ", [], [
+        b.e("GetPlayers", IncludeGaia=faux, PlayerState=en_jeu, PlayerList=tous),
+        *(b.e("TriggerActivate", Trigger=b.v("Trigger", i)) for i in ids)], actif=True)
+    for i, (sq, msg) in zip(ids, troupes):
+        b.trigger(i, f"CORP rapport IA : {sq}", [b.c("CanGetSquads", FilterPlayer=moi, FilterProtoSquad=b.v("ProtoSquad", sq))],
+                  [b.e("ShowMessage", PlayerList=tous, Message=b.v("LocStringID", msg), duration=duree)])
+    ops = b.operations().replace('<Add parent="TriggerVars">', '<Add parent="TriggerVars" si="rapport_ia">') \
+                        .replace('<Add parent="Triggers">', '<Add parent="Triggers" si="rapport_ia">')
+    return f"""
+  <Patch target="{SCRIPT_IA}">
+{ops}  </Patch>"""
+
+
 def listes_ia(lignes: dict[str, list[tuple[str, str, int]]], vanilla: Path) -> str:
     """Lignes des troupes dans les listes de production de l'IA, au MILIEU de chaque liste.
     L'IA commande la première ligne non satisfaite (skirmishai, déclencheurs 2317 → 131 → 136) et, quand
@@ -363,7 +388,16 @@ def main() -> int:
         </Effects>
       </Tech>""")
         tech_dbid += 1
-    ia_patch = script_ia(vanilla, sorted(ia_effets)) + listes_ia(ia_lignes, vanilla)
+    rapport, vus = [], set()
+    for rows in ia_lignes.values():
+        for k, sq, _ in rows:
+            if sq not in vus:
+                vus.add(sq)
+                fr, en_ = spec["escouades"][k]["fr"][0], spec["escouades"][k]["en"][0]
+                rapport.append((sq, texte(f"Rapport IA : une IA a formé {fr}", f"AI report: an AI trained {en_}")))
+    reglages["rapport_ia"] = {"type": "bool", "defaut": False,
+                              "description": "Vérification : message à tous la première fois qu'une IA forme chaque troupe du mod"}
+    ia_patch = script_ia(vanilla, sorted(ia_effets)) + listes_ia(ia_lignes, vanilla) + rapport_ia(vanilla, rapport)
 
     variants = "".join(f"""
     <Add parent="Tech{q(t)}/Effects">
@@ -435,7 +469,8 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     (pdir / "40-ia.xml").write_text(HEADER + f"""<!--
 IA d'escarmouche (PLAN A-05) : au démarrage, le script de l'IA active corp_ia_unsc et corp_ia_cov pour son
 joueur (les troupes spéciales deviennent formables depuis ses bâtiments de base, celles d'un leader seulement
-avec ce leader) ; chaque liste de production de sa faction les reçoit en fin de liste.
+avec ce leader) ; chaque liste de production de sa faction les reçoit au milieu (sinon presque jamais formées). Réglage
+rapport_ia : message à tous la première fois qu'une IA forme chacune (vérification en partie).
 -->
 <Patches>{ia_patch}
 </Patches>

@@ -2,7 +2,8 @@
 <!--
 IA d'escarmouche (PLAN A-05) : au démarrage, le script de l'IA active corp_ia_unsc et corp_ia_cov pour son
 joueur (les troupes spéciales deviennent formables depuis ses bâtiments de base, celles d'un leader seulement
-avec ce leader) ; chaque liste de production de sa faction les reçoit en fin de liste.
+avec ce leader) ; chaque liste de production de sa faction les reçoit au milieu (sinon presque jamais formées). Réglage
+rapport_ia : message à tous la première fois qu'une IA forme chacune (vérification en partie).
 -->
 <Patches>
   <Patch target="data/triggerscripts/skirmishai.triggerscript">
@@ -659,6 +660,359 @@ avec ce leader) ; chaque liste de production de sa faction les reçoit en fin de
     </Add>
     <Add parent="Table[@Name='UnscNewRush']" position="4" si="activer_alice">
       <Row><c>corp_inf_alice_01</c><c>1</c></Row>
+    </Add>
+  </Patch>
+  <Patch target="data/triggerscripts/skirmishai.triggerscript">
+    <Add parent="TriggerVars" si="rapport_ia">
+      <TriggerVar ID="4249" Type="PlayerList" Name="" IsNull="false" />
+      <TriggerVar ID="4250" Type="Bool" Name="" IsNull="false">False</TriggerVar>
+      <TriggerVar ID="4251" Type="PlayerState" Name="" IsNull="false">Playing</TriggerVar>
+      <TriggerVar ID="4252" Type="Time" Name="" IsNull="false">7000</TriggerVar>
+      <TriggerVar ID="4253" Type="Trigger" Name="" IsNull="false">3592</TriggerVar>
+      <TriggerVar ID="4254" Type="Trigger" Name="" IsNull="false">3593</TriggerVar>
+      <TriggerVar ID="4255" Type="Trigger" Name="" IsNull="false">3594</TriggerVar>
+      <TriggerVar ID="4256" Type="Trigger" Name="" IsNull="false">3595</TriggerVar>
+      <TriggerVar ID="4257" Type="Trigger" Name="" IsNull="false">3596</TriggerVar>
+      <TriggerVar ID="4258" Type="Trigger" Name="" IsNull="false">3597</TriggerVar>
+      <TriggerVar ID="4259" Type="Trigger" Name="" IsNull="false">3598</TriggerVar>
+      <TriggerVar ID="4260" Type="Trigger" Name="" IsNull="false">3599</TriggerVar>
+      <TriggerVar ID="4261" Type="Trigger" Name="" IsNull="false">3600</TriggerVar>
+      <TriggerVar ID="4262" Type="Trigger" Name="" IsNull="false">3601</TriggerVar>
+      <TriggerVar ID="4263" Type="Trigger" Name="" IsNull="false">3602</TriggerVar>
+      <TriggerVar ID="4264" Type="Trigger" Name="" IsNull="false">3603</TriggerVar>
+      <TriggerVar ID="4265" Type="Trigger" Name="" IsNull="false">3604</TriggerVar>
+      <TriggerVar ID="4266" Type="Trigger" Name="" IsNull="false">3605</TriggerVar>
+      <TriggerVar ID="4267" Type="Trigger" Name="" IsNull="false">3606</TriggerVar>
+      <TriggerVar ID="4268" Type="Trigger" Name="" IsNull="false">3607</TriggerVar>
+      <TriggerVar ID="4269" Type="Trigger" Name="" IsNull="false">3608</TriggerVar>
+      <TriggerVar ID="4270" Type="Trigger" Name="" IsNull="false">3609</TriggerVar>
+      <TriggerVar ID="4271" Type="ProtoSquad" Name="" IsNull="false">corp_inf_needlerElites_01</TriggerVar>
+      <TriggerVar ID="4272" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4273" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4274" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4275" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4276" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4277" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4278" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4279" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4280" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4281" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4282" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4283" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4284" Type="LocStringID" Name="" IsNull="false">60171</TriggerVar>
+      <TriggerVar ID="4285" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4286" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4287" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4288" Type="ProtoSquad" Name="" IsNull="false">corp_inf_hordeGrognards_01</TriggerVar>
+      <TriggerVar ID="4289" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4290" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4291" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4292" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4293" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4294" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4295" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4296" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4297" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4298" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4299" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4300" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4301" Type="LocStringID" Name="" IsNull="false">60172</TriggerVar>
+      <TriggerVar ID="4302" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4303" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4304" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4305" Type="ProtoSquad" Name="" IsNull="false">corp_inf_rapacesElite_01</TriggerVar>
+      <TriggerVar ID="4306" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4307" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4308" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4309" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4310" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4311" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4312" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4313" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4314" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4315" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4316" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4317" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4318" Type="LocStringID" Name="" IsNull="false">60173</TriggerVar>
+      <TriggerVar ID="4319" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4320" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4321" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4322" Type="ProtoSquad" Name="" IsNull="false">corp_inf_escarmoucheurs_01</TriggerVar>
+      <TriggerVar ID="4323" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4324" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4325" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4326" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4327" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4328" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4329" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4330" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4331" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4332" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4333" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4334" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4335" Type="LocStringID" Name="" IsNull="false">60174</TriggerVar>
+      <TriggerVar ID="4336" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4337" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4338" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4339" Type="ProtoSquad" Name="" IsNull="false">corp_inf_meuteNeedler_01</TriggerVar>
+      <TriggerVar ID="4340" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4341" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4342" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4343" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4344" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4345" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4346" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4347" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4348" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4349" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4350" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4351" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4352" Type="LocStringID" Name="" IsNull="false">60175</TriggerVar>
+      <TriggerVar ID="4353" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4354" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4355" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4356" Type="ProtoSquad" Name="" IsNull="false">corp_inf_phalangeRapaces_01</TriggerVar>
+      <TriggerVar ID="4357" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4358" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4359" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4360" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4361" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4362" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4363" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4364" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4365" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4366" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4367" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4368" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4369" Type="LocStringID" Name="" IsNull="false">60176</TriggerVar>
+      <TriggerVar ID="4370" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4371" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4372" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4373" Type="ProtoSquad" Name="" IsNull="false">corp_veh_wraithSiege_01</TriggerVar>
+      <TriggerVar ID="4374" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4375" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4376" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4377" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4378" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4379" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4380" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4381" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4382" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4383" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4384" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4385" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4386" Type="LocStringID" Name="" IsNull="false">60177</TriggerVar>
+      <TriggerVar ID="4387" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4388" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4389" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4390" Type="ProtoSquad" Name="" IsNull="false">corp_inf_alice_01</TriggerVar>
+      <TriggerVar ID="4391" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4392" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4393" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4394" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4395" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4396" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4397" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4398" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4399" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4400" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4401" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4402" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4403" Type="LocStringID" Name="" IsNull="false">60178</TriggerVar>
+      <TriggerVar ID="4404" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4405" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4406" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4407" Type="ProtoSquad" Name="" IsNull="false">corp_inf_douglas_01</TriggerVar>
+      <TriggerVar ID="4408" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4409" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4410" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4411" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4412" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4413" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4414" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4415" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4416" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4417" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4418" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4419" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4420" Type="LocStringID" Name="" IsNull="false">60179</TriggerVar>
+      <TriggerVar ID="4421" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4422" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4423" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4424" Type="ProtoSquad" Name="" IsNull="false">corp_inf_jerome_01</TriggerVar>
+      <TriggerVar ID="4425" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4426" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4427" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4428" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4429" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4430" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4431" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4432" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4433" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4434" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4435" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4436" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4437" Type="LocStringID" Name="" IsNull="false">60180</TriggerVar>
+      <TriggerVar ID="4438" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4439" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4440" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4441" Type="ProtoSquad" Name="" IsNull="false">corp_inf_anders_01</TriggerVar>
+      <TriggerVar ID="4442" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4443" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4444" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4445" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4446" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4447" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4448" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4449" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4450" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4451" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4452" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4453" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4454" Type="LocStringID" Name="" IsNull="false">60181</TriggerVar>
+      <TriggerVar ID="4455" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4456" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4457" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4458" Type="ProtoSquad" Name="" IsNull="false">corp_inf_milice_01</TriggerVar>
+      <TriggerVar ID="4459" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4460" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4461" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4462" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4463" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4464" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4465" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4466" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4467" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4468" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4469" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4470" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4471" Type="LocStringID" Name="" IsNull="false">60182</TriggerVar>
+      <TriggerVar ID="4472" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4473" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4474" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4475" Type="ProtoSquad" Name="" IsNull="false">corp_veh_rhino_01</TriggerVar>
+      <TriggerVar ID="4476" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4477" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4478" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4479" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4480" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4481" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4482" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4483" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4484" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4485" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4486" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4487" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4488" Type="LocStringID" Name="" IsNull="false">60183</TriggerVar>
+      <TriggerVar ID="4489" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4490" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4491" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4492" Type="ProtoSquad" Name="" IsNull="false">corp_veh_warthogReco_01</TriggerVar>
+      <TriggerVar ID="4493" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4494" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4495" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4496" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4497" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4498" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4499" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4500" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4501" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4502" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4503" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4504" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4505" Type="LocStringID" Name="" IsNull="false">60184</TriggerVar>
+      <TriggerVar ID="4506" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4507" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4508" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4509" Type="ProtoSquad" Name="" IsNull="false">corp_veh_forge_01</TriggerVar>
+      <TriggerVar ID="4510" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4511" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4512" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4513" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4514" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4515" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4516" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4517" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4518" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4519" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4520" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4521" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4522" Type="LocStringID" Name="" IsNull="false">60185</TriggerVar>
+      <TriggerVar ID="4523" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4524" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4525" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4526" Type="ProtoSquad" Name="" IsNull="false">corp_veh_elephantAssaut_01</TriggerVar>
+      <TriggerVar ID="4527" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4528" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4529" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4530" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4531" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4532" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4533" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4534" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4535" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4536" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4537" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4538" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4539" Type="LocStringID" Name="" IsNull="false">60186</TriggerVar>
+      <TriggerVar ID="4540" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4541" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4542" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4543" Type="ProtoSquad" Name="" IsNull="false">corp_inf_spartanOmega_01</TriggerVar>
+      <TriggerVar ID="4544" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4545" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4546" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4547" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4548" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4549" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4550" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4551" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4552" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4553" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4554" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4555" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4556" Type="LocStringID" Name="" IsNull="false">60187</TriggerVar>
+      <TriggerVar ID="4557" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4558" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4559" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4560" Type="ProtoSquad" Name="" IsNull="false">corp_air_sentinelles_01</TriggerVar>
+      <TriggerVar ID="4561" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="4562" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4563" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4564" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="4565" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4566" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4567" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="4568" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4569" Type="ObjectType" Name="" IsNull="true" />
+      <TriggerVar ID="4570" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="4571" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="4572" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="4573" Type="LocStringID" Name="" IsNull="false">60188</TriggerVar>
+      <TriggerVar ID="4574" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="4575" Type="Sound" Name="" IsNull="true" />
+      <TriggerVar ID="4576" Type="Bool" Name="" IsNull="true" />
+    </Add>
+    <Add parent="Triggers" si="rapport_ia">
+      <Trigger ID="3610" Name="CORP rapport IA : départ" Active="true" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And /></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10479" Type="GetPlayers" DBID="173" Version="2" CommentOut="false"><Input Name="IncludeGaia" SigID="2" Optional="false">4250</Input><Input Name="PlayerState" SigID="4" Optional="false">4251</Input><Output Name="PlayerList" SigID="1" Optional="false">4249</Output></Effect><Effect ID="10480" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4253</Input></Effect><Effect ID="10481" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4254</Input></Effect><Effect ID="10482" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4255</Input></Effect><Effect ID="10483" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4256</Input></Effect><Effect ID="10484" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4257</Input></Effect><Effect ID="10485" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4258</Input></Effect><Effect ID="10486" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4259</Input></Effect><Effect ID="10487" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4260</Input></Effect><Effect ID="10488" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4261</Input></Effect><Effect ID="10489" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4262</Input></Effect><Effect ID="10490" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4263</Input></Effect><Effect ID="10491" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4264</Input></Effect><Effect ID="10492" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4265</Input></Effect><Effect ID="10493" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4266</Input></Effect><Effect ID="10494" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4267</Input></Effect><Effect ID="10495" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4268</Input></Effect><Effect ID="10496" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4269</Input></Effect><Effect ID="10497" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">4270</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3592" Name="CORP rapport IA : corp_inf_needlerElites_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3271" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4272</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4271</Input><Input Name="FilterLocation" SigID="1" Optional="true">4273</Input><Input Name="FilterRadius" SigID="2" Optional="true">4274</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4275</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4276</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4277</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4278</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4279</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4280</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4281</Input><Output Name="FoundSquads" SigID="9" Optional="true">4282</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4283</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10498" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4285</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4286</Input><Input Name="QueueSound" SigID="4" Optional="true">4287</Input><Input Name="Message" SigID="5" Optional="false">4284</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3593" Name="CORP rapport IA : corp_inf_hordeGrognards_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3272" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4289</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4288</Input><Input Name="FilterLocation" SigID="1" Optional="true">4290</Input><Input Name="FilterRadius" SigID="2" Optional="true">4291</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4292</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4293</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4294</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4295</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4296</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4297</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4298</Input><Output Name="FoundSquads" SigID="9" Optional="true">4299</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4300</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10499" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4302</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4303</Input><Input Name="QueueSound" SigID="4" Optional="true">4304</Input><Input Name="Message" SigID="5" Optional="false">4301</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3594" Name="CORP rapport IA : corp_inf_rapacesElite_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3273" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4306</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4305</Input><Input Name="FilterLocation" SigID="1" Optional="true">4307</Input><Input Name="FilterRadius" SigID="2" Optional="true">4308</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4309</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4310</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4311</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4312</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4313</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4314</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4315</Input><Output Name="FoundSquads" SigID="9" Optional="true">4316</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4317</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10500" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4319</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4320</Input><Input Name="QueueSound" SigID="4" Optional="true">4321</Input><Input Name="Message" SigID="5" Optional="false">4318</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3595" Name="CORP rapport IA : corp_inf_escarmoucheurs_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3274" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4323</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4322</Input><Input Name="FilterLocation" SigID="1" Optional="true">4324</Input><Input Name="FilterRadius" SigID="2" Optional="true">4325</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4326</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4327</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4328</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4329</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4330</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4331</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4332</Input><Output Name="FoundSquads" SigID="9" Optional="true">4333</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4334</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10501" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4336</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4337</Input><Input Name="QueueSound" SigID="4" Optional="true">4338</Input><Input Name="Message" SigID="5" Optional="false">4335</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3596" Name="CORP rapport IA : corp_inf_meuteNeedler_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3275" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4340</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4339</Input><Input Name="FilterLocation" SigID="1" Optional="true">4341</Input><Input Name="FilterRadius" SigID="2" Optional="true">4342</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4343</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4344</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4345</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4346</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4347</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4348</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4349</Input><Output Name="FoundSquads" SigID="9" Optional="true">4350</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4351</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10502" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4353</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4354</Input><Input Name="QueueSound" SigID="4" Optional="true">4355</Input><Input Name="Message" SigID="5" Optional="false">4352</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3597" Name="CORP rapport IA : corp_inf_phalangeRapaces_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3276" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4357</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4356</Input><Input Name="FilterLocation" SigID="1" Optional="true">4358</Input><Input Name="FilterRadius" SigID="2" Optional="true">4359</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4360</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4361</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4362</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4363</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4364</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4365</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4366</Input><Output Name="FoundSquads" SigID="9" Optional="true">4367</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4368</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10503" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4370</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4371</Input><Input Name="QueueSound" SigID="4" Optional="true">4372</Input><Input Name="Message" SigID="5" Optional="false">4369</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3598" Name="CORP rapport IA : corp_veh_wraithSiege_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3277" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4374</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4373</Input><Input Name="FilterLocation" SigID="1" Optional="true">4375</Input><Input Name="FilterRadius" SigID="2" Optional="true">4376</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4377</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4378</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4379</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4380</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4381</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4382</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4383</Input><Output Name="FoundSquads" SigID="9" Optional="true">4384</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4385</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10504" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4387</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4388</Input><Input Name="QueueSound" SigID="4" Optional="true">4389</Input><Input Name="Message" SigID="5" Optional="false">4386</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3599" Name="CORP rapport IA : corp_inf_alice_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3278" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4391</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4390</Input><Input Name="FilterLocation" SigID="1" Optional="true">4392</Input><Input Name="FilterRadius" SigID="2" Optional="true">4393</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4394</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4395</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4396</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4397</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4398</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4399</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4400</Input><Output Name="FoundSquads" SigID="9" Optional="true">4401</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4402</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10505" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4404</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4405</Input><Input Name="QueueSound" SigID="4" Optional="true">4406</Input><Input Name="Message" SigID="5" Optional="false">4403</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3600" Name="CORP rapport IA : corp_inf_douglas_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3279" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4408</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4407</Input><Input Name="FilterLocation" SigID="1" Optional="true">4409</Input><Input Name="FilterRadius" SigID="2" Optional="true">4410</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4411</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4412</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4413</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4414</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4415</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4416</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4417</Input><Output Name="FoundSquads" SigID="9" Optional="true">4418</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4419</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10506" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4421</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4422</Input><Input Name="QueueSound" SigID="4" Optional="true">4423</Input><Input Name="Message" SigID="5" Optional="false">4420</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3601" Name="CORP rapport IA : corp_inf_jerome_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3280" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4425</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4424</Input><Input Name="FilterLocation" SigID="1" Optional="true">4426</Input><Input Name="FilterRadius" SigID="2" Optional="true">4427</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4428</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4429</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4430</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4431</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4432</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4433</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4434</Input><Output Name="FoundSquads" SigID="9" Optional="true">4435</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4436</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10507" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4438</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4439</Input><Input Name="QueueSound" SigID="4" Optional="true">4440</Input><Input Name="Message" SigID="5" Optional="false">4437</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3602" Name="CORP rapport IA : corp_inf_anders_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3281" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4442</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4441</Input><Input Name="FilterLocation" SigID="1" Optional="true">4443</Input><Input Name="FilterRadius" SigID="2" Optional="true">4444</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4445</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4446</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4447</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4448</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4449</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4450</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4451</Input><Output Name="FoundSquads" SigID="9" Optional="true">4452</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4453</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10508" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4455</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4456</Input><Input Name="QueueSound" SigID="4" Optional="true">4457</Input><Input Name="Message" SigID="5" Optional="false">4454</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3603" Name="CORP rapport IA : corp_inf_milice_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3282" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4459</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4458</Input><Input Name="FilterLocation" SigID="1" Optional="true">4460</Input><Input Name="FilterRadius" SigID="2" Optional="true">4461</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4462</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4463</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4464</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4465</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4466</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4467</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4468</Input><Output Name="FoundSquads" SigID="9" Optional="true">4469</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4470</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10509" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4472</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4473</Input><Input Name="QueueSound" SigID="4" Optional="true">4474</Input><Input Name="Message" SigID="5" Optional="false">4471</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3604" Name="CORP rapport IA : corp_veh_rhino_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3283" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4476</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4475</Input><Input Name="FilterLocation" SigID="1" Optional="true">4477</Input><Input Name="FilterRadius" SigID="2" Optional="true">4478</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4479</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4480</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4481</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4482</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4483</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4484</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4485</Input><Output Name="FoundSquads" SigID="9" Optional="true">4486</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4487</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10510" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4489</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4490</Input><Input Name="QueueSound" SigID="4" Optional="true">4491</Input><Input Name="Message" SigID="5" Optional="false">4488</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3605" Name="CORP rapport IA : corp_veh_warthogReco_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3284" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4493</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4492</Input><Input Name="FilterLocation" SigID="1" Optional="true">4494</Input><Input Name="FilterRadius" SigID="2" Optional="true">4495</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4496</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4497</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4498</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4499</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4500</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4501</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4502</Input><Output Name="FoundSquads" SigID="9" Optional="true">4503</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4504</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10511" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4506</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4507</Input><Input Name="QueueSound" SigID="4" Optional="true">4508</Input><Input Name="Message" SigID="5" Optional="false">4505</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3606" Name="CORP rapport IA : corp_veh_forge_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3285" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4510</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4509</Input><Input Name="FilterLocation" SigID="1" Optional="true">4511</Input><Input Name="FilterRadius" SigID="2" Optional="true">4512</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4513</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4514</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4515</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4516</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4517</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4518</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4519</Input><Output Name="FoundSquads" SigID="9" Optional="true">4520</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4521</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10512" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4523</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4524</Input><Input Name="QueueSound" SigID="4" Optional="true">4525</Input><Input Name="Message" SigID="5" Optional="false">4522</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3607" Name="CORP rapport IA : corp_veh_elephantAssaut_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3286" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4527</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4526</Input><Input Name="FilterLocation" SigID="1" Optional="true">4528</Input><Input Name="FilterRadius" SigID="2" Optional="true">4529</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4530</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4531</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4532</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4533</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4534</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4535</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4536</Input><Output Name="FoundSquads" SigID="9" Optional="true">4537</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4538</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10513" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4540</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4541</Input><Input Name="QueueSound" SigID="4" Optional="true">4542</Input><Input Name="Message" SigID="5" Optional="false">4539</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3608" Name="CORP rapport IA : corp_inf_spartanOmega_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3287" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4544</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4543</Input><Input Name="FilterLocation" SigID="1" Optional="true">4545</Input><Input Name="FilterRadius" SigID="2" Optional="true">4546</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4547</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4548</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4549</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4550</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4551</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4552</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4553</Input><Output Name="FoundSquads" SigID="9" Optional="true">4554</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4555</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10514" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4557</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4558</Input><Input Name="QueueSound" SigID="4" Optional="true">4559</Input><Input Name="Message" SigID="5" Optional="false">4556</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="3609" Name="CORP rapport IA : corp_air_sentinelles_01" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="3288" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">7</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">4561</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">4560</Input><Input Name="FilterLocation" SigID="1" Optional="true">4562</Input><Input Name="FilterRadius" SigID="2" Optional="true">4563</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">4564</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">4565</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">4566</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">4567</Input><Input Name="FilterSquadList" SigID="10" Optional="true">4568</Input><Input Name="FilterObjectType" SigID="11" Optional="true">4569</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">4570</Input><Output Name="FoundSquads" SigID="9" Optional="true">4571</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">4572</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="10515" Type="ShowMessage" DBID="904" Version="1" CommentOut="false"><Input Name="Player" SigID="1" Optional="true">4574</Input><Input Name="PlayerList" SigID="2" Optional="true">4249</Input><Input Name="Sound" SigID="3" Optional="true">4575</Input><Input Name="QueueSound" SigID="4" Optional="true">4576</Input><Input Name="Message" SigID="5" Optional="false">4573</Input><Input Name="duration" SigID="6" Optional="false">4252</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
     </Add>
   </Patch>
 </Patches>
