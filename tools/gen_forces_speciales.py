@@ -240,6 +240,61 @@ def listes_ia(lignes: dict[str, list[tuple[str, str, int]]], vanilla: Path) -> s
     return "".join(out)
 
 
+def fichier_art(vanilla: Path, vis: str) -> Path | None:
+    """Fichier d'un modèle : celui du module s'il en fournit un (files/art/…), sinon celui du jeu."""
+    rel = Path("art", *vis.replace("\\", "/").split("/"))
+    for base in (MOD / "files", vanilla):
+        f = base / rel
+        if not f.parent.is_dir():
+            continue
+        c = next((x for x in f.parent.iterdir() if x.name.lower() == f.name.lower()), None)
+        if c:
+            return c
+    return None
+
+
+def anims_vis(vanilla: Path, vis: str | None) -> set[str]:
+    f = fichier_art(vanilla, vis) if vis else None
+    return set(re.findall(r'<anim[^>]*type="([^"]+)"', f.read_text("utf-8", "replace"))) if f else set()
+
+
+def sortie_directe(naissance: dict, anims: set[str]) -> dict:
+    """Une unité née dans un bâtiment UNSC en sort par ses animations de naissance (Train, TrainAirlock…), du
+    point d'apparition au point de sortie. Sans la première (modèles de créatures et de campagne : Rhino, tireurs,
+    milice…), elle restait bloquée dans le bâtiment : elle apparaît alors directement au point de sortie."""
+    # anim0 / anim1 seulement : les Spartans du jeu n'ont pas TrainAirlock (anim2) et sortent normalement
+    manque = [v for k, v in naissance.items() if k in ("anim0", "anim1") and v not in anims]
+    if not manque or not naissance.get("endPoint") or naissance.get("spawnpoint") == naissance["endPoint"]:
+        return naissance
+    n = {k: v for k, v in naissance.items() if not k.startswith("anim")}
+    n["spawnpoint"] = n["endPoint"]
+    return n
+
+
+def vis_equipage(vanilla: Path, spec: dict) -> str:
+    """Modèle dont les pièces liées à une amélioration (tourelle, canon, mitrailleur, passager du Warthog)
+    sont visibles d'office : tous les cas (défaut et améliorations) reprennent celui de l'amélioration donnée.
+    Écrit dans files/art/ du module ; renvoie le chemin du modèle pour <Visual>."""
+    src = fichier_art(vanilla, spec["source"]).read_text("utf-8")
+    tech = spec["tech"].lower()
+
+    def bloc(m: re.Match) -> str:
+        logic = m.group(0)
+        datas = re.findall(r'<logicdata value="([^"]*)".*?</logicdata>', logic, re.S)
+        corps = {v.lower(): x for v, x in zip(datas, re.findall(r'<logicdata value="[^"]*".*?</logicdata>', logic, re.S))}
+        if tech not in corps:
+            return logic
+        for v, x in corps.items():  # chaque cas (défaut, améliorations 1 et 2) prend les pièces de « tech »
+            logic = logic.replace(x, re.sub(r'value="[^"]*"', f'value="{v}"', corps[tech], count=1))
+        return logic
+
+    out = re.sub(r'<logic type="Tech">.*?</logic>', bloc, src, flags=re.S)
+    dest = MOD / "files" / "art" / Path(*spec["nom"].replace("\\", "/").split("/"))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(out, "utf-8")
+    return spec["nom"]
+
+
 def ecrire_copies(vanilla: Path, objects: dict, modeles: list) -> None:
     """copies.txt : fichiers graphiques des troupes absents des archives de l'escarmouche (modèles de la
     campagne, animations des créatures de certaines cartes). L'installeur les recopie depuis le jeu du joueur :
@@ -310,7 +365,11 @@ def main() -> int:
         reglages[f"activer_{cle}"] = {"type": "bool", "defaut": True, "description": f"{e['fr'][0]} disponible"}
         reglages[f"cout_{cle}"] = {"type": "int", "defaut": e["cout"], "min": 0, "max": 10000,
                                    "description": f"Coût en ravitaillement : {e['fr'][0]}"}
-        birth = spec["naissances"][e["naissance"]]
+        if e.get("equipage"):  # modèle avec équipage visible d'office (Warthog de reconnaissance)
+            e.setdefault("unite", {})["Visual"] = vis_equipage(vanilla, e["equipage"])
+        premier_src = (e.get("unite_source") or src.find("Units/Unit").text).strip().lower()
+        birth = sortie_directe(spec["naissances"][e["naissance"]],
+                               anims_vis(vanilla, e.get("unite", {}).get("Visual") or objects[premier_src].findtext("Visual")))
         battrs = " ".join(f"{k}={quoteattr(v)}" for k, v in birth.items())
         power = f'\n      <Cost resourcetype="Power">{e["puissance"]}</Cost>' if e.get("puissance") else ""
         sq_ops.append(f"""
@@ -393,7 +452,8 @@ def main() -> int:
   <Patch target="data/tactics/{fichier}" source="data/tactics/{tac['source']}">{''.join(ops)}
   </Patch>""")
                 obj_ops.append(f'\n    <Set path="Object{q(cop)}/Tactics">{fichier}</Set>')
-            modeles.append((cle, (e.get("unite", {}).get("Visual") if rang == 0 else None) or unit.findtext("Visual"),
+            vis_dep = e["equipage"]["source"] if e.get("equipage") else e.get("unite", {}).get("Visual")
+            modeles.append((cle, (vis_dep if rang == 0 else None) or unit.findtext("Visual"),
                             tac["source"] if tac else unit.findtext("Tactics")))
             if len(copies) > 1:
                 sq_net.append(f'\n    <Set path="Squad{q(new)}/Units/Unit[.=\'{nom_src}\']">{cop}</Set>')

@@ -5,6 +5,7 @@ Lancement : .venv\\Scripts\\python -m unittest discover -s tests -v
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -270,6 +271,27 @@ class TestBuild(unittest.TestCase):
 
 
 class ForcesSpeciales(unittest.TestCase):
+    def test_chaque_troupe_sort_de_son_batiment(self):
+        # Sortie d'un bâtiment UNSC : par l'animation anim0 de la naissance ; sans elle (Rhino, tireurs…),
+        # l'unité restait bloquée au point d'apparition → elle doit naître au point de sortie.
+        import gen_forces_speciales as gen
+        racine = Path(__file__).resolve().parents[1]
+        vanilla = racine / "_vanilla"
+        if not (vanilla / "data/objects.xml").exists():
+            self.skipTest("_vanilla absent")
+        patch = (racine / "modules/forces-speciales/patches/20-escouades.xml").read_text("utf-8")
+        conception = json.loads((racine / "modules/forces-speciales/conception.json").read_text("utf-8"))
+        objects = {o.get("name").lower(): o for o in ET.parse(vanilla / "data/objects.xml").getroot()}
+        escouades = {(q.get("name") or "").lower(): q for q in ET.parse(vanilla / "data/squads.xml").getroot()}
+        for cle, e in conception["escouades"].items():
+            with self.subTest(cle):
+                bloc = re.split(rf"Squad\[@name='[^']*'\]\" set-name=\"{e['nom_interne']}\"", patch)[1].split("<!--", 1)[0]
+                birth = ET.fromstring(bloc[bloc.index("<Birth"):bloc.index("</Birth>") + 8])
+                unite = e.get("unite_source") or escouades[e["copie_de"].lower()].find("Units/Unit").text.strip()
+                vis = e.get("unite", {}).get("Visual") or objects[unite.lower()].findtext("Visual")
+                if birth.get("endPoint") and birth.get("spawnpoint") != birth.get("endPoint"):
+                    self.assertIn(birth.get("anim0"), gen.anims_vis(vanilla, vis))
+
     def test_chaque_escouade_formable_est_activee(self):
         # Une escouade reste grisée tant qu'une technologie de faction ne l'active pas (Enable sur ProtoSquad).
         racine = Path(__file__).resolve().parents[1] / "modules/forces-speciales"

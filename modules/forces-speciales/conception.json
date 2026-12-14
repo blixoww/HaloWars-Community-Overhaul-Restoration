@@ -1570,7 +1570,7 @@
    "cout": 300,
    "puissance": 1,
    "temps": 30,
-   "naissance": "unsc_vehicule",
+   "naissance": "unsc_qg_vehicule",
    "unite": {
     "Hitpoints": 3000,
     "LOS": 100
@@ -1594,11 +1594,11 @@
    },
    "fr": [
     "WARTHOG DE RECONNAISSANCE",
-    "Warthog de l'édition collector, jamais utilisé : canon Gauss anti-véhicule et lance-grenades d'emblée, vision étendue (100), châssis renforcé (3 000 PV)."
+    "Warthog de l'édition collector, jamais utilisé : canon Gauss anti-véhicule et lance-grenades d'emblée, vision étendue (100), châssis renforcé (3 000 PV) ; mitrailleur et grenadier à bord dès le départ. Base, menu Soutien."
    ],
    "en": [
     "RECON WARTHOG",
-    "Collector's edition Warthog, never used: anti-vehicle Gauss cannon and grenade launcher from the start, extended sight (100), reinforced chassis (3,000 HP)."
+    "Collector's edition Warthog, never used: anti-vehicle Gauss cannon and grenade launcher from the start, extended sight (100), reinforced chassis (3,000 HP); gunner and grenadier aboard from the start. Base, Support menu."
    ],
    "ameliorations": [
     {
@@ -1662,7 +1662,12 @@
      "puissance": 2,
      "temps": 50
     }
-   ]
+   ],
+   "equipage": {
+    "source": "unsc\\vehicle\\warthog_01\\warthogLCE_01.vis",
+    "tech": "Unsc_warthog_upgrade3",
+    "nom": "unsc\\vehicle\\warthog_01\\corp_warthogReco_01.vis"
+   }
   },
   "wraith_siege": {
    "nom_interne": "corp_veh_wraithSiege_01",
@@ -1945,128 +1950,6 @@
     }
    ],
    "_doc_source": "Moniteur des fichiers du jeu (cov_air_monitor_01, escouade sans icône ni population) : 1 500 PV au lieu de 500, population 1, icône des Sentinelles."
-  },
-  "warthog_spartan": {
-   "nom_interne": "corp_veh_warthogSpartan_01",
-   "copie_de": "unsc_veh_warthog_01",
-   "unite_source": "cpgn_scn10_warthog_01",
-   "cout": 450,
-   "puissance": 1,
-   "temps": 30,
-   "naissance": "unsc_qg_vehicule",
-   "unite": {
-    "Hitpoints": 6500,
-    "Pop": 2
-   },
-   "tactiques": {
-    "source": "cpgn_scn10_warthog_01.tactics",
-    "set": [
-     [
-      "Weapon[Name='Machinegun']/DamagePerSecond",
-      150
-     ],
-     [
-      "Weapon[Name='Machinegun']/MaxRange",
-      45
-     ],
-     [
-      "Weapon[Name='GroundToGroundMissileLauncher']/DamagePerSecond",
-      70
-     ],
-     [
-      "Weapon[Name='GroundToGroundMissileLauncher']/MaxRange",
-      55
-     ],
-     [
-      "Weapon[Name='GroundToAirMissileLauncher']/DamagePerSecond",
-      70
-     ],
-     [
-      "Weapon[Name='GroundToAirMissileLauncher']/MaxRange",
-      55
-     ],
-     [
-      "Weapon[Name='Ram']/DamagePerSecond",
-      500
-     ]
-    ]
-   },
-   "fr": [
-    "WARTHOG SPARTAN",
-    "Le Warthog de la campagne avec ses Spartans à bord : mitrailleuse lourde, missiles contre véhicules, bâtiments et appareils, blindage renforcé (6 500 PV). Base, menu Soutien."
-   ],
-   "en": [
-    "SPARTAN WARTHOG",
-    "The campaign Warthog with its Spartans aboard: heavy machine gun, missiles against vehicles, buildings and aircraft, reinforced armor (6,500 HP). Base, Support menu."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "MUNITIONS PERFORANTES",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "PIERCING ROUNDS",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 150,
-     "puissance": 1,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "BLINDAGE SPARTAN",
-      "Points de vie +25 %."
-     ],
-     "en": [
-      "SPARTAN PLATING",
-      "Hit points +25%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.25
-      ]
-     ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 40
-    },
-    {
-     "fr": [
-      "PILOTES D'ÉLITE",
-      "Dégâts +15 %, vitesse +15 %, points de vie +20 %."
-     ],
-     "en": [
-      "ELITE DRIVERS",
-      "Damage +15%, speed +15%, hit points +20%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.15
-      ],
-      [
-       "MaximumVelocity",
-       1.15
-      ],
-      [
-       "Hitpoints",
-       1.2
-      ]
-     ],
-     "cout": 450,
-     "puissance": 3,
-     "temps": 60
-    }
-   ],
-   "_doc_source": "cpgn_scn10_warthog_01 (missions 1, 8 et 15) : modèle spartan_warthog_01, disponible en escarmouche. Valeurs de campagne (30 059 PV, mitrailleuse 800) ramenées à celles d'une troupe."
   },
   "tireurs_rebelles": {
    "nom_interne": "corp_inf_tireursRebelles_01",
@@ -2425,11 +2308,6 @@
       "escouade": "rhino"
      }
     ],
-    "2": [
-     {
-      "escouade": "warthog_reco"
-     }
-    ],
     "3": [
      {
       "escouade": "forge",
@@ -2484,7 +2362,7 @@
    "emplacements": {
     "1": [
      {
-      "escouade": "warthog_spartan"
+      "escouade": "warthog_reco"
      }
     ],
     "2": [
