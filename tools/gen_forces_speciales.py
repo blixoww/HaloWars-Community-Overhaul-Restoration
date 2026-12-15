@@ -455,6 +455,7 @@ def main() -> int:
                 fichier = f"{cop}.tactics"
                 ops = [f'\n    <Set path="{c}">{v}</Set>' for c, v in tac.get("set", [])]
                 ops += [f'\n    <Remove path="{c}" all="true" />' for c in tac.get("remove", [])]
+                ops += [f'\n    <Add parent="{c}">{x}</Add>' for c, x in tac.get("ajouts", [])]  # actions, règles
                 for k in manque:
                     a, r = TRANSIT[k]
                     ops.append(f'\n    <Add parent=".">{a}</Add>\n    <Add parent="Tactic" position="first">{r}</Add>')

@@ -99,3 +99,19 @@ art/unsc/air/pelican_01/pelican_01_rm.ddx
 # meute
 art/covenant/infantry/weapons_01/plasma_pistol_01/plasma_pistol_01_sp.ddx
 art/creep/infantry/grunt_01/grunt_01.ugx
+# police
+art/campaign/npc/arcadiapolice_01/arcadiapolice_01.ugx
+art/campaign/npc/arcadiapolice_01/arcadiapolice_01_df.ddx
+art/campaign/npc/arcadiapolice_01/arcadiapolice_01_nm.ddx
+art/campaign/npc/arcadiapolice_01/arcadiapolice_01_sp.ddx
+art/campaign/npc/arcadiapolice_01/combat_crouchjog_forward_01.uax
+art/campaign/npc/arcadiapolice_01/idle_01.uax
+art/campaign/npc/arcadiapolice_01/idle_02.uax
+art/campaign/npc/arcadiapolice_01/jog_01.uax
+art/campaign/npc/arcadiapolice_01/jog_02.uax
+art/campaign/npc/civilian_01/citizen_01/death_01.uax
+art/campaign/npc/civilian_01/citizen_01/death_02.uax
+art/campaign/npc/civilian_01/citizen_01/death_03.uax
+art/campaign/npc/civilian_01/citizen_01/death_04.uax
+art/campaign/npc/civilian_01/citizen_01/death_headshot_01.uax
+art/campaign/npc/civilian_01/citizen_01/death_headshot_02.uax

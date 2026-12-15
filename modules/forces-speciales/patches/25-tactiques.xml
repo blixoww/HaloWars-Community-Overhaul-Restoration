@@ -65,4 +65,13 @@
     <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
     <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
   </Patch>
+  <!-- POLICE D'ARCADIA : tactiques propres, d'après cpgn_npc_arcadiapolice_01.tactics -->
+  <Patch target="data/tactics/corp_inf_policeArcadia_01.tactics" source="data/tactics/cpgn_npc_arcadiapolice_01.tactics">
+    <Set path="Weapon[Name='Pistol']/DamagePerSecond">9</Set>
+    <Set path="Weapon[Name='Pistol']/MaxRange">28</Set>
+    <Add parent="."><Action><Name>Capture</Name><ActionType>Capture</ActionType><Anim>Idle</Anim><WorkRate>0.167</WorkRate><WorkRange>4</WorkRange></Action></Add>
+    <Add parent="Tactic"><TargetRule><GaiaOwned /><TargetType>CapturePoint</TargetType><TargetState>Capturable</TargetState><Action>Capture</Action></TargetRule></Add>
+    <Add parent="Tactic"><TargetRule><Relation>Enemy</Relation><TargetType>CapturePoint</TargetType><TargetState>Capturable</TargetState><Action>Capture</Action></TargetRule></Add>
+    <Add parent="Tactic"><TargetRule><Relation>Neutral</Relation><TargetType>CapturePoint</TargetType><TargetState>Capturable</TargetState><Action>Capture</Action></TargetRule></Add>
+  </Patch>
 </Patches>
