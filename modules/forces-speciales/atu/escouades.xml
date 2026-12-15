@@ -1,4 +1,235 @@
 <Squads>
+<Squad name="cov_veh_ghost_grunt_01" formationType="Line" dbid="913">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\veh_ghost</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>3058</DisplayNameID>
+		<RolloverTextID>3059</RolloverTextID>
+		<PrereqTextID>240</PrereqTextID>
+		<RoleTextID>518</RoleTextID>
+		<BuildPoints>8</BuildPoints>
+		<Cost resourcetype="Supplies">90</Cost>
+		<SubSelectSort>610</SubSelectSort>
+		<LeashDistance>45</LeashDistance>
+		<LeashDeadzone>15</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>25</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
+		<HPBar offset="0,9,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">cov_veh_ghost_grunt_01</Unit>
+		</Units>
+		<Sound Type="MoveChatter">play_cov_batchat_ghost_move</Sound>
+		<Sound Type="MoveAttackChatter">play_cov_batchat_ghost_moveattack</Sound>
+		<Sound Type="AttackChatter">play_cov_batchat_ghost_action</Sound>
+		<Sound Type="Cheer">play_cov_batchat_ghost_cheer</Sound>
+		<Sound Type="IdleChatter">play_cov_batchat_ghost_idle</Sound>
+		<Sound Type="KillEnemy">play_cov_batchat_ghost_killenemy</Sound>
+		<Sound Type="AllyKilled">play_cov_batchat_ghost_allykilled</Sound>
+		<TurnRadius min="0.1" max="4" />
+		<Flag>Chatter</Flag>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="cov_veh_ghostbrute_01" formationType="Line" dbid="913">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\veh_ghost</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>126110</DisplayNameID>
+		<RolloverTextID>125342</RolloverTextID>
+		<PrereqTextID>240</PrereqTextID>
+		<RoleTextID>518</RoleTextID>
+		<BuildPoints>12</BuildPoints>
+		<Cost resourcetype="Supplies">150</Cost>
+		<SubSelectSort>610</SubSelectSort>
+		<LeashDistance>45</LeashDistance>
+		<LeashDeadzone>15</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>25</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
+		<HPBar offset="0,9,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">cov_veh_ghostbrute_01</Unit>
+		</Units>
+		<Sound Type="MoveChatter">play_cov_batchat_ghost_move</Sound>
+		<Sound Type="MoveAttackChatter">play_cov_batchat_ghost_moveattack</Sound>
+		<Sound Type="AttackChatter">play_cov_batchat_ghost_action</Sound>
+		<Sound Type="Cheer">play_cov_batchat_ghost_cheer</Sound>
+		<Sound Type="IdleChatter">play_cov_batchat_ghost_idle</Sound>
+		<Sound Type="KillEnemy">play_cov_batchat_ghost_killenemy</Sound>
+		<Sound Type="AllyKilled">play_cov_batchat_ghost_allykilled</Sound>
+		<TurnRadius min="0.1" max="4" />
+		<Flag>Chatter</Flag>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="cov_veh_needlerghost_01" formationType="Line" dbid="913">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\veh_ghost</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>125341</DisplayNameID>
+		<RolloverTextID>125342</RolloverTextID>
+		<PrereqTextID>240</PrereqTextID>
+		<RoleTextID>518</RoleTextID>
+		<BuildPoints>12</BuildPoints>
+		<Cost resourcetype="Supplies">150</Cost>
+		<SubSelectSort>610</SubSelectSort>
+		<LeashDistance>45</LeashDistance>
+		<LeashDeadzone>15</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>25</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
+		<HPBar offset="0,9,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">cov_veh_needlerghost_01</Unit>
+		</Units>
+		<Sound Type="MoveChatter">play_cov_batchat_ghost_move</Sound>
+		<Sound Type="MoveAttackChatter">play_cov_batchat_ghost_moveattack</Sound>
+		<Sound Type="AttackChatter">play_cov_batchat_ghost_action</Sound>
+		<Sound Type="Cheer">play_cov_batchat_ghost_cheer</Sound>
+		<Sound Type="IdleChatter">play_cov_batchat_ghost_idle</Sound>
+		<Sound Type="KillEnemy">play_cov_batchat_ghost_killenemy</Sound>
+		<Sound Type="AllyKilled">play_cov_batchat_ghost_allykilled</Sound>
+		<TurnRadius min="0.1" max="4" />
+		<Flag>Chatter</Flag>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="cov_veh_heavywraith_01" dbid="917">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\veh_wraith</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>126173</DisplayNameID>
+		<RolloverTextID>10131</RolloverTextID>
+		<PrereqTextID>242</PrereqTextID>
+		<RoleTextID>501</RoleTextID>
+		<BuildPoints>22</BuildPoints>
+		<Cost resourcetype="Supplies">515</Cost>
+		<Cost resourcetype="Power">2</Cost>
+		<SubSelectSort>6500</SubSelectSort>
+		<LeashDistance>20</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>15</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint04" endPoint="bone_spawnPoint04">Trained</Birth>
+		<HPBar offset="0,12,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">cov_veh_heavywraith_01</Unit>
+		</Units>
+		<TurnRadius min="0.1" max="4" />
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="cov_veh_wraithaa_01" dbid="917">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\veh_wraith</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99491</DisplayNameID>
+		<RolloverTextID>99490</RolloverTextID>
+		<PrereqTextID>242</PrereqTextID>
+		<RoleTextID>501</RoleTextID>
+		<BuildPoints>26</BuildPoints>
+		<Cost resourcetype="Supplies">500</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>6500</SubSelectSort>
+		<LeashDistance>20</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>0</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint04" endPoint="bone_spawnPoint04">Trained</Birth>
+		<HPBar offset="0,12,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">cov_veh_wraithaa_01</Unit>
+		</Units>
+		<TurnRadius min="0.1" max="4" />
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="cov_veh_shadow_01" dbid="917">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\veh_wraith</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>126102</DisplayNameID>
+		<RolloverTextID>99175</RolloverTextID>
+		<PrereqTextID>242</PrereqTextID>
+		<RoleTextID>509</RoleTextID>
+		<BuildPoints>26</BuildPoints>
+		<Cost resourcetype="Supplies">350</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>6500</SubSelectSort>
+		<LeashDistance>20</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>0</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint04" endPoint="bone_spawnPoint04">Trained</Birth>
+		<HPBar offset="0,12,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">cov_veh_shadow_01</Unit>
+		</Units>
+		<TurnRadius min="0.1" max="4" />
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>	
+        </Squad>
+<Squad name="cov_veh_prowler_01" formationType="Line" dbid="913">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\veh_ghost</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>126104</DisplayNameID>
+		<RolloverTextID>99217</RolloverTextID>
+		<PrereqTextID>240</PrereqTextID>
+		<RoleTextID>501</RoleTextID>
+		<BuildPoints>25</BuildPoints>
+		<Cost resourcetype="Supplies">250</Cost>
+		<SubSelectSort>611</SubSelectSort>
+		<LeashDistance>45</LeashDistance>
+		<LeashDeadzone>15</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>25</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
+		<HPBar offset="0,9,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">cov_veh_prowler_01</Unit>
+		</Units>
+		<TurnRadius min="0.1" max="4" />
+		<Flag>Chatter</Flag>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
 <Squad name="cov_veh_revenant_01" formationType="Line" dbid="913">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\veh_ghost</PortraitIcon>
 		<MinimapIcon size="8">Square</MinimapIcon>
@@ -66,6 +297,450 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad>
+<Squad name="cov_air_templeBanshee_01" dbid="888">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\air_banshee</PortraitIcon>
+		<MinimapIcon size="8">Triangle</MinimapIcon>
+		<DisplayNameID>126113</DisplayNameID>
+		<RolloverTextID>10141</RolloverTextID>
+		<PrereqTextID>243</PrereqTextID>
+		<RoleTextID>502</RoleTextID>
+		<BuildPoints>17</BuildPoints>
+		<LeashDistance>45</LeashDistance>
+		<LeashDeadzone>15</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>25</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint03">Trained</Birth>
+		<Cost resourcetype="Supplies">250</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>8100</SubSelectSort>
+		<HPBar offset="0,7,0">COV_HealthShield</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">cov_air_templeBanshee_01</Unit>
+		</Units>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>false</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="cpgn_inf_brutesquad_01" formationType="Flock" dbid="903">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\inf_brute</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>126111</DisplayNameID>
+		<RolloverTextID>3047</RolloverTextID>
+		<PrereqTextID>241</PrereqTextID>
+		<RoleTextID>519</RoleTextID>
+		<BuildPoints>24</BuildPoints>
+		<Cost resourcetype="Supplies">150</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>4800</SubSelectSort>
+		<LeashDistance>55</LeashDistance>
+		<LeashDeadzone>25</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>25</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
+		<HPBar offset="0,8,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="2" role="normal">cov_inf_bruteCaptain_01</Unit>
+			<Unit count="2" role="normal">cov_inf_brutePlasmaRifle_01</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_cov_grunts_walk</Sound>
+		<Sound Type="StopMove">stop_ani_cov_grunts_move</Sound>
+		<Sound Type="StopExist">stop_ani_cov_grunts_exist</Sound>
+		<Sound Type="StartJump">start_move_brute_jump_jet</Sound>
+		<Sound Type="StopJump">stop_move_brute_jump_jet</Sound>
+		<Sound Type="MoveChatter">play_cov_batchat_brute_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_cov_batchat_brute_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_cov_batchat_brute_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_cov_batchat_brute_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_cov_batchat_brute_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_cov_batchat_brute_action</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_cov_batchat_brute_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_cov_batchat_brute_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_cov_batchat_brute_forerunner_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_cobra_01">play_cov_batchat_brute_cobra_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_cyclops_01">play_cov_batchat_brute_cyclops_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_flameMarine_01">play_cov_batchat_brute_flame_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_gremlin_01">play_cov_batchat_brute_gremlin_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_grizzly_01">play_cov_batchat_brute_grizzly_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_hawk_01">play_cov_batchat_brute_hawk_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_hornet_01">play_cov_batchat_brute_hornet_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_marine_01">play_cov_batchat_brute_marine_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_spartan_01">play_cov_batchat_brute_spartan_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_scorpion_01">play_cov_batchat_brute_scorpion_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_vulture_01">play_cov_batchat_brute_vulture_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_warthog_01">play_cov_batchat_brute_warthog_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_wolverine_01">play_cov_batchat_brute_wolverine_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_cov_batchat_brute_moveattack</Sound>
+		<Sound Type="Cheer">play_cov_batchat_brute_cheer</Sound>
+		<Sound Type="IdleChatter">play_cov_batchat_brute_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_cov_batchat_brute_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_cov_batchat_brute_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_cov_batchat_brute_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_cov_batchat_brute_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_cov_batchat_brute_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_cobra_01">play_cov_batchat_brute_cobra_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_cyclops_01">play_cov_batchat_brute_cyclops_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_flameMarine_01">play_cov_batchat_brute_flame_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_gremlin_01">play_cov_batchat_brute_gremlin_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_grizzly_01">play_cov_batchat_brute_grizzly_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_hawk_01">play_cov_batchat_brute_hawk_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_hornet_01">play_cov_batchat_brute_hornet_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_marine_01">play_cov_batchat_brute_marine_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_spartan_01">play_cov_batchat_brute_spartan_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_scorpion_01">play_cov_batchat_brute_scorpion_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_vulture_01">play_cov_batchat_brute_vulture_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_warthog_01">play_cov_batchat_brute_warthog_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_wolverine_01">play_cov_batchat_brute_wolverine_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_cov_batchat_brute_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_cov_batchat_brute_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_cov_batchat_brute_forerunner_killed</Sound>
+		<Sound Type="AllyKilled">play_cov_batchat_brute_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_cov_batchat_brute_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_cov_batchat_brute_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_cov_batchat_brute_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_cobra_01">play_cov_batchat_brute_cobra_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_cyclops_01">play_cov_batchat_brute_cyclops_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_flameMarine_01">play_cov_batchat_brute_flame_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_gremlin_01">play_cov_batchat_brute_gremlin_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_grizzly_01">play_cov_batchat_brute_grizzly_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_hawk_01">play_cov_batchat_brute_hawk_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_hornet_01">play_cov_batchat_brute_hornet_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_marine_01">play_cov_batchat_brute_marine_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_spartan_01">play_cov_batchat_brute_spartan_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_scorpion_01">play_cov_batchat_brute_scorpion_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_vulture_01">play_cov_batchat_brute_vulture_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_warthog_01">play_cov_batchat_brute_warthog_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_wolverine_01">play_cov_batchat_brute_wolverine_waskilled</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_arbiter_01">play_cov_batchat_brute_arbiter_death</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_bruteChief_01">play_cov_batchat_brute_brute_death</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_prophet_01">play_cov_batchat_brute_prophet_death</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_arbiter_01">play_cov_batchat_brute_arbiter_birth</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_bruteChief_01">play_cov_batchat_brute_brute_birth</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_prophet_01">play_cov_batchat_brute_prophet_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_arbiter_01">play_cov_batchat_brute_arbiter_join</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_bruteChief_01">play_cov_batchat_brute_brute_join</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_prophet_01">play_cov_batchat_brute_prophet_join</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_cov_batchat_brute_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_cov_batchat_brute_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_cov_batchat_brute_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_cov_batchat_brute_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage">play_cov_batchat_brute_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_cov_batchat_brute_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_cov_batchat_brute_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_cov_batchat_brute_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_cov_batchat_brute_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_cov_batchat_brute_unscleader_commandeer</Sound>
+		<Sound Type="ReactHotDrop">play_cov_batchat_brute_covleader_hotdrop</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>Chatter</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>  
+	</Squad>
+<Squad name="cov_inf_elitegeneral_01" formationType="Line" dbid="3014">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\inf_grunt</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99993</DisplayNameID>
+		<RolloverTextID>99992</RolloverTextID>
+		<BuildPoints>10</BuildPoints>
+		<RoleTextID>503</RoleTextID>
+		<Cost resourcetype="Supplies">125</Cost>
+		<Cost resourcetype="Power">0</Cost>
+		<SubSelectSort>4002</SubSelectSort>
+		<HPBar offset="0,8,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<LeashDistance>45</LeashDistance>
+		<LeashDeadzone>15</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>30</AggroDistance>
+		<Units>
+			<Unit count="1" role="normal">cov_inf_elitegeneral_01</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_cov_grunts_walk</Sound>
+		<Sound Type="StopMove">stop_ani_cov_grunts_move</Sound>
+		<Sound Type="StopExist">stop_ani_cov_grunts_exist</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>Chatter</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>	
+        </Squad>
+<Squad name="cov_inf_bruteJumpPack_01" formationType="Flock" dbid="903">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\inf_brute</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99322</DisplayNameID>
+		<RolloverTextID>99321</RolloverTextID>
+		<PrereqTextID>241</PrereqTextID>
+		<RoleTextID>519</RoleTextID>
+		<BuildPoints>24</BuildPoints>
+		<Cost resourcetype="Supplies">150</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>4800</SubSelectSort>
+		<LeashDistance>55</LeashDistance>
+		<LeashDeadzone>25</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>25</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
+		<HPBar offset="0,8,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="2" role="normal">cov_inf_brute_01</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_cov_grunts_walk</Sound>
+		<Sound Type="StopMove">stop_ani_cov_grunts_move</Sound>
+		<Sound Type="StopExist">stop_ani_cov_grunts_exist</Sound>
+		<Sound Type="StartJump">start_move_brute_jump_jet</Sound>
+		<Sound Type="StopJump">stop_move_brute_jump_jet</Sound>
+		<Sound Type="MoveChatter">play_cov_batchat_brute_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_cov_batchat_brute_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_cov_batchat_brute_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_cov_batchat_brute_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_cov_batchat_brute_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_cov_batchat_brute_action</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_cov_batchat_brute_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_cov_batchat_brute_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_cov_batchat_brute_forerunner_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_cobra_01">play_cov_batchat_brute_cobra_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_cyclops_01">play_cov_batchat_brute_cyclops_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_flameMarine_01">play_cov_batchat_brute_flame_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_gremlin_01">play_cov_batchat_brute_gremlin_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_grizzly_01">play_cov_batchat_brute_grizzly_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_hawk_01">play_cov_batchat_brute_hawk_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_hornet_01">play_cov_batchat_brute_hornet_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_marine_01">play_cov_batchat_brute_marine_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_spartan_01">play_cov_batchat_brute_spartan_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_scorpion_01">play_cov_batchat_brute_scorpion_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_vulture_01">play_cov_batchat_brute_vulture_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_warthog_01">play_cov_batchat_brute_warthog_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_wolverine_01">play_cov_batchat_brute_wolverine_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_cov_batchat_brute_moveattack</Sound>
+		<Sound Type="Cheer">play_cov_batchat_brute_cheer</Sound>
+		<Sound Type="IdleChatter">play_cov_batchat_brute_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_cov_batchat_brute_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_cov_batchat_brute_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_cov_batchat_brute_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_cov_batchat_brute_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_cov_batchat_brute_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_cobra_01">play_cov_batchat_brute_cobra_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_cyclops_01">play_cov_batchat_brute_cyclops_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_flameMarine_01">play_cov_batchat_brute_flame_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_gremlin_01">play_cov_batchat_brute_gremlin_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_grizzly_01">play_cov_batchat_brute_grizzly_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_hawk_01">play_cov_batchat_brute_hawk_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_hornet_01">play_cov_batchat_brute_hornet_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_marine_01">play_cov_batchat_brute_marine_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_spartan_01">play_cov_batchat_brute_spartan_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_scorpion_01">play_cov_batchat_brute_scorpion_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_vulture_01">play_cov_batchat_brute_vulture_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_warthog_01">play_cov_batchat_brute_warthog_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_wolverine_01">play_cov_batchat_brute_wolverine_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_cov_batchat_brute_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_cov_batchat_brute_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_cov_batchat_brute_forerunner_killed</Sound>
+		<Sound Type="AllyKilled">play_cov_batchat_brute_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_cov_batchat_brute_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_cov_batchat_brute_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_cov_batchat_brute_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_cobra_01">play_cov_batchat_brute_cobra_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_cyclops_01">play_cov_batchat_brute_cyclops_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_flameMarine_01">play_cov_batchat_brute_flame_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_gremlin_01">play_cov_batchat_brute_gremlin_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_grizzly_01">play_cov_batchat_brute_grizzly_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_hawk_01">play_cov_batchat_brute_hawk_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_hornet_01">play_cov_batchat_brute_hornet_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_marine_01">play_cov_batchat_brute_marine_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_spartan_01">play_cov_batchat_brute_spartan_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_scorpion_01">play_cov_batchat_brute_scorpion_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_vulture_01">play_cov_batchat_brute_vulture_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_warthog_01">play_cov_batchat_brute_warthog_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_wolverine_01">play_cov_batchat_brute_wolverine_waskilled</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_arbiter_01">play_cov_batchat_brute_arbiter_death</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_bruteChief_01">play_cov_batchat_brute_brute_death</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_prophet_01">play_cov_batchat_brute_prophet_death</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_arbiter_01">play_cov_batchat_brute_arbiter_birth</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_bruteChief_01">play_cov_batchat_brute_brute_birth</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_prophet_01">play_cov_batchat_brute_prophet_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_arbiter_01">play_cov_batchat_brute_arbiter_join</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_bruteChief_01">play_cov_batchat_brute_brute_join</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_prophet_01">play_cov_batchat_brute_prophet_join</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_cov_batchat_brute_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_cov_batchat_brute_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_cov_batchat_brute_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_cov_batchat_brute_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage">play_cov_batchat_brute_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_cov_batchat_brute_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_cov_batchat_brute_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_cov_batchat_brute_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_cov_batchat_brute_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_cov_batchat_brute_unscleader_commandeer</Sound>
+		<Sound Type="ReactHotDrop">play_cov_batchat_brute_covleader_hotdrop</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>Chatter</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="cov_inf_elitefuelrod_01" formationType="Flock" dbid="3014">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\inf_grunt</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99483</DisplayNameID>
+		<RolloverTextID>99482</RolloverTextID>
+		<BuildPoints>12</BuildPoints>
+		<RoleTextID>504</RoleTextID>
+		<Cost resourcetype="Supplies">150</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>4004</SubSelectSort>
+		<HPBar offset="0,8,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<LeashDistance>45</LeashDistance>
+		<LeashDeadzone>15</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>30</AggroDistance>
+		<Units>
+			<Unit count="1" role="normal">cov_inf_elitefuelrod_01</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_cov_grunts_walk</Sound>
+		<Sound Type="StopMove">stop_ani_cov_grunts_move</Sound>
+		<Sound Type="StopExist">stop_ani_cov_grunts_exist</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="cov_inf_brutefuelrod_01" formationType="Flock" dbid="903">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\inf_brute</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99499</DisplayNameID>
+		<RolloverTextID>99498</RolloverTextID>
+		<PrereqTextID>241</PrereqTextID>
+		<RoleTextID>504</RoleTextID>
+		<BuildPoints>12</BuildPoints>
+		<Cost resourcetype="Supplies">150</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>4801</SubSelectSort>
+		<LeashDistance>55</LeashDistance>
+		<LeashDeadzone>25</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>25</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
+		<HPBar offset="0,8,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">cov_inf_brutefuelrod_01</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_cov_grunts_walk</Sound>
+		<Sound Type="StopMove">stop_ani_cov_grunts_move</Sound>
+		<Sound Type="StopExist">stop_ani_cov_grunts_exist</Sound>
+		<Sound Type="StartJump">start_move_brute_jump_jet</Sound>
+		<Sound Type="StopJump">stop_move_brute_jump_jet</Sound>
+		<Sound Type="MoveChatter">play_cov_batchat_brute_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_cov_batchat_brute_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_cov_batchat_brute_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_cov_batchat_brute_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_cov_batchat_brute_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_cov_batchat_brute_action</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_cov_batchat_brute_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_cov_batchat_brute_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_cov_batchat_brute_forerunner_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_cobra_01">play_cov_batchat_brute_cobra_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_cyclops_01">play_cov_batchat_brute_cyclops_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_flameMarine_01">play_cov_batchat_brute_flame_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_gremlin_01">play_cov_batchat_brute_gremlin_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_grizzly_01">play_cov_batchat_brute_grizzly_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_hawk_01">play_cov_batchat_brute_hawk_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_hornet_01">play_cov_batchat_brute_hornet_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_marine_01">play_cov_batchat_brute_marine_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_spartan_01">play_cov_batchat_brute_spartan_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_scorpion_01">play_cov_batchat_brute_scorpion_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_vulture_01">play_cov_batchat_brute_vulture_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_warthog_01">play_cov_batchat_brute_warthog_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_wolverine_01">play_cov_batchat_brute_wolverine_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_cov_batchat_brute_moveattack</Sound>
+		<Sound Type="Cheer">play_cov_batchat_brute_cheer</Sound>
+		<Sound Type="IdleChatter">play_cov_batchat_brute_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_cov_batchat_brute_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_cov_batchat_brute_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_cov_batchat_brute_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_cov_batchat_brute_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_cov_batchat_brute_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_cobra_01">play_cov_batchat_brute_cobra_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_cyclops_01">play_cov_batchat_brute_cyclops_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_flameMarine_01">play_cov_batchat_brute_flame_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_gremlin_01">play_cov_batchat_brute_gremlin_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_grizzly_01">play_cov_batchat_brute_grizzly_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_hawk_01">play_cov_batchat_brute_hawk_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_hornet_01">play_cov_batchat_brute_hornet_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_marine_01">play_cov_batchat_brute_marine_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_spartan_01">play_cov_batchat_brute_spartan_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_scorpion_01">play_cov_batchat_brute_scorpion_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_vulture_01">play_cov_batchat_brute_vulture_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_warthog_01">play_cov_batchat_brute_warthog_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_wolverine_01">play_cov_batchat_brute_wolverine_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_cov_batchat_brute_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_cov_batchat_brute_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_cov_batchat_brute_forerunner_killed</Sound>
+		<Sound Type="AllyKilled">play_cov_batchat_brute_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_cov_batchat_brute_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_cov_batchat_brute_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_cov_batchat_brute_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_cobra_01">play_cov_batchat_brute_cobra_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_cyclops_01">play_cov_batchat_brute_cyclops_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_flameMarine_01">play_cov_batchat_brute_flame_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_gremlin_01">play_cov_batchat_brute_gremlin_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_grizzly_01">play_cov_batchat_brute_grizzly_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_hawk_01">play_cov_batchat_brute_hawk_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_hornet_01">play_cov_batchat_brute_hornet_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_marine_01">play_cov_batchat_brute_marine_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_spartan_01">play_cov_batchat_brute_spartan_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_scorpion_01">play_cov_batchat_brute_scorpion_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_vulture_01">play_cov_batchat_brute_vulture_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_warthog_01">play_cov_batchat_brute_warthog_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_wolverine_01">play_cov_batchat_brute_wolverine_waskilled</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_arbiter_01">play_cov_batchat_brute_arbiter_death</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_bruteChief_01">play_cov_batchat_brute_brute_death</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_prophet_01">play_cov_batchat_brute_prophet_death</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_arbiter_01">play_cov_batchat_brute_arbiter_birth</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_bruteChief_01">play_cov_batchat_brute_brute_birth</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_prophet_01">play_cov_batchat_brute_prophet_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_arbiter_01">play_cov_batchat_brute_arbiter_join</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_bruteChief_01">play_cov_batchat_brute_brute_join</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_prophet_01">play_cov_batchat_brute_prophet_join</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_cov_batchat_brute_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_cov_batchat_brute_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_cov_batchat_brute_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_cov_batchat_brute_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage">play_cov_batchat_brute_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_cov_batchat_brute_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_cov_batchat_brute_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_cov_batchat_brute_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_cov_batchat_brute_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_cov_batchat_brute_unscleader_commandeer</Sound>
+		<Sound Type="ReactHotDrop">play_cov_batchat_brute_covleader_hotdrop</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>Chatter</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
 <Squad name="cov_inf_eliteranger_01" formationType="Line" dbid="3625">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\inf_elite</PortraitIcon>
 		<MinimapIcon size="8">Circle</MinimapIcon>
@@ -94,6 +769,1346 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad>
+<Squad name="cov_inf_jackalsquad_01" formationType="Flock" dbid="3625">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\inf_elite</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99519</DisplayNameID>
+		<RolloverTextID>99520</RolloverTextID>
+		<RoleTextID>503</RoleTextID>
+		<BuildPoints>8</BuildPoints>
+		<Cost resourcetype="Supplies">120</Cost>
+		<SubSelectSort>89988</SubSelectSort>
+		<LeashDistance>45</LeashDistance>
+		<LeashDeadzone>15</LeashDeadzone>
+		<Hitpoints>3500</Hitpoints>
+		<Shieldpoints>0</Shieldpoints>
+		<CombatValue>17</CombatValue>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>10</AggroDistance>
+		<HPBar offset="0,8,0">Cov_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="2" role="normal">creep_inf_needlerjackal_01</Unit>
+			<Unit count="1" role="normal">cov_inf_jackal_01</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_cov_grunts_walk</Sound>
+		<Sound Type="StopMove">stop_ani_cov_grunts_move</Sound>
+		<Sound Type="StopExist">stop_ani_cov_grunts_exist</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Flag>Chatter</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="cov_inf_gruntjackalsquad_01" formationType="Flock" dbid="911">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\inf_jackal</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99521</DisplayNameID>
+		<RolloverTextID>99522</RolloverTextID>
+		<RoleTextID>500</RoleTextID>
+		<PrereqTextID>241</PrereqTextID>
+		<BuildPoints>8</BuildPoints>
+		<Cost resourcetype="Supplies">120</Cost>
+		<SubSelectSort>4601</SubSelectSort>
+		<LeashDistance>15</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>0</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
+		<HPBar offset="0,8,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">cov_inf_eliteleader_02</Unit>
+			<Unit count="1" role="normal">creep_inf_jackal_01</Unit>
+			<Unit count="3" role="normal">cov_inf_grunt_02</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_cov_grunts_walk</Sound>
+		<Sound Type="StopMove">stop_ani_cov_grunts_move</Sound>
+		<Sound Type="StopExist">stop_ani_cov_grunts_exist</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Flag>Chatter</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="cov_inf_gruntfuelrod_01" formationType="Flock" dbid="906">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\inf_grunt</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99999</DisplayNameID>
+		<RolloverTextID>99998</RolloverTextID>
+		<RoleTextID>504</RoleTextID>
+		<BuildPoints>10</BuildPoints>
+		<Cost resourcetype="Supplies">150</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>4007</SubSelectSort>
+		<LeashDistance>55</LeashDistance>
+		<LeashDeadzone>25</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>35</AggroDistance>
+		<Birth anim0="Train" trainerAnim="Research" spawnpoint="bone_spawnPoint01" endPoint="bone_spawnPoint01">Trained</Birth>
+		<HPBar offset="0,8,0">COV_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">cov_inf_gruntfuelrod_01</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_cov_grunts_walk</Sound>
+		<Sound Type="StopMove">stop_ani_cov_grunts_move</Sound>
+		<Sound Type="StopExist">stop_ani_cov_grunts_exist</Sound>
+		<Sound Type="MoveChatter">play_cov_batchat_grunt_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_cov_batchat_grunt_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_cov_batchat_grunt_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_cov_batchat_grunt_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_cov_batchat_grunt_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_cov_batchat_grunt_action</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_cov_batchat_grunt_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_cov_batchat_grunt_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_cov_batchat_grunt_forerunner_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_cobra_01">play_cov_batchat_grunt_cobra_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_cyclops_01">play_cov_batchat_grunt_cyclops_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_flameMarine_01">play_cov_batchat_grunt_flame_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_gremlin_01">play_cov_batchat_grunt_gremlin_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_grizzly_01">play_cov_batchat_grunt_grizzly_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_hawk_01">play_cov_batchat_grunt_hawk_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_hornet_01">play_cov_batchat_grunt_hornet_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_marine_01">play_cov_batchat_grunt_marine_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_inf_spartan_01">play_cov_batchat_grunt_spartan_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_scorpion_01">play_cov_batchat_grunt_scorpion_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_air_vulture_01">play_cov_batchat_grunt_vulture_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_warthog_01">play_cov_batchat_grunt_warthog_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="unsc_veh_wolverine_01">play_cov_batchat_grunt_wolverine_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_cov_batchat_grunt_moveattack</Sound>
+		<Sound Type="Cheer">play_cov_batchat_grunt_cheer</Sound>
+		<Sound Type="IdleChatter">play_cov_batchat_grunt_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_cov_batchat_grunt_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_cov_batchat_grunt_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_cov_batchat_grunt_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_cov_batchat_grunt_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_cov_batchat_grunt_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_cobra_01">play_cov_batchat_grunt_cobra_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_cyclops_01">play_cov_batchat_grunt_cyclops_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_flameMarine_01">play_cov_batchat_grunt_flame_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_gremlin_01">play_cov_batchat_grunt_gremlin_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_grizzly_01">play_cov_batchat_grunt_grizzly_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_hawk_01">play_cov_batchat_grunt_hawk_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_hornet_01">play_cov_batchat_grunt_hornet_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_marine_01">play_cov_batchat_grunt_marine_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_inf_spartan_01">play_cov_batchat_grunt_spartan_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_scorpion_01">play_cov_batchat_grunt_scorpion_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_air_vulture_01">play_cov_batchat_grunt_vulture_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_warthog_01">play_cov_batchat_grunt_warthog_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="unsc_veh_wolverine_01">play_cov_batchat_grunt_wolverine_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_cov_batchat_grunt_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_cov_batchat_grunt_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_cov_batchat_grunt_forerunner_killed</Sound>
+		<Sound Type="AllyKilled">play_cov_batchat_grunt_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_cov_batchat_grunt_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_cov_batchat_grunt_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_cov_batchat_grunt_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_cobra_01">play_cov_batchat_grunt_cobra_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_cyclops_01">play_cov_batchat_grunt_cyclops_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_flameMarine_01">play_cov_batchat_grunt_flame_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_gremlin_01">play_cov_batchat_grunt_gremlin_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_grizzly_01">play_cov_batchat_grunt_grizzly_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_hawk_01">play_cov_batchat_grunt_hawk_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_hornet_01">play_cov_batchat_grunt_hornet_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_marine_01">play_cov_batchat_grunt_marine_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_inf_spartan_01">play_cov_batchat_grunt_spartan_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_scorpion_01">play_cov_batchat_grunt_scorpion_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_air_vulture_01">play_cov_batchat_grunt_vulture_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_warthog_01">play_cov_batchat_grunt_warthog_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="unsc_veh_wolverine_01">play_cov_batchat_grunt_wolverine_waskilled</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_arbiter_01">play_cov_batchat_grunt_arbiter_death</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_bruteChief_01">play_cov_batchat_grunt_brute_death</Sound>
+		<Sound Type="ReactDeath" Squad="cov_inf_prophet_01">play_cov_batchat_grunt_prophet_death</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_arbiter_01">play_cov_batchat_grunt_arbiter_birth</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_bruteChief_01">play_cov_batchat_grunt_brute_birth</Sound>
+		<Sound Type="ReactBirth" Squad="cov_inf_prophet_01">play_cov_batchat_grunt_prophet_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_arbiter_01">play_cov_batchat_grunt_arbiter_join</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_bruteChief_01">play_cov_batchat_grunt_brute_join</Sound>
+		<Sound Type="ReactJoinBattle" Squad="cov_inf_prophet_01">play_cov_batchat_grunt_prophet_join</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_cov_batchat_grunt_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_cov_batchat_grunt_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_cov_batchat_grunt_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_cov_batchat_grunt_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage">play_cov_batchat_grunt_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_cov_batchat_grunt_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_cov_batchat_grunt_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_cov_batchat_grunt_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_cov_batchat_grunt_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_cov_batchat_grunt_unscleader_commandeer</Sound>
+		<Sound Type="ReactHotDrop">play_cov_batchat_grunt_covleader_hotdrop</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>Chatter</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_air_Mjolnirvulture_01" dbid="871">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\air_vulture</PortraitIcon>
+		<MinimapIcon size="8">Triangle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>125764</DisplayNameID>
+		<RolloverTextID>125765</RolloverTextID>
+		<PrereqTextID>236</PrereqTextID>
+		<RoleTextID>508</RoleTextID>
+		<BuildPoints>80</BuildPoints>
+		<Cost resourcetype="Supplies">1200</Cost>
+		<Cost resourcetype="Power">5</Cost>
+		<SubSelectSort>7200</SubSelectSort>
+		<LeashDistance>15</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>25</AggroDistance>
+		<Birth spawnpoint="bone_spawnPoint03">FlyIn</Birth>
+		<HPBar sizeX="12.0f" sizeY="3.0f" offset="0,14,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered_Vulture">UNSC_Ability_Vulture</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered_Vulture">UNSC_Star_Vulture</VeterancyBar>
+		<DazeResist>0.25</DazeResist>
+		<Units>
+			<Unit count="1" role="normal">unsc_air_Mjolnirvulture_01</Unit>
+		</Units>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>false</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_air_rockethawk_01" dbid="868">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\air_hawk</PortraitIcon>
+		<MinimapIcon size="8">Triangle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>126033</DisplayNameID>
+		<RolloverTextID>126034</RolloverTextID>
+		<RoleTextID>502</RoleTextID>
+		<StatsNameID>25678</StatsNameID>
+		<PrereqTextID>233</PrereqTextID>
+		<BuildPoints>20</BuildPoints>
+		<Cost resourcetype="Supplies">300</Cost>
+		<Cost resourcetype="Power">3</Cost>
+		<SubSelectSort>7001</SubSelectSort>
+		<LeashDistance>45</LeashDistance>
+		<LeashDeadzone>15</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>25</AggroDistance>
+		<Birth trainerAnim="TrainAir" spawnpoint="bone_spawnPoint03">Trained</Birth>
+		<HPBar offset="0,7,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+		<Unit count="1" role="normal">unsc_air_rockethawk_01</Unit>
+		</Units>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>false</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_air_rocketpelicanGunship_01" dbid="3082">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\air_wasp</PortraitIcon>
+		<MinimapIcon size="8">Triangle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>125917</DisplayNameID>
+		<RolloverTextID>125457</RolloverTextID>
+		<StatsNameID>125456</StatsNameID>
+		<PrereqTextID>502</PrereqTextID>
+		<RoleTextID>125456</RoleTextID>
+		<BuildPoints>20</BuildPoints>
+		<Cost resourcetype="Supplies">550</Cost>
+		<Cost resourcetype="Power">2</Cost>
+		<SubSelectSort>7300</SubSelectSort>
+		<LeashDistance>15</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>0</AggroDistance>
+		<HPBar offset="0,5,0">UNSC_Health</HPBar>
+		<Birth spawnpoint="bone_spawnPoint03">FlyIn</Birth>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">unsc_air_rocketpelicanGunship_01</Unit>
+		</Units>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>false</ConformToTerrain>
+		</Selection>        
+        </Squad>
+<Squad name="unsc_air_falcon_01" dbid="1145">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\air_wasp</PortraitIcon>
+		<MinimapIcon size="8">Triangle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>126188</DisplayNameID>
+		<RolloverTextID>126189</RolloverTextID>
+		<StatsNameID>99056</StatsNameID>
+		<PrereqTextID>232</PrereqTextID>
+		<RoleTextID>502</RoleTextID>
+		<BuildPoints>19</BuildPoints>
+		<Cost resourcetype="Supplies">300</Cost>
+		<Cost resourcetype="Power">2</Cost>
+		<SubSelectSort>7001</SubSelectSort>
+		<LeashDistance>45</LeashDistance>
+		<LeashDeadzone>15</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>25</AggroDistance>
+		<Birth trainerAnim="TrainAir" spawnpoint="bone_spawnPoint03">Trained</Birth>
+		<HPBar offset="0,7,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">unsc_air_falcon_01</Unit>
+		</Units>
+		<Flag>DiesWhenFrozen</Flag>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>false</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_air_pelicanGunship_01" dbid="3082">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\air_wasp</PortraitIcon>
+		<MinimapIcon size="8">Triangle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>125455</DisplayNameID>
+		<RolloverTextID>125920</RolloverTextID>
+		<StatsNameID>125456</StatsNameID>
+		<PrereqTextID>502</PrereqTextID>
+		<RoleTextID>125456</RoleTextID>
+		<BuildPoints>20</BuildPoints>
+		<Cost resourcetype="Supplies">550</Cost>
+		<Cost resourcetype="Power">2</Cost>
+		<SubSelectSort>7300</SubSelectSort>
+		<LeashDistance>15</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>0</AggroDistance>
+		<HPBar offset="0,5,0">UNSC_Health</HPBar>
+		<Birth spawnpoint="bone_spawnPoint03">FlyIn</Birth>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">unsc_air_pelicanGunship_01</Unit>
+		</Units>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>false</ConformToTerrain>
+		</Selection>
+        </Squad>
+<Squad name="unsc_veh_badger_01" dbid="65882">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_scorpion</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>125372</DisplayNameID>
+		<RolloverTextID>125373</RolloverTextID>
+		<StatsNameID>25680</StatsNameID>
+		<PrereqTextID>60501</PrereqTextID>
+		<RoleTextID>504</RoleTextID>
+		<BuildPoints>30</BuildPoints>
+		<Cost resourcetype="Supplies">450</Cost>
+		<Cost resourcetype="Power">2</Cost>
+		<SubSelectSort>5200</SubSelectSort>
+		<LeashDistance>20</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>0</AggroDistance>
+		<Birth spawnpoint="bone_spawnPoint01">Flyin</Birth>
+		<HPBar offset="0,10,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">unsc_veh_badger_01</Unit>
+		</Units>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+        </Squad>
+<Squad name="unsc_veh_scorpionheavy_01" dbid="882">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_scorpion</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99286</DisplayNameID>
+		<RolloverTextID>99285</RolloverTextID>
+		<StatsNameID>25680</StatsNameID>
+		<PrereqTextID>232</PrereqTextID>
+		<RoleTextID>501</RoleTextID>
+		<BuildPoints>36</BuildPoints>
+		<Cost resourcetype="Supplies">525</Cost>
+		<Cost resourcetype="Power">2</Cost>
+		<SubSelectSort>5200</SubSelectSort>
+		<LeashDistance>20</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>0</AggroDistance>
+		<Birth anim0="Train" anim1="Train" anim2="Train" trainerAnim="TrainVehicles" spawnpoint="bone_spawnPoint01" endPoint="bone_endPoint01">Trained</Birth>
+		<HPBar offset="0,10,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">unsc_veh_scorpionheavy_01</Unit>
+		</Units>
+		<TurnRadius min="0.1" max="8" />
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_veh_warthogrocket_01" dbid="885">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_warthogROF</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99523</DisplayNameID>
+		<RolloverTextID>99524</RolloverTextID>
+		<PrereqTextID>230</PrereqTextID>
+		<RoleTextID>523</RoleTextID>
+		<BuildPoints>22</BuildPoints>
+		<Cost resourcetype="Supplies">200</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>503</SubSelectSort>
+		<Birth anim0="Train" trainerAnim="TrainVehicles" spawnpoint="bone_spawnPoint01" endPoint="bone_endPoint01">Trained</Birth>
+		<LeashDistance>35</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>15</AggroDistance>
+		<HPBar offset="0,10,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">unsc_veh_warthogrocket_01</Unit>
+		</Units>
+		<Sound Type="StopExist">stop_ani_marine_exist</Sound>
+		<Sound Type="MoveChatter">play_unsc_batchat_warthogs_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_unsc_batchat_warthogs_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_unsc_batchat_warthogs_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_unsc_batchat_warthogs_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_unsc_batchat_warthogs_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_unsc_batchat_warthogs_action</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_unsc_batchat_warthogs_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_unsc_batchat_warthogs_moveattack</Sound>
+		<Sound Type="IdleChatter">play_unsc_batchat_warthogs_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_unsc_batchat_warthogs_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_unsc_batchat_warthogs_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_unsc_batchat_warthogs_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_unsc_batchat_warthogs_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_unsc_batchat_warthogs_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_unsc_batchat_warthogs_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Rebel">play_unsc_batchat_warthogs_rebel_killed</Sound>
+		<Sound Type="AllyKilled">play_unsc_batchat_warthogs_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_unsc_batchat_warthogs_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Rebel">play_unsc_batchat_warthogs_rebel_waskilled</Sound>
+		<Sound Type="Cheer">play_unsc_batchat_warthogs_cheer</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_unsc_batchat_warthogs_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_unsc_batchat_warthogs_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_unsc_batchat_warthogs_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_unsc_batchat_warthogs_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage" CastingUnitOnly="false">play_unsc_batchat_warthogs_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_unsc_batchat_warthogs_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_unsc_batchat_warthogs_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_unsc_batchat_warthogs_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_unsc_batchat_warthogs_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_unsc_batchat_warthogs_unscleader_commandeering</Sound>
+		<Sound Type="ReactHotDrop">play_unsc_batchat_warthogs_covleader_hotdrop</Sound>
+		<Sound Type="ReactDeath" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_death</Sound>
+		<Sound Type="ReactBirth" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_join</Sound>
+		<TurnRadius min="1.5" max="4" />
+		<Flag>Chatter</Flag>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_veh_warthoggauss_01" dbid="885">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_warthogROF</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99995</DisplayNameID>
+		<RolloverTextID>99994</RolloverTextID>
+		<PrereqTextID>230</PrereqTextID>
+		<RoleTextID>525</RoleTextID>
+		<BuildPoints>22</BuildPoints>
+		<Cost resourcetype="Supplies">200</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>502</SubSelectSort>
+		<Birth anim0="Train" trainerAnim="TrainVehicles" spawnpoint="bone_spawnPoint01" endPoint="bone_endPoint01">Trained</Birth>
+		<LeashDistance>35</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>15</AggroDistance>
+		<HPBar offset="0,10,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">unsc_veh_warthoggauss_01</Unit>
+		</Units>
+		<Sound Type="StopExist">stop_ani_marine_exist</Sound>
+		<Sound Type="MoveChatter">play_unsc_batchat_warthogs_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_unsc_batchat_warthogs_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_unsc_batchat_warthogs_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_unsc_batchat_warthogs_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_unsc_batchat_warthogs_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_unsc_batchat_warthogs_action</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_unsc_batchat_warthogs_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_unsc_batchat_warthogs_moveattack</Sound>
+		<Sound Type="IdleChatter">play_unsc_batchat_warthogs_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_unsc_batchat_warthogs_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_unsc_batchat_warthogs_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_unsc_batchat_warthogs_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_unsc_batchat_warthogs_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_unsc_batchat_warthogs_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_unsc_batchat_warthogs_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Rebel">play_unsc_batchat_warthogs_rebel_killed</Sound>
+		<Sound Type="AllyKilled">play_unsc_batchat_warthogs_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_unsc_batchat_warthogs_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Rebel">play_unsc_batchat_warthogs_rebel_waskilled</Sound>
+		<Sound Type="Cheer">play_unsc_batchat_warthogs_cheer</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_unsc_batchat_warthogs_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_unsc_batchat_warthogs_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_unsc_batchat_warthogs_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_unsc_batchat_warthogs_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage" CastingUnitOnly="false">play_unsc_batchat_warthogs_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_unsc_batchat_warthogs_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_unsc_batchat_warthogs_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_unsc_batchat_warthogs_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_unsc_batchat_warthogs_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_unsc_batchat_warthogs_unscleader_commandeering</Sound>
+		<Sound Type="ReactHotDrop">play_unsc_batchat_warthogs_covleader_hotdrop</Sound>
+		<Sound Type="ReactDeath" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_death</Sound>
+		<Sound Type="ReactBirth" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_join</Sound>
+		<TurnRadius min="1.5" max="4" />
+		<Flag>Chatter</Flag>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="atu_unsc_veh_warthogLCE_01" dbid="885">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_warthogROF</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99525</DisplayNameID>
+		<RolloverTextID>99526</RolloverTextID>
+		<PrereqTextID>230</PrereqTextID>
+		<RoleTextID>524</RoleTextID>
+		<BuildPoints>22</BuildPoints>
+		<Cost resourcetype="Supplies">200</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>501</SubSelectSort>
+		<Birth anim0="Train" trainerAnim="TrainVehicles" spawnpoint="bone_spawnPoint01" endPoint="bone_endPoint01">Trained</Birth>
+		<LeashDistance>35</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>15</AggroDistance>
+		<HPBar offset="0,10,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">unsc_veh_warthogLCE_01</Unit>
+		</Units>
+		<Sound Type="StopExist">stop_ani_marine_exist</Sound>
+		<Sound Type="MoveChatter">play_unsc_batchat_warthogs_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_unsc_batchat_warthogs_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_unsc_batchat_warthogs_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_unsc_batchat_warthogs_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_unsc_batchat_warthogs_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_unsc_batchat_warthogs_action</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_unsc_batchat_warthogs_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_unsc_batchat_warthogs_moveattack</Sound>
+		<Sound Type="IdleChatter">play_unsc_batchat_warthogs_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_unsc_batchat_warthogs_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_unsc_batchat_warthogs_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_unsc_batchat_warthogs_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_unsc_batchat_warthogs_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_unsc_batchat_warthogs_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_unsc_batchat_warthogs_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Rebel">play_unsc_batchat_warthogs_rebel_killed</Sound>
+		<Sound Type="AllyKilled">play_unsc_batchat_warthogs_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_unsc_batchat_warthogs_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Rebel">play_unsc_batchat_warthogs_rebel_waskilled</Sound>
+		<Sound Type="Cheer">play_unsc_batchat_warthogs_cheer</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_unsc_batchat_warthogs_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_unsc_batchat_warthogs_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_unsc_batchat_warthogs_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_unsc_batchat_warthogs_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage" CastingUnitOnly="false">play_unsc_batchat_warthogs_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_unsc_batchat_warthogs_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_unsc_batchat_warthogs_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_unsc_batchat_warthogs_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_unsc_batchat_warthogs_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_unsc_batchat_warthogs_unscleader_commandeering</Sound>
+		<Sound Type="ReactHotDrop">play_unsc_batchat_warthogs_covleader_hotdrop</Sound>
+		<Sound Type="ReactDeath" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_death</Sound>
+		<Sound Type="ReactBirth" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_join</Sound>
+		<TurnRadius min="1.5" max="4" />
+		<Flag>Chatter</Flag>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_inf_marineshotgun_01" formationType="Flock" dbid="3083">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99527</DisplayNameID>
+		<RolloverTextID>99528</RolloverTextID>
+		<RoleTextID>503</RoleTextID>
+		<BuildPoints>8</BuildPoints>
+		<Cost resourcetype="Supplies">100</Cost>
+		<SubSelectSort>3003</SubSelectSort>
+		<LeashDistance>55</LeashDistance>
+		<LeashDeadzone>25</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>35</AggroDistance>
+		<Birth anim0="Train" anim1="Train" anim2="TrainAirlock" anim3="ElephantTrain" trainerAnim="TrainInfantry" spawnpoint="bone_spawnPoint02" endPoint="bone_endPoint01">Trained</Birth>
+		<HPBar offset="0,9,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="2" role="normal">unsc_inf_marineshotgun_01</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_marine_walk_01</Sound>
+		<Sound Type="StopMove">stop_ani_marine_walk_01</Sound>
+		<Sound Type="StopExist">stop_ani_marine_exist</Sound>
+		<Sound Type="MoveChatter">play_unsc_batchat_marines_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_unsc_batchat_marines_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_unsc_batchat_marines_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_unsc_batchat_marines_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_unsc_batchat_marines_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_unsc_batchat_marines_action</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_unsc_batchat_marines_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_unsc_batchat_marines_forerunner_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_unsc_batchat_marines_moveattack</Sound>
+		<Sound Type="IdleChatter">play_unsc_batchat_marines_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_unsc_batchat_marines_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_unsc_batchat_marines_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_unsc_batchat_marines_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_unsc_batchat_marines_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_unsc_batchat_marines_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_unsc_batchat_marines_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_unsc_batchat_marines_forerunner_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Rebel">play_unsc_batchat_marines_rebel_killed</Sound>
+		<Sound Type="AllyKilled">play_unsc_batchat_marines_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_unsc_batchat_marines_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_unsc_batchat_marines_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Rebel">play_unsc_batchat_marines_rebel_waskilled</Sound>
+		<Sound Type="Cheer">play_unsc_batchat_marines_cheer</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_unsc_batchat_marines_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_unsc_batchat_marines_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_unsc_batchat_marines_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_unsc_batchat_marines_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage" CastingUnitOnly="false">play_unsc_batchat_marines_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_unsc_batchat_marines_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_unsc_batchat_marines_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_unsc_batchat_marines_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_unsc_batchat_marines_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_unsc_batchat_marines_unscleader_commandeering</Sound>
+		<Sound Type="ReactHotDrop">play_unsc_batchat_marines_covleader_hotdrop</Sound>
+		<Sound Type="ReactDeath" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_death</Sound>
+		<Sound Type="ReactBirth" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_join</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>Chatter</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_inf_marinegrenade_01" formationType="Flock" dbid="3083">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99253</DisplayNameID>
+		<RolloverTextID>99252</RolloverTextID>
+		<RoleTextID>125105</RoleTextID>
+		<BuildPoints>20</BuildPoints>
+		<Cost resourcetype="Supplies">150</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>3002</SubSelectSort>
+		<LeashDistance>55</LeashDistance>
+		<LeashDeadzone>25</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>35</AggroDistance>
+		<Birth anim0="Train" anim1="Train" anim2="TrainAirlock" anim3="ElephantTrain" trainerAnim="TrainInfantry" spawnpoint="bone_spawnPoint02" endPoint="bone_endPoint01">Trained</Birth>
+		<HPBar offset="0,9,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">unsc_inf_marinegrenade_01</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_marine_walk_01</Sound>
+		<Sound Type="StopMove">stop_ani_marine_walk_01</Sound>
+		<Sound Type="StopExist">stop_ani_marine_exist</Sound>
+		<Sound Type="MoveChatter">play_unsc_batchat_marines_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_unsc_batchat_marines_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_unsc_batchat_marines_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_unsc_batchat_marines_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_unsc_batchat_marines_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_unsc_batchat_marines_action</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_unsc_batchat_marines_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_unsc_batchat_marines_forerunner_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_unsc_batchat_marines_moveattack</Sound>
+		<Sound Type="IdleChatter">play_unsc_batchat_marines_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_unsc_batchat_marines_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_unsc_batchat_marines_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_unsc_batchat_marines_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_unsc_batchat_marines_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_unsc_batchat_marines_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_unsc_batchat_marines_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_unsc_batchat_marines_forerunner_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Rebel">play_unsc_batchat_marines_rebel_killed</Sound>
+		<Sound Type="AllyKilled">play_unsc_batchat_marines_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_unsc_batchat_marines_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_unsc_batchat_marines_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Rebel">play_unsc_batchat_marines_rebel_waskilled</Sound>
+		<Sound Type="Cheer">play_unsc_batchat_marines_cheer</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_unsc_batchat_marines_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_unsc_batchat_marines_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_unsc_batchat_marines_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_unsc_batchat_marines_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage" CastingUnitOnly="false">play_unsc_batchat_marines_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_unsc_batchat_marines_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_unsc_batchat_marines_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_unsc_batchat_marines_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_unsc_batchat_marines_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_unsc_batchat_marines_unscleader_commandeering</Sound>
+		<Sound Type="ReactHotDrop">play_unsc_batchat_marines_covleader_hotdrop</Sound>
+		<Sound Type="ReactDeath" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_death</Sound>
+		<Sound Type="ReactBirth" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_join</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>Chatter</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_inf_marineCommando_01" formationType="Flock" dbid="877">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>125821</DisplayNameID>
+		<RolloverTextID>125822</RolloverTextID>
+		<StatsNameID>25679</StatsNameID>
+		<RoleTextID>125823</RoleTextID>
+		<BuildPoints>10</BuildPoints>
+		<Cost resourcetype="Supplies">275</Cost>
+		<SubSelectSort>3000</SubSelectSort>
+		<LeashDistance>55</LeashDistance>
+		<LeashDeadzone>25</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>35</AggroDistance>
+		<Birth anim0="Train" anim1="Train" anim2="TrainAirlock" anim3="ElephantTrain" trainerAnim="TrainInfantry" spawnpoint="bone_spawnPoint02" endPoint="bone_endPoint02">Trained</Birth>
+		<HPBar offset="0,9,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="3" role="normal">unsc_inf_marineCommando_01</Unit>
+			<Unit count="1" role="normal">unsc_inf_marineCommandocommander_01</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_marine_walk_01</Sound>
+		<Sound Type="StopMove">stop_ani_marine_walk_01</Sound>
+		<Sound Type="StopExist">stop_ani_marine_exist</Sound>
+		<Sound Type="MoveChatter">play_unsc_batchat_marines_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_unsc_batchat_marines_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_unsc_batchat_marines_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_unsc_batchat_marines_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_unsc_batchat_marines_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_unsc_batchat_marines_action</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_unsc_batchat_marines_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_unsc_batchat_marines_forerunner_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_unsc_batchat_marines_moveattack</Sound>
+		<Sound Type="IdleChatter">play_unsc_batchat_marines_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_unsc_batchat_marines_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_unsc_batchat_marines_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_unsc_batchat_marines_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_unsc_batchat_marines_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_unsc_batchat_marines_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_unsc_batchat_marines_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_unsc_batchat_marines_forerunner_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Rebel">play_unsc_batchat_marines_rebel_killed</Sound>
+		<Sound Type="AllyKilled">play_unsc_batchat_marines_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_unsc_batchat_marines_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_unsc_batchat_marines_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Rebel">play_unsc_batchat_marines_rebel_waskilled</Sound>
+		<Sound Type="Cheer">play_unsc_batchat_marines_cheer</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_unsc_batchat_marines_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_unsc_batchat_marines_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_unsc_batchat_marines_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_unsc_batchat_marines_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage" CastingUnitOnly="false">play_unsc_batchat_marines_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_unsc_batchat_marines_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_unsc_batchat_marines_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_unsc_batchat_marines_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_unsc_batchat_marines_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_unsc_batchat_marines_unscleader_commandeering</Sound>
+		<Sound Type="ReactHotDrop">play_unsc_batchat_marines_covleader_hotdrop</Sound>
+		<Sound Type="ReactDeath" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_death</Sound>
+		<Sound Type="ReactBirth" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_join</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>Chatter</Flag>
+		<Flag>KBAware</Flag>
+		<DazeResist>0.3</DazeResist>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_inf_mechwarrior_01" formationType="Flock" dbid="2825">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>125338</DisplayNameID>
+		<RolloverTextID>125351</RolloverTextID>
+		<PrereqTextID>231</PrereqTextID>
+		<RoleTextID>125344</RoleTextID>
+		<BuildPoints>20</BuildPoints>
+		<Cost resourcetype="Supplies">400</Cost>
+		<Cost resourcetype="Power">1</Cost>
+                <SubSelectSort>3200</SubSelectSort>
+		<LeashDistance>80</LeashDistance>
+		<LeashDeadzone>20</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>40</AggroDistance>
+		<Birth anim0="Train" anim1="Train" anim2="TrainAirlock" anim3="ElephantTrain" trainerAnim="TrainInfantry" spawnpoint="bone_spawnPoint02" endPoint="bone_endPoint02">Trained</Birth>
+		<HPBar offset="0,8,0">UNSC_HealthShield</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<BobbleHead>UNSC_MechWarrior</BobbleHead>
+		<Units>
+			<Unit count="1" role="normal">unsc_inf_mechwarrior_01</Unit>
+		</Units>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+        </Squad>
+<Squad name="unsc_veh_warthogtroop_01" dbid="885">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_warthogROF</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>126208</DisplayNameID>
+		<RolloverTextID>126212</RolloverTextID>
+		<PrereqTextID>230</PrereqTextID>
+		<RoleTextID>518</RoleTextID>
+		<BuildPoints>18</BuildPoints>
+		<Cost resourcetype="Supplies">150</Cost>
+		<Cost resourcetype="Power">0</Cost>
+		<SubSelectSort>500</SubSelectSort>
+		<Birth anim0="Train" trainerAnim="TrainVehicles" spawnpoint="bone_spawnPoint01" endPoint="bone_endPoint01">Trained</Birth>
+		<LeashDistance>35</LeashDistance>
+		<LeashDeadzone>5</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>15</AggroDistance>
+		<HPBar offset="0,10,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">unsc_veh_warthogtroop_01</Unit>
+		</Units>
+		<Sound Type="StopExist">stop_ani_marine_exist</Sound>
+		<Sound Type="MoveChatter">play_unsc_batchat_warthogs_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_unsc_batchat_warthogs_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_unsc_batchat_warthogs_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_unsc_batchat_warthogs_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_unsc_batchat_warthogs_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_unsc_batchat_warthogs_action</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_unsc_batchat_warthogs_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_unsc_batchat_warthogs_moveattack</Sound>
+		<Sound Type="IdleChatter">play_unsc_batchat_warthogs_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_unsc_batchat_warthogs_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_unsc_batchat_warthogs_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_unsc_batchat_warthogs_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_unsc_batchat_warthogs_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_unsc_batchat_warthogs_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_unsc_batchat_warthogs_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Rebel">play_unsc_batchat_warthogs_rebel_killed</Sound>
+		<Sound Type="AllyKilled">play_unsc_batchat_warthogs_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_banshee_01">play_unsc_batchat_warthogs_banshee_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_brute_01">play_unsc_batchat_warthogs_brute_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_brutechopper_01">play_unsc_batchat_warthogs_chopper_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_warthogs_elite_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_ghost_01">play_unsc_batchat_warthogs_ghost_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_grunt_01">play_unsc_batchat_warthogs_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_hunter_01">play_unsc_batchat_warthogs_hunter_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_jackal_01">play_unsc_batchat_warthogs_jackal_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_locust_01">play_unsc_batchat_warthogs_locust_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_scarab_01">play_unsc_batchat_warthogs_scarab_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_warthogs_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_vampire_01">play_unsc_batchat_warthogs_vampire_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_wraith_01">play_unsc_batchat_warthogs_wraith_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_unsc_batchat_warthogs_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_unsc_batchat_warthogs_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_unsc_batchat_warthogs_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Rebel">play_unsc_batchat_warthogs_rebel_waskilled</Sound>
+		<Sound Type="Cheer">play_unsc_batchat_warthogs_cheer</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_unsc_batchat_warthogs_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_unsc_batchat_warthogs_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_unsc_batchat_warthogs_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_unsc_batchat_warthogs_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage" CastingUnitOnly="false">play_unsc_batchat_warthogs_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_unsc_batchat_warthogs_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_unsc_batchat_warthogs_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_unsc_batchat_warthogs_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_unsc_batchat_warthogs_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_unsc_batchat_warthogs_unscleader_commandeering</Sound>
+		<Sound Type="ReactHotDrop">play_unsc_batchat_warthogs_covleader_hotdrop</Sound>
+		<Sound Type="ReactDeath" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_death</Sound>
+		<Sound Type="ReactBirth" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="unsc_inf_spartan_01">play_unsc_batchat_warthogs_spartan_join</Sound>
+		<TurnRadius min="1.5" max="4" />
+		<Flag>Chatter</Flag>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_inf_marinerocket_01" formationType="Flock" dbid="3083">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99894</DisplayNameID>
+		<RolloverTextID>99893</RolloverTextID>
+		<RoleTextID>519</RoleTextID>
+		<BuildPoints>20</BuildPoints>
+		<Cost resourcetype="Supplies">150</Cost>
+		<Cost resourcetype="Power">1</Cost>
+		<SubSelectSort>3002</SubSelectSort>
+		<LeashDistance>55</LeashDistance>
+		<LeashDeadzone>25</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>35</AggroDistance>
+		<Birth anim0="Train" anim1="Train" anim2="TrainAirlock" anim3="ElephantTrain" trainerAnim="TrainInfantry" spawnpoint="bone_spawnPoint02" endPoint="bone_endPoint01">Trained</Birth>
+		<HPBar offset="0,9,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="1" role="normal">unsc_inf_marinerocket_01</Unit>
+		</Units>
+		<Sound Type="StartMove">play_ani_marine_walk_01</Sound>
+		<Sound Type="StopMove">stop_ani_marine_walk_01</Sound>
+		<Sound Type="StopExist">stop_ani_marine_exist</Sound>
+		<Sound Type="MoveChatter">play_unsc_batchat_marines_move</Sound>
+		<Sound Type="MoveChatter" World="Harvest">play_unsc_batchat_marines_world_harvest_moving</Sound>
+		<Sound Type="MoveChatter" World="Arcadia">play_unsc_batchat_marines_world_arcadia_moving</Sound>
+		<Sound Type="MoveChatter" World="SWI">play_unsc_batchat_marines_world_swi_moving</Sound>
+		<Sound Type="MoveChatter" World="SWE">play_unsc_batchat_marines_world_sw_moving</Sound>
+		<Sound Type="AttackChatter">play_unsc_batchat_marines_action</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Flood">play_unsc_batchat_marines_flood_taunt</Sound>
+		<Sound Type="AttackChatter" Squad="Forerunner">play_unsc_batchat_marines_forerunner_taunt</Sound>
+		<Sound Type="MoveAttackChatter">play_unsc_batchat_marines_moveattack</Sound>
+		<Sound Type="IdleChatter">play_unsc_batchat_marines_idle</Sound>
+		<Sound Type="IdleChatter" World="Harvest">play_unsc_batchat_marines_world_harvest_idle</Sound>
+		<Sound Type="IdleChatter" World="Arcadia">play_unsc_batchat_marines_world_arcadia_idle</Sound>
+		<Sound Type="IdleChatter" World="SWI">play_unsc_batchat_marines_world_swi_idle</Sound>
+		<Sound Type="IdleChatter" World="SWE">play_unsc_batchat_marines_world_sw_idle</Sound>
+		<Sound Type="KilledEnemy">play_unsc_batchat_marines_killenemy</Sound>
+		<Sound Type="KilledEnemy" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Flood">play_unsc_batchat_marines_flood_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Forerunner">play_unsc_batchat_marines_forerunner_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_killed</Sound>
+		<Sound Type="KilledEnemy" Squad="Rebel">play_unsc_batchat_marines_rebel_killed</Sound>
+		<Sound Type="AllyKilled">play_unsc_batchat_marines_allykilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_banshee_01">play_unsc_batchat_marines_banshee_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_brute_01">play_unsc_batchat_marines_brute_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_brutechopper_01">play_unsc_batchat_marines_chopper_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_eliteCommando_01">play_unsc_batchat_marines_elite_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_ghost_01">play_unsc_batchat_marines_ghost_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_grunt_01">play_unsc_batchat_marines_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_hunter_01">play_unsc_batchat_marines_hunter_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_jackal_01">play_unsc_batchat_marines_jackal_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_locust_01">play_unsc_batchat_marines_locust_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_scarab_01">play_unsc_batchat_marines_scarab_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_inf_suicidegrunt_01">play_unsc_batchat_marines_grunt_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_air_vampire_01">play_unsc_batchat_marines_vampire_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="cov_veh_wraith_01">play_unsc_batchat_marines_wraith_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="FlyingFlood">play_unsc_batchat_marines_flyingflood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Flood">play_unsc_batchat_marines_flood_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Forerunner">play_unsc_batchat_marines_forerunner_waskilled</Sound>
+		<Sound Type="AllyKilled" Squad="Rebel">play_unsc_batchat_marines_rebel_waskilled</Sound>
+		<Sound Type="Cheer">play_unsc_batchat_marines_cheer</Sound>
+		<Sound Type="ReactPowCarpetBomb">play_unsc_batchat_marines_unscleader_carpet</Sound>
+		<Sound Type="ReactPowOrbital">play_unsc_batchat_marines_unscleader_mac</Sound>
+		<Sound Type="ReactPowCryo">play_unsc_batchat_marines_unscleader_cryo</Sound>
+		<Sound Type="ReactPowWave">play_unsc_batchat_marines_covleader_tidalwave</Sound>
+		<Sound Type="ReactPowRage" CastingUnitOnly="false">play_unsc_batchat_marines_covleader_rage</Sound>
+		<Sound Type="ReactPowCleansing">play_unsc_batchat_marines_covleader_cleansing</Sound>
+		<Sound Type="ReactFatalityUNSC">play_unsc_batchat_marines_unscleader_fatality</Sound>
+		<Sound Type="ReactFatalityCOV">play_unsc_batchat_marines_covleader_fatality</Sound>
+		<Sound Type="ReactJacking">play_unsc_batchat_marines_unscleader_jacking</Sound>
+		<Sound Type="ReactCommandeer">play_unsc_batchat_marines_unscleader_commandeering</Sound>
+		<Sound Type="ReactHotDrop">play_unsc_batchat_marines_covleader_hotdrop</Sound>
+		<Sound Type="ReactDeath" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_death</Sound>
+		<Sound Type="ReactBirth" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_birth</Sound>
+		<Sound Type="ReactJoinBattle" Squad="unsc_inf_spartan_01">play_unsc_batchat_marines_spartan_join</Sound>
+		<Flag>Repairable</Flag>
+		<Flag>Chatter</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+	</Squad>
+<Squad name="unsc_inf_marinesniper_01" formationType="Flock" dbid="3624">
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<MinimapScale>1</MinimapScale>
+		<DisplayNameID>99997</DisplayNameID>
+		<RolloverTextID>99996</RolloverTextID>
+		<RoleTextID>503</RoleTextID>
+		<BuildPoints>10</BuildPoints>
+		<SubSelectSort>3007</SubSelectSort>
+		<Cost resourcetype="Supplies">100</Cost>
+		<LeashDistance>5</LeashDistance>
+		<LeashDeadzone>0</LeashDeadzone>
+		<LeashRecallDelay>2500</LeashRecallDelay>
+		<AggroDistance>0</AggroDistance>
+		<HPBar offset="0,8,0">UNSC_Health</HPBar>
+		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
+		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
+		<Units>
+			<Unit count="2" role="normal">unsc_inf_marinesniper_01</Unit>
+		</Units>
+		<Flag>Repairable</Flag>
+		<Flag>KBAware</Flag>
+		<Selection>
+			<ConformToTerrain>true</ConformToTerrain>
+		</Selection>
+        </Squad>
 <Squad name="atu_unsc_inf_odst_01" formationType="Flock" dbid="878">
 		<Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\odst_drop</Icon>
 		<MinimapIcon size="8">Circle</MinimapIcon>
@@ -135,89 +2150,4 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad>
-<Squad name="unsc_air_falcon_01" dbid="1145">
-		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\air_wasp</PortraitIcon>
-		<MinimapIcon size="8">Triangle</MinimapIcon>
-		<MinimapScale>1</MinimapScale>
-		<DisplayNameID>126188</DisplayNameID>
-		<RolloverTextID>126189</RolloverTextID>
-		<StatsNameID>99056</StatsNameID>
-		<PrereqTextID>232</PrereqTextID>
-		<RoleTextID>502</RoleTextID>
-		<BuildPoints>19</BuildPoints>
-		<Cost resourcetype="Supplies">300</Cost>
-		<Cost resourcetype="Power">2</Cost>
-		<SubSelectSort>7001</SubSelectSort>
-		<LeashDistance>45</LeashDistance>
-		<LeashDeadzone>15</LeashDeadzone>
-		<LeashRecallDelay>2500</LeashRecallDelay>
-		<AggroDistance>25</AggroDistance>
-		<Birth trainerAnim="TrainAir" spawnpoint="bone_spawnPoint03">Trained</Birth>
-		<HPBar offset="0,7,0">UNSC_Health</HPBar>
-		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
-		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
-		<Units>
-			<Unit count="1" role="normal">unsc_air_falcon_01</Unit>
-		</Units>
-		<Flag>DiesWhenFrozen</Flag>
-		<Flag>Repairable</Flag>
-		<Flag>KBAware</Flag>
-		<Selection>
-			<ConformToTerrain>false</ConformToTerrain>
-		</Selection>
-	</Squad>
-<Squad name="cov_air_spirit_02" dbid="3085">
-		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\air_banshee</PortraitIcon>
-		<MinimapIcon size="8">Triangle</MinimapIcon>
-		<MinimapScale>1</MinimapScale>
-		<DisplayNameID>99378</DisplayNameID>
-		<RolloverTextID>99377</RolloverTextID>
-		<RoleTextID>509</RoleTextID>
-		<PrereqTextID>243</PrereqTextID>
-		<BuildPoints>15</BuildPoints>
-		<Cost resourcetype="Supplies">300</Cost>
-		<Cost resourcetype="Power">2</Cost>
-		<HPBar offset="0,6,0">COV_Health</HPBar>
-		<Birth spawnpoint="bone_spawnPoint01">Flyin</Birth>
-		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
-		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
-		<Units>
-			<Unit count="1" role="normal">cov_air_spirit_02</Unit>
-		</Units>
-		<Flag>Repairable</Flag>
-		<Flag>KBAware</Flag>
-		<Selection>
-			<ConformToTerrain>false</ConformToTerrain>
-		</Selection>
-	</Squad>
-<Squad name="unsc_air_pelicanGunship_01" dbid="3082">
-		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\air_wasp</PortraitIcon>
-		<MinimapIcon size="8">Triangle</MinimapIcon>
-		<MinimapScale>1</MinimapScale>
-		<DisplayNameID>125455</DisplayNameID>
-		<RolloverTextID>125920</RolloverTextID>
-		<StatsNameID>125456</StatsNameID>
-		<PrereqTextID>502</PrereqTextID>
-		<RoleTextID>125456</RoleTextID>
-		<BuildPoints>20</BuildPoints>
-		<Cost resourcetype="Supplies">550</Cost>
-		<Cost resourcetype="Power">2</Cost>
-		<SubSelectSort>7300</SubSelectSort>
-		<LeashDistance>15</LeashDistance>
-		<LeashDeadzone>5</LeashDeadzone>
-		<LeashRecallDelay>2500</LeashRecallDelay>
-		<AggroDistance>0</AggroDistance>
-		<HPBar offset="0,5,0">UNSC_Health</HPBar>
-		<Birth spawnpoint="bone_spawnPoint03">FlyIn</Birth>
-		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
-		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
-		<Units>
-			<Unit count="1" role="normal">unsc_air_pelicanGunship_01</Unit>
-		</Units>
-		<Flag>Repairable</Flag>
-		<Flag>KBAware</Flag>
-		<Selection>
-			<ConformToTerrain>false</ConformToTerrain>
-		</Selection>
-        </Squad>
 </Squads>

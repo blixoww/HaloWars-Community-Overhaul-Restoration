@@ -296,6 +296,44 @@ class ForcesSpeciales(unittest.TestCase):
                 if birth.get("endPoint") and birth.get("spawnpoint") != birth.get("endPoint"):
                     self.assertIn(birth.get("anim0"), gen.anims_vis(vanilla, vis))
 
+    def test_chaque_troupe_est_selectionnable_et_tire(self):
+        # Sur la dernière construction (build/_t) : chaque unité d'une escouade du mod se sélectionne, a son modèle
+        # et ses tactiques, et chaque action d'arme joue une animation portant une balise d'attaque (sinon
+        # l'unité vise sans jamais tirer : Pélican, Albatros, Rangers d'All The Units…).
+        racine = Path(__file__).resolve().parents[1]
+        build = racine / "build/_t"
+        if not (build / "data/squads.xml").exists():
+            self.skipTest("build/_t absent")
+        bases = [build, racine / "modules/forces-speciales/files", racine / "_vanilla"]
+
+        def lire(rel):
+            for b in bases:
+                f = b / rel
+                if not f.exists() and f.parent.is_dir():
+                    f = next((x for x in f.parent.iterdir() if x.name.lower() == f.name.lower()), f)
+                if f.exists():
+                    return f.read_text("utf-8", "ignore")
+            return None
+        objets = {o.get("name").lower(): o for o in ET.parse(build / "data/objects.xml").getroot()}
+        conception = json.loads((racine / "modules/forces-speciales/conception.json").read_text("utf-8"))
+        squads = {(q.get("name") or "").lower(): q for q in ET.parse(build / "data/squads.xml").getroot()}
+        for cle, e in conception["escouades"].items():
+            for u in squads[e["nom_interne"].lower()].findall("Units/Unit"):
+                with self.subTest(f"{cle} / {u.text.strip()}"):
+                    o = objets[u.text.strip().lower()]
+                    self.assertEqual(o.findtext("SelectType"), "Unit")
+                    vis = lire("art/" + o.findtext("Visual").replace("\\", "/"))
+                    tac = lire("data/tactics/" + o.findtext("Tactics"))
+                    self.assertIsNotNone(vis)
+                    self.assertIsNotNone(tac)
+                    tags: dict[str, str] = {}
+                    for m in re.finditer(r'<anim type="([^"]+)".*?</anim>', vis, re.S):
+                        tags[m.group(1).lower()] = tags.get(m.group(1).lower(), "") + m.group(0)
+                    for a in ET.fromstring(tac).iter("Action"):
+                        if a.findtext("Weapon") and a.findtext("Anim") and not a.findtext("Name", "").startswith(("JumpPack", "Chaff")):  # bond, leurres
+                            self.assertIn('type="Attack"', tags.get(a.findtext("Anim").lower(), ""),
+                                          f"action {a.findtext('Name')} : animation {a.findtext('Anim')} sans tir")
+
     def test_chaque_escouade_formable_est_activee(self):
         # Une escouade reste grisée tant qu'une technologie de faction ne l'active pas (Enable sur ProtoSquad).
         racine = Path(__file__).resolve().parents[1] / "modules/forces-speciales"

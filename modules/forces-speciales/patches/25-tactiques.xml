@@ -7,78 +7,6 @@
     <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
     <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
   </Patch>
-  <!-- RAPACES TIREURS D'ÉLITE : tactiques propres, d'après creep_inf_sniperJackal_01.tactics -->
-  <Patch target="data/tactics/corp_inf_rapacesElite_01.tactics" source="data/tactics/creep_inf_sniperJackal_01.tactics">
-    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
-    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
-    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
-    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
-  </Patch>
-  <!-- ESPRIT ARMÉ : tactiques propres, d'après cov_air_spirit_02.tactics -->
-  <Patch target="data/tactics/corp_air_esprit_01.tactics" source="data/tactics/cov_air_spirit_02.tactics">
-    <Set path="Weapon[Name='PlasmaCannonLeft']/DamagePerSecond">60</Set>
-    <Set path="Weapon[Name='PlasmaCannonRight']/DamagePerSecond">60</Set>
-    <Set path="Weapon[Name='PlasmaCannonLeft']/MaxRange">40</Set>
-    <Set path="Weapon[Name='PlasmaCannonRight']/MaxRange">40</Set>
-  </Patch>
-  <!-- SERGENT FORGE : tactiques propres, d'après cpgn_npc_forgeWarthog_01.tactics -->
-  <Patch target="data/tactics/corp_veh_forge_01.tactics" source="data/tactics/cpgn_npc_forgeWarthog_01.tactics">
-    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
-    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
-  </Patch>
-  <!-- PÉLICAN DE COMBAT : tactiques propres, d'après unsc_air_pelicanGunship_02.tactics -->
-  <Patch target="data/tactics/corp_air_pelican_01.tactics" source="data/tactics/unsc_air_pelicanGunship_02.tactics">
-    <Set path="Weapon[Name='Laser']/DamagePerSecond">80</Set>
-    <Set path="Weapon[Name='Laser']/MaxRange">45</Set>
-    <Set path="Weapon[Name='Machinegun']/DamagePerSecond">80</Set>
-    <Set path="Weapon[Name='Machinegun']/MaxRange">40</Set>
-  </Patch>
-  <!-- MEUTE DE GROGNARDS : tactiques propres, d'après creep_inf_needlerGrunt_01.tactics -->
-  <Patch target="data/tactics/corp_inf_meuteNeedler_01.tactics" source="data/tactics/creep_inf_needlerGrunt_01.tactics">
-    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
-    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
-    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
-    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
-  </Patch>
-  <!-- PHALANGE DE RAPACES : tactiques propres, d'après creep_inf_jackal_01.tactics -->
-  <Patch target="data/tactics/corp_inf_phalangeRapaces_01.tactics" source="data/tactics/creep_inf_jackal_01.tactics">
-    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
-    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
-    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
-    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
-  </Patch>
-  <!-- ÉLÉPHANT D'ASSAUT : tactiques propres, d'après unsc_veh_elephant_02.tactics -->
-  <Patch target="data/tactics/corp_veh_elephantAssaut_01.tactics" source="data/tactics/unsc_veh_elephant_02.tactics">
-    <Set path="Weapon[Name='FrontMG']/MaxRange">60</Set>
-    <Set path="Weapon[Name='RightMG']/MaxRange">60</Set>
-    <Set path="Weapon[Name='LeftMG']/MaxRange">60</Set>
-    <Set path="Weapon[Name='FrontMG']/DamagePerSecond">80</Set>
-    <Set path="Weapon[Name='RightMG']/DamagePerSecond">80</Set>
-    <Set path="Weapon[Name='LeftMG']/DamagePerSecond">80</Set>
-    <Set path="Weapon[Name='LightCannon']/DamagePerSecond">500</Set>
-    <Set path="Weapon[Name='LightCannon']/MaxRange">75</Set>
-    <Set path="Weapon[Name='LightCannon']/Accuracy">0.8</Set>
-  </Patch>
-  <!-- WRAITH DE SIÈGE : tactiques propres, d'après cov_veh_wraith_01.tactics -->
-  <Patch target="data/tactics/corp_veh_wraithSiege_01.tactics" source="data/tactics/cov_veh_wraith_01.tactics">
-    <Set path="Weapon[Name='PlasmaMortar']/MaxRange">90</Set>
-    <Set path="Weapon[Name='PlasmaMortar']/DamagePerSecond">150</Set>
-    <Set path="Weapon[Name='PlasmaBurnMortar']/MaxRange">95</Set>
-  </Patch>
-  <!-- LEVÉE DE GROGNARDS : tactiques propres, d'après creep_inf_grunt_01.tactics -->
-  <Patch target="data/tactics/corp_inf_leveeGrognards_01.tactics" source="data/tactics/creep_inf_grunt_01.tactics">
-    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
-    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
-    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
-    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
-  </Patch>
-  <!-- RAPACES À NEEDLER : tactiques propres, d'après creep_inf_needlerJackal_01.tactics -->
-  <Patch target="data/tactics/corp_inf_rapacesAiguilleurs_01.tactics" source="data/tactics/creep_inf_needlerJackal_01.tactics">
-    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
-    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
-    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
-    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
-  </Patch>
   <!-- ALBATROS : tactiques propres, d'après cov_inf_engineer_01.tactics -->
   <Patch target="data/tactics/corp_air_albatros_01.tactics" source="data/tactics/cov_inf_engineer_01.tactics">
     <Set path="Action[Name='RepairOther']/Anim">Idle</Set>
@@ -105,41 +33,34 @@
     <Add parent="."><Action><Name>MachinegunAttackAction</Name><ActionType>RangedAttack</ActionType><Anim>MachinegunAttack</Anim><Weapon>Machinegun</Weapon><MainAttack /></Action></Add>
     <Add parent="Tactic"><TargetRule><Relation>Enemy</Relation><Action>MachinegunAttackAction</Action></TargetRule></Add>
   </Patch>
-  <!-- FALCON : tactiques propres, d'après unsc_air_falcon_01.tactics -->
-  <Patch target="data/tactics/corp_air_falcon_01.tactics" source="data/tactics/unsc_air_falcon_01.tactics">
-    <Set path="Weapon[Name='Chingun']/DamagePerSecond">50</Set>
-    <Set path="Weapon[Name='Chingun']/MaxRange">40</Set>
-    <Set path="Weapon[Name='GunnerL']/DamagePerSecond">30</Set>
-    <Set path="Weapon[Name='GunnerR']/DamagePerSecond">30</Set>
-    <Set path="Weapon[Name='GunnerL']/MaxRange">35</Set>
-    <Set path="Weapon[Name='GunnerR']/MaxRange">35</Set>
+  <!-- HAWK LANCE-ROQUETTES : tactiques propres, d'après unsc_air_rockethawk_01.tactics -->
+  <Patch target="data/tactics/corp_air_hawkRoquettes_01.tactics" source="data/tactics/unsc_air_rockethawk_01.tactics">
+    <Set path="Action[Name='LaserAttackAction']/Anim">RocketAttack</Set>
   </Patch>
-  <!-- ODST : tactiques propres, d'après unsc_inf_odstshotgun_01.tactics -->
-  <Patch target="data/tactics/corp_inf_odst_01.tactics" source="data/tactics/unsc_inf_odstshotgun_01.tactics">
-    <Set path="Weapon[Name='Shotgun']/DamagePerSecond">45</Set>
-    <Set path="Weapon[Name='InCoverShotgun']/DamagePerSecond">45</Set>
-    <Set path="Weapon[Name='SpecialWeapon']/DamagePerSecond">120</Set>
+  <!-- ESCOUADE DE RAPACES : tactiques propres, d'après creep_inf_needlerJackal_01.tactics -->
+  <Patch target="data/tactics/corp_inf_escouadeRapaces_01.tactics" source="data/tactics/creep_inf_needlerJackal_01.tactics">
+    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
+    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
   </Patch>
-  <!-- ÉLITES RANGERS : tactiques propres, d'après cov_inf_eliteranger_01.tactics -->
+  <!-- LANCE DE GROGNARDS : tactiques propres, d'après creep_inf_jackal_01.tactics -->
+  <Patch target="data/tactics/corp_inf_lanceGrognards_01_2.tactics" source="data/tactics/creep_inf_jackal_01.tactics">
+    <Add parent="."><Action><Name>GarrisonHotDrop</Name><ActionType>Garrison</ActionType><Anim>HotDropUp</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonHotDrop</Name><ActionType>Ungarrison</ActionType><Anim>HotDropDown</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>GarrisonHotDrop</Action></TargetRule><TargetRule><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>HotDropPickup</TargetType><Action>UngarrisonHotDrop</Action></TargetRule></Add>
+    <Add parent="."><Action><Name>GarrisonTeleport</Name><ActionType>Garrison</ActionType><Anim>TeleportOut</Anim><WorkRange>15</WorkRange></Action><Action><Name>UngarrisonTeleport</Name><ActionType>Ungarrison</ActionType><Anim>TeleportIn</Anim><WorkRange>0</WorkRange></Action></Add>
+    <Add parent="Tactic" position="first"><TargetRule><GaiaOwned /><Relation>Self</Relation><TargetType>TeleportPickup</TargetType><Action>GarrisonTeleport</Action></TargetRule><TargetRule><GaiaOwned /><Ability>Ungarrison</Ability><Relation>Self</Relation><TargetType>TeleportDropoff</TargetType><Action>UngarrisonTeleport</Action></TargetRule></Add>
+  </Patch>
+  <!-- RANGERS ÉLITES : tactiques propres, d'après cov_inf_eliteranger_01.tactics -->
   <Patch target="data/tactics/corp_inf_eliteRanger_01.tactics" source="data/tactics/cov_inf_eliteranger_01.tactics">
-    <Set path="Weapon[Name='CarbineRifle']/DamagePerSecond">30</Set>
-    <Set path="Weapon[Name='SniperRifle']/DamagePerSecond">30</Set>
-    <Set path="Weapon[Name='SniperRifle']/MaxRange">55</Set>
-    <Set path="Weapon[Name='CarbineRifle']/MaxRange">40</Set>
+    <Set path="Action[Name='JumpAttackAction']/Anim">CarbineAttack</Set>
   </Patch>
   <!-- SPECTRE : tactiques propres, d'après cov_veh_spectre_01.tactics -->
   <Patch target="data/tactics/corp_veh_spectre_01.tactics" source="data/tactics/cov_veh_spectre_01.tactics">
-    <Set path="Weapon[Name='PlasmaCannon']/DamagePerSecond">70</Set>
-    <Set path="Weapon[Name='PlasmaCannon']/MaxRange">35</Set>
-    <Set path="Weapon[Name='RepeatingPlasmaCannon']/DamagePerSecond">90</Set>
+    <Set path="Action[Name='RepeatingPlasmaCannonAttackAction']/Anim">PlasmaCannonAttack</Set>
   </Patch>
-  <!-- REVENANT : tactiques propres, d'après cov_veh_revenant_01.tactics -->
-  <Patch target="data/tactics/corp_veh_revenant_01.tactics" source="data/tactics/cov_veh_revenant_01.tactics">
-    <Set path="Weapon[Name='PlasmaMortar']/DamagePerSecond">60</Set>
-    <Set path="Weapon[Name='UpgradedPlasmaMortar']/DamagePerSecond">80</Set>
-    <Set path="Weapon[Name='PlasmaBurnMortar']/DamagePerSecond">60</Set>
-    <Set path="Weapon[Name='PlasmaMortar']/MaxRange">50</Set>
-    <Set path="Weapon[Name='UpgradedPlasmaMortar']/MaxRange">50</Set>
-    <Set path="Weapon[Name='PlasmaBurnMortar']/MaxRange">50</Set>
+  <!-- BRUTE FUEL ROD : tactiques propres, d'après cov_inf_brutefuelrod_01.tactics -->
+  <Patch target="data/tactics/corp_inf_bruteFuelRod_01.tactics" source="data/tactics/cov_inf_brutefuelrod_01.tactics">
+    <Set path="Action[Name='JumpAttackAction']/Anim">RocketAttack</Set>
   </Patch>
 </Patches>

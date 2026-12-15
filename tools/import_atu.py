@@ -211,6 +211,27 @@ def main() -> int:
                 el.remove(el.find(tag))
                 ecartes.append(f"{rel} (objet {nom}) : absent du mod → {tag} retiré")
 
+    # Icônes (images personnalisées du mod) : hud_menu_unsc/cov.xml associent un nom (unité, escouade,
+    # technologie) à une texture ; reprises pour les escouades choisies et leurs unités
+    icones = {}
+    for fac in ("unsc", "cov"):
+        hud = lire(f"art/ui/flash/hud/hud_menu/hud_menu_{fac}.xml").decode("utf-8", "ignore")
+        for m in re.finditer(r'<Icon ([^>]*)>([^<]*)<', hud):
+            at = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
+            typ, tex, owner, val = at.get("type"), at.get("texture"), at.get("owner", ""), m.group(2)
+            if typ not in ("uniticon", "unitselection") or (owner not in escouades and owner not in objets):
+                continue
+            ic = icones.setdefault(owner, {"faction": "cov" if owner.lower().startswith("cov") else "unsc"})
+            if typ == "unitselection":
+                ic["selection"] = val.strip()
+            elif tex:
+                rel = "art/" + tex.replace("\\", "/")[4:] + ".ddx" if tex.lower().startswith("art\\") else ""
+                if rel and etat(rel) in ("mod", "jeu"):
+                    if etat(rel) == "mod":
+                        fichier(rel, f"icône {owner}")
+                    ic["texture"] = tex
+    (ATU / "icones.json").write_text(json.dumps(icones, indent=1, ensure_ascii=False) + "\n", "utf-8")
+
     # Sorties
     ATU.mkdir(exist_ok=True)
     ecrire = lambda f, racine, els: (ATU / f).write_text(  # noqa: E731

@@ -1,0 +1,157 @@
+{
+ "unsc_air_falcon_01": {
+  "faction": "unsc",
+  "selection": "13",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_air_falcon_01"
+ },
+ "unsc_inf_odst_01": {
+  "faction": "unsc",
+  "selection": "4",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_inf_odst_01"
+ },
+ "cov_veh_heavywraith_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_veh_wraith_01"
+ },
+ "cov_veh_shadow_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_veh_shadow_01"
+ },
+ "unsc_veh_warthogtroop_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_veh_warthogtroop_01"
+ },
+ "cov_veh_spectre_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_veh_spectre_01"
+ },
+ "cov_veh_prowler_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_veh_prowler_01"
+ },
+ "cov_veh_ghost_grunt_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_veh_ghost_grunt_01"
+ },
+ "cov_veh_revenant_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_veh_revenant_01"
+ },
+ "cov_air_templeBanshee_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_air_templeBanshee_01"
+ },
+ "cov_veh_needlerghost_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_veh_needlerghost_01"
+ },
+ "cov_inf_elitegeneral_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_inf_elitegeneral_01"
+ },
+ "cov_inf_brutePlasmaRifle_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_inf_brutePlasmaRifle_01"
+ },
+ "cov_inf_bruteCaptain_01": {
+  "faction": "cov"
+ },
+ "cov_veh_ghostbrute_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_veh_ghost_01"
+ },
+ "cov_inf_brutefuelrod_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_inf_brutefuelrod_01"
+ },
+ "cov_inf_bruteJumpPack_01": {
+  "faction": "cov"
+ },
+ "cpgn_inf_brutesquad_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_inf_bruteGrunt_01"
+ },
+ "unsc_air_pelicanGunship_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_air_pelican_01"
+ },
+ "unsc_inf_marineshotgun_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_inf_marineshotgun_01"
+ },
+ "unsc_inf_marinegrenade_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_inf_marinegrenade_01"
+ },
+ "unsc_inf_marinerocket_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\inf_marine_rkt"
+ },
+ "unsc_inf_marinesniper_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_inf_marinesniper_01"
+ },
+ "unsc_veh_scorpionheavy_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_veh_scorpionheavy_01"
+ },
+ "unsc_veh_warthogLCE_01": {
+  "faction": "unsc"
+ },
+ "unsc_veh_warthogrocket_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_veh_warthogrocket_01"
+ },
+ "unsc_veh_warthoggauss_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_veh_warthog_04"
+ },
+ "unsc_veh_badger_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_veh_badger_01"
+ },
+ "unsc_inf_mechwarrior_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_inf_cyclops_01"
+ },
+ "unsc_air_Mjolnirvulture_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_air_vulture_01"
+ },
+ "unsc_air_rocketpelicanGunship_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_air_pelican_01"
+ },
+ "unsc_air_rockethawk_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_air_hawk_01"
+ },
+ "unsc_inf_marineCommando_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_inf_marineCommander_01"
+ },
+ "unsc_inf_marineCommandocommander_01": {
+  "faction": "unsc",
+  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_inf_marineCommander_01"
+ },
+ "cov_inf_eliteranger_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_inf_eliteranger_01"
+ },
+ "cov_inf_gruntjackalsquad_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_inf_gruntjackalsquad_01"
+ },
+ "cov_inf_jackalsquad_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_inf_jackalsquad_01"
+ },
+ "cov_inf_elitefuelrod_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_inf_elitefuelrod_01"
+ },
+ "cov_veh_wraithaa_01": {
+  "faction": "cov",
+  "texture": "art\\ui\\flash\\shared\\textures\\covenant\\icons\\unit\\cov_veh_wraithaa_01"
+ }
+}

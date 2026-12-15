@@ -2,7 +2,7 @@
   "id": "forces-speciales",
   "nom": "Forces spéciales (sous-menu des bâtiments de production)",
   "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué (troupes spéciales et, à venir, leurs améliorations) ; « Retour » rétablit le menu normal. Caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant. Une unité exclusive par leader ; héros limités à un exemplaire. Généré depuis conception.json.",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "dependances": [],
   "incompatibilites": [],
   "editions": [
@@ -32,30 +32,6 @@
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : HORDE DE GROGNARDS"
-    },
-    "activer_rapaces": {
-      "type": "bool",
-      "defaut": true,
-      "description": "RAPACES TIREURS D'ÉLITE disponible"
-    },
-    "cout_rapaces": {
-      "type": "int",
-      "defaut": 100,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : RAPACES TIREURS D'ÉLITE"
-    },
-    "activer_esprit": {
-      "type": "bool",
-      "defaut": true,
-      "description": "ESPRIT ARMÉ disponible"
-    },
-    "cout_esprit": {
-      "type": "int",
-      "defaut": 350,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : ESPRIT ARMÉ"
     },
     "activer_alice": {
       "type": "bool",
@@ -93,209 +69,101 @@
       "max": 10000,
       "description": "Coût en ravitaillement : SPARTAN 92 - JÉRÔME"
     },
-    "activer_anders": {
-      "type": "bool",
-      "defaut": true,
-      "description": "PROFESSEURE ANDERS disponible"
-    },
-    "cout_anders": {
-      "type": "int",
-      "defaut": 250,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : PROFESSEURE ANDERS"
-    },
-    "activer_forge": {
-      "type": "bool",
-      "defaut": true,
-      "description": "SERGENT FORGE disponible"
-    },
-    "cout_forge": {
-      "type": "int",
-      "defaut": 450,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : SERGENT FORGE"
-    },
-    "activer_rhino": {
-      "type": "bool",
-      "defaut": true,
-      "description": "RHINO PLASMA disponible"
-    },
-    "cout_rhino": {
-      "type": "int",
-      "defaut": 450,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : RHINO PLASMA"
-    },
-    "activer_pelican": {
-      "type": "bool",
-      "defaut": true,
-      "description": "PÉLICAN DE COMBAT disponible"
-    },
-    "cout_pelican": {
-      "type": "int",
-      "defaut": 450,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : PÉLICAN DE COMBAT"
-    },
-    "activer_essaim": {
-      "type": "bool",
-      "defaut": true,
-      "description": "ESSAIM DE GROGNARDS disponible"
-    },
-    "cout_essaim": {
-      "type": "int",
-      "defaut": 200,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : ESSAIM DE GROGNARDS"
-    },
-    "activer_meute": {
-      "type": "bool",
-      "defaut": true,
-      "description": "MEUTE DE GROGNARDS disponible"
-    },
-    "cout_meute": {
-      "type": "int",
-      "defaut": 175,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : MEUTE DE GROGNARDS"
-    },
-    "activer_phalange": {
-      "type": "bool",
-      "defaut": true,
-      "description": "PHALANGE DE RAPACES disponible"
-    },
-    "cout_phalange": {
-      "type": "int",
-      "defaut": 175,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : PHALANGE DE RAPACES"
-    },
-    "activer_milice": {
-      "type": "bool",
-      "defaut": true,
-      "description": "MILICE COLONIALE disponible"
-    },
-    "cout_milice": {
-      "type": "int",
-      "defaut": 175,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : MILICE COLONIALE"
-    },
-    "activer_sentinelles": {
-      "type": "bool",
-      "defaut": true,
-      "description": "SENTINELLES disponible"
-    },
-    "cout_sentinelles": {
-      "type": "int",
-      "defaut": 300,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : SENTINELLES"
-    },
-    "activer_elephant_assaut": {
-      "type": "bool",
-      "defaut": true,
-      "description": "ÉLÉPHANT D'ASSAUT disponible"
-    },
-    "cout_elephant_assaut": {
-      "type": "int",
-      "defaut": 600,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : ÉLÉPHANT D'ASSAUT"
-    },
-    "activer_wraith_siege": {
-      "type": "bool",
-      "defaut": true,
-      "description": "WRAITH DE SIÈGE disponible"
-    },
-    "cout_wraith_siege": {
-      "type": "int",
-      "defaut": 450,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : WRAITH DE SIÈGE"
-    },
-    "activer_lance_elite": {
-      "type": "bool",
-      "defaut": true,
-      "description": "LANCE D'ÉLITE disponible"
-    },
-    "cout_lance_elite": {
-      "type": "int",
-      "defaut": 125,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : LANCE D'ÉLITE"
-    },
-    "activer_moniteurs": {
-      "type": "bool",
-      "defaut": true,
-      "description": "MONITEURS disponible"
-    },
-    "cout_moniteurs": {
-      "type": "int",
-      "defaut": 300,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : MONITEURS"
-    },
-    "activer_tireurs_rebelles": {
+    "activer_tireurs": {
       "type": "bool",
       "defaut": true,
       "description": "TIREURS D'ÉLITE disponible"
     },
-    "cout_tireurs_rebelles": {
+    "cout_tireurs": {
       "type": "int",
-      "defaut": 150,
+      "defaut": 100,
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : TIREURS D'ÉLITE"
     },
-    "activer_levee_grognards": {
+    "activer_marine_roquettes": {
       "type": "bool",
       "defaut": true,
-      "description": "LEVÉE DE GROGNARDS disponible"
+      "description": "MARINE LANCE-ROQUETTES disponible"
     },
-    "cout_levee_grognards": {
-      "type": "int",
-      "defaut": 75,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : LEVÉE DE GROGNARDS"
-    },
-    "activer_rapaces_aiguilleurs": {
-      "type": "bool",
-      "defaut": true,
-      "description": "RAPACES À NEEDLER disponible"
-    },
-    "cout_rapaces_aiguilleurs": {
+    "cout_marine_roquettes": {
       "type": "int",
       "defaut": 150,
       "min": 0,
       "max": 10000,
-      "description": "Coût en ravitaillement : RAPACES À NEEDLER"
+      "description": "Coût en ravitaillement : MARINE LANCE-ROQUETTES"
     },
-    "activer_albatros": {
+    "activer_grenadier": {
       "type": "bool",
       "defaut": true,
-      "description": "ALBATROS disponible"
+      "description": "GRENADIER disponible"
     },
-    "cout_albatros": {
+    "cout_grenadier": {
       "type": "int",
-      "defaut": 300,
+      "defaut": 150,
       "min": 0,
       "max": 10000,
-      "description": "Coût en ravitaillement : ALBATROS"
+      "description": "Coût en ravitaillement : GRENADIER"
+    },
+    "activer_warthog_lce": {
+      "type": "bool",
+      "defaut": true,
+      "description": "WARTHOG LCE disponible"
+    },
+    "cout_warthog_lce": {
+      "type": "int",
+      "defaut": 200,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : WARTHOG LCE"
+    },
+    "activer_warthog_gauss": {
+      "type": "bool",
+      "defaut": true,
+      "description": "WARTHOG GAUSS disponible"
+    },
+    "cout_warthog_gauss": {
+      "type": "int",
+      "defaut": 200,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : WARTHOG GAUSS"
+    },
+    "activer_warthog_missiles": {
+      "type": "bool",
+      "defaut": true,
+      "description": "WARTHOG LANCE-MISSILES disponible"
+    },
+    "cout_warthog_missiles": {
+      "type": "int",
+      "defaut": 200,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : WARTHOG LANCE-MISSILES"
+    },
+    "activer_scorpion_lourd": {
+      "type": "bool",
+      "defaut": true,
+      "description": "SCORPION LOURD disponible"
+    },
+    "cout_scorpion_lourd": {
+      "type": "int",
+      "defaut": 525,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : SCORPION LOURD"
+    },
+    "activer_badger": {
+      "type": "bool",
+      "defaut": true,
+      "description": "BADGER disponible"
+    },
+    "cout_badger": {
+      "type": "int",
+      "defaut": 450,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : BADGER"
     },
     "activer_falcon": {
       "type": "bool",
@@ -309,6 +177,78 @@
       "max": 10000,
       "description": "Coût en ravitaillement : FALCON"
     },
+    "activer_pelican": {
+      "type": "bool",
+      "defaut": true,
+      "description": "PÉLICAN D'ASSAUT disponible"
+    },
+    "cout_pelican": {
+      "type": "int",
+      "defaut": 550,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : PÉLICAN D'ASSAUT"
+    },
+    "activer_albatros": {
+      "type": "bool",
+      "defaut": true,
+      "description": "ALBATROS disponible"
+    },
+    "cout_albatros": {
+      "type": "int",
+      "defaut": 300,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : ALBATROS"
+    },
+    "activer_hawk_roquettes": {
+      "type": "bool",
+      "defaut": true,
+      "description": "HAWK LANCE-ROQUETTES disponible"
+    },
+    "cout_hawk_roquettes": {
+      "type": "int",
+      "defaut": 300,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : HAWK LANCE-ROQUETTES"
+    },
+    "activer_pelican_roquettes": {
+      "type": "bool",
+      "defaut": true,
+      "description": "PÉLICAN LANCE-ROQUETTES disponible"
+    },
+    "cout_pelican_roquettes": {
+      "type": "int",
+      "defaut": 550,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : PÉLICAN LANCE-ROQUETTES"
+    },
+    "activer_vulture_mjolnir": {
+      "type": "bool",
+      "defaut": true,
+      "description": "VULTURE MJOLNIR disponible"
+    },
+    "cout_vulture_mjolnir": {
+      "type": "int",
+      "defaut": 1200,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : VULTURE MJOLNIR"
+    },
+    "activer_warthog_transport": {
+      "type": "bool",
+      "defaut": true,
+      "description": "WARTHOG DE TRANSPORT disponible"
+    },
+    "cout_warthog_transport": {
+      "type": "int",
+      "defaut": 150,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : WARTHOG DE TRANSPORT"
+    },
     "activer_odst": {
       "type": "bool",
       "defaut": true,
@@ -316,22 +256,154 @@
     },
     "cout_odst": {
       "type": "int",
-      "defaut": 250,
+      "defaut": 200,
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : ODST"
     },
+    "activer_commandos": {
+      "type": "bool",
+      "defaut": true,
+      "description": "COMMANDOS disponible"
+    },
+    "cout_commandos": {
+      "type": "int",
+      "defaut": 275,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : COMMANDOS"
+    },
+    "activer_mecha": {
+      "type": "bool",
+      "defaut": true,
+      "description": "MÉCHA D'ASSAUT disponible"
+    },
+    "cout_mecha": {
+      "type": "int",
+      "defaut": 400,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : MÉCHA D'ASSAUT"
+    },
+    "activer_marines_pompe": {
+      "type": "bool",
+      "defaut": true,
+      "description": "MARINES À POMPE disponible"
+    },
+    "cout_marines_pompe": {
+      "type": "int",
+      "defaut": 100,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : MARINES À POMPE"
+    },
+    "activer_grognards_fuelrod": {
+      "type": "bool",
+      "defaut": true,
+      "description": "GROGNARD FUEL ROD disponible"
+    },
+    "cout_grognards_fuelrod": {
+      "type": "int",
+      "defaut": 150,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : GROGNARD FUEL ROD"
+    },
+    "activer_rapaces": {
+      "type": "bool",
+      "defaut": true,
+      "description": "ESCOUADE DE RAPACES disponible"
+    },
+    "cout_rapaces": {
+      "type": "int",
+      "defaut": 120,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : ESCOUADE DE RAPACES"
+    },
+    "activer_lance_grognards": {
+      "type": "bool",
+      "defaut": true,
+      "description": "LANCE DE GROGNARDS disponible"
+    },
+    "cout_lance_grognards": {
+      "type": "int",
+      "defaut": 120,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : LANCE DE GROGNARDS"
+    },
     "activer_rangers": {
       "type": "bool",
       "defaut": true,
-      "description": "ÉLITES RANGERS disponible"
+      "description": "RANGERS ÉLITES disponible"
     },
     "cout_rangers": {
       "type": "int",
-      "defaut": 225,
+      "defaut": 125,
       "min": 0,
       "max": 10000,
-      "description": "Coût en ravitaillement : ÉLITES RANGERS"
+      "description": "Coût en ravitaillement : RANGERS ÉLITES"
+    },
+    "activer_general_elite": {
+      "type": "bool",
+      "defaut": true,
+      "description": "GÉNÉRAL ÉLITE disponible"
+    },
+    "cout_general_elite": {
+      "type": "int",
+      "defaut": 250,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : GÉNÉRAL ÉLITE"
+    },
+    "activer_banshee_temple": {
+      "type": "bool",
+      "defaut": true,
+      "description": "BANSHEE DU TEMPLE disponible"
+    },
+    "cout_banshee_temple": {
+      "type": "int",
+      "defaut": 250,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : BANSHEE DU TEMPLE"
+    },
+    "activer_ghost_needler": {
+      "type": "bool",
+      "defaut": true,
+      "description": "GHOST À NEEDLER disponible"
+    },
+    "cout_ghost_needler": {
+      "type": "int",
+      "defaut": 150,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : GHOST À NEEDLER"
+    },
+    "activer_ghost_brute": {
+      "type": "bool",
+      "defaut": true,
+      "description": "GHOST BRUTE disponible"
+    },
+    "cout_ghost_brute": {
+      "type": "int",
+      "defaut": 150,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : GHOST BRUTE"
+    },
+    "activer_ghost_grognard": {
+      "type": "bool",
+      "defaut": true,
+      "description": "GHOST GROGNARD disponible"
+    },
+    "cout_ghost_grognard": {
+      "type": "int",
+      "defaut": 90,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : GHOST GROGNARD"
     },
     "activer_spectre": {
       "type": "bool",
@@ -340,7 +412,7 @@
     },
     "cout_spectre": {
       "type": "int",
-      "defaut": 250,
+      "defaut": 200,
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : SPECTRE"
@@ -352,10 +424,106 @@
     },
     "cout_revenant": {
       "type": "int",
-      "defaut": 275,
+      "defaut": 250,
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : REVENANT"
+    },
+    "activer_prowler": {
+      "type": "bool",
+      "defaut": true,
+      "description": "PROWLER disponible"
+    },
+    "cout_prowler": {
+      "type": "int",
+      "defaut": 250,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : PROWLER"
+    },
+    "activer_wraith_aa": {
+      "type": "bool",
+      "defaut": true,
+      "description": "WRAITH ANTI-AÉRIEN disponible"
+    },
+    "cout_wraith_aa": {
+      "type": "int",
+      "defaut": 500,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : WRAITH ANTI-AÉRIEN"
+    },
+    "activer_shadow": {
+      "type": "bool",
+      "defaut": true,
+      "description": "SHADOW disponible"
+    },
+    "cout_shadow": {
+      "type": "int",
+      "defaut": 350,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : SHADOW"
+    },
+    "activer_wraith_lourd": {
+      "type": "bool",
+      "defaut": true,
+      "description": "WRAITH LOURD disponible"
+    },
+    "cout_wraith_lourd": {
+      "type": "int",
+      "defaut": 515,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : WRAITH LOURD"
+    },
+    "activer_brute_fuelrod": {
+      "type": "bool",
+      "defaut": true,
+      "description": "BRUTE FUEL ROD disponible"
+    },
+    "cout_brute_fuelrod": {
+      "type": "int",
+      "defaut": 150,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : BRUTE FUEL ROD"
+    },
+    "activer_elite_fuelrod": {
+      "type": "bool",
+      "defaut": true,
+      "description": "ÉLITE FUEL ROD disponible"
+    },
+    "cout_elite_fuelrod": {
+      "type": "int",
+      "defaut": 150,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : ÉLITE FUEL ROD"
+    },
+    "activer_escouade_brutes": {
+      "type": "bool",
+      "defaut": true,
+      "description": "ESCOUADE DE BRUTES disponible"
+    },
+    "cout_escouade_brutes": {
+      "type": "int",
+      "defaut": 250,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : ESCOUADE DE BRUTES"
+    },
+    "activer_brutes_reacteurs": {
+      "type": "bool",
+      "defaut": true,
+      "description": "BRUTES À RÉACTEUR disponible"
+    },
+    "cout_brutes_reacteurs": {
+      "type": "int",
+      "defaut": 150,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : BRUTES À RÉACTEUR"
     },
     "renfort_pv": {
       "type": "float",

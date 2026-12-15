@@ -1,0 +1,203 @@
+<!-- Généré par tools/gen_forces_speciales.py depuis conception.json : ne pas modifier à la main -->
+<Patches>
+  <Patch target="art/ui/flash/hud/hud_menu/hud_menu_unsc.xml">
+    <Add parent=".">
+      <Icon type="uniticon" name="alice" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanMg_01" owner="corp_inf_alice_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_alice_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanMg_01" owner="corp_amel_alice_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_alice_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanMg_01" owner="corp_amel_alice_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_alice_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanMg_01" owner="corp_amel_alice_3">-1</Icon>
+      <Icon type="uniticon" name="douglas" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanRocket_01" owner="corp_inf_douglas_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_douglas_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanRocket_01" owner="corp_amel_douglas_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_douglas_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanRocket_01" owner="corp_amel_douglas_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_douglas_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanRocket_01" owner="corp_amel_douglas_3">-1</Icon>
+      <Icon type="uniticon" name="jerome" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanSniper_01" owner="corp_inf_jerome_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_jerome_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanSniper_01" owner="corp_amel_jerome_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_jerome_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanSniper_01" owner="corp_amel_jerome_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_jerome_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\cpgn_inf_spartanSniper_01" owner="corp_amel_jerome_3">-1</Icon>
+      <Icon type="uniticon" name="tireurs" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marinesniper_01" owner="corp_inf_tireurs_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_tireurs_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marinesniper_01" owner="corp_amel_tireurs_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_tireurs_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marinesniper_01" owner="corp_amel_tireurs_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_tireurs_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marinesniper_01" owner="corp_amel_tireurs_3">-1</Icon>
+      <Icon type="uniticon" name="marine_roquettes" texture="art\ui\flash\shared\textures\unsc\icons\unit\inf_marine_rkt" owner="corp_inf_marineRoquettes_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_marine_roquettes_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\inf_marine_rkt" owner="corp_amel_marine_roquettes_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_marine_roquettes_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\inf_marine_rkt" owner="corp_amel_marine_roquettes_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_marine_roquettes_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\inf_marine_rkt" owner="corp_amel_marine_roquettes_3">-1</Icon>
+      <Icon type="uniticon" name="grenadier" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marinegrenade_01" owner="corp_inf_grenadier_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_grenadier_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marinegrenade_01" owner="corp_amel_grenadier_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_grenadier_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marinegrenade_01" owner="corp_amel_grenadier_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_grenadier_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marinegrenade_01" owner="corp_amel_grenadier_3">-1</Icon>
+      <Icon type="uniticon" name="warthog_lce" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogLCE_01" owner="corp_veh_warthogLCE_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_lce_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogLCE_01" owner="corp_amel_warthog_lce_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_lce_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogLCE_01" owner="corp_amel_warthog_lce_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_lce_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogLCE_01" owner="corp_amel_warthog_lce_3">-1</Icon>
+      <Icon type="uniticon" name="warthog_gauss" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthog_04" owner="corp_veh_warthogGauss_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_gauss_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthog_04" owner="corp_amel_warthog_gauss_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_gauss_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthog_04" owner="corp_amel_warthog_gauss_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_gauss_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthog_04" owner="corp_amel_warthog_gauss_3">-1</Icon>
+      <Icon type="uniticon" name="warthog_missiles" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogrocket_01" owner="corp_veh_warthogMissiles_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_missiles_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogrocket_01" owner="corp_amel_warthog_missiles_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_missiles_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogrocket_01" owner="corp_amel_warthog_missiles_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_missiles_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogrocket_01" owner="corp_amel_warthog_missiles_3">-1</Icon>
+      <Icon type="uniticon" name="scorpion_lourd" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_scorpionheavy_01" owner="corp_veh_scorpionLourd_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_scorpion_lourd_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_scorpionheavy_01" owner="corp_amel_scorpion_lourd_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_scorpion_lourd_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_scorpionheavy_01" owner="corp_amel_scorpion_lourd_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_scorpion_lourd_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_scorpionheavy_01" owner="corp_amel_scorpion_lourd_3">-1</Icon>
+      <Icon type="uniticon" name="badger" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_badger_01" owner="corp_veh_badger_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_badger_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_badger_01" owner="corp_amel_badger_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_badger_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_badger_01" owner="corp_amel_badger_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_badger_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_badger_01" owner="corp_amel_badger_3">-1</Icon>
+      <Icon type="uniticon" name="falcon" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_falcon_01" owner="corp_air_falcon_01">-1</Icon>
+      <Icon type="unitselection" name="falcon" owner="corp_air_falcon_01">13</Icon>
+      <Icon type="techicon" name="corp_amel_falcon_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_falcon_01" owner="corp_amel_falcon_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_falcon_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_falcon_01" owner="corp_amel_falcon_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_falcon_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_falcon_01" owner="corp_amel_falcon_3">-1</Icon>
+      <Icon type="uniticon" name="pelican" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_pelican_01" owner="corp_air_pelican_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_pelican_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_pelican_01" owner="corp_amel_pelican_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_pelican_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_pelican_01" owner="corp_amel_pelican_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_pelican_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_pelican_01" owner="corp_amel_pelican_3">-1</Icon>
+      <Icon type="uniticon" name="albatros" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_hornet_01" owner="corp_air_albatros_01">-1</Icon>
+      <Icon type="unitselection" name="albatros" owner="corp_air_albatros_01">24</Icon>
+      <Icon type="techicon" name="corp_amel_albatros_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_hornet_01" owner="corp_amel_albatros_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_albatros_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_hornet_01" owner="corp_amel_albatros_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_albatros_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_hornet_01" owner="corp_amel_albatros_3">-1</Icon>
+      <Icon type="uniticon" name="hawk_roquettes" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_hawk_01" owner="corp_air_hawkRoquettes_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_hawk_roquettes_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_hawk_01" owner="corp_amel_hawk_roquettes_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_hawk_roquettes_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_hawk_01" owner="corp_amel_hawk_roquettes_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_hawk_roquettes_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_hawk_01" owner="corp_amel_hawk_roquettes_3">-1</Icon>
+      <Icon type="uniticon" name="pelican_roquettes" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_pelican_01" owner="corp_air_pelicanRoquettes_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_pelican_roquettes_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_pelican_01" owner="corp_amel_pelican_roquettes_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_pelican_roquettes_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_pelican_01" owner="corp_amel_pelican_roquettes_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_pelican_roquettes_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_pelican_01" owner="corp_amel_pelican_roquettes_3">-1</Icon>
+      <Icon type="uniticon" name="vulture_mjolnir" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_vulture_01" owner="corp_air_vultureMjolnir_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_vulture_mjolnir_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_vulture_01" owner="corp_amel_vulture_mjolnir_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_vulture_mjolnir_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_vulture_01" owner="corp_amel_vulture_mjolnir_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_vulture_mjolnir_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_vulture_01" owner="corp_amel_vulture_mjolnir_3">-1</Icon>
+      <Icon type="uniticon" name="warthog_transport" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogtroop_01" owner="corp_veh_warthogTransport_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_transport_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogtroop_01" owner="corp_amel_warthog_transport_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_transport_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogtroop_01" owner="corp_amel_warthog_transport_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_warthog_transport_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_warthogtroop_01" owner="corp_amel_warthog_transport_3">-1</Icon>
+      <Icon type="uniticon" name="odst" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_odst_01" owner="corp_inf_odst_01">-1</Icon>
+      <Icon type="unitselection" name="odst" owner="corp_inf_odst_01">4</Icon>
+      <Icon type="uniticon" name="odst" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_odst_01" owner="corp_inf_odst_01_2">-1</Icon>
+      <Icon type="unitselection" name="odst" owner="corp_inf_odst_01_2">4</Icon>
+      <Icon type="uniticon" name="odst" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_odst_01" owner="corp_inf_odst_01_3">-1</Icon>
+      <Icon type="unitselection" name="odst" owner="corp_inf_odst_01_3">4</Icon>
+      <Icon type="techicon" name="corp_amel_odst_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_odst_01" owner="corp_amel_odst_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_odst_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_odst_01" owner="corp_amel_odst_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_odst_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_odst_01" owner="corp_amel_odst_3">-1</Icon>
+      <Icon type="uniticon" name="commandos" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marineCommander_01" owner="corp_inf_commandos_01">-1</Icon>
+      <Icon type="uniticon" name="commandos" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marineCommander_01" owner="corp_inf_commandos_01_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_commandos_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marineCommander_01" owner="corp_amel_commandos_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_commandos_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marineCommander_01" owner="corp_amel_commandos_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_commandos_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marineCommander_01" owner="corp_amel_commandos_3">-1</Icon>
+      <Icon type="uniticon" name="mecha" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_cyclops_01" owner="corp_inf_mecha_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_mecha_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_cyclops_01" owner="corp_amel_mecha_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_mecha_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_cyclops_01" owner="corp_amel_mecha_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_mecha_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_cyclops_01" owner="corp_amel_mecha_3">-1</Icon>
+      <Icon type="uniticon" name="marines_pompe" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marineshotgun_01" owner="corp_inf_marinesPompe_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_marines_pompe_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marineshotgun_01" owner="corp_amel_marines_pompe_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_marines_pompe_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marineshotgun_01" owner="corp_amel_marines_pompe_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_marines_pompe_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_inf_marineshotgun_01" owner="corp_amel_marines_pompe_3">-1</Icon>
+    </Add>
+  </Patch>
+  <Patch target="art/ui/flash/hud/hud_menu/hud_menu_cov.xml">
+    <Add parent=".">
+      <Icon type="uniticon" name="elites_needler" texture="art\ui\flash\shared\textures\covenant\icons\unit\cpgn_inf_needlerElite_01" owner="corp_inf_needlerElites_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_elites_needler_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cpgn_inf_needlerElite_01" owner="corp_amel_elites_needler_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_elites_needler_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cpgn_inf_needlerElite_01" owner="corp_amel_elites_needler_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_elites_needler_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cpgn_inf_needlerElite_01" owner="corp_amel_elites_needler_3">-1</Icon>
+      <Icon type="uniticon" name="horde" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_grunt_02" owner="corp_inf_hordeGrognards_01">-1</Icon>
+      <Icon type="unitselection" name="horde" owner="corp_inf_hordeGrognards_01">15</Icon>
+      <Icon type="techicon" name="corp_amel_horde_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_grunt_02" owner="corp_amel_horde_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_horde_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_grunt_02" owner="corp_amel_horde_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_horde_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_grunt_02" owner="corp_amel_horde_3">-1</Icon>
+      <Icon type="uniticon" name="grognards_fuelrod" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_gruntFuelrod_01" owner="corp_inf_grognardsFuelRod_01">-1</Icon>
+      <Icon type="unitselection" name="grognards_fuelrod" owner="corp_inf_grognardsFuelRod_01">11</Icon>
+      <Icon type="techicon" name="corp_amel_grognards_fuelrod_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_gruntFuelrod_01" owner="corp_amel_grognards_fuelrod_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_grognards_fuelrod_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_gruntFuelrod_01" owner="corp_amel_grognards_fuelrod_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_grognards_fuelrod_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_gruntFuelrod_01" owner="corp_amel_grognards_fuelrod_3">-1</Icon>
+      <Icon type="uniticon" name="rapaces" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_jackalsquad_01" owner="corp_inf_escouadeRapaces_01">-1</Icon>
+      <Icon type="unitselection" name="rapaces" owner="corp_inf_escouadeRapaces_01">8</Icon>
+      <Icon type="uniticon" name="rapaces" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_jackalsquad_01" owner="corp_inf_escouadeRapaces_01_2">-1</Icon>
+      <Icon type="unitselection" name="rapaces" owner="corp_inf_escouadeRapaces_01_2">8</Icon>
+      <Icon type="techicon" name="corp_amel_rapaces_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_jackalsquad_01" owner="corp_amel_rapaces_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_rapaces_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_jackalsquad_01" owner="corp_amel_rapaces_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_rapaces_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_jackalsquad_01" owner="corp_amel_rapaces_3">-1</Icon>
+      <Icon type="uniticon" name="lance_grognards" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_gruntjackalsquad_01" owner="corp_inf_lanceGrognards_01">-1</Icon>
+      <Icon type="unitselection" name="lance_grognards" owner="corp_inf_lanceGrognards_01">15</Icon>
+      <Icon type="uniticon" name="lance_grognards" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_gruntjackalsquad_01" owner="corp_inf_lanceGrognards_01_2">-1</Icon>
+      <Icon type="unitselection" name="lance_grognards" owner="corp_inf_lanceGrognards_01_2">15</Icon>
+      <Icon type="uniticon" name="lance_grognards" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_gruntjackalsquad_01" owner="corp_inf_lanceGrognards_01_3">-1</Icon>
+      <Icon type="unitselection" name="lance_grognards" owner="corp_inf_lanceGrognards_01_3">15</Icon>
+      <Icon type="techicon" name="corp_amel_lance_grognards_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_gruntjackalsquad_01" owner="corp_amel_lance_grognards_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_lance_grognards_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_gruntjackalsquad_01" owner="corp_amel_lance_grognards_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_lance_grognards_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_gruntjackalsquad_01" owner="corp_amel_lance_grognards_3">-1</Icon>
+      <Icon type="uniticon" name="rangers" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_eliteranger_01" owner="corp_inf_eliteRanger_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_rangers_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_eliteranger_01" owner="corp_amel_rangers_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_rangers_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_eliteranger_01" owner="corp_amel_rangers_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_rangers_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_eliteranger_01" owner="corp_amel_rangers_3">-1</Icon>
+      <Icon type="uniticon" name="general_elite" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_elitegeneral_01" owner="corp_inf_generalElite_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_general_elite_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_elitegeneral_01" owner="corp_amel_general_elite_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_general_elite_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_elitegeneral_01" owner="corp_amel_general_elite_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_general_elite_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_elitegeneral_01" owner="corp_amel_general_elite_3">-1</Icon>
+      <Icon type="uniticon" name="banshee_temple" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_air_templeBanshee_01" owner="corp_air_bansheeTemple_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_banshee_temple_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_air_templeBanshee_01" owner="corp_amel_banshee_temple_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_banshee_temple_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_air_templeBanshee_01" owner="corp_amel_banshee_temple_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_banshee_temple_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_air_templeBanshee_01" owner="corp_amel_banshee_temple_3">-1</Icon>
+      <Icon type="uniticon" name="ghost_needler" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_needlerghost_01" owner="corp_veh_ghostNeedler_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_ghost_needler_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_needlerghost_01" owner="corp_amel_ghost_needler_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_ghost_needler_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_needlerghost_01" owner="corp_amel_ghost_needler_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_ghost_needler_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_needlerghost_01" owner="corp_amel_ghost_needler_3">-1</Icon>
+      <Icon type="uniticon" name="ghost_brute" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_ghost_01" owner="corp_veh_ghostBrute_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_ghost_brute_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_ghost_01" owner="corp_amel_ghost_brute_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_ghost_brute_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_ghost_01" owner="corp_amel_ghost_brute_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_ghost_brute_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_ghost_01" owner="corp_amel_ghost_brute_3">-1</Icon>
+      <Icon type="uniticon" name="ghost_grognard" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_ghost_grunt_01" owner="corp_veh_ghostGrognard_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_ghost_grognard_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_ghost_grunt_01" owner="corp_amel_ghost_grognard_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_ghost_grognard_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_ghost_grunt_01" owner="corp_amel_ghost_grognard_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_ghost_grognard_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_ghost_grunt_01" owner="corp_amel_ghost_grognard_3">-1</Icon>
+      <Icon type="uniticon" name="spectre" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_spectre_01" owner="corp_veh_spectre_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_spectre_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_spectre_01" owner="corp_amel_spectre_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_spectre_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_spectre_01" owner="corp_amel_spectre_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_spectre_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_spectre_01" owner="corp_amel_spectre_3">-1</Icon>
+      <Icon type="uniticon" name="revenant" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_revenant_01" owner="corp_veh_revenant_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_revenant_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_revenant_01" owner="corp_amel_revenant_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_revenant_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_revenant_01" owner="corp_amel_revenant_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_revenant_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_revenant_01" owner="corp_amel_revenant_3">-1</Icon>
+      <Icon type="uniticon" name="prowler" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_prowler_01" owner="corp_veh_prowler_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_prowler_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_prowler_01" owner="corp_amel_prowler_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_prowler_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_prowler_01" owner="corp_amel_prowler_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_prowler_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_prowler_01" owner="corp_amel_prowler_3">-1</Icon>
+      <Icon type="uniticon" name="wraith_aa" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_wraithaa_01" owner="corp_veh_wraithAA_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_wraith_aa_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_wraithaa_01" owner="corp_amel_wraith_aa_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_wraith_aa_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_wraithaa_01" owner="corp_amel_wraith_aa_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_wraith_aa_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_wraithaa_01" owner="corp_amel_wraith_aa_3">-1</Icon>
+      <Icon type="uniticon" name="shadow" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_shadow_01" owner="corp_veh_shadow_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_shadow_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_shadow_01" owner="corp_amel_shadow_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_shadow_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_shadow_01" owner="corp_amel_shadow_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_shadow_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_shadow_01" owner="corp_amel_shadow_3">-1</Icon>
+      <Icon type="uniticon" name="wraith_lourd" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_wraith_01" owner="corp_veh_wraithLourd_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_wraith_lourd_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_wraith_01" owner="corp_amel_wraith_lourd_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_wraith_lourd_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_wraith_01" owner="corp_amel_wraith_lourd_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_wraith_lourd_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_veh_wraith_01" owner="corp_amel_wraith_lourd_3">-1</Icon>
+      <Icon type="uniticon" name="brute_fuelrod" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_brutefuelrod_01" owner="corp_inf_bruteFuelRod_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_brute_fuelrod_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_brutefuelrod_01" owner="corp_amel_brute_fuelrod_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_brute_fuelrod_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_brutefuelrod_01" owner="corp_amel_brute_fuelrod_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_brute_fuelrod_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_brutefuelrod_01" owner="corp_amel_brute_fuelrod_3">-1</Icon>
+      <Icon type="uniticon" name="elite_fuelrod" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_elitefuelrod_01" owner="corp_inf_eliteFuelRod_01">-1</Icon>
+      <Icon type="techicon" name="corp_amel_elite_fuelrod_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_elitefuelrod_01" owner="corp_amel_elite_fuelrod_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_elite_fuelrod_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_elitefuelrod_01" owner="corp_amel_elite_fuelrod_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_elite_fuelrod_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_elitefuelrod_01" owner="corp_amel_elite_fuelrod_3">-1</Icon>
+      <Icon type="uniticon" name="escouade_brutes" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_bruteGrunt_01" owner="corp_inf_escouadeBrutes_01">-1</Icon>
+      <Icon type="uniticon" name="escouade_brutes" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_bruteGrunt_01" owner="corp_inf_escouadeBrutes_01_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_escouade_brutes_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_bruteGrunt_01" owner="corp_amel_escouade_brutes_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_escouade_brutes_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_bruteGrunt_01" owner="corp_amel_escouade_brutes_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_escouade_brutes_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_bruteGrunt_01" owner="corp_amel_escouade_brutes_3">-1</Icon>
+      <Icon type="uniticon" name="brutes_reacteurs" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_brute_01" owner="corp_inf_brutesReacteurs_01">-1</Icon>
+      <Icon type="unitselection" name="brutes_reacteurs" owner="corp_inf_brutesReacteurs_01">15</Icon>
+      <Icon type="techicon" name="corp_amel_brutes_reacteurs_1" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_brute_01" owner="corp_amel_brutes_reacteurs_1">-1</Icon>
+      <Icon type="techicon" name="corp_amel_brutes_reacteurs_2" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_brute_01" owner="corp_amel_brutes_reacteurs_2">-1</Icon>
+      <Icon type="techicon" name="corp_amel_brutes_reacteurs_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_brute_01" owner="corp_amel_brutes_reacteurs_3">-1</Icon>
+    </Add>
+  </Patch>
+</Patches>

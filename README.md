@@ -72,4 +72,4 @@ Le format est décrit en tête de `tools/hwtools/patch.py` et de `tools/hwtools/
 
 ## Crédits
 
-Certaines troupes du module `forces-speciales` (Pélican de combat, Esprit armé, Falcon, ODST, Élites Rangers, Spectre, Revenant) reprennent les définitions, modèles et textures du mod **All The Units** (`tools/import_atu.py`, liste dans `modules/forces-speciales/atu/rapport.txt`). Mention à conserver, et accord de ses auteurs à obtenir avant toute version publique.
+La plupart des troupes du module `forces-speciales` (Warthogs, Pélicans, Falcon, Hawk, Vulture Mjolnir, ODST, Commandos, Mécha, Ghosts, Spectre, Revenant, Prowler, Shadow, Wraiths, Brutes, Élites, Rapaces, Grognards…) et leurs icônes reprennent les définitions, modèles et textures du mod **All The Units** (`tools/import_atu.py`, liste dans `modules/forces-speciales/atu/rapport.txt`). Mention à conserver, et accord de ses auteurs à obtenir avant toute version publique.

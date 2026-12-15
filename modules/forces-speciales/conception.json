@@ -25,15 +25,6 @@
     "Anders"
    ],
    "max": 1
-  },
-  "Rhino": {
-   "leaders": [
-    "Cutter",
-    "Forge",
-    "Anders"
-   ],
-   "max": 2,
-   "existe": true
   }
  },
  "escouades": {
@@ -202,190 +193,6 @@
      "temps": 60
     }
    ]
-  },
-  "rapaces": {
-   "nom_interne": "corp_inf_rapacesElite_01",
-   "copie_de": "creep_inf_sniperJackal_01",
-   "cout": 100,
-   "puissance": 0,
-   "temps": 15,
-   "naissance": "cov_infanterie",
-   "fr": [
-    "RAPACES TIREURS D'ÉLITE",
-    "Deux Rapaces à bouclier armés de fusils à faisceau : redoutables à longue portée contre l'infanterie. Exclusif au Prophète."
-   ],
-   "en": [
-    "JACKAL SNIPERS",
-    "Two shielded Jackals with beam rifles: deadly at long range against infantry. Prophet only."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "LUNETTES DE VISÉE",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "SCOPES",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 100,
-     "puissance": 1,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "BOUCLIERS DE POIGNET",
-      "Points de vie +30 %."
-     ],
-     "en": [
-      "WRIST SHIELDS",
-      "Hit points +30%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.3
-      ]
-     ],
-     "cout": 250,
-     "puissance": 2,
-     "temps": 40
-    },
-    {
-     "fr": [
-      "CHASSEURS DE TÊTES",
-      "Dégâts +30 %."
-     ],
-     "en": [
-      "HEADHUNTERS",
-      "Damage +30%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.3
-      ]
-     ],
-     "cout": 400,
-     "puissance": 3,
-     "temps": 60
-    }
-   ],
-   "_doc_source": "Copie du rapace tireur des créatures de la carte (bouclier, tir fonctionnel) ; celui de la campagne (cpgn_inf_jackalSniper_01) était inachevé : sans bouclier, laisse 0, tir sans dégâts."
-  },
-  "esprit": {
-   "nom_interne": "corp_air_esprit_01",
-   "copie_de": "cov_air_spirit_02",
-   "cout": 350,
-   "puissance": 2,
-   "temps": 30,
-   "naissance": "cov_air",
-   "types_moins": [
-    "SpartanBoardFlying"
-   ],
-   "unite": {
-    "Hitpoints": 5500,
-    "Pop": 3
-   },
-   "tactiques": {
-    "source": "cov_air_spirit_02.tactics",
-    "set": [
-     [
-      "Weapon[Name='PlasmaCannonLeft']/DamagePerSecond",
-      60
-     ],
-     [
-      "Weapon[Name='PlasmaCannonRight']/DamagePerSecond",
-      60
-     ],
-     [
-      "Weapon[Name='PlasmaCannonLeft']/MaxRange",
-      40
-     ],
-     [
-      "Weapon[Name='PlasmaCannonRight']/MaxRange",
-      40
-     ]
-    ]
-   },
-   "fr": [
-    "ESPRIT ARMÉ",
-    "Esprit doté de deux canons à plasma : transporte six escouades d'infanterie et les couvre à l'atterrissage. Repris du mod All The Units."
-   ],
-   "en": [
-    "ARMED SPIRIT",
-    "Spirit with two plasma cannons: carries six infantry squads and covers them on landing. From the All The Units mod."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "COQUE RENFORCÉE",
-      "Points de vie +25 %."
-     ],
-     "en": [
-      "REINFORCED HULL",
-      "Hit points +25%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.25
-      ]
-     ],
-     "cout": 150,
-     "puissance": 1,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "CANONS SURCHARGÉS",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "OVERCHARGED CANNONS",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 40
-    },
-    {
-     "fr": [
-      "PROPULSEURS ANTIGRAVITÉ",
-      "Vitesse +25 %, points de vie +15 %."
-     ],
-     "en": [
-      "ANTI-GRAVITY THRUSTERS",
-      "Speed +25%, hit points +15%."
-     ],
-     "effets": [
-      [
-       "MaximumVelocity",
-       1.25
-      ],
-      [
-       "Hitpoints",
-       1.15
-      ]
-     ],
-     "cout": 450,
-     "puissance": 3,
-     "temps": 60
-    }
-   ],
-   "_doc_source": "All The Units : cov_air_spirit_02 (10 000 PV, canons 180/60 DPS portée 75) ramené à 5 500 PV, 60 DPS ; garde le transport (6). Remplace l'Esprit sans arme (retour de l'utilisateur 15/12/2026)."
   },
   "alice": {
    "nom_interne": "corp_inf_alice_01",
@@ -567,11 +374,11 @@
    "naissance": "unsc_infanterie",
    "fr": [
     "SPARTAN 92 - JÉRÔME",
-    "Chef de l'équipe Rouge, tireur d'élite. Héros exclusif au capitaine Cutter : un seul exemplaire."
+    "Chef de l'équipe Rouge, tireur d'élite. Héros : un seul exemplaire."
    ],
    "en": [
     "SPARTAN 92 - JEROME",
-    "Red Team leader and sharpshooter. Captain Cutter's hero: only one at a time."
+    "Red Team leader and sharpshooter. Hero: only one at a time."
    ],
    "ameliorations": [
     {
@@ -642,111 +449,216 @@
    ],
    "laisse": 35
   },
-  "anders": {
-   "nom_interne": "corp_inf_anders_01",
-   "copie_de": "cpgn_npc_anders_01",
-   "pop": "CorpHeros",
-   "cout": 250,
+  "tireurs": {
+   "nom_interne": "corp_inf_tireurs_01",
+   "copie_de": "unsc_inf_marinesniper_01",
+   "cout": 100,
+   "puissance": 0,
+   "temps": 10,
+   "naissance": "unsc_infanterie",
+   "fr": [
+    "TIREURS D'ÉLITE",
+    "Deux marines aux fusils de précision : très longue portée contre l'infanterie."
+   ],
+   "en": [
+    "MARINE SNIPERS",
+    "Two marines with sniper rifles: very long range against infantry."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "MUNITIONS PERFORANTES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "ARMOR-PIERCING ROUNDS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 50,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE DE COMBAT",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "COMBAT ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 75,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : unsc_inf_marinesniper_01 (statistiques du mod)"
+  },
+  "marine_roquettes": {
+   "nom_interne": "corp_inf_marineRoquettes_01",
+   "copie_de": "unsc_inf_marinerocket_01",
+   "cout": 150,
    "puissance": 1,
    "temps": 20,
    "naissance": "unsc_infanterie",
    "fr": [
-    "PROFESSEURE ANDERS",
-    "La scientifique du Spirit of Fire en personne. Héroïne exclusive à Anders : un seul exemplaire."
+    "MARINE LANCE-ROQUETTES",
+    "Marine lourdement protégé, armé d'un lance-roquettes : efficace contre les véhicules et les appareils."
    ],
    "en": [
-    "PROFESSOR ANDERS",
-    "The Spirit of Fire's scientist herself. Anders's hero: only one at a time."
+    "ROCKET MARINE",
+    "Heavily armored marine with a rocket launcher: effective against vehicles and aircraft."
    ],
    "ameliorations": [
     {
      "fr": [
-      "GILET PARE-BALLES",
-      "Points de vie +30 %."
+      "MUNITIONS PERFORANTES",
+      "Dégâts +20 %."
      ],
      "en": [
-      "BODY ARMOR",
-      "Hit points +30%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.3
-      ]
-     ],
-     "cout": 150,
-     "puissance": 1,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "ARME EXPÉRIMENTALE",
-      "Dégâts +50 %."
-     ],
-     "en": [
-      "EXPERIMENTAL WEAPON",
-      "Damage +50%."
+      "ARMOR-PIERCING ROUNDS",
+      "Damage +20%."
      ],
      "effets": [
       [
        "Damage",
-       1.5
+       1.2
       ]
      ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 40
+     "cout": 75,
+     "puissance": 0,
+     "temps": 15
     },
     {
      "fr": [
-      "PROTOCOLE D'ÉVASION",
-      "Vitesse +20 %, points de vie +20 %."
+      "ARMURE DE COMBAT",
+      "Points de vie +25 %."
      ],
      "en": [
-      "EVASION PROTOCOL",
-      "Speed +20%, hit points +20%."
+      "COMBAT ARMOR",
+      "Hit points +25%."
      ],
      "effets": [
       [
-       "MaximumVelocity",
-       1.2
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
       ],
       [
        "Hitpoints",
-       1.2
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
       ]
      ],
-     "cout": 450,
-     "puissance": 3,
-     "temps": 60
+     "cout": 175,
+     "puissance": 1,
+     "temps": 35
     }
    ],
-   "laisse": 35
+   "_doc_source": "All The Units : unsc_inf_marinerocket_01 (statistiques du mod)"
   },
-  "forge": {
-   "nom_interne": "corp_veh_forge_01",
-   "copie_de": "cpgn_npc_forgeWarthog_01",
-   "pop": "CorpHeros",
-   "cout": 450,
+  "grenadier": {
+   "nom_interne": "corp_inf_grenadier_01",
+   "copie_de": "unsc_inf_marinegrenade_01",
+   "cout": 150,
    "puissance": 1,
-   "temps": 36,
-   "naissance": "unsc_vehicule",
+   "temps": 20,
+   "naissance": "unsc_infanterie",
    "fr": [
-    "SERGENT FORGE",
-    "Forge au volant de son Warthog blindé. Héros exclusif au sergent Forge : un seul exemplaire."
+    "GRENADIER",
+    "Marine au lance-grenades : dégâts de zone contre l'infanterie groupée et les bâtiments."
    ],
    "en": [
-    "SERGEANT FORGE",
-    "Forge behind the wheel of his armored Warthog. Sergeant Forge's hero: only one at a time."
+    "GRENADIER",
+    "Marine with a grenade launcher: area damage against massed infantry and buildings."
    ],
    "ameliorations": [
     {
      "fr": [
-      "BLINDAGE DE FORGE",
+      "MUNITIONS PERFORANTES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "ARMOR-PIERCING ROUNDS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 75,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE DE COMBAT",
       "Points de vie +25 %."
      ],
      "en": [
-      "FORGE'S ARMOR",
+      "COMBAT ARMOR",
       "Hit points +25%."
      ],
      "effets": [
@@ -755,192 +667,82 @@
        1.25
       ]
      ],
-     "cout": 200,
+     "cout": 125,
      "puissance": 1,
-     "temps": 20
+     "temps": 25
     },
     {
      "fr": [
-      "CANON GAUSS RÉGLÉ",
-      "Dégâts +25 %."
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
      ],
      "en": [
-      "TUNED GAUSS CANNON",
-      "Damage +25%."
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
      ],
      "effets": [
       [
        "Damage",
-       1.25
-      ]
-     ],
-     "cout": 400,
-     "puissance": 2,
-     "temps": 40
-    },
-    {
-     "fr": [
-      "TURBO",
-      "Vitesse +20 %, dégâts +20 %."
-     ],
-     "en": [
-      "TURBO",
-      "Speed +20%, damage +20%."
-     ],
-     "effets": [
-      [
-       "MaximumVelocity",
-       1.2
+       1.15
       ],
-      [
-       "Damage",
-       1.2
-      ]
-     ],
-     "cout": 600,
-     "puissance": 3,
-     "temps": 60
-    }
-   ]
-  },
-  "rhino": {
-   "nom_interne": "corp_veh_rhino_01",
-   "copie_de": "cpgn_veh_scn06Rhino_01",
-   "cout": 450,
-   "puissance": 2,
-   "temps": 40,
-   "naissance": "unsc_vehicule",
-   "fr": [
-    "RHINO PLASMA",
-    "Char expérimental à canon plasma, conçu à partir de technologie Covenant. Deux au plus."
-   ],
-   "en": [
-    "PLASMA RHINO",
-    "Experimental plasma-cannon tank built from Covenant technology. Two at most."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "BLINDAGE COMPOSITE",
-      "Points de vie +25 %."
-     ],
-     "en": [
-      "COMPOSITE ARMOR",
-      "Hit points +25%."
-     ],
-     "effets": [
       [
        "Hitpoints",
-       1.25
-      ]
-     ],
-     "cout": 200,
-     "puissance": 1,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "CONDENSATEURS PLASMA",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "PLASMA CAPACITORS",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 400,
-     "puissance": 2,
-     "temps": 40
-    },
-    {
-     "fr": [
-      "SURCHARGE",
-      "Vitesse +20 %, dégâts +20 %."
-     ],
-     "en": [
-      "OVERDRIVE",
-      "Speed +20%, damage +20%."
-     ],
-     "effets": [
-      [
-       "MaximumVelocity",
-       1.2
+       1.15
       ],
       [
-       "Damage",
-       1.2
+       "MaximumVelocity",
+       1.1
       ]
      ],
-     "cout": 600,
-     "puissance": 3,
-     "temps": 60
+     "cout": 175,
+     "puissance": 1,
+     "temps": 35
     }
    ],
-   "laisse": 20,
-   "types_plus": [
-    "KeepsInGame"
-   ]
+   "_doc_source": "All The Units : unsc_inf_marinegrenade_01 (statistiques du mod)"
   },
-  "pelican": {
-   "nom_interne": "corp_air_pelican_01",
-   "copie_de": "unsc_air_pelicanGunship_01",
-   "cout": 450,
-   "puissance": 2,
-   "temps": 40,
-   "naissance": "unsc_air",
-   "types_moins": [
-    "SpartanBoardFlying"
-   ],
-   "unite": {
-    "Hitpoints": 7000,
-    "Pop": 3,
-    "LOS": 60
-   },
-   "escouade_plus": {
-    "PortraitIcon": "ui\\flash\\HUD\\hud_menu\\hud_menu_icons\\final_unsc\\air_wasp"
-   },
-   "tactiques": {
-    "source": "unsc_air_pelicanGunship_02.tactics",
-    "set": [
-     [
-      "Weapon[Name='Laser']/DamagePerSecond",
-      80
-     ],
-     [
-      "Weapon[Name='Laser']/MaxRange",
-      45
-     ],
-     [
-      "Weapon[Name='Machinegun']/DamagePerSecond",
-      80
-     ],
-     [
-      "Weapon[Name='Machinegun']/MaxRange",
-      40
-     ]
-    ]
-   },
+  "warthog_lce": {
+   "nom_interne": "corp_veh_warthogLCE_01",
+   "copie_de": "atu_unsc_veh_warthogLCE_01",
+   "cout": 200,
+   "puissance": 1,
+   "temps": 22,
+   "naissance": "unsc_vehicule",
    "fr": [
-    "PÉLICAN DE COMBAT",
-    "Pélican armé d'une mitrailleuse rotative et d'un laser lourd : appui aérien puissant contre les véhicules. Repris du mod All The Units."
+    "WARTHOG LCE",
+    "Warthog de l'édition collector : mitrailleuse et canon gauss, rapide et polyvalent."
    ],
    "en": [
-    "PELICAN GUNSHIP",
-    "Pelican armed with a rotary machine gun and a heavy laser: strong air support against vehicles. From the All The Units mod."
+    "LCE WARTHOG",
+    "Limited Collector's Edition Warthog: machine gun and gauss cannon, fast and versatile."
    ],
    "ameliorations": [
     {
      "fr": [
-      "BLINDAGE TITANIUM-A",
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
       "Points de vie +25 %."
      ],
      "en": [
-      "TITANIUM-A ARMOR",
+      "REINFORCED PLATING",
       "Hit points +25%."
      ],
      "effets": [
@@ -955,31 +757,12 @@
     },
     {
      "fr": [
-      "CANONS ROTATIFS",
-      "Dégâts +25 %."
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
      ],
      "en": [
-      "ROTARY CANNONS",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 40
-    },
-    {
-     "fr": [
-      "RÉACTEURS DE COMBAT",
-      "Vitesse +20 %, dégâts +15 %."
-     ],
-     "en": [
-      "COMBAT ENGINES",
-      "Speed +20%, damage +15%."
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
      ],
      "effets": [
       [
@@ -988,39 +771,43 @@
       ],
       [
        "Damage",
-       1.15
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
       ]
      ],
-     "cout": 450,
-     "puissance": 3,
-     "temps": 60
+     "cout": 250,
+     "puissance": 2,
+     "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_air_pelicanGunship_01 (16 000 PV, laser 150 DPS portée 80) ramené à 7 000 PV, 80 DPS. Remplace le Pélican de transport (inutile, sans arme : retour de l'utilisateur 15/12/2026)."
+   "_doc_source": "All The Units : atu_unsc_veh_warthogLCE_01 (statistiques du mod)"
   },
-  "essaim": {
-   "nom_interne": "corp_inf_essaimGrognards_01",
-   "copie_de": "cov_inf_gruntHorde_01",
+  "warthog_gauss": {
+   "nom_interne": "corp_veh_warthogGauss_01",
+   "copie_de": "unsc_veh_warthoggauss_01",
    "cout": 200,
-   "puissance": 0,
-   "temps": 20,
-   "naissance": "cov_infanterie",
+   "puissance": 1,
+   "temps": 22,
+   "naissance": "unsc_vehicule",
    "fr": [
-    "ESSAIM DE GROGNARDS",
-    "Huit Grognards lâchés en masse, comme dans la campagne : faibles seuls, submergeants par le nombre. Exclusif à l'Arbiter."
+    "WARTHOG GAUSS",
+    "Warthog au canon gauss : perce le blindage des véhicules."
    ],
    "en": [
-    "GRUNT SWARM",
-    "Eight Grunts unleashed en masse, as in the campaign: weak alone, overwhelming in numbers. Arbiter only."
+    "GAUSS WARTHOG",
+    "Gauss cannon Warthog: pierces vehicle armor."
    ],
    "ameliorations": [
     {
      "fr": [
-      "GRENADES À PLASMA",
+      "ARMEMENT AMÉLIORÉ",
       "Dégâts +20 %."
      ],
      "en": [
-      "PLASMA GRENADES",
+      "IMPROVED WEAPONRY",
       "Damage +20%."
      ],
      "effets": [
@@ -1030,331 +817,16 @@
       ]
      ],
      "cout": 100,
-     "puissance": 0,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "RÉSERVOIRS RENFORCÉS",
-      "Points de vie +30 %."
-     ],
-     "en": [
-      "REINFORCED TANKS",
-      "Hit points +30%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.3
-      ]
-     ],
-     "cout": 200,
      "puissance": 1,
-     "temps": 30
+     "temps": 15
     },
     {
      "fr": [
-      "FERVEUR DE L'ARBITER",
-      "Dégâts +15 %, vitesse +20 %, points de vie +20 %."
-     ],
-     "en": [
-      "ARBITER'S FERVOR",
-      "Damage +15%, speed +20%, hit points +20%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.15
-      ],
-      [
-       "MaximumVelocity",
-       1.2
-      ],
-      [
-       "Hitpoints",
-       1.2
-      ]
-     ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 45
-    }
-   ]
-  },
-  "meute": {
-   "nom_interne": "corp_inf_meuteNeedler_01",
-   "copie_de": "creep_inf_RebelNeedlerGrunt_01",
-   "cout": 175,
-   "puissance": 0,
-   "temps": 18,
-   "naissance": "cov_infanterie",
-   "fr": [
-    "MEUTE DE GROGNARDS",
-    "Six Grognards armés de needlers et de grenades plasma, lâchés par le Chef Brute. Exclusif au Chef Brute."
-   ],
-   "en": [
-    "GRUNT PACK",
-    "Six Grunts with needlers and plasma grenades, unleashed by the Brute Chieftain. Brute Chieftain only."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "CUIR ÉPAIS",
+      "BLINDAGE RENFORCÉ",
       "Points de vie +25 %."
      ],
      "en": [
-      "THICK HIDE",
-      "Hit points +25%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.25
-      ]
-     ],
-     "cout": 100,
-     "puissance": 0,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "FUREUR DE LA MEUTE",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "PACK FURY",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 200,
-     "puissance": 1,
-     "temps": 30
-    },
-    {
-     "fr": [
-      "SOUS LE FOUET",
-      "Dégâts +15 %, vitesse +20 %, points de vie +20 %."
-     ],
-     "en": [
-      "UNDER THE WHIP",
-      "Damage +15%, speed +20%, hit points +20%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.15
-      ],
-      [
-       "MaximumVelocity",
-       1.2
-      ],
-      [
-       "Hitpoints",
-       1.2
-      ]
-     ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 45
-    }
-   ]
-  },
-  "phalange": {
-   "nom_interne": "corp_inf_phalangeRapaces_01",
-   "copie_de": "creep_inf_jackal_01",
-   "cout": 175,
-   "puissance": 0,
-   "temps": 18,
-   "naissance": "cov_infanterie",
-   "fr": [
-    "PHALANGE DE RAPACES",
-    "Quatre Rapaces à bouclier, pistolets plasma et grenades : un mur de boucliers devant l'armée. Exclusif au Prophète."
-   ],
-   "en": [
-    "JACKAL PHALANX",
-    "Four shielded Jackals with plasma pistols and grenades: a shield wall in front of the army. Prophet only."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "BOUCLIERS RENFORCÉS",
-      "Boucliers +30 %."
-     ],
-     "en": [
-      "REINFORCED SHIELDS",
-      "Shields +30%."
-     ],
-     "effets": [
-      [
-       "Shieldpoints",
-       1.3
-      ]
-     ],
-     "cout": 100,
-     "puissance": 0,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "PLASMA SURCHARGÉ",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "OVERCHARGED PLASMA",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 200,
-     "puissance": 1,
-     "temps": 30
-    },
-    {
-     "fr": [
-      "GARDE DU PROPHÈTE",
-      "Boucliers +25 %, recharge des boucliers +50 %, dégâts +15 %."
-     ],
-     "en": [
-      "PROPHET'S GUARD",
-      "Shields +25%, shield recharge +50%, damage +15%."
-     ],
-     "effets": [
-      [
-       "Shieldpoints",
-       1.25
-      ],
-      [
-       "ShieldRegenRate",
-       1.5
-      ],
-      [
-       "Damage",
-       1.15
-      ]
-     ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 45
-    }
-   ]
-  },
-  "milice": {
-   "nom_interne": "corp_inf_milice_01",
-   "copie_de": "creep_rebel_infantry_01",
-   "cout": 175,
-   "puissance": 0,
-   "temps": 18,
-   "naissance": "unsc_infanterie",
-   "fr": [
-    "MILICE COLONIALE",
-    "Quatre miliciens de Harvest recrutés par Forge, fusils d'assaut et lance-roquettes. Exclusif à Forge."
-   ],
-   "en": [
-    "COLONIAL MILITIA",
-    "Four Harvest militiamen recruited by Forge, assault rifles and rocket launchers. Forge only."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "GILETS PARE-BALLES",
-      "Points de vie +25 %."
-     ],
-     "en": [
-      "FLAK VESTS",
-      "Hit points +25%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.25
-      ]
-     ],
-     "cout": 100,
-     "puissance": 0,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "SURPLUS MILITAIRE",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "ARMY SURPLUS",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 200,
-     "puissance": 1,
-     "temps": 30
-    },
-    {
-     "fr": [
-      "VÉTÉRANS DE HARVEST",
-      "Dégâts +15 %, vitesse +15 %, points de vie +25 %."
-     ],
-     "en": [
-      "HARVEST VETERANS",
-      "Damage +15%, speed +15%, hit points +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.15
-      ],
-      [
-       "MaximumVelocity",
-       1.15
-      ],
-      [
-       "Hitpoints",
-       1.25
-      ]
-     ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 45
-    }
-   ]
-  },
-  "sentinelles": {
-   "nom_interne": "corp_air_sentinelles_01",
-   "copie_de": "for_air_sentinel_01",
-   "cout": 300,
-   "puissance": 1,
-   "temps": 25,
-   "naissance": "unsc_qg_vehicule",
-   "fr": [
-    "SENTINELLES",
-    "Deux Sentinelles forerunner reprogrammées par le professeur Anders : rayon à énergie, vol. Exclusif au professeur Anders."
-   ],
-   "en": [
-    "SENTINELS",
-    "Two Forerunner Sentinels reprogrammed by Professor Anders: energy beam, flight. Professor Anders only."
-   ],
-   "nombre": 2,
-   "laisse": 45,
-   "ameliorations": [
-    {
-     "fr": [
-      "BLINDAGE FORERUNNER",
-      "Points de vie +25 %."
-     ],
-     "en": [
-      "FORERUNNER PLATING",
+      "REINFORCED PLATING",
       "Hit points +25%."
      ],
      "effets": [
@@ -1364,227 +836,404 @@
       ]
      ],
      "cout": 150,
-     "puissance": 0,
-     "temps": 20
+     "puissance": 1,
+     "temps": 25
     },
     {
      "fr": [
-      "RAYON FOCALISÉ",
-      "Dégâts +25 %."
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
      ],
      "en": [
-      "FOCUSED BEAM",
-      "Damage +25%."
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 250,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : unsc_veh_warthoggauss_01 (statistiques du mod)"
+  },
+  "warthog_missiles": {
+   "nom_interne": "corp_veh_warthogMissiles_01",
+   "copie_de": "unsc_veh_warthogrocket_01",
+   "cout": 200,
+   "puissance": 1,
+   "temps": 22,
+   "naissance": "unsc_vehicule",
+   "fr": [
+    "WARTHOG LANCE-MISSILES",
+    "Warthog à tourelle lance-missiles : redoutable contre les véhicules et les appareils."
+   ],
+   "en": [
+    "ROCKET WARTHOG",
+    "Rocket turret Warthog: deadly against vehicles and aircraft."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
      ],
      "effets": [
       [
        "Damage",
+       1.2
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 250,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : unsc_veh_warthogrocket_01 (statistiques du mod)"
+  },
+  "scorpion_lourd": {
+   "nom_interne": "corp_veh_scorpionLourd_01",
+   "copie_de": "unsc_veh_scorpionheavy_01",
+   "cout": 525,
+   "puissance": 2,
+   "temps": 36,
+   "naissance": "unsc_vehicule",
+   "fr": [
+    "SCORPION LOURD",
+    "Scorpion renforcé : canon, mitrailleuse et mortier incendiaire."
+   ],
+   "en": [
+    "HEAVY SCORPION",
+    "Upgraded Scorpion: cannon, machine gun and incendiary mortar."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 425,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 625,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : unsc_veh_scorpionheavy_01 (statistiques du mod)"
+  },
+  "badger": {
+   "nom_interne": "corp_veh_badger_01",
+   "copie_de": "unsc_veh_badger_01",
+   "cout": 450,
+   "puissance": 2,
+   "temps": 30,
+   "naissance": "unsc_vehicule",
+   "fr": [
+    "BADGER",
+    "Char à canon rail et canon léger : longue portée (75) contre les blindés."
+   ],
+   "en": [
+    "BADGER",
+    "Tank with a railgun and a light cannon: long range (75) against armor."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 225,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 350,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 550,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : unsc_veh_badger_01 (statistiques du mod)"
+  },
+  "falcon": {
+   "nom_interne": "corp_air_falcon_01",
+   "copie_de": "unsc_air_falcon_01",
+   "cout": 300,
+   "puissance": 2,
+   "temps": 19,
+   "naissance": "unsc_air",
+   "types_moins": [
+    "SpartanBoardFlying"
+   ],
+   "fr": [
+    "FALCON",
+    "Hélicoptère UNSC : mitrailleuse de nez et deux artilleurs latéraux."
+   ],
+   "en": [
+    "FALCON",
+    "UNSC helicopter: nose machine gun and two door gunners."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "FUSELAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED HULL",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
        1.25
       ]
      ],
      "cout": 250,
      "puissance": 1,
-     "temps": 30
+     "temps": 25
     },
     {
      "fr": [
-      "PROTOCOLE DE GARDIEN",
-      "Dégâts +15 %, vitesse +20 %, points de vie +20 %."
+      "PILOTES D'ÉLITE",
+      "Vitesse +15 %, dégâts +15 %, points de vie +10 %."
      ],
      "en": [
-      "CUSTODIAN PROTOCOL",
-      "Damage +15%, speed +20%, hit points +20%."
+      "ACE PILOTS",
+      "Speed +15%, damage +15%, hit points +10%."
      ],
      "effets": [
+      [
+       "MaximumVelocity",
+       1.15
+      ],
       [
        "Damage",
        1.15
       ],
       [
-       "MaximumVelocity",
-       1.2
-      ],
-      [
        "Hitpoints",
-       1.2
+       1.1
       ]
      ],
-     "cout": 400,
+     "cout": 350,
      "puissance": 2,
-     "temps": 45
+     "temps": 35
     }
-   ]
+   ],
+   "_doc_source": "All The Units : unsc_air_falcon_01 (statistiques du mod)"
   },
-  "elephant_assaut": {
-   "nom_interne": "corp_veh_elephantAssaut_01",
-   "copie_de": "unsc_veh_elephant_01",
-   "unite_source": "unsc_veh_elephant_02",
-   "cout": 600,
+  "pelican": {
+   "nom_interne": "corp_air_pelican_01",
+   "copie_de": "unsc_air_pelicanGunship_01",
+   "cout": 550,
    "puissance": 2,
-   "temps": 45,
-   "naissance": "unsc_vehicule",
-   "unite": {
-    "ExtendedSoundBank": "xtnd_ui_elephant.bnk",
-    "Hitpoints": 13000
-   },
+   "temps": 20,
+   "naissance": "unsc_air",
+   "types_moins": [
+    "SpartanBoardFlying"
+   ],
    "fr": [
-    "ÉLÉPHANT D'ASSAUT",
-    "Variante armée de l'Éléphant, retirée du jeu final. Blindage renforcé (13 000 PV), mitrailleuses à longue portée ; déployé, il forme des troupes et son canon léger sur tourelle (portée 75) pilonne infanterie, véhicules et appareils. Exclusif à Cutter."
+    "PÉLICAN D'ASSAUT",
+    "Pélican armé d'un laser et d'une mitrailleuse lourde : très solide, il appuie l'assaut au sol."
    ],
    "en": [
-    "ASSAULT ELEPHANT",
-    "Armed Elephant variant cut from the final game. Reinforced armor (13,000 HP), long-range machine guns; locked down, it trains troops and its turret-mounted light cannon (range 75) pounds infantry, vehicles and aircraft. Cutter only."
+    "GUNSHIP PELICAN",
+    "Pelican armed with a laser and a heavy machine gun: very tough, it supports ground assaults."
    ],
    "ameliorations": [
     {
      "fr": [
-      "OBUS PERFORANTS",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "PIERCING SHELLS",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 150,
-     "puissance": 1,
-     "temps": 30
-    },
-    {
-     "fr": [
-      "BLINDAGE RENFORCÉ",
-      "Points de vie +30 %."
-     ],
-     "en": [
-      "REINFORCED ARMOR",
-      "Hit points +30%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.3
-      ]
-     ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 40
-    },
-    {
-     "fr": [
-      "FORTERESSE MOBILE",
-      "Dégâts +15 %, vitesse +20 %."
-     ],
-     "en": [
-      "MOBILE FORTRESS",
-      "Damage +15%, speed +20%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.15
-      ],
-      [
-       "MaximumVelocity",
-       1.2
-      ]
-     ],
-     "cout": 450,
-     "puissance": 3,
-     "temps": 60
-    }
-   ],
-   "tactiques": {
-    "source": "unsc_veh_elephant_02.tactics",
-    "set": [
-     [
-      "Weapon[Name='FrontMG']/MaxRange",
-      60
-     ],
-     [
-      "Weapon[Name='RightMG']/MaxRange",
-      60
-     ],
-     [
-      "Weapon[Name='LeftMG']/MaxRange",
-      60
-     ],
-     [
-      "Weapon[Name='FrontMG']/DamagePerSecond",
-      80
-     ],
-     [
-      "Weapon[Name='RightMG']/DamagePerSecond",
-      80
-     ],
-     [
-      "Weapon[Name='LeftMG']/DamagePerSecond",
-      80
-     ],
-     [
-      "Weapon[Name='LightCannon']/DamagePerSecond",
-      500
-     ],
-     [
-      "Weapon[Name='LightCannon']/MaxRange",
-      75
-     ],
-     [
-      "Weapon[Name='LightCannon']/Accuracy",
-      0.8
-     ]
-    ]
-   }
-  },
-  "wraith_siege": {
-   "nom_interne": "corp_veh_wraithSiege_01",
-   "copie_de": "cov_veh_wraith_01",
-   "unite_source": "cov_veh_wraithLCE_01",
-   "cout": 450,
-   "puissance": 2,
-   "temps": 35,
-   "naissance": "cov_vehicule",
-   "unite": {
-    "Hitpoints": 9500,
-    "LOS": 70
-   },
-   "tactiques": {
-    "source": "cov_veh_wraith_01.tactics",
-    "set": [
-     [
-      "Weapon[Name='PlasmaMortar']/MaxRange",
-      90
-     ],
-     [
-      "Weapon[Name='PlasmaMortar']/DamagePerSecond",
-      150
-     ],
-     [
-      "Weapon[Name='PlasmaBurnMortar']/MaxRange",
-      95
-     ]
-    ]
-   },
-   "fr": [
-    "WRAITH DE SIÈGE",
-    "Wraith de l'édition collector, jamais utilisé : mortier à plasma longue portée (90) et plus puissant, vision étendue (70), blindage renforcé (9 500 PV). Idéal contre les bases et les défenses."
-   ],
-   "en": [
-    "SIEGE WRAITH",
-    "Collector's edition Wraith, never used: longer-range (90), stronger plasma mortar, extended sight (70), reinforced armor (9,500 HP). Built to crack bases and defenses."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "PLASMA CONCENTRÉ",
+      "ARMEMENT AMÉLIORÉ",
       "Dégâts +20 %."
      ],
      "en": [
-      "FOCUSED PLASMA",
+      "IMPROVED WEAPONRY",
       "Damage +20%."
      ],
      "effets": [
@@ -1593,174 +1242,17 @@
        1.2
       ]
      ],
-     "cout": 200,
+     "cout": 275,
      "puissance": 1,
-     "temps": 30
+     "temps": 15
     },
     {
      "fr": [
-      "CARAPACE DE SIÈGE",
-      "Points de vie +25 %, boucliers +25 %."
-     ],
-     "en": [
-      "SIEGE SHELL",
-      "Hit points +25%, shields +25%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.25
-      ],
-      [
-       "Shieldpoints",
-       1.25
-      ]
-     ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 40
-    },
-    {
-     "fr": [
-      "ARTILLERIE DU CONCLAVE",
-      "Dégâts +20 %, portée +10 %."
-     ],
-     "en": [
-      "CONCLAVE ARTILLERY",
-      "Damage +20%, range +10%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.2
-      ],
-      [
-       "MaximumRange",
-       1.1
-      ]
-     ],
-     "cout": 450,
-     "puissance": 3,
-     "temps": 60
-    }
-   ]
-  },
-  "lance_elite": {
-   "nom_interne": "corp_inf_lanceElite_01",
-   "copie_de": "cov_inf_needlerGrunt_01",
-   "cout": 125,
-   "puissance": 0,
-   "temps": 15,
-   "naissance": "cov_infanterie",
-   "fr": [
-    "LANCE D'ÉLITE",
-    "Un Élite au fusil plasma mène trois Grognards armés de Needlers : formation prévue par le jeu, jamais proposée. Tous leaders."
-   ],
-   "en": [
-    "ELITE LANCE",
-    "A plasma rifle Elite leads three Needler Grunts: a formation planned in the game files but never offered. All leaders."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "AIGUILLES SURCHARGÉES",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "SUPERCHARGED NEEDLES",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 150,
-     "puissance": 1,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "ARMURE DE LANCE",
-      "Points de vie +30 %."
-     ],
-     "en": [
-      "LANCE ARMOR",
-      "Hit points +30%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.3
-      ]
-     ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 40
-    },
-    {
-     "fr": [
-      "FERVEUR",
-      "Dégâts +15 %, points de vie +20 %, vitesse +15 %."
-     ],
-     "en": [
-      "FERVOR",
-      "Damage +15%, hit points +20%, speed +15%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.15
-      ],
-      [
-       "Hitpoints",
-       1.2
-      ],
-      [
-       "MaximumVelocity",
-       1.15
-      ]
-     ],
-     "cout": 450,
-     "puissance": 3,
-     "temps": 60
-    }
-   ],
-   "_doc_source": "Escouade cov_inf_needlerGrunt_01 du jeu (Élite chef + 3 Grognards à Needler), référencée nulle part. Les escouades cov_inf_grunt_02/03 et cov_inf_bruteGrunt_0x ne sont pas inutilisées : ce sont les formes améliorées des Grognards (techs.xml)."
-  },
-  "moniteurs": {
-   "nom_interne": "corp_air_moniteurs_01",
-   "copie_de": "cov_air_monitor_01",
-   "cout": 300,
-   "puissance": 1,
-   "temps": 25,
-   "naissance": "cov_air",
-   "nombre": 2,
-   "laisse": 45,
-   "unite": {
-    "Hitpoints": 1500,
-    "Pop": 1
-   },
-   "escouade_plus": {
-    "PortraitIcon": "ui\\npc\\air\\sentinel\\sentinel"
-   },
-   "fr": [
-    "MONITEURS",
-    "Deux Moniteurs forerunners asservis par l'Alliance : rayon à énergie, vol, passage par les portails forerunners. Tous leaders."
-   ],
-   "en": [
-    "MONITORS",
-    "Two Forerunner Monitors enslaved by the Covenant: energy beam, flight, travel through Forerunner portals. All leaders."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "BLINDAGE ANCIEN",
+      "FUSELAGE RENFORCÉ",
       "Points de vie +25 %."
      ],
      "en": [
-      "ANCIENT PLATING",
+      "REINFORCED HULL",
       "Hit points +25%."
      ],
      "effets": [
@@ -1769,308 +1261,39 @@
        1.25
       ]
      ],
-     "cout": 150,
-     "puissance": 1,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "RAYON FOCALISÉ",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "FOCUSED BEAM",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 300,
-     "puissance": 2,
-     "temps": 40
-    },
-    {
-     "fr": [
-      "PROTOCOLE DE GARDIEN",
-      "Dégâts +15 %, vitesse +20 %, points de vie +20 %."
-     ],
-     "en": [
-      "CUSTODIAN PROTOCOL",
-      "Damage +15%, speed +20%, hit points +20%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.15
-      ],
-      [
-       "MaximumVelocity",
-       1.2
-      ],
-      [
-       "Hitpoints",
-       1.2
-      ]
-     ],
      "cout": 450,
-     "puissance": 3,
-     "temps": 60
-    }
-   ],
-   "_doc_source": "Moniteur des fichiers du jeu (cov_air_monitor_01, escouade sans icône ni population) : 1 500 PV au lieu de 500, population 1, icône des Sentinelles."
-  },
-  "tireurs_rebelles": {
-   "nom_interne": "corp_inf_tireursRebelles_01",
-   "copie_de": "creep_rebel_sniper_01",
-   "cout": 150,
-   "puissance": 0,
-   "temps": 20,
-   "naissance": "unsc_qg_infanterie",
-   "nombre": 3,
-   "fr": [
-    "TIREURS D'ÉLITE",
-    "Trois tireurs d'élite ralliés : fusils de précision à longue portée contre l'infanterie. Base, menu Soutien."
-   ],
-   "en": [
-    "SNIPERS",
-    "Three rallied snipers: long-range rifles against infantry. Base, Support menu."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "LUNETTES",
-      "Portée +15 %."
-     ],
-     "en": [
-      "SCOPES",
-      "Range +15%."
-     ],
-     "effets": [
-      [
-       "MaximumRange",
-       1.15
-      ]
-     ],
-     "cout": 100,
      "puissance": 1,
-     "temps": 15
+     "temps": 25
     },
     {
      "fr": [
-      "BALLES PERFORANTES",
-      "Dégâts +25 %."
+      "PILOTES D'ÉLITE",
+      "Vitesse +15 %, dégâts +15 %, points de vie +10 %."
      ],
      "en": [
-      "ARMOR-PIERCING ROUNDS",
-      "Damage +25%."
+      "ACE PILOTS",
+      "Speed +15%, damage +15%, hit points +10%."
      ],
      "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 200,
-     "puissance": 2,
-     "temps": 30
-    },
-    {
-     "fr": [
-      "VÉTÉRANS",
-      "Dégâts +15 %, points de vie +25 %, vitesse +15 %."
-     ],
-     "en": [
-      "VETERANS",
-      "Damage +15%, hit points +25%, speed +15%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.15
-      ],
-      [
-       "Hitpoints",
-       1.25
-      ],
       [
        "MaximumVelocity",
        1.15
-      ]
-     ],
-     "cout": 300,
-     "puissance": 3,
-     "temps": 45
-    }
-   ]
-  },
-  "levee_grognards": {
-   "nom_interne": "corp_inf_leveeGrognards_01",
-   "copie_de": "creep_inf_rebelgrunt_01",
-   "cout": 75,
-   "puissance": 0,
-   "temps": 10,
-   "naissance": "cov_infanterie",
-   "fr": [
-    "LEVÉE DE GROGNARDS",
-    "Six Grognards enrôlés à la hâte : bon marché et vite formés, pour tenir un point ou capturer. Base, menu Soutien."
-   ],
-   "en": [
-    "GRUNT LEVY",
-    "Six hastily drafted Grunts: cheap and quick to train, to hold or capture a point. Base, Support menu."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "PISTOLETS SURCHARGÉS",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "OVERCHARGED PISTOLS",
-      "Damage +25%."
-     ],
-     "effets": [
+      ],
       [
        "Damage",
-       1.25
-      ]
-     ],
-     "cout": 100,
-     "puissance": 1,
-     "temps": 15
-    },
-    {
-     "fr": [
-      "RÉSERVOIRS RENFORCÉS",
-      "Points de vie +30 %."
-     ],
-     "en": [
-      "REINFORCED TANKS",
-      "Hit points +30%."
-     ],
-     "effets": [
+       1.15
+      ],
       [
        "Hitpoints",
-       1.3
+       1.1
       ]
      ],
-     "cout": 200,
+     "cout": 650,
      "puissance": 2,
-     "temps": 30
-    },
-    {
-     "fr": [
-      "FANATISME",
-      "Dégâts +15 %, points de vie +20 %, vitesse +15 %."
-     ],
-     "en": [
-      "FANATICISM",
-      "Damage +15%, hit points +20%, speed +15%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.15
-      ],
-      [
-       "Hitpoints",
-       1.2
-      ],
-      [
-       "MaximumVelocity",
-       1.15
-      ]
-     ],
-     "cout": 300,
-     "puissance": 3,
-     "temps": 45
+     "temps": 35
     }
-   ]
-  },
-  "rapaces_aiguilleurs": {
-   "nom_interne": "corp_inf_rapacesAiguilleurs_01",
-   "copie_de": "creep_inf_needlerjackal_01",
-   "cout": 150,
-   "puissance": 0,
-   "temps": 18,
-   "naissance": "cov_infanterie",
-   "fr": [
-    "RAPACES À NEEDLER",
-    "Quatre Rapaces à bouclier armés de Needlers : solides et efficaces contre l'infanterie. Base, menu Soutien."
    ],
-   "en": [
-    "NEEDLER JACKALS",
-    "Four shielded Jackals with Needlers: sturdy and effective against infantry. Base, Support menu."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "AIGUILLES SURCHARGÉES",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "SUPERCHARGED NEEDLES",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 100,
-     "puissance": 1,
-     "temps": 15
-    },
-    {
-     "fr": [
-      "BOUCLIERS RENFORCÉS",
-      "Boucliers +30 %."
-     ],
-     "en": [
-      "REINFORCED SHIELDS",
-      "Shields +30%."
-     ],
-     "effets": [
-      [
-       "Shieldpoints",
-       1.3
-      ]
-     ],
-     "cout": 200,
-     "puissance": 2,
-     "temps": 30
-    },
-    {
-     "fr": [
-      "CHASSEURS",
-      "Dégâts +15 %, points de vie +20 %, vitesse +15 %."
-     ],
-     "en": [
-      "HUNTERS",
-      "Damage +15%, hit points +20%, speed +15%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.15
-      ],
-      [
-       "Hitpoints",
-       1.2
-      ],
-      [
-       "MaximumVelocity",
-       1.15
-      ]
-     ],
-     "cout": 300,
-     "puissance": 3,
-     "temps": 45
-    }
-   ]
+   "_doc_source": "All The Units : unsc_air_pelicanGunship_01 (statistiques du mod)"
   },
   "albatros": {
    "nom_interne": "corp_air_albatros_01",
@@ -2228,65 +1451,60 @@
    ],
    "_doc_source": "unsc_air_albatross_01 : objet du jeu sans escouade ni tactiques (modèle avec seulement Idle). Escouade du Hornet, modèle de l'Albatross, action de réparation de l'Ingénieur (sans rayon covenant, animation Idle). PLAN R-07."
   },
-  "falcon": {
-   "nom_interne": "corp_air_falcon_01",
-   "copie_de": "unsc_air_falcon_01",
+  "hawk_roquettes": {
+   "nom_interne": "corp_air_hawkRoquettes_01",
+   "copie_de": "unsc_air_rockethawk_01",
    "cout": 300,
-   "puissance": 1,
-   "temps": 30,
+   "puissance": 3,
+   "temps": 20,
    "naissance": "unsc_air",
    "types_moins": [
     "SpartanBoardFlying"
    ],
-   "unite": {
-    "Hitpoints": 4500,
-    "Pop": 2
-   },
    "tactiques": {
-    "source": "unsc_air_falcon_01.tactics",
+    "source": "unsc_air_rockethawk_01.tactics",
     "set": [
      [
-      "Weapon[Name='Chingun']/DamagePerSecond",
-      50
-     ],
-     [
-      "Weapon[Name='Chingun']/MaxRange",
-      40
-     ],
-     [
-      "Weapon[Name='GunnerL']/DamagePerSecond",
-      30
-     ],
-     [
-      "Weapon[Name='GunnerR']/DamagePerSecond",
-      30
-     ],
-     [
-      "Weapon[Name='GunnerL']/MaxRange",
-      35
-     ],
-     [
-      "Weapon[Name='GunnerR']/MaxRange",
-      35
+      "Action[Name='LaserAttackAction']/Anim",
+      "RocketAttack"
      ]
     ]
    },
    "fr": [
-    "FALCON",
-    "Hélicoptère UNSC coupé du jeu final : mitrailleuse de nez et deux mitrailleurs aux portes, efficace contre l'infanterie. Repris du mod All The Units."
+    "HAWK LANCE-ROQUETTES",
+    "Hawk à roquettes et mitrailleuses : chasseur polyvalent contre véhicules et appareils."
    ],
    "en": [
-    "FALCON",
-    "UNSC helicopter cut from the final game: nose gun and two door gunners, effective against infantry. From the All The Units mod."
+    "ROCKET HAWK",
+    "Hawk with rockets and machine guns: versatile hunter against vehicles and aircraft."
    ],
    "ameliorations": [
     {
      "fr": [
-      "BLINDAGE LÉGER",
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "FUSELAGE RENFORCÉ",
       "Points de vie +25 %."
      ],
      "en": [
-      "LIGHT ARMOR",
+      "REINFORCED HULL",
       "Hit points +25%."
      ],
      "effets": [
@@ -2295,37 +1513,276 @@
        1.25
       ]
      ],
-     "cout": 100,
+     "cout": 250,
      "puissance": 1,
-     "temps": 20
+     "temps": 25
     },
     {
      "fr": [
-      "MITRAILLEURS VÉTÉRANS",
-      "Dégâts +25 %."
+      "PILOTES D'ÉLITE",
+      "Vitesse +15 %, dégâts +15 %, points de vie +10 %."
      ],
      "en": [
-      "VETERAN GUNNERS",
-      "Damage +25%."
+      "ACE PILOTS",
+      "Speed +15%, damage +15%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.15
+      ],
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 350,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : unsc_air_rockethawk_01 (statistiques du mod)"
+  },
+  "pelican_roquettes": {
+   "nom_interne": "corp_air_pelicanRoquettes_01",
+   "copie_de": "unsc_air_rocketpelicanGunship_01",
+   "cout": 550,
+   "puissance": 2,
+   "temps": 20,
+   "naissance": "unsc_air",
+   "types_moins": [
+    "SpartanBoardFlying"
+   ],
+   "fr": [
+    "PÉLICAN LANCE-ROQUETTES",
+    "Pélican d'assaut doté de deux lance-roquettes en plus du laser et de la mitrailleuse."
+   ],
+   "en": [
+    "ROCKET PELICAN",
+    "Gunship Pelican with two rocket launchers on top of its laser and machine gun."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
      ],
      "effets": [
       [
        "Damage",
-       1.25
+       1.2
       ]
      ],
-     "cout": 250,
+     "cout": 275,
      "puissance": 1,
-     "temps": 35
+     "temps": 15
     },
     {
      "fr": [
-      "ROTORS AMÉLIORÉS",
-      "Vitesse +20 %, points de vie +15 %."
+      "FUSELAGE RENFORCÉ",
+      "Points de vie +25 %."
      ],
      "en": [
-      "UPGRADED ROTORS",
-      "Speed +20%, hit points +15%."
+      "REINFORCED HULL",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 450,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "PILOTES D'ÉLITE",
+      "Vitesse +15 %, dégâts +15 %, points de vie +10 %."
+     ],
+     "en": [
+      "ACE PILOTS",
+      "Speed +15%, damage +15%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.15
+      ],
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 650,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : unsc_air_rocketpelicanGunship_01 (statistiques du mod)"
+  },
+  "vulture_mjolnir": {
+   "nom_interne": "corp_air_vultureMjolnir_01",
+   "copie_de": "unsc_air_Mjolnirvulture_01",
+   "cout": 1200,
+   "puissance": 5,
+   "temps": 80,
+   "naissance": "unsc_air",
+   "types_moins": [
+    "SpartanBoardFlying"
+   ],
+   "fr": [
+    "VULTURE MJOLNIR",
+    "Vulture lourd : missiles, canons et barrage dévastateur. Unité de fin de partie."
+   ],
+   "en": [
+    "MJOLNIR VULTURE",
+    "Heavy Vulture: missiles, cannons and a devastating barrage. Late-game unit."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 600,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "FUSELAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED HULL",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 950,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "PILOTES D'ÉLITE",
+      "Vitesse +15 %, dégâts +15 %, points de vie +10 %."
+     ],
+     "en": [
+      "ACE PILOTS",
+      "Speed +15%, damage +15%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.15
+      ],
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 1450,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : unsc_air_Mjolnirvulture_01 (statistiques du mod)"
+  },
+  "warthog_transport": {
+   "nom_interne": "corp_veh_warthogTransport_01",
+   "copie_de": "unsc_veh_warthogtroop_01",
+   "cout": 150,
+   "puissance": 0,
+   "temps": 18,
+   "naissance": "unsc_qg_vehicule",
+   "fr": [
+    "WARTHOG DE TRANSPORT",
+    "Warthog transportant trois marines qui tirent au fusil d'assaut depuis la plateforme arrière."
+   ],
+   "en": [
+    "TROOP WARTHOG",
+    "Warthog carrying three marines who fire assault rifles from the rear bed."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 75,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
      ],
      "effets": [
       [
@@ -2333,62 +1790,68 @@
        1.2
       ],
       [
+       "Damage",
+       1.1
+      ],
+      [
        "Hitpoints",
-       1.15
+       1.1
       ]
      ],
-     "cout": 400,
-     "puissance": 2,
-     "temps": 50
+     "cout": 175,
+     "puissance": 1,
+     "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_air_falcon_01 (modèle du jeu complété par le mod : atu_falcon_01.vis), 6 391 PV → 4 500."
+   "_doc_source": "All The Units : unsc_veh_warthogtroop_01 (statistiques du mod)"
   },
   "odst": {
    "nom_interne": "corp_inf_odst_01",
    "copie_de": "atu_unsc_inf_odst_01",
-   "cout": 250,
-   "puissance": 1,
-   "temps": 25,
+   "cout": 200,
+   "puissance": 0,
+   "temps": 8,
    "naissance": "unsc_qg_infanterie",
    "types_plus": [
     "KeepsInGame",
     "Transportable",
     "CanBeProtected"
    ],
-   "tactiques": {
-    "source": "unsc_inf_odstshotgun_01.tactics",
-    "set": [
-     [
-      "Weapon[Name='Shotgun']/DamagePerSecond",
-      45
-     ],
-     [
-      "Weapon[Name='InCoverShotgun']/DamagePerSecond",
-      45
-     ],
-     [
-      "Weapon[Name='SpecialWeapon']/DamagePerSecond",
-      120
-     ]
-    ]
-   },
    "fr": [
     "ODST",
-    "Quatre soldats de choc : deux fusils à pompe, un fusil d'assaut et un fusil de combat. Robustes, redoutables au contact. Base, menu Soutien. Repris du mod All The Units."
+    "Quatre troupes de choc : fusils à pompe, fusil de combat et lance-roquettes."
    ],
    "en": [
     "ODST",
-    "Four shock troopers: two shotguns, an assault rifle and a battle rifle. Tough and deadly up close. Base, Support menu. From the All The Units mod."
+    "Four shock troopers: shotguns, a battle rifle and a rocket launcher."
    ],
    "ameliorations": [
     {
      "fr": [
-      "ARMURE ODST",
+      "MUNITIONS PERFORANTES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "ARMOR-PIERCING ROUNDS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE DE COMBAT",
       "Points de vie +25 %."
      ],
      "en": [
-      "ODST ARMOR",
+      "COMBAT ARMOR",
       "Hit points +25%."
      ],
      "effets": [
@@ -2397,36 +1860,17 @@
        1.25
       ]
      ],
-     "cout": 100,
+     "cout": 150,
      "puissance": 1,
-     "temps": 20
+     "temps": 25
     },
     {
      "fr": [
-      "MUNITIONS PERFORANTES",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "AP ROUNDS",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 200,
-     "puissance": 1,
-     "temps": 30
-    },
-    {
-     "fr": [
-      "TROUPES DE CHOC",
+      "VÉTÉRANS",
       "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
      ],
      "en": [
-      "SHOCK TROOPS",
+      "VETERANS",
       "Damage +15%, hit points +15%, speed +10%."
      ],
      "effets": [
@@ -2443,61 +1887,751 @@
        1.1
       ]
      ],
-     "cout": 350,
+     "cout": 250,
      "puissance": 2,
-     "temps": 45
+     "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_inf_odst_01 du mod (2 ODST fusil à pompe, 1 ODST, 1 ODST fusil de combat ; textures du mod), fusil à pompe 130 DPS → 45."
+   "_doc_source": "All The Units : atu_unsc_inf_odst_01 (statistiques du mod)"
   },
-  "rangers": {
-   "nom_interne": "corp_inf_eliteRanger_01",
-   "copie_de": "cov_inf_eliteranger_01",
-   "cout": 225,
-   "puissance": 1,
-   "temps": 25,
-   "naissance": "cov_infanterie",
-   "unite": {
-    "Hitpoints": 700,
-    "Shieldpoints": 400
-   },
-   "tactiques": {
-    "source": "cov_inf_eliteranger_01.tactics",
-    "set": [
-     [
-      "Weapon[Name='CarbineRifle']/DamagePerSecond",
-      30
-     ],
-     [
-      "Weapon[Name='SniperRifle']/DamagePerSecond",
-      30
-     ],
-     [
-      "Weapon[Name='SniperRifle']/MaxRange",
-      55
-     ],
-     [
-      "Weapon[Name='CarbineRifle']/MaxRange",
-      40
-     ]
-    ]
-   },
+  "commandos": {
+   "nom_interne": "corp_inf_commandos_01",
+   "copie_de": "unsc_inf_marineCommando_01",
+   "cout": 275,
+   "puissance": 0,
+   "temps": 10,
+   "naissance": "unsc_qg_infanterie",
    "fr": [
-    "ÉLITES RANGERS",
-    "Deux Élites en armure d'assaut à réacteurs dorsaux, armés de carabines et de fusils à faisceau : bondissent par-dessus le terrain. Base, menu Soutien. Repris du mod All The Units."
+    "COMMANDOS",
+    "Trois commandos et leur chef : roquettes, fusils de précision, lance-grenades et fusils à pompe."
    ],
    "en": [
-    "ELITE RANGERS",
-    "Two Elites in jump-pack assault armor with carbines and beam rifles: leap over terrain. Base, Support menu. From the All The Units mod."
+    "COMMANDOS",
+    "Three commandos and their leader: rockets, sniper rifles, grenade launchers and shotguns."
    ],
    "ameliorations": [
     {
      "fr": [
-      "BOUCLIERS RENFORCÉS",
+      "MUNITIONS PERFORANTES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "ARMOR-PIERCING ROUNDS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE DE COMBAT",
       "Points de vie +25 %."
      ],
      "en": [
+      "COMBAT ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 225,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 325,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : unsc_inf_marineCommando_01 (statistiques du mod)"
+  },
+  "mecha": {
+   "nom_interne": "corp_inf_mecha_01",
+   "copie_de": "unsc_inf_mechwarrior_01",
+   "cout": 400,
+   "puissance": 1,
+   "temps": 20,
+   "naissance": "unsc_qg_infanterie",
+   "fr": [
+    "MÉCHA D'ASSAUT",
+    "Exosquelette blindé et protégé par un bouclier : minigun à impulsions et roquettes."
+   ],
+   "en": [
+    "ASSAULT MECH",
+    "Armored, shielded exoskeleton: pulse minigun and rockets."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 200,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE ET BOUCLIERS",
+      "Points de vie et boucliers +25 %."
+     ],
+     "en": [
+      "PLATING AND SHIELDS",
+      "Hit points and shields +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "Shieldpoints",
+       1.25
+      ]
+     ],
+     "cout": 325,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 475,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : unsc_inf_mechwarrior_01 (statistiques du mod)"
+  },
+  "marines_pompe": {
+   "nom_interne": "corp_inf_marinesPompe_01",
+   "copie_de": "unsc_inf_marineshotgun_01",
+   "cout": 100,
+   "puissance": 0,
+   "temps": 8,
+   "naissance": "unsc_qg_infanterie",
+   "fr": [
+    "MARINES À POMPE",
+    "Deux marines aux fusils à pompe : dévastateurs au contact."
+   ],
+   "en": [
+    "SHOTGUN MARINES",
+    "Two marines with shotguns: devastating up close."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "MUNITIONS PERFORANTES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "ARMOR-PIERCING ROUNDS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 50,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE DE COMBAT",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "COMBAT ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 75,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : unsc_inf_marineshotgun_01 (statistiques du mod)"
+  },
+  "grognards_fuelrod": {
+   "nom_interne": "corp_inf_grognardsFuelRod_01",
+   "copie_de": "cov_inf_gruntfuelrod_01",
+   "cout": 150,
+   "puissance": 1,
+   "temps": 10,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "GROGNARD FUEL ROD",
+    "Grognard au canon Fuel Rod : tirs explosifs contre les véhicules et les bâtiments."
+   ],
+   "en": [
+    "FUEL ROD GRUNT",
+    "Grunt with a fuel rod cannon: explosive shots against vehicles and buildings."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMES SURCHARGÉES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "OVERCHARGED WEAPONS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 75,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE RENFORCÉE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 175,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_inf_gruntfuelrod_01 (statistiques du mod)"
+  },
+  "rapaces": {
+   "nom_interne": "corp_inf_escouadeRapaces_01",
+   "copie_de": "cov_inf_jackalsquad_01",
+   "cout": 120,
+   "puissance": 0,
+   "temps": 8,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "ESCOUADE DE RAPACES",
+    "Deux Rapaces à Needler et un tireur à la carabine : boucliers et appui à distance."
+   ],
+   "en": [
+    "JACKAL SQUAD",
+    "Two Needler Jackals and a carbine marksman: shields and ranged support."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMES SURCHARGÉES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "OVERCHARGED WEAPONS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 50,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BOUCLIERS RENFORCÉS",
+      "Points de vie et boucliers +25 %."
+     ],
+     "en": [
       "REINFORCED SHIELDS",
+      "Hit points and shields +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "Shieldpoints",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_inf_jackalsquad_01 (statistiques du mod)"
+  },
+  "lance_grognards": {
+   "nom_interne": "corp_inf_lanceGrognards_01",
+   "copie_de": "cov_inf_gruntjackalsquad_01",
+   "cout": 120,
+   "puissance": 0,
+   "temps": 8,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "LANCE DE GROGNARDS",
+    "Un Élite mène un Rapace et trois Grognards : bon marché et polyvalente."
+   ],
+   "en": [
+    "GRUNT LANCE",
+    "An Elite leads a Jackal and three Grunts: cheap and versatile."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMES SURCHARGÉES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "OVERCHARGED WEAPONS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 50,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE RENFORCÉE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_inf_gruntjackalsquad_01 (statistiques du mod)"
+  },
+  "rangers": {
+   "nom_interne": "corp_inf_eliteRanger_01",
+   "copie_de": "cov_inf_eliteranger_01",
+   "cout": 125,
+   "puissance": 1,
+   "temps": 15,
+   "naissance": "cov_infanterie",
+   "tactiques": {
+    "source": "cov_inf_eliteranger_01.tactics",
+    "set": [
+     [
+      "Action[Name='JumpAttackAction']/Anim",
+      "CarbineAttack"
+     ]
+    ]
+   },
+   "fr": [
+    "RANGERS ÉLITES",
+    "Deux Élites à réacteur dorsal, carabines et fusils à faisceau : tirent de loin."
+   ],
+   "en": [
+    "ELITE RANGERS",
+    "Two jump-pack Elites with carbines and beam rifles: strike from range."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMES SURCHARGÉES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "OVERCHARGED WEAPONS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 50,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BOUCLIERS RENFORCÉS",
+      "Points de vie et boucliers +25 %."
+     ],
+     "en": [
+      "REINFORCED SHIELDS",
+      "Hit points and shields +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "Shieldpoints",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_inf_eliteranger_01 (statistiques du mod)"
+  },
+  "general_elite": {
+   "nom_interne": "corp_inf_generalElite_01",
+   "copie_de": "cov_inf_elitegeneral_01",
+   "cout": 250,
+   "puissance": 1,
+   "temps": 15,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "GÉNÉRAL ÉLITE",
+    "Élite d'élite à l'épée à énergie : redoutable au corps à corps."
+   ],
+   "en": [
+    "ELITE GENERAL",
+    "Veteran Elite with an energy sword: deadly in melee."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMES SURCHARGÉES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "OVERCHARGED WEAPONS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE RENFORCÉE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 200,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_inf_elitegeneral_01 (statistiques du mod)"
+  },
+  "banshee_temple": {
+   "nom_interne": "corp_air_bansheeTemple_01",
+   "copie_de": "cov_air_templeBanshee_01",
+   "cout": 250,
+   "puissance": 1,
+   "temps": 17,
+   "naissance": "cov_air",
+   "types_moins": [
+    "SpartanBoardFlying"
+   ],
+   "fr": [
+    "BANSHEE DU TEMPLE",
+    "Banshee d'honneur à bouclier : canon à plasma et canons Fuel Rod."
+   ],
+   "en": [
+    "TEMPLE BANSHEE",
+    "Shielded honor-guard Banshee: plasma cannon and fuel rod cannons."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "FUSELAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED HULL",
       "Hit points +25%."
      ],
      "effets": [
@@ -2510,37 +2644,18 @@
        1.25
       ]
      ],
-     "cout": 125,
+     "cout": 200,
      "puissance": 1,
-     "temps": 20
+     "temps": 25
     },
     {
      "fr": [
-      "TIREURS D'ÉLITE",
-      "Dégâts +25 %."
+      "PILOTES D'ÉLITE",
+      "Vitesse +15 %, dégâts +15 %, points de vie +10 %."
      ],
      "en": [
-      "MARKSMEN",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 250,
-     "puissance": 1,
-     "temps": 35
-    },
-    {
-     "fr": [
-      "RÉACTEURS DORSAUX",
-      "Vitesse +15 %, dégâts +15 %."
-     ],
-     "en": [
-      "JUMP JETS",
-      "Speed +15%, damage +15%."
+      "ACE PILOTS",
+      "Speed +15%, damage +15%, hit points +10%."
      ],
      "effets": [
       [
@@ -2550,59 +2665,322 @@
       [
        "Damage",
        1.15
+      ],
+      [
+       "Hitpoints",
+       1.1
       ]
      ],
-     "cout": 375,
+     "cout": 300,
      "puissance": 2,
-     "temps": 50
+     "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_inf_eliteranger_01 (modèle et textures du mod), 1 000 PV + 750 bouclier → 700 + 400, 42 DPS → 30."
+   "_doc_source": "All The Units : cov_air_templeBanshee_01 (statistiques du mod)"
+  },
+  "ghost_needler": {
+   "nom_interne": "corp_veh_ghostNeedler_01",
+   "copie_de": "cov_veh_needlerghost_01",
+   "cout": 150,
+   "puissance": 0,
+   "temps": 12,
+   "naissance": "cov_air",
+   "fr": [
+    "GHOST À NEEDLER",
+    "Ghost armé d'un canon à plasma et d'un super-combineur Needler."
+   ],
+   "en": [
+    "NEEDLER GHOST",
+    "Ghost armed with a plasma cannon and a needler supercombine."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 75,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 175,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_veh_needlerghost_01 (statistiques du mod)"
+  },
+  "ghost_brute": {
+   "nom_interne": "corp_veh_ghostBrute_01",
+   "copie_de": "cov_veh_ghostbrute_01",
+   "cout": 150,
+   "puissance": 0,
+   "temps": 12,
+   "naissance": "cov_air",
+   "fr": [
+    "GHOST BRUTE",
+    "Ghost piloté par un Brute : plus robuste que le modèle classique."
+   ],
+   "en": [
+    "BRUTE GHOST",
+    "Brute-piloted Ghost: tougher than the standard model."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 75,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 175,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_veh_ghostbrute_01 (statistiques du mod)"
+  },
+  "ghost_grognard": {
+   "nom_interne": "corp_veh_ghostGrognard_01",
+   "copie_de": "cov_veh_ghost_grunt_01",
+   "cout": 90,
+   "puissance": 0,
+   "temps": 8,
+   "naissance": "cov_air",
+   "fr": [
+    "GHOST GROGNARD",
+    "Ghost léger piloté par un Grognard : bon marché et rapide."
+   ],
+   "en": [
+    "GRUNT GHOST",
+    "Light Grunt-piloted Ghost: cheap and fast."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 50,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 75,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_veh_ghost_grunt_01 (statistiques du mod)"
   },
   "spectre": {
    "nom_interne": "corp_veh_spectre_01",
    "copie_de": "cov_veh_spectre_01",
-   "cout": 250,
-   "puissance": 1,
-   "temps": 25,
+   "cout": 200,
+   "puissance": 0,
+   "temps": 20,
    "naissance": "cov_vehicule",
-   "unite": {
-    "Hitpoints": 2800,
-    "Pop": 2
-   },
    "tactiques": {
     "source": "cov_veh_spectre_01.tactics",
     "set": [
      [
-      "Weapon[Name='PlasmaCannon']/DamagePerSecond",
-      70
-     ],
-     [
-      "Weapon[Name='PlasmaCannon']/MaxRange",
-      35
-     ],
-     [
-      "Weapon[Name='RepeatingPlasmaCannon']/DamagePerSecond",
-      90
+      "Action[Name='RepeatingPlasmaCannonAttackAction']/Anim",
+      "PlasmaCannonAttack"
      ]
     ]
    },
    "fr": [
     "SPECTRE",
-    "Véhicule de combat Covenant coupé du jeu final : pilote et mitrailleur, canon à plasma efficace contre l'infanterie et les appareils. Repris du mod All The Units."
+    "Véhicule d'assaut à canon à plasma et tourelle à tir rapide."
    ],
    "en": [
     "SPECTRE",
-    "Covenant combat vehicle cut from the final game: driver and gunner, plasma cannon effective against infantry and aircraft. From the All The Units mod."
+    "Assault vehicle with a plasma cannon and a rapid-fire turret."
    ],
    "ameliorations": [
     {
      "fr": [
-      "BLINDAGE DU SPECTRE",
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
       "Points de vie +25 %."
      ],
      "en": [
-      "SPECTRE PLATING",
+      "REINFORCED PLATING",
       "Hit points +25%."
      ],
      "effets": [
@@ -2611,37 +2989,18 @@
        1.25
       ]
      ],
-     "cout": 100,
+     "cout": 150,
      "puissance": 1,
-     "temps": 20
+     "temps": 25
     },
     {
      "fr": [
-      "CANON À RÉPÉTITION",
-      "Dégâts +25 %."
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
      ],
      "en": [
-      "REPEATING CANNON",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 250,
-     "puissance": 1,
-     "temps": 35
-    },
-    {
-     "fr": [
-      "PROPULSEURS BOOSTÉS",
-      "Vitesse +20 %, points de vie +15 %."
-     ],
-     "en": [
-      "BOOSTED THRUSTERS",
-      "Speed +20%, hit points +15%."
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
      ],
      "effets": [
       [
@@ -2649,73 +3008,63 @@
        1.2
       ],
       [
+       "Damage",
+       1.1
+      ],
+      [
        "Hitpoints",
-       1.15
+       1.1
       ]
      ],
-     "cout": 350,
+     "cout": 250,
      "puissance": 2,
-     "temps": 45
+     "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_veh_spectre_01 (modèle du jeu complété par le mod : atu_spectre_01.vis), 3 469 PV → 2 800, 160 DPS → 70."
+   "_doc_source": "All The Units : cov_veh_spectre_01 (statistiques du mod)"
   },
   "revenant": {
    "nom_interne": "corp_veh_revenant_01",
    "copie_de": "cov_veh_revenant_01",
-   "cout": 275,
-   "puissance": 1,
-   "temps": 30,
+   "cout": 250,
+   "puissance": 0,
+   "temps": 25,
    "naissance": "cov_vehicule",
-   "unite": {
-    "Hitpoints": 2400,
-    "Pop": 2
-   },
-   "tactiques": {
-    "source": "cov_veh_revenant_01.tactics",
-    "set": [
-     [
-      "Weapon[Name='PlasmaMortar']/DamagePerSecond",
-      60
-     ],
-     [
-      "Weapon[Name='UpgradedPlasmaMortar']/DamagePerSecond",
-      80
-     ],
-     [
-      "Weapon[Name='PlasmaBurnMortar']/DamagePerSecond",
-      60
-     ],
-     [
-      "Weapon[Name='PlasmaMortar']/MaxRange",
-      50
-     ],
-     [
-      "Weapon[Name='UpgradedPlasmaMortar']/MaxRange",
-      50
-     ],
-     [
-      "Weapon[Name='PlasmaBurnMortar']/MaxRange",
-      50
-     ]
-    ]
-   },
    "fr": [
     "REVENANT",
-    "Artillerie légère Brute : mortier à plasma à longue portée, rapide mais peu blindé. Repris du mod All The Units."
+    "Véhicule léger à mortier à plasma : pilonne l'infanterie et les bâtiments à distance."
    ],
    "en": [
     "REVENANT",
-    "Light Brute artillery: long-range plasma mortar, fast but lightly armored. From the All The Units mod."
+    "Light vehicle with a plasma mortar: shells infantry and buildings from range."
    ],
    "ameliorations": [
     {
      "fr": [
-      "BLINDAGE BRUTE",
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
       "Points de vie +25 %."
      ],
      "en": [
-      "BRUTE PLATING",
+      "REINFORCED PLATING",
       "Hit points +25%."
      ],
      "effets": [
@@ -2724,37 +3073,18 @@
        1.25
       ]
      ],
-     "cout": 100,
+     "cout": 200,
      "puissance": 1,
-     "temps": 20
+     "temps": 25
     },
     {
      "fr": [
-      "MORTIER SURCHARGÉ",
-      "Dégâts +25 %."
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
      ],
      "en": [
-      "OVERCHARGED MORTAR",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 250,
-     "puissance": 1,
-     "temps": 35
-    },
-    {
-     "fr": [
-      "CHÂSSIS ALLÉGÉ",
-      "Vitesse +20 %, portée +10 %."
-     ],
-     "en": [
-      "LIGHTENED CHASSIS",
-      "Speed +20%, range +10%."
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
      ],
      "effets": [
       [
@@ -2762,16 +3092,705 @@
        1.2
       ],
       [
-       "MaximumRange",
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
        1.1
       ]
      ],
-     "cout": 350,
+     "cout": 300,
      "puissance": 2,
-     "temps": 45
+     "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_veh_revenant_01 (modèle et textures du mod), mortier 120 DPS portée 60 → 60 DPS portée 50."
+   "_doc_source": "All The Units : cov_veh_revenant_01 (statistiques du mod)"
+  },
+  "prowler": {
+   "nom_interne": "corp_veh_prowler_01",
+   "copie_de": "cov_veh_prowler_01",
+   "cout": 250,
+   "puissance": 0,
+   "temps": 25,
+   "naissance": "cov_vehicule",
+   "fr": [
+    "PROWLER",
+    "Véhicule brute à canons à plasma et tir répété, capable d'écraser l'infanterie."
+   ],
+   "en": [
+    "PROWLER",
+    "Brute vehicle with plasma and repeating cannons, able to ram infantry."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 200,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_veh_prowler_01 (statistiques du mod)"
+  },
+  "wraith_aa": {
+   "nom_interne": "corp_veh_wraithAA_01",
+   "copie_de": "cov_veh_wraithaa_01",
+   "cout": 500,
+   "puissance": 1,
+   "temps": 26,
+   "naissance": "cov_vehicule",
+   "fr": [
+    "WRAITH ANTI-AÉRIEN",
+    "Wraith à tourelles Fuel Rod : abat les appareils à longue portée (90)."
+   ],
+   "en": [
+    "ANTI-AIR WRAITH",
+    "Wraith with fuel rod turrets: shoots down aircraft at long range (90)."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 400,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 600,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_veh_wraithaa_01 (statistiques du mod)"
+  },
+  "shadow": {
+   "nom_interne": "corp_veh_shadow_01",
+   "copie_de": "cov_veh_shadow_01",
+   "cout": 350,
+   "puissance": 1,
+   "temps": 26,
+   "naissance": "cov_vehicule",
+   "fr": [
+    "SHADOW",
+    "Transport covenant armé d'un canon à plasma et d'une tourelle Fuel Rod."
+   ],
+   "en": [
+    "SHADOW",
+    "Covenant transport armed with a plasma cannon and a fuel rod turret."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 175,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 275,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 425,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_veh_shadow_01 (statistiques du mod)"
+  },
+  "wraith_lourd": {
+   "nom_interne": "corp_veh_wraithLourd_01",
+   "copie_de": "cov_veh_heavywraith_01",
+   "cout": 515,
+   "puissance": 2,
+   "temps": 22,
+   "naissance": "cov_vehicule",
+   "fr": [
+    "WRAITH LOURD",
+    "Wraith à bouclier : canon et mortier à plasma de grande puissance."
+   ],
+   "en": [
+    "HEAVY WRAITH",
+    "Shielded Wraith: heavy plasma cannon and mortar."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMEMENT AMÉLIORÉ",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "IMPROVED WEAPONRY",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "BLINDAGE ET BOUCLIERS",
+      "Points de vie et boucliers +25 %."
+     ],
+     "en": [
+      "PLATING AND SHIELDS",
+      "Hit points and shields +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "Shieldpoints",
+       1.25
+      ]
+     ],
+     "cout": 400,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "MOTEUR SURPUISSANT",
+      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
+     ],
+     "en": [
+      "OVERDRIVE ENGINE",
+      "Speed +20%, damage +10%, hit points +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.1
+      ],
+      [
+       "Hitpoints",
+       1.1
+      ]
+     ],
+     "cout": 625,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_veh_heavywraith_01 (statistiques du mod)"
+  },
+  "brute_fuelrod": {
+   "nom_interne": "corp_inf_bruteFuelRod_01",
+   "copie_de": "cov_inf_brutefuelrod_01",
+   "cout": 150,
+   "puissance": 1,
+   "temps": 12,
+   "naissance": "cov_infanterie",
+   "tactiques": {
+    "source": "cov_inf_brutefuelrod_01.tactics",
+    "set": [
+     [
+      "Action[Name='JumpAttackAction']/Anim",
+      "RocketAttack"
+     ]
+    ]
+   },
+   "fr": [
+    "BRUTE FUEL ROD",
+    "Brute au canon Fuel Rod et grenades incendiaires."
+   ],
+   "en": [
+    "FUEL ROD BRUTE",
+    "Brute with a fuel rod cannon and incendiary grenades."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMES SURCHARGÉES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "OVERCHARGED WEAPONS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 75,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE RENFORCÉE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 175,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_inf_brutefuelrod_01 (statistiques du mod)"
+  },
+  "elite_fuelrod": {
+   "nom_interne": "corp_inf_eliteFuelRod_01",
+   "copie_de": "cov_inf_elitefuelrod_01",
+   "cout": 150,
+   "puissance": 1,
+   "temps": 12,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "ÉLITE FUEL ROD",
+    "Élite au canon Fuel Rod et grenades incendiaires."
+   ],
+   "en": [
+    "FUEL ROD ELITE",
+    "Elite with a fuel rod cannon and incendiary grenades."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMES SURCHARGÉES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "OVERCHARGED WEAPONS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 75,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE RENFORCÉE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 175,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_inf_elitefuelrod_01 (statistiques du mod)"
+  },
+  "escouade_brutes": {
+   "nom_interne": "corp_inf_escouadeBrutes_01",
+   "copie_de": "cpgn_inf_brutesquad_01",
+   "cout": 250,
+   "puissance": 1,
+   "temps": 24,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "ESCOUADE DE BRUTES",
+    "Deux capitaines Brutes et deux Brutes au fusil à plasma : puissants à courte portée."
+   ],
+   "en": [
+    "BRUTE SQUAD",
+    "Two Brute Captains and two plasma rifle Brutes: powerful at short range."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMES SURCHARGÉES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "OVERCHARGED WEAPONS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE RENFORCÉE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 200,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 300,
+     "puissance": 2,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cpgn_inf_brutesquad_01 (statistiques du mod)"
+  },
+  "brutes_reacteurs": {
+   "nom_interne": "corp_inf_brutesReacteurs_01",
+   "copie_de": "cov_inf_bruteJumpPack_01",
+   "cout": 150,
+   "puissance": 1,
+   "temps": 24,
+   "naissance": "cov_infanterie",
+   "fr": [
+    "BRUTES À RÉACTEUR",
+    "Deux Brutes à réacteur dorsal : bondissent au-dessus des obstacles."
+   ],
+   "en": [
+    "JUMP PACK BRUTES",
+    "Two jump-pack Brutes: leap over obstacles."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMES SURCHARGÉES",
+      "Dégâts +20 %."
+     ],
+     "en": [
+      "OVERCHARGED WEAPONS",
+      "Damage +20%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.2
+      ]
+     ],
+     "cout": 75,
+     "puissance": 0,
+     "temps": 15
+    },
+    {
+     "fr": [
+      "ARMURE RENFORCÉE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "VÉTÉRANS",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "VETERANS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 175,
+     "puissance": 1,
+     "temps": 35
+    }
+   ],
+   "_doc_source": "All The Units : cov_inf_bruteJumpPack_01 (statistiques du mod)"
   }
  },
  "batiments": [
@@ -2787,29 +3806,31 @@
      {
       "escouade": "horde",
       "leader": "covenant_LeaderBrute"
-     },
-     {
-      "escouade": "rapaces",
-      "leader": "covenant_LeaderProphet"
      }
     ],
     "2": [
      {
-      "escouade": "essaim",
-      "leader": "covenant_LeaderArbiter"
-     },
-     {
-      "escouade": "meute",
-      "leader": "covenant_LeaderBrute"
-     },
-     {
-      "escouade": "phalange",
-      "leader": "covenant_LeaderProphet"
+      "escouade": "grognards_fuelrod"
      }
     ],
     "3": [
      {
-      "escouade": "lance_elite"
+      "escouade": "rapaces"
+     }
+    ],
+    "5": [
+     {
+      "escouade": "lance_grognards"
+     }
+    ],
+    "6": [
+     {
+      "escouade": "rangers"
+     }
+    ],
+    "7": [
+     {
+      "escouade": "general_elite"
      }
     ]
    }
@@ -2820,12 +3841,22 @@
    "emplacements": {
     "1": [
      {
-      "escouade": "esprit"
+      "escouade": "banshee_temple"
      }
     ],
     "2": [
      {
-      "escouade": "moniteurs"
+      "escouade": "ghost_needler"
+     }
+    ],
+    "3": [
+     {
+      "escouade": "ghost_brute"
+     }
+    ],
+    "5": [
+     {
+      "escouade": "ghost_grognard"
      }
     ]
    }
@@ -2836,17 +3867,32 @@
    "emplacements": {
     "1": [
      {
-      "escouade": "wraith_siege"
+      "escouade": "spectre"
      }
     ],
     "2": [
      {
-      "escouade": "spectre"
+      "escouade": "revenant"
      }
     ],
     "3": [
      {
-      "escouade": "revenant"
+      "escouade": "prowler"
+     }
+    ],
+    "5": [
+     {
+      "escouade": "wraith_aa"
+     }
+    ],
+    "6": [
+     {
+      "escouade": "shadow"
+     }
+    ],
+    "7": [
+     {
+      "escouade": "wraith_lourd"
      }
     ]
    }
@@ -2867,16 +3913,22 @@
     ],
     "3": [
      {
-      "escouade": "jerome",
-      "leader": "unsc_LeaderCutter"
-     },
+      "escouade": "jerome"
+     }
+    ],
+    "5": [
      {
-      "escouade": "anders",
-      "leader": "unsc_LeaderAnders"
-     },
+      "escouade": "tireurs"
+     }
+    ],
+    "6": [
      {
-      "escouade": "milice",
-      "leader": "unsc_LeaderForge"
+      "escouade": "marine_roquettes"
+     }
+    ],
+    "7": [
+     {
+      "escouade": "grenadier"
      }
     ]
    }
@@ -2887,17 +3939,27 @@
    "emplacements": {
     "1": [
      {
-      "escouade": "rhino"
+      "escouade": "warthog_lce"
+     }
+    ],
+    "2": [
+     {
+      "escouade": "warthog_gauss"
      }
     ],
     "3": [
      {
-      "escouade": "forge",
-      "leader": "unsc_LeaderForge"
-     },
+      "escouade": "warthog_missiles"
+     }
+    ],
+    "5": [
      {
-      "escouade": "elephant_assaut",
-      "leader": "unsc_LeaderCutter"
+      "escouade": "scorpion_lourd"
+     }
+    ],
+    "6": [
+     {
+      "escouade": "badger"
      }
     ]
    }
@@ -2908,17 +3970,32 @@
    "emplacements": {
     "1": [
      {
-      "escouade": "pelican"
+      "escouade": "falcon"
      }
     ],
     "2": [
      {
-      "escouade": "falcon"
+      "escouade": "pelican"
      }
     ],
     "3": [
      {
       "escouade": "albatros"
+     }
+    ],
+    "5": [
+     {
+      "escouade": "hawk_roquettes"
+     }
+    ],
+    "6": [
+     {
+      "escouade": "pelican_roquettes"
+     }
+    ],
+    "7": [
+     {
+      "escouade": "vulture_mjolnir"
      }
     ]
    }
@@ -2937,25 +4014,34 @@
     "fr": "SOUTIEN",
     "en": "SUPPORT",
     "aide": [
-     "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
-     "Opens the base support menu: simple, handy troops; the production lock is now there."
+     "Ouvre le menu de soutien de la base : troupes reprises du mod All The Units ; le verrouillage de la production est sur la page des améliorations.",
+     "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
     ]
    },
    "emplacements": {
     "1": [
      {
-      "escouade": "odst"
+      "escouade": "warthog_transport"
      }
     ],
     "2": [
      {
-      "escouade": "tireurs_rebelles"
+      "escouade": "odst"
      }
     ],
     "3": [
      {
-      "escouade": "sentinelles",
-      "leader": "unsc_LeaderAnders"
+      "escouade": "commandos"
+     }
+    ],
+    "5": [
+     {
+      "escouade": "mecha"
+     }
+    ],
+    "6": [
+     {
+      "escouade": "marines_pompe"
      }
     ]
    }
@@ -2974,24 +4060,29 @@
     "fr": "SOUTIEN",
     "en": "SUPPORT",
     "aide": [
-     "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
-     "Opens the base support menu: simple, handy troops; the production lock is now there."
+     "Ouvre le menu de soutien de la base : troupes reprises du mod All The Units ; le verrouillage de la production est sur la page des améliorations.",
+     "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
     ]
    },
    "emplacements": {
     "1": [
      {
-      "escouade": "levee_grognards"
+      "escouade": "brute_fuelrod"
      }
     ],
     "2": [
      {
-      "escouade": "rapaces_aiguilleurs"
+      "escouade": "elite_fuelrod"
      }
     ],
     "3": [
      {
-      "escouade": "rangers"
+      "escouade": "escouade_brutes"
+     }
+    ],
+    "5": [
+     {
+      "escouade": "brutes_reacteurs"
      }
     ]
    }

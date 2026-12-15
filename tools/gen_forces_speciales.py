@@ -333,6 +333,50 @@ def atu(objects: dict, squads: dict) -> str:
     return "".join(f'\n  <Patch target="data/{c}.xml">{"".join(o)}\n  </Patch>' for c, o in ops.items() if o)
 
 
+def icones_hud(vanilla: Path, spec: dict, copies_par: dict, amel: dict) -> str:
+    """Icônes du HUD (hud_menu_unsc/cov.xml) : bouton de formation et portrait de chaque troupe, icône de ses
+    améliorations ; image personnalisée d'All The Units (atu/icones.json) sinon celle de la troupe d'origine."""
+    atu_ic = MOD / "atu" / "icones.json"
+    atu_ic = {k.lower(): v for k, v in json.loads(atu_ic.read_text("utf-8")).items()} if atu_ic.exists() else {}
+    van: dict[str, dict] = {}
+    for fac in ("unsc", "cov"):
+        hud = (vanilla / f"art/ui/flash/hud/hud_menu/hud_menu_{fac}.xml").read_text("utf-8", "ignore")
+        for m in re.finditer(r'<Icon ([^>]*)>([^<]*)<', hud):
+            at = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
+            ic = van.setdefault(at.get("owner", "").lower(), {})
+            if at.get("type") == "unitselection":
+                ic.setdefault("selection", m.group(2).strip())
+            elif at.get("type") == "uniticon" and at.get("texture"):
+                ic.setdefault("texture", at["texture"])
+    squads = {(x.get("name") or "").lower(): x for x in ET.parse(vanilla / "data/squads.xml").getroot()}
+    atu_sq = MOD / "atu" / "escouades.xml"
+    if atu_sq.exists():
+        squads.update({(x.get("name") or "").lower(): x for x in ET.parse(atu_sq).getroot()})
+    adds: dict[str, list[str]] = {"unsc": [], "cov": []}
+    for cle, e in spec["escouades"].items():
+        src = e["copie_de"]
+        unites = [(u.text or "").strip() for u in squads[src.lower()].findall("Units/Unit")]
+        cands = [src, src.removeprefix("atu_")] + unites
+        tex = next((ic["texture"] for c in cands for ic in (atu_ic.get(c.lower(), {}), van.get(c.lower(), {}))
+                    if ic.get("texture")), None)
+        sel = next((ic["selection"] for c in cands for ic in (atu_ic.get(c.lower(), {}), van.get(c.lower(), {}))
+                    if ic.get("selection")), None)
+        fac = "cov" if e["naissance"].startswith("cov") else "unsc"
+        for owner in [e["nom_interne"]] + copies_par.get(cle, []):
+            if tex:
+                adds[fac].append(f'<Icon type="uniticon" name="{cle}" texture="{tex}" owner="{owner}">-1</Icon>')
+            if sel:
+                adds[fac].append(f'<Icon type="unitselection" name="{cle}" owner="{owner}">{sel}</Icon>')
+        if tex:
+            adds[fac] += [f'<Icon type="techicon" name="{t}" texture="{tex}" owner="{t}">-1</Icon>' for t in amel.get(cle, [])]
+    return "".join(f"""
+  <Patch target="art/ui/flash/hud/hud_menu/hud_menu_{fac}.xml">
+    <Add parent=".">
+      {(chr(10) + '      ').join(dict.fromkeys(lignes))}
+    </Add>
+  </Patch>""" for fac, lignes in adds.items() if lignes)
+
+
 def ecrire_copies(vanilla: Path, objects: dict, modeles: list) -> None:
     """copies.txt : fichiers graphiques des troupes absents des archives de l'escarmouche (modèles de la
     campagne, animations des créatures de certaines cartes). L'installeur les recopie depuis le jeu du joueur :
@@ -394,6 +438,10 @@ def main() -> int:
                       "Opens this building's special forces menu: elite troops and their upgrades."))
     t_fermer = (texte("RETOUR", "BACK"), texte("Revient au menu normal de ce bâtiment.",
                                                "Returns to this building's normal menu."))
+    t_ameliorer = (texte("AMÉLIORATIONS", "UPGRADES"),
+                   texte("Affiche les améliorations des troupes de ce menu, chacune à la place de sa troupe.",
+                         "Shows the upgrades of this menu's troops, each in its troop's slot."))
+    t_troupes = (texte("TROUPES", "TROOPS"), texte("Revient aux troupes de ce menu.", "Returns to this menu's troops."))
 
     # --- Escouades -------------------------------------------------------------------------------
     sq_ops, obj_ops, up_ops, reglages, amel = [], [], [], {}, {}
@@ -561,20 +609,28 @@ def main() -> int:
         if orig is None:
             raise SystemExit(f"bâtiment inconnu : {bat_nom}")
         name = orig.get("name")
-        twin = f"{name}_fs"
+        twin, twin_a = f"{name}_fs", f"{name}_fa"  # page des troupes, page de leurs améliorations
         basic = "unsc_basic" if name.lower().startswith("unsc") else "cov_basic"
         did = orig.findtext("DisplayNameID", "").strip()
         titre = b.get("titre", {"fr": "FORCES SPÉCIALES", "en": "SPECIAL FORCES"})
         nom = texte(f"{strings['fr'].get(did, name)} — {titre['fr']}", f"{strings['en'].get(did, name)} — {titre['en']}")
         suffixe = f"_{rang_b + 1}" if b.get("variantes") else ""
         t_open, t_close = f"corp_fs_ouvrir_{b['cle']}{suffixe}", f"corp_fs_fermer_{b['cle']}{suffixe}"
+        t_amel, t_retour = f"corp_fs_amel_{b['cle']}{suffixe}", f"corp_fs_retour_{b['cle']}{suffixe}"
         # « ouvreur » : case du bouton d'ouverture dans le menu normal (0 par défaut) ; « deplace » : commande
         # du menu normal que ce bouton remplace, reportée en case 4 du sous-menu (QG : VERROUILLER)
         ouvreur, deplace = b.get("ouvreur", 0), b.get("deplace")
+        # Page des troupes : retour en 0, six troupes (1-3, 5-7), page des améliorations en 4 ; page des
+        # améliorations : retour aux troupes en 0, chaque amélioration à la case de sa troupe, en 4 la commande
+        # déplacée (QG : VERROUILLER) ou la destruction
         cmds = [f'      <Command Type="Research" Position="0">{t_close}</Command>',
-                f'      <Command Type="{deplace or "Kill"}" Position="4" />']
+                f'      <Command Type="Research" Position="4">{t_amel}</Command>']
+        cmds_a = [f'      <Command Type="Research" Position="0">{t_retour}</Command>',
+                  f'      <Command Type="{deplace or "Kill"}" Position="4" />']
         troop_adds = []
         for pos, entries in sorted(b["emplacements"].items()):
+            if pos not in ("1", "2", "3", "5", "6", "7"):
+                raise SystemExit(f"{b['cle']} : emplacement {pos} invalide (1-3, 5-7)")
             for en in entries:
                 sq = spec["escouades"][en["escouade"]]["nom_interne"]
                 # Une escouade est indisponible tant qu'une technologie ne l'active pas : le jeu active les
@@ -613,20 +669,23 @@ def main() -> int:
                 for u in ups:
                     if u not in dm_techs.setdefault(faction, []):
                         dm_techs[faction].append(u)
-                # améliorations : emplacement 8 - emplacement de la troupe (1→7, 2→6, 3→5), comme le jeu
+                # améliorations : à la case de la troupe, sur la page des améliorations
                 tc = [f'      <Command Type="TrainSquad" Position="{pos}">{sq}</Command>']
-                tc += [f'      <Command Type="Research" Position="{8 - int(pos)}">{u}</Command>' for u in ups]
+                ta = [f'      <Command Type="Research" Position="{pos}">{u}</Command>' for u in ups]
                 # une case par troupe dans les réglages (§4.2 : disponibilité des unités)
                 troop_adds.append(f"""
     <Add parent="Object{q(twin)}" si="activer_{en['escouade']}">
 {chr(10).join(tc)}
-    </Add>""")
+    </Add>""" + (f"""
+    <Add parent="Object{q(twin_a)}" si="activer_{en['escouade']}">
+{chr(10).join(ta)}
+    </Add>""" if ta else ""))
                 if en.get("leader"):
                     if en["leader"].lower() not in techs:
                         raise SystemExit(f"technologie de leader inconnue : {en['leader']}")
-                    for ctype, data in [("TrainSquad", sq)] + [("Research", u) for u in ups]:
+                    for ctype, data, cible in [("TrainSquad", sq, twin)] + [("Research", u, twin_a) for u in ups]:
                         eff = (f'<Effect type="Data" amount="{{a}}" subtype="CommandEnable" commandType="{ctype}" '
-                               f'CommandData="{data}" relativity="Absolute"><Target type="ProtoUnit">{twin}</Target></Effect>')
+                               f'CommandData="{data}" relativity="Absolute"><Target type="ProtoUnit">{cible}</Target></Effect>')
                         var_ops.setdefault(basic, []).append(eff.format(a=0))
                         var_ops.setdefault(en["leader"], []).append(eff.format(a=1))
         b_ops.append(f"""
@@ -636,6 +695,11 @@ def main() -> int:
     <Remove path="Object{q(twin)}/Command" all="true" />
     <Add parent="Object{q(twin)}" position="first">
 {chr(10).join(cmds)}
+    </Add>
+    <Copy path="Object{q(twin)}" set-name="{twin_a}" set-dbid="{obj_dbid + 1}" />
+    <Remove path="Object{q(twin_a)}/Command" all="true" />
+    <Add parent="Object{q(twin_a)}" position="first">
+{chr(10).join(cmds_a)}
     </Add>{''.join(troop_adds)}
     <Add parent="Object{q(name)}" position="first">
       <Command Type="Research" Position="{ouvreur}">{t_open}</Command>
@@ -644,9 +708,10 @@ def main() -> int:
     <Add parent="Object{q(name)}" si="activer_{k}"><!-- IA seulement (cachée : CommandEnable 0) -->
       {c}
     </Add>""" for k, c in ia_cmds.get(name, [])))
-        obj_dbid += 1
+        obj_dbid += 2
         ouvrir = (texte(titre["fr"], titre["en"]), texte(*titre["aide"])) if "aide" in titre else t_ouvrir
-        for tname, target, (n, r) in ((t_open, twin, ouvrir), (t_close, name, t_fermer)):
+        for tname, target, (n, r) in ((t_open, twin, ouvrir), (t_close, name, t_fermer), (t_amel, twin_a, t_ameliorer),
+                                      (t_retour, twin, t_troupes)):
             t_ops.append(f"""      <Tech name="{tname}" type="Normal">
         <DBID>{tech_dbid}</DBID>
         <DisplayNameID>{n}</DisplayNameID>
@@ -761,6 +826,8 @@ avec ce leader) ; chaque liste de production de sa faction les reçoit au milieu
 <Patches>{ia_patch}{dm_patch}
 </Patches>
 """, "utf-8")
+    (pdir / "15-icones.xml").write_text(HEADER + "<Patches>" + icones_hud(vanilla, spec, copies_par, amel)
+                                       + "\n</Patches>\n", "utf-8")
     if tac_ops:
         (pdir / "25-tactiques.xml").write_text(HEADER + "<Patches>" + "".join(tac_ops) + "\n</Patches>\n", "utf-8")
     ecrire_copies(vanilla, objects, modeles)

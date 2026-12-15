@@ -13,19 +13,16 @@
       <Pop Type="CorpHeros" Max="1">1</Pop>
       <Pop Type="CorpAlice" Max="1">1</Pop>
       <Pop Type="CorpDouglas" Max="1">1</Pop>
-      <Pop Type="Rhino" Max="2">2</Pop>
     </Add>
     <Add parent="Leader[@Name='Forge']">
       <Pop Type="CorpHeros" Max="1">1</Pop>
       <Pop Type="CorpAlice" Max="1">1</Pop>
       <Pop Type="CorpDouglas" Max="1">1</Pop>
-      <Pop Type="Rhino" Max="2">2</Pop>
     </Add>
     <Add parent="Leader[@Name='Anders']">
       <Pop Type="CorpHeros" Max="1">1</Pop>
       <Pop Type="CorpAlice" Max="1">1</Pop>
       <Pop Type="CorpDouglas" Max="1">1</Pop>
-      <Pop Type="Rhino" Max="2">2</Pop>
     </Add>
   </Patch>
 </Patches>

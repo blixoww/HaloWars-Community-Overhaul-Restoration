@@ -9,22 +9,6 @@ art/covenant/infantry/weapons_01/fuelrodcannon_01/fuelrodcannon_01.ugx
 art/covenant/infantry/weapons_01/fuelrodcannon_01/fuelrodcannon_01_df.ddx
 art/covenant/infantry/weapons_01/fuelrodcannon_01/fuelrodcannon_01_em.ddx
 art/covenant/infantry/weapons_01/fuelrodcannon_01/fuelrodcannon_01_nm.ddx
-# rapaces
-art/covenant/infantry/jackal_01/attack_01.uax
-art/covenant/infantry/jackal_01/attack_02.uax
-art/covenant/infantry/jackal_01/attack_03.uax
-art/covenant/infantry/jackal_01/attack_04.uax
-art/covenant/infantry/jackal_01/beam_rifle_death_01.uax
-art/covenant/infantry/jackal_01/grenade_attack_01.uax
-art/covenant/infantry/jackal_01/jog_nodshield_01.uax
-art/covenant/infantry/jackal_01/jog_nodshield_02.uax
-art/covenant/infantry/jackal_01/jog_nodshield_03.uax
-art/covenant/infantry/jackal_01/run_nodshield_01.uax
-art/creep/infantry/jackal_01/jackal_01.ugx
-art/creep/infantry/jackal_01/jackal_01_df.ddx
-art/creep/infantry/jackal_01/jackal_01_nm.ddx
-art/creep/infantry/jackal_01/jackal_01_rm.ddx
-art/creep/infantry/jackal_01/jackal_01_sp.ddx
 # douglas
 art/unsc/infantry/spartan_01/rocket_attack_01.uax
 art/unsc/infantry/spartan_01/rocket_attack_02.uax
@@ -36,66 +20,51 @@ art/unsc/infantry/spartan_01/rocket_attack_up_03.uax
 art/unsc/infantry/spartan_01/rocket_attack_up_04.uax
 art/unsc/infantry/spartan_01/rocket_combat_idle_01.uax
 art/unsc/infantry/spartan_01/rocket_reload_01.uax
-# anders
-art/campaign/npc/anders_01/anders_01.ugx
-art/campaign/npc/anders_01/anders_01_df.ddx
-art/campaign/npc/anders_01/anders_01_nm.ddx
-art/campaign/npc/anders_01/anders_01_xf.ddx
-art/campaign/npc/anders_01/idle_01.uax
-art/campaign/npc/anders_01/research_01.uax
-art/campaign/npc/anders_01/research_02.uax
-art/campaign/npc/anders_01/research_03.uax
-art/campaign/npc/anders_01/research_04.uax
-art/campaign/npc/anders_01/run_01.uax
-art/campaign/npc/anders_01/walk_01.uax
-art/campaign/npc/arcadiapolice_01/pistol_reload_01.uax
-art/environment/unsc/unschandwelder_01/unschandwelder_01.ugx
-art/unsc/infantry/mechanic_01/idle_weld_01.uax
-art/unsc/infantry/mechanic_01/idle_weld_02.uax
-art/unsc/infantry/weapons_01/pistol_01/pistol_01_df.ddx
-art/unsc/infantry/weapons_01/pistol_01/pistol_01_nm.ddx
-art/unsc/infantry/weapons_01/pistol_01/pistol_01_sp.ddx
-# forge
-art/campaign/npc/forge_01/forge_01.ugx
-art/campaign/npc/forge_01/forge_01_df.ddx
-art/campaign/npc/forge_01/forge_01_nm.ddx
-art/campaign/npc/forge_01/forge_01_xf.ddx
-art/campaign/npc/forge_01/forgehead_df.ddx
-art/campaign/npc/forge_01/forgehead_nm.ddx
-art/campaign/npc/forge_01/shotgun_attack_burst_01.uax
+# grenadier
 art/unsc/infantry/marine_01/combat_crouchwalk_forward_01.uax
 art/unsc/infantry/marine_01/combat_walk_forward_01.uax
 art/unsc/infantry/marine_01/sprint_stop_01.uax
 art/unsc/infantry/marine_01/walk_02.uax
 art/unsc/infantry/mark1suit_01/fatality_markimarine_07b.uax
 art/unsc/infantry/mark1suit_01/fatality_markimarine_08b.uax
-art/unsc/vehicle/warthog_01/forgecannonattack_01.uax
-art/unsc/vehicle/warthog_01/warthogmarine_02.ugx
-# rhino
-art/unsc/vehicle/rhino_01/anchor_down_01.uax
-art/unsc/vehicle/rhino_01/anchor_idle_01.uax
-art/unsc/vehicle/rhino_01/anchor_up_01.uax
+# scorpion_lourd
 art/unsc/vehicle/rhino_01/artilleryattack_02.uax
-art/unsc/vehicle/rhino_01/death_01.uax
 art/unsc/vehicle/rhino_01/idle_01.uax
-art/unsc/vehicle/rhino_01/lockdownartilleryattack_01.uax
-art/unsc/vehicle/rhino_01/rhino_01.dmg
-art/unsc/vehicle/rhino_01/rhino_01.ugx
 art/unsc/vehicle/rhino_01/rhino_01_df.ddx
 art/unsc/vehicle/rhino_01/rhino_01_nm.ddx
 art/unsc/vehicle/rhino_01/rhino_01_sp.ddx
 art/unsc/vehicle/rhino_01/rhino_01_xf.ddx
 art/unsc/vehicle/rhino_01/rhino_cannon_01.ugx
-art/unsc/vehicle/rhino_01/rhino_damaged_01.ugx
-art/unsc/vehicle/rhino_01/rhino_treadfl_01.ugx
-art/unsc/vehicle/rhino_01/rhino_treadfr_01.ugx
-art/unsc/vehicle/rhino_01/rhino_treadml_01.ugx
-art/unsc/vehicle/rhino_01/rhino_treadmr_01.ugx
-art/unsc/vehicle/rhino_01/rhino_treadrl_01.ugx
-art/unsc/vehicle/rhino_01/rhino_treadrr_01.ugx
 art/unsc/vehicle/rhino_01/rhino_turret_01.ugx
 # pelican
 art/unsc/air/pelican_01/pelican_01_rm.ddx
-# meute
+# warthog_transport
+art/unsc/vehicle/warthog_01/forgecannonattack_01.uax
+# odst
+art/campaign/npc/forge_01/shotgun_attack_burst_01.uax
+# grognards_fuelrod
 art/covenant/infantry/weapons_01/plasma_pistol_01/plasma_pistol_01_sp.ddx
 art/creep/infantry/grunt_01/grunt_01.ugx
+# rapaces
+art/covenant/infantry/jackal_01/attack_01.uax
+art/covenant/infantry/jackal_01/attack_02.uax
+art/covenant/infantry/jackal_01/attack_03.uax
+art/covenant/infantry/jackal_01/attack_04.uax
+art/covenant/infantry/jackal_01/grenade_attack_01.uax
+art/covenant/infantry/jackal_01/jog_nodshield_01.uax
+art/covenant/infantry/jackal_01/jog_nodshield_02.uax
+art/covenant/infantry/jackal_01/jog_nodshield_03.uax
+art/covenant/infantry/jackal_01/run_nodshield_01.uax
+art/creep/infantry/jackal_01/jackal_01.ugx
+art/creep/infantry/jackal_01/jackal_01_df.ddx
+art/creep/infantry/jackal_01/jackal_01_nm.ddx
+art/creep/infantry/jackal_01/jackal_01_rm.ddx
+art/creep/infantry/jackal_01/jackal_01_sp.ddx
+# ghost_grognard
+art/covenant/building/shadeturret_01/shadeturret_02_df.ddx
+art/covenant/building/shadeturret_01/shadeturret_02_nm.ddx
+art/covenant/building/shadeturret_01/shadeturret_02_rm.ddx
+art/covenant/building/shadeturret_01/shadeturret_02_sp.ddx
+art/covenant/building/shadeturret_01/shadeturret_02_xf.ddx
+art/covenant/infantry/grunt_01/grunt_01_nm.ddx
+art/covenant/infantry/grunt_01/grunt_01_sp.ddx
