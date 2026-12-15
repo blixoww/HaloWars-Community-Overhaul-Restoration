@@ -35,7 +35,7 @@
 		<Name>PlasmaMortar</Name>
 		<AttackRate>5</AttackRate>
 		<DamagePerSecond>210</DamagePerSecond>
-		<WeaponType>WraithMortar</WeaponType>
+		<WeaponType>Explosive</WeaponType>
 		<Projectile>fx_proj_bruteplasmaMortar_01</Projectile>
 		<ImpactEffect size="Medium">cov_bruteplasmamortar_01</ImpactEffect>
 		<MaxVelocityLead>15</MaxVelocityLead>
@@ -71,7 +71,7 @@
 		<DOTrate>300</DOTrate>
 		<DOTduration>10</DOTduration>
 		<DOTEffect>fx_proj_plasmadotLg_01</DOTEffect>
-		<WeaponType>WraithMortar</WeaponType>
+		<WeaponType>Explosive</WeaponType>
 		<Projectile>fx_proj_plasmaburn_01</Projectile>
 		<ImpactEffect size="Medium">cov_plasmaburn_01</ImpactEffect>
 		<MaxVelocityLead>20</MaxVelocityLead>

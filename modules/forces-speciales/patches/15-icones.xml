@@ -42,10 +42,6 @@
       <Icon type="techicon" name="corp_amel_scorpion_lourd_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_scorpionheavy_01" owner="corp_amel_scorpion_lourd_1">-1</Icon>
       <Icon type="techicon" name="corp_amel_scorpion_lourd_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_scorpionheavy_01" owner="corp_amel_scorpion_lourd_2">-1</Icon>
       <Icon type="techicon" name="corp_amel_scorpion_lourd_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_scorpionheavy_01" owner="corp_amel_scorpion_lourd_3">-1</Icon>
-      <Icon type="uniticon" name="badger" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_badger_01" owner="corp_veh_badger_01">-1</Icon>
-      <Icon type="techicon" name="corp_amel_badger_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_badger_01" owner="corp_amel_badger_1">-1</Icon>
-      <Icon type="techicon" name="corp_amel_badger_2" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_badger_01" owner="corp_amel_badger_2">-1</Icon>
-      <Icon type="techicon" name="corp_amel_badger_3" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_veh_badger_01" owner="corp_amel_badger_3">-1</Icon>
       <Icon type="uniticon" name="falcon" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_falcon_01" owner="corp_air_falcon_01">-1</Icon>
       <Icon type="unitselection" name="falcon" owner="corp_air_falcon_01">13</Icon>
       <Icon type="techicon" name="corp_amel_falcon_1" texture="art\ui\flash\shared\textures\unsc\icons\unit\unsc_air_falcon_01" owner="corp_amel_falcon_1">-1</Icon>

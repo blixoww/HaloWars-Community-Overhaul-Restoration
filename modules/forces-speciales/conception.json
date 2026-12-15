@@ -1037,90 +1037,6 @@
    ],
    "_doc_source": "All The Units : unsc_veh_scorpionheavy_01 (statistiques du mod)"
   },
-  "badger": {
-   "nom_interne": "corp_veh_badger_01",
-   "copie_de": "unsc_veh_badger_01",
-   "cout": 450,
-   "puissance": 2,
-   "temps": 30,
-   "naissance": "unsc_vehicule",
-   "fr": [
-    "BADGER",
-    "Char à canon rail et canon léger : longue portée (75) contre les blindés."
-   ],
-   "en": [
-    "BADGER",
-    "Tank with a railgun and a light cannon: long range (75) against armor."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "ARMEMENT AMÉLIORÉ",
-      "Dégâts +20 %."
-     ],
-     "en": [
-      "IMPROVED WEAPONRY",
-      "Damage +20%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.2
-      ]
-     ],
-     "cout": 225,
-     "puissance": 1,
-     "temps": 15
-    },
-    {
-     "fr": [
-      "BLINDAGE RENFORCÉ",
-      "Points de vie +25 %."
-     ],
-     "en": [
-      "REINFORCED PLATING",
-      "Hit points +25%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.25
-      ]
-     ],
-     "cout": 350,
-     "puissance": 1,
-     "temps": 25
-    },
-    {
-     "fr": [
-      "MOTEUR SURPUISSANT",
-      "Vitesse +20 %, dégâts +10 %, points de vie +10 %."
-     ],
-     "en": [
-      "OVERDRIVE ENGINE",
-      "Speed +20%, damage +10%, hit points +10%."
-     ],
-     "effets": [
-      [
-       "MaximumVelocity",
-       1.2
-      ],
-      [
-       "Damage",
-       1.1
-      ],
-      [
-       "Hitpoints",
-       1.1
-      ]
-     ],
-     "cout": 550,
-     "puissance": 2,
-     "temps": 35
-    }
-   ],
-   "_doc_source": "All The Units : unsc_veh_badger_01 (statistiques du mod)"
-  },
   "falcon": {
    "nom_interne": "corp_air_falcon_01",
    "copie_de": "unsc_air_falcon_01",
@@ -1317,7 +1233,8 @@
     "PickRadius": 5,
     "PickOffset": 2.6,
     "SelectedRadiusX": 7.3,
-    "SelectedRadiusZ": 7.3
+    "SelectedRadiusZ": 7.3,
+    "FlightLevel": 0
    },
    "tactiques": {
     "source": "cov_inf_engineer_01.tactics",
@@ -1357,11 +1274,8 @@
     "ajouts": [
      [
       ".",
-      "<Weapon><Name>Machinegun</Name><AttackRate>0.125</AttackRate><DamagePerSecond>60</DamagePerSecond><WeaponType>HornetTurret</WeaponType><Projectile>fx_proj_rotaryMG_01</Projectile><ImpactEffect size=\"Small\">unsc_rifle_01</ImpactEffect><MaxVelocityLead>15</MaxVelocityLead><MaxRange>35</MaxRange><Accuracy>0.2</Accuracy><MaxDeviation>0.2</MaxDeviation><MovingAccuracy>0.2</MovingAccuracy><MovingMaxDeviation>0.2</MovingMaxDeviation><AccuracyDistanceFactor>0.2</AccuracyDistanceFactor><AccuracyDeviationFactor>0.2</AccuracyDeviationFactor><TargetPriority type=\"Infantry\">6</TargetPriority><TargetPriority type=\"Aircraft\">8</TargetPriority><TargetPriority type=\"GroundVehicle\">8</TargetPriority><TargetPriority type=\"Building\">2</TargetPriority><SmallArmsDeflectable /></Weapon>"
-     ],
-     [
-      ".",
-      "<Action><Name>MachinegunAttackAction</Name><ActionType>RangedAttack</ActionType><Anim>MachinegunAttack</Anim><Weapon>Machinegun</Weapon><MainAttack /></Action>"
+      "<Weapon><Name>Machinegun</Name><AttackRate>0.125</AttackRate><DamagePerSecond>60</DamagePerSecond><WeaponType>SmallArms</WeaponType><Projectile>fx_proj_rotaryMG_01</Projectile><ImpactEffect size=\"Small\">unsc_rifle_01</ImpactEffect><MaxVelocityLead>15</MaxVelocityLead><MaxRange>35</MaxRange><Accuracy>0.2</Accuracy><MaxDeviation>0.2</MaxDeviation><MovingAccuracy>0.2</MovingAccuracy><MovingMaxDeviation>0.2</MovingMaxDeviation><AccuracyDistanceFactor>0.2</AccuracyDistanceFactor><AccuracyDeviationFactor>0.2</AccuracyDeviationFactor><TargetPriority type=\"Infantry\">6</TargetPriority><TargetPriority type=\"Aircraft\">8</TargetPriority><TargetPriority type=\"GroundVehicle\">8</TargetPriority><TargetPriority type=\"Building\">2</TargetPriority><SmallArmsDeflectable /></Weapon><Action><Name>MachinegunAttackAction</Name><ActionType>RangedAttack</ActionType><Anim>MachinegunAttack</Anim><Weapon>Machinegun</Weapon><MainAttack /></Action>",
+      "first"
      ],
      [
       "Tactic",
@@ -1803,7 +1717,17 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_veh_warthogtroop_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_veh_warthogtroop_01 (statistiques du mod)",
+   "equipage": {
+    "source": "unsc\\vehicle\\warthog_01\\warthogtroop_01.vis",
+    "nom": "unsc\\vehicle\\warthog_01\\corp_warthogtransport_01.vis",
+    "modele": "Turret",
+    "ajouter": [
+     "<attach type=\"ModelRef\" name=\"PassengerTopL\" tobone=\"Bone_seat_l\" frombone=\"bone_seat\" syncanims=\"true\" disregardorient=\"false\" />",
+     "<attach type=\"ModelRef\" name=\"PassengerTopR\" tobone=\"Bone_seat_r\" frombone=\"bone_seat\" syncanims=\"true\" disregardorient=\"false\" />",
+     "<attach type=\"ModelRef\" name=\"PassengerTopB\" tobone=\"Bone_seat_b\" frombone=\"bone_seat\" syncanims=\"true\" disregardorient=\"false\" />"
+    ]
+   }
   },
   "odst": {
    "nom_interne": "corp_inf_odst_01",
@@ -1984,7 +1908,7 @@
    "cout": 400,
    "puissance": 1,
    "temps": 20,
-   "naissance": "unsc_qg_infanterie",
+   "naissance": "unsc_qg_cyclope",
    "fr": [
     "MÉCHA D'ASSAUT",
     "Exosquelette blindé et protégé par un bouclier : minigun à impulsions et roquettes."
@@ -2064,7 +1988,15 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_inf_mechwarrior_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_inf_mechwarrior_01 (statistiques du mod)",
+   "equipage": {
+    "source": "unsc\\infantry\\mark1Suit_01\\mechwarrior_03.vis",
+    "nom": "unsc\\infantry\\mark1Suit_01\\corp_mecha_01.vis",
+    "echanger_os": [
+     "Bone R Upperarm",
+     "Bone L Upperarm"
+    ]
+   }
   },
   "marines_pompe": {
    "nom_interne": "corp_inf_marinesPompe_01",
@@ -3273,7 +3205,14 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_veh_wraithaa_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_veh_wraithaa_01 (statistiques du mod)",
+   "equipage": {
+    "source": "covenant\\vehicle\\wraithaa_01\\wraithaa_01.vis",
+    "nom": "covenant\\vehicle\\wraithaa_01\\corp_wraithaa_01.vis",
+    "ajouter": [
+     "<attach type=\"ModelRef\" name=\"Turret\" tobone=\"Bone Wraith PlasmaTurret\" frombone=\"GrannyRootBone\" syncanims=\"true\" disregardorient=\"false\" />"
+    ]
+   }
   },
   "shadow": {
    "nom_interne": "corp_veh_shadow_01",
@@ -3956,11 +3895,6 @@
      {
       "escouade": "scorpion_lourd"
      }
-    ],
-    "6": [
-     {
-      "escouade": "badger"
-     }
     ]
    }
   },
@@ -4134,6 +4068,15 @@
    "endPoint": "bone_endPoint01"
   },
   "unsc_qg_infanterie": {
+   "anim0": "Train",
+   "anim1": "Train",
+   "anim2": "TrainAirlock",
+   "trainerAnim": "TrainVehicles",
+   "spawnpoint": "bone_spawnPoint01",
+   "endPoint": "bone_endPoint01",
+   "directe": true
+  },
+  "unsc_qg_cyclope": {
    "anim0": "Train",
    "anim1": "Train",
    "anim2": "TrainAirlock",

@@ -317,6 +317,7 @@ class ForcesSpeciales(unittest.TestCase):
         objets = {o.get("name").lower(): o for o in ET.parse(build / "data/objects.xml").getroot()}
         conception = json.loads((racine / "modules/forces-speciales/conception.json").read_text("utf-8"))
         squads = {(q.get("name") or "").lower(): q for q in ET.parse(build / "data/squads.xml").getroot()}
+        types_armes = {w.findtext("Name") for w in ET.parse(build / "data/weapontypes.xml").getroot()}
         for cle, e in conception["escouades"].items():
             for u in squads[e["nom_interne"].lower()].findall("Units/Unit"):
                 with self.subTest(f"{cle} / {u.text.strip()}"):
@@ -326,10 +327,30 @@ class ForcesSpeciales(unittest.TestCase):
                     tac = lire("data/tactics/" + o.findtext("Tactics"))
                     self.assertIsNotNone(vis)
                     self.assertIsNotNone(tac)
+                    # seules comptent les pièces attachées au modèle principal (passagers du Warthog de transport
+                    # définis mais jamais fixés : ni visibles, ni tireurs)
+                    modeles = {m.group(1).lower(): m.group(0) for m in re.finditer(r'<model name="([^"]+)">.*?</model>', vis, re.S)}
+                    defaut = (re.search(r'defaultmodel="([^"]+)"', vis) or [None, ""])[1].lower()
+                    pile = [defaut if defaut in modeles else next(iter(modeles))]
+                    vus = set()
+                    while pile:
+                        n = pile.pop().lower()
+                        if n in vus or n not in modeles:
+                            continue
+                        vus.add(n)
+                        pile += re.findall(r'<attach type="ModelRef" name="([^"]+)"', modeles[n])
+                        pile += re.findall(r'modelref="([^"]+)"', modeles[n])
                     tags: dict[str, str] = {}
-                    for m in re.finditer(r'<anim type="([^"]+)".*?</anim>', vis, re.S):
-                        tags[m.group(1).lower()] = tags.get(m.group(1).lower(), "") + m.group(0)
-                    for a in ET.fromstring(tac).iter("Action"):
+                    for n in vus:
+                        for m in re.finditer(r'<anim type="([^"]+)".*?</anim>', modeles[n], re.S):
+                            tags[m.group(1).lower()] = tags.get(m.group(1).lower(), "") + m.group(0)
+                    racine_t = ET.fromstring(tac)
+                    ordre = [c.tag for c in racine_t]
+                    if "Tactic" in ordre:  # armes et actions avant la Tactic qui les cite (Albatros sans attaque)
+                        self.assertFalse({"Weapon", "Action"} & set(ordre[ordre.index("Tactic"):]))
+                    for w in racine_t.iter("WeaponType"):  # type non défini : aucun dégât (Pélican lance-roquettes)
+                        self.assertIn(w.text.strip(), types_armes)
+                    for a in racine_t.iter("Action"):
                         if a.findtext("Weapon") and a.findtext("Anim") and not a.findtext("Name", "").startswith(("JumpPack", "Chaff")):  # bond, leurres
                             self.assertIn('type="Attack"', tags.get(a.findtext("Anim").lower(), ""),
                                           f"action {a.findtext('Name')} : animation {a.findtext('Anim')} sans tir")

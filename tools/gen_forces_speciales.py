@@ -48,7 +48,7 @@ def mon_joueur(root: ET.Element) -> int:
     return int(v[0].get("ID"))
 LISTES_IA = {"unsc": "data/aidata/unsctrainlists.ai", "cov": "data/aidata/covtrainlists.ai"}
 DBID_TECH_ACTIVATE = 60
-UNITE_TYPES_RETIRES = ("Creep",)
+UNITE_TYPES_RETIRES = ("Creep", "Rebel")  # rattachement aux créatures de la carte
 ESCOUADE_DRAPEAUX_RETIRES = ("Rebel", "Forerunner", "InstantTrainWithRecharge", "AlwaysAttackReviveUnits")
 LAISSE_MIN = 15
 
@@ -265,7 +265,11 @@ def sortie_directe(naissance: dict, anims: set[str]) -> dict:
     point d'apparition au point de sortie. Sans la première (modèles de créatures et de campagne : Rhino, tireurs,
     milice…), elle restait bloquée dans le bâtiment : elle apparaît alors directement au point de sortie."""
     # anim0 / anim1 seulement : les Spartans du jeu n'ont pas TrainAirlock (anim2) et sortent normalement
-    manque = [v for k, v in naissance.items() if k in ("anim0", "anim1") and v not in anims]
+    # « directe » : l'animation existe mais son trajet est celui d'un autre bâtiment (marines et ODST au QG : leur
+    # Train est calé sur la caserne et les menait dans les murs du QG) → sortie directe d'office
+    directe = naissance.get("directe")
+    naissance = {k: v for k, v in naissance.items() if k != "directe"}
+    manque = directe or [v for k, v in naissance.items() if k in ("anim0", "anim1") and v not in anims]
     if not manque or not naissance.get("endPoint") or naissance.get("spawnpoint") == naissance["endPoint"]:
         return naissance
     n = {k: v for k, v in naissance.items() if not k.startswith("anim")}
@@ -278,30 +282,38 @@ def vis_equipage(vanilla: Path, spec: dict) -> str:
     sont visibles d'office : tous les cas (défaut et améliorations) reprennent celui de l'amélioration donnée.
     Écrit dans files/art/ du module ; renvoie le chemin du modèle pour <Visual>."""
     src = fichier_art(vanilla, spec["source"]).read_text("utf-8")
-    tech = spec["tech"].lower()
+    tech = spec.get("tech", "").lower()
 
     def bloc(m: re.Match) -> str:
         logic = m.group(0)
         datas = re.findall(r'<logicdata value="([^"]*)".*?</logicdata>', logic, re.S)
         corps = {v.lower(): x for v, x in zip(datas, re.findall(r'<logicdata value="[^"]*".*?</logicdata>', logic, re.S))}
-        if tech not in corps:
+        if not tech or tech not in corps:
             return logic
         for v, x in corps.items():  # chaque cas (défaut, améliorations 1 et 2) prend les pièces de « tech »
             logic = logic.replace(x, re.sub(r'value="[^"]*"', f'value="{v}"', corps[tech], count=1))
         return logic
 
     out = re.sub(r'<logic type="Tech">.*?</logic>', bloc, src, flags=re.S)
-    # « retirer » : pièces ôtées du modèle principal (tourelle) ; « ajouter » : fixations ajoutées (marine)
-    defaut = re.search(r'<model name="Default">.*?</model>', out, re.S)
-    corps = defaut.group(0)
+    # « echanger_os » : [os A, os B] échangés dans les balises (tir, effets) seulement : le Mécha d'All The Units
+    # tirait depuis le bras opposé à son arme
+    if spec.get("echanger_os"):
+        a_, b_ = spec["echanger_os"]
+        out = re.sub(r'<tag [^>]*>', lambda m: m.group(0).replace(f'"{a_}"', "\0").replace(f'"{b_}"', f'"{a_}"')
+                     .replace("\0", f'"{b_}"'), out)
+    # « retirer » : pièces ôtées du modèle principal (tourelle) ; « ajouter » : fixations ajoutées (marine) ;
+    # « modele » : modèle qui les reçoit (Default par défaut ; Turret pour les passagers du Warthog de transport)
+    defaut = re.search(rf'<model name="{spec.get("modele", "Default")}">.*?</model>', out, re.S)
+    corps = defaut.group(0) if defaut else ""
     for nom in spec.get("retirer", []):
         corps, k = re.subn(rf'\s*<attach type="ModelRef" name="{nom}"[^>]*/>', "", corps)
         if not k:
             raise SystemExit(f"{spec['nom']} : pièce « {nom} » absente du modèle")
     if spec.get("ajouter"):
-        i = corps.index("<attach ")
+        i = corps.index("<attach ") if "<attach " in corps else corps.index("</component>")
         corps = corps[:i] + "".join(a + "\n      " for a in spec["ajouter"]) + corps[i:]
-    out = out[:defaut.start()] + corps + out[defaut.end():]
+    if defaut:
+        out = out[:defaut.start()] + corps + out[defaut.end():]
     dest = MOD / "files" / "art" / Path(*spec["nom"].replace("\\", "/").split("/"))
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, "utf-8")
@@ -536,10 +548,13 @@ def main() -> int:
                 fichier = f"{cop}.tactics"
                 ops = [f'\n    <Set path="{c}">{v}</Set>' for c, v in tac.get("set", [])]
                 ops += [f'\n    <Remove path="{c}" all="true" />' for c in tac.get("remove", [])]
-                ops += [f'\n    <Add parent="{c}">{x}</Add>' for c, x in tac.get("ajouts", [])]  # actions, règles
+                # actions, règles ; 3e élément : position (« first » : armes et actions avant la Tactic qui les cite,
+                # comme dans les fichiers du jeu, sinon la règle ne les trouve pas et l'unité n'attaque pas)
+                ops += [f'\n    <Add parent="{c}"{"" if not p else f" position={quoteattr(p[0])}"}>{x}</Add>'
+                        for c, x, *p in tac.get("ajouts", [])]
                 for k in manque:
                     a, r = TRANSIT[k]
-                    ops.append(f'\n    <Add parent=".">{a}</Add>\n    <Add parent="Tactic" position="first">{r}</Add>')
+                    ops.append(f'\n    <Add parent="." position="first">{a}</Add>\n    <Add parent="Tactic" position="first">{r}</Add>')
                 tac_ops.append(f"""
   <!-- {e['fr'][0]} : tactiques propres, d'après {tac['source']} -->
   <Patch target="data/tactics/{fichier}" source="data/tactics/{tac['source']}">{''.join(ops)}

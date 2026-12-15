@@ -48,6 +48,18 @@ def reparer(bloc: str) -> ET.Element:
     return ET.fromstring(b)
 
 
+# Type d'arme non défini → type du jeu de l'arme équivalente (tactiques du Hornet, du Banshee, du Vulture…)
+TYPES_ARMES = {
+    "HornetTurret": "SmallArms", "HornetMissileLaunhcer": "Missile", "SpartanLaser": "Beam",
+    "BansheePlasmaCannon": "AASmallArms", "BansheeFuelRodCannon": "BansheeFuelRod", "Crash": "Basic",
+    "WraithMortar": "Explosive", "Needler": "AASmallArms", "needler": "AASmallArms", "SuperCombine": "Explosive",
+    "GhostRam": "WarthogRam", "VultureMissles": "AntiAir", "VultureCannon": "Explosive", "VultureBarrage": "Basic",
+    "RocketLauncher": "Grenade", "Shotgun": "SmallArms", "GrenadeLauncher": "Grenade", "PulseCannon": "AASmallArms",
+    "MortarCannon": "Explosive", "HeavyPlasma": "Explosive", "Cannon": "Explosive", "Plasma": "AASmallArms",
+    "plasma": "AASmallArms", "HeavyNeedler": "AASmallArms", "leaderPower": "LeaderPower",
+}
+
+
 def main() -> int:
     archive = Path(sys.argv[1]) if len(sys.argv) > 1 else ZIP
     sel = json.loads((ATU / "selection.json").read_text("utf-8"))
@@ -240,15 +252,30 @@ def main() -> int:
     ecrire("escouades.xml", "Squads", escouades.values())
     (ATU / "armes.xml").write_text("<WeaponTypes>\n" + "\n".join(armes.values()) + "\n</WeaponTypes>\n", "utf-8")
     dest = MOD / "files"
+    # Types d'armes qu'All The Units cite sans les définir (ni le jeu) : l'arme ne faisait aucun dégât (roquettes du
+    # Pélican lance-roquettes…) → type du jeu de l'arme équivalente
+    definis = v_armes | set(armes)
+    corriges = set()
+
+    def corrige(m: re.Match) -> str:
+        t = m.group(1)
+        if t in definis:
+            return m.group(0)
+        n = TYPES_ARMES.get(t, "Basic")
+        corriges.add(f"{t} → {n}")
+        return f"<WeaponType>{n}</WeaponType>"
     for k, (src, rel) in fichiers.items():
         cible = dest / rel
         cible.parent.mkdir(parents=True, exist_ok=True)
-        cible.write_bytes(z.read(PRE + src))
+        brut = z.read(PRE + src)
+        if k.endswith(".tactics"):
+            brut = re.sub(r"<WeaponType>\s*([^<\s]+)\s*</WeaponType>", corrige, brut.decode("utf-8", "ignore")).encode("utf-8")
+        cible.write_bytes(brut)
     taille = sum(zi[src.lower()].file_size for src, _ in fichiers.values())
     rapport = [f"Escouades : {len(escouades)} — {', '.join(sorted(escouades))}",
                f"Objets : {len(objets)} — {', '.join(sorted(objets))}",
                f"Types d'armes : {len(armes)} — {', '.join(sorted(armes))}",
-               f"Fichiers : {len(fichiers)} ({taille / 1e6:.1f} Mo)", "", "Écartés :", *sorted(set(ecartes)),
+               f"Fichiers : {len(fichiers)} ({taille / 1e6:.1f} Mo)", "", "Types d'armes corrigés :", *sorted(corriges), "", "Écartés :", *sorted(set(ecartes)),
                "", "Manques :", *sorted(set(manques)), "", "Fichiers :", *sorted(r for _, r in fichiers.values())]
     (ATU / "rapport.txt").write_text("\n".join(rapport) + "\n", "utf-8")
     print("\n".join(rapport[:4]))

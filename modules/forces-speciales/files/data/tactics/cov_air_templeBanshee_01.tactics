@@ -4,7 +4,7 @@
 		<Name>PlasmaCannon</Name>
 		<AttackRate>0.5</AttackRate>
 		<DamagePerSecond>100</DamagePerSecond>
-		<WeaponType>BansheePlasmaCannon</WeaponType>
+		<WeaponType>AASmallArms</WeaponType>
 		<Projectile>fx_proj_plasmaCannon_03</Projectile>
 		<ImpactEffect size="Small">cov_plasmacannon_01</ImpactEffect>
 		<MaxVelocityLead>16</MaxVelocityLead>
@@ -25,7 +25,7 @@
 		<Name>FuelRodCannon</Name>
 		<AttackRate>4</AttackRate>
 		<DamagePerSecond>90</DamagePerSecond>
-		<WeaponType>BansheeFuelRodCannon</WeaponType>
+		<WeaponType>BansheeFuelRod</WeaponType>
 		<Projectile>fx_proj_fuelRod_01</Projectile>
 		<ImpactEffect size="Medium">fuelrod_01</ImpactEffect>
 		<MaxVelocityLead>8</MaxVelocityLead>
@@ -57,7 +57,7 @@
 		<Name>TrackingFuelRodCannon</Name>
 		<AttackRate>4</AttackRate>
 		<DamagePerSecond>100</DamagePerSecond>
-		<WeaponType>BansheeFuelRodCannon</WeaponType>
+		<WeaponType>BansheeFuelRod</WeaponType>
 		<Projectile>fx_proj_antiairfuelRod_01</Projectile>
 		<ImpactEffect size="Medium">fuelrod_01</ImpactEffect>
 		<MaxVelocityLead>8</MaxVelocityLead>
@@ -82,7 +82,7 @@
 		<Name>KamikazeDive</Name>
 		<DamagePerSecond>1000</DamagePerSecond>
 		<UseDPSasDPA />
-		<WeaponType>Crash</WeaponType>
+		<WeaponType>Basic</WeaponType>
 		<ImpactEffect size="Large">fx_proj_plasmaMortar_01</ImpactEffect>
 		<MaxRange>65</MaxRange>
 		<Accuracy>0.5</Accuracy>

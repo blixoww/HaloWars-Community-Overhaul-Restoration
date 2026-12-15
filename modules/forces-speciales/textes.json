@@ -416,12 +416,12 @@
   "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61105": {
-  "fr": "BADGER",
-  "en": "BADGER"
+  "fr": "FALCON",
+  "en": "FALCON"
  },
  "61106": {
-  "fr": "Char à canon rail et canon léger : longue portée (75) contre les blindés.",
-  "en": "Tank with a railgun and a light cannon: long range (75) against armor."
+  "fr": "Hélicoptère UNSC : mitrailleuse de nez et deux artilleurs latéraux.",
+  "en": "UNSC helicopter: nose machine gun and two door gunners."
  },
  "61107": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -432,28 +432,28 @@
   "en": "Damage +20%."
  },
  "61109": {
-  "fr": "BLINDAGE RENFORCÉ",
-  "en": "REINFORCED PLATING"
+  "fr": "FUSELAGE RENFORCÉ",
+  "en": "REINFORCED HULL"
  },
  "61110": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
  "61111": {
-  "fr": "MOTEUR SURPUISSANT",
-  "en": "OVERDRIVE ENGINE"
+  "fr": "PILOTES D'ÉLITE",
+  "en": "ACE PILOTS"
  },
  "61112": {
-  "fr": "Vitesse +20 %, dégâts +10 %, points de vie +10 %.",
-  "en": "Speed +20%, damage +10%, hit points +10%."
+  "fr": "Vitesse +15 %, dégâts +15 %, points de vie +10 %.",
+  "en": "Speed +15%, damage +15%, hit points +10%."
  },
  "61113": {
-  "fr": "FALCON",
-  "en": "FALCON"
+  "fr": "PÉLICAN D'ASSAUT",
+  "en": "GUNSHIP PELICAN"
  },
  "61114": {
-  "fr": "Hélicoptère UNSC : mitrailleuse de nez et deux artilleurs latéraux.",
-  "en": "UNSC helicopter: nose machine gun and two door gunners."
+  "fr": "Pélican armé d'un laser et d'une mitrailleuse lourde : très solide, il appuie l'assaut au sol.",
+  "en": "Pelican armed with a laser and a heavy machine gun: very tough, it supports ground assaults."
  },
  "61115": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -480,76 +480,76 @@
   "en": "Speed +15%, damage +15%, hit points +10%."
  },
  "61121": {
-  "fr": "PÉLICAN D'ASSAUT",
-  "en": "GUNSHIP PELICAN"
- },
- "61122": {
-  "fr": "Pélican armé d'un laser et d'une mitrailleuse lourde : très solide, il appuie l'assaut au sol.",
-  "en": "Pelican armed with a laser and a heavy machine gun: very tough, it supports ground assaults."
- },
- "61123": {
-  "fr": "ARMEMENT AMÉLIORÉ",
-  "en": "IMPROVED WEAPONRY"
- },
- "61124": {
-  "fr": "Dégâts +20 %.",
-  "en": "Damage +20%."
- },
- "61125": {
-  "fr": "FUSELAGE RENFORCÉ",
-  "en": "REINFORCED HULL"
- },
- "61126": {
-  "fr": "Points de vie +25 %.",
-  "en": "Hit points +25%."
- },
- "61127": {
-  "fr": "PILOTES D'ÉLITE",
-  "en": "ACE PILOTS"
- },
- "61128": {
-  "fr": "Vitesse +15 %, dégâts +15 %, points de vie +10 %.",
-  "en": "Speed +15%, damage +15%, hit points +10%."
- },
- "61129": {
   "fr": "ALBATROS",
   "en": "ALBATROSS"
  },
- "61130": {
+ "61122": {
   "fr": "Lourd vaisseau de l'UNSC, retiré du jeu final : quatre mitrailleuses et équipes de réparation qui remettent en état les unités alliées proches.",
   "en": "Heavy UNSC ship, cut from the final game: four machine guns and repair crews that fix nearby allied units."
  },
- "61131": {
+ "61123": {
   "fr": "MITRAILLEUSES LOURDES",
   "en": "HEAVY MACHINE GUNS"
  },
- "61132": {
+ "61124": {
   "fr": "Dégâts +30 %.",
   "en": "Damage +30%."
  },
- "61133": {
+ "61125": {
   "fr": "ÉQUIPES DE MAINTENANCE",
   "en": "MAINTENANCE CREWS"
  },
- "61134": {
+ "61126": {
   "fr": "Vitesse de réparation +30 %, points de vie +15 %.",
   "en": "Repair rate +30%, hit points +15%."
  },
- "61135": {
+ "61127": {
   "fr": "CUIRASSE VOLANTE",
   "en": "FLYING BATTLESHIP"
  },
- "61136": {
+ "61128": {
   "fr": "Points de vie +25 %, dégâts +15 %, vitesse +15 %.",
   "en": "Hit points +25%, damage +15%, speed +15%."
  },
- "61137": {
+ "61129": {
   "fr": "HAWK LANCE-ROQUETTES",
   "en": "ROCKET HAWK"
  },
- "61138": {
+ "61130": {
   "fr": "Hawk à roquettes et mitrailleuses : chasseur polyvalent contre véhicules et appareils.",
   "en": "Hawk with rockets and machine guns: versatile hunter against vehicles and aircraft."
+ },
+ "61131": {
+  "fr": "ARMEMENT AMÉLIORÉ",
+  "en": "IMPROVED WEAPONRY"
+ },
+ "61132": {
+  "fr": "Dégâts +20 %.",
+  "en": "Damage +20%."
+ },
+ "61133": {
+  "fr": "FUSELAGE RENFORCÉ",
+  "en": "REINFORCED HULL"
+ },
+ "61134": {
+  "fr": "Points de vie +25 %.",
+  "en": "Hit points +25%."
+ },
+ "61135": {
+  "fr": "PILOTES D'ÉLITE",
+  "en": "ACE PILOTS"
+ },
+ "61136": {
+  "fr": "Vitesse +15 %, dégâts +15 %, points de vie +10 %.",
+  "en": "Speed +15%, damage +15%, hit points +10%."
+ },
+ "61137": {
+  "fr": "PÉLICAN LANCE-ROQUETTES",
+  "en": "ROCKET PELICAN"
+ },
+ "61138": {
+  "fr": "Pélican d'assaut doté de deux lance-roquettes en plus du laser et de la mitrailleuse.",
+  "en": "Gunship Pelican with two rocket launchers on top of its laser and machine gun."
  },
  "61139": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -576,12 +576,12 @@
   "en": "Speed +15%, damage +15%, hit points +10%."
  },
  "61145": {
-  "fr": "PÉLICAN LANCE-ROQUETTES",
-  "en": "ROCKET PELICAN"
+  "fr": "VULTURE MJOLNIR",
+  "en": "MJOLNIR VULTURE"
  },
  "61146": {
-  "fr": "Pélican d'assaut doté de deux lance-roquettes en plus du laser et de la mitrailleuse.",
-  "en": "Gunship Pelican with two rocket launchers on top of its laser and machine gun."
+  "fr": "Vulture lourd : missiles, canons et barrage dévastateur. Unité de fin de partie.",
+  "en": "Heavy Vulture: missiles, cannons and a devastating barrage. Late-game unit."
  },
  "61147": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -608,12 +608,12 @@
   "en": "Speed +15%, damage +15%, hit points +10%."
  },
  "61153": {
-  "fr": "VULTURE MJOLNIR",
-  "en": "MJOLNIR VULTURE"
+  "fr": "WARTHOG DE TRANSPORT",
+  "en": "TROOP WARTHOG"
  },
  "61154": {
-  "fr": "Vulture lourd : missiles, canons et barrage dévastateur. Unité de fin de partie.",
-  "en": "Heavy Vulture: missiles, cannons and a devastating barrage. Late-game unit."
+  "fr": "Warthog transportant trois marines qui tirent au fusil d'assaut depuis la plateforme arrière.",
+  "en": "Warthog carrying three marines who fire assault rifles from the rear bed."
  },
  "61155": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -624,60 +624,60 @@
   "en": "Damage +20%."
  },
  "61157": {
-  "fr": "FUSELAGE RENFORCÉ",
-  "en": "REINFORCED HULL"
+  "fr": "BLINDAGE RENFORCÉ",
+  "en": "REINFORCED PLATING"
  },
  "61158": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
  "61159": {
-  "fr": "PILOTES D'ÉLITE",
-  "en": "ACE PILOTS"
+  "fr": "MOTEUR SURPUISSANT",
+  "en": "OVERDRIVE ENGINE"
  },
  "61160": {
-  "fr": "Vitesse +15 %, dégâts +15 %, points de vie +10 %.",
-  "en": "Speed +15%, damage +15%, hit points +10%."
+  "fr": "Vitesse +20 %, dégâts +10 %, points de vie +10 %.",
+  "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61161": {
-  "fr": "WARTHOG DE TRANSPORT",
-  "en": "TROOP WARTHOG"
+  "fr": "ODST",
+  "en": "ODST"
  },
  "61162": {
-  "fr": "Warthog transportant trois marines qui tirent au fusil d'assaut depuis la plateforme arrière.",
-  "en": "Warthog carrying three marines who fire assault rifles from the rear bed."
+  "fr": "Quatre troupes de choc : fusils à pompe, fusil de combat et lance-roquettes.",
+  "en": "Four shock troopers: shotguns, a battle rifle and a rocket launcher."
  },
  "61163": {
-  "fr": "ARMEMENT AMÉLIORÉ",
-  "en": "IMPROVED WEAPONRY"
+  "fr": "MUNITIONS PERFORANTES",
+  "en": "ARMOR-PIERCING ROUNDS"
  },
  "61164": {
   "fr": "Dégâts +20 %.",
   "en": "Damage +20%."
  },
  "61165": {
-  "fr": "BLINDAGE RENFORCÉ",
-  "en": "REINFORCED PLATING"
+  "fr": "ARMURE DE COMBAT",
+  "en": "COMBAT ARMOR"
  },
  "61166": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
  "61167": {
-  "fr": "MOTEUR SURPUISSANT",
-  "en": "OVERDRIVE ENGINE"
+  "fr": "VÉTÉRANS",
+  "en": "VETERANS"
  },
  "61168": {
-  "fr": "Vitesse +20 %, dégâts +10 %, points de vie +10 %.",
-  "en": "Speed +20%, damage +10%, hit points +10%."
+  "fr": "Dégâts +15 %, points de vie +15 %, vitesse +10 %.",
+  "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61169": {
-  "fr": "ODST",
-  "en": "ODST"
+  "fr": "COMMANDOS",
+  "en": "COMMANDOS"
  },
  "61170": {
-  "fr": "Quatre troupes de choc : fusils à pompe, fusil de combat et lance-roquettes.",
-  "en": "Four shock troopers: shotguns, a battle rifle and a rocket launcher."
+  "fr": "Trois commandos et leur chef : roquettes, fusils de précision, lance-grenades et fusils à pompe.",
+  "en": "Three commandos and their leader: rockets, sniper rifles, grenade launchers and shotguns."
  },
  "61171": {
   "fr": "MUNITIONS PERFORANTES",
@@ -704,88 +704,88 @@
   "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61177": {
-  "fr": "COMMANDOS",
-  "en": "COMMANDOS"
+  "fr": "MÉCHA D'ASSAUT",
+  "en": "ASSAULT MECH"
  },
  "61178": {
-  "fr": "Trois commandos et leur chef : roquettes, fusils de précision, lance-grenades et fusils à pompe.",
-  "en": "Three commandos and their leader: rockets, sniper rifles, grenade launchers and shotguns."
+  "fr": "Exosquelette blindé et protégé par un bouclier : minigun à impulsions et roquettes.",
+  "en": "Armored, shielded exoskeleton: pulse minigun and rockets."
  },
  "61179": {
-  "fr": "MUNITIONS PERFORANTES",
-  "en": "ARMOR-PIERCING ROUNDS"
+  "fr": "ARMEMENT AMÉLIORÉ",
+  "en": "IMPROVED WEAPONRY"
  },
  "61180": {
   "fr": "Dégâts +20 %.",
   "en": "Damage +20%."
  },
  "61181": {
-  "fr": "ARMURE DE COMBAT",
-  "en": "COMBAT ARMOR"
+  "fr": "BLINDAGE ET BOUCLIERS",
+  "en": "PLATING AND SHIELDS"
  },
  "61182": {
-  "fr": "Points de vie +25 %.",
-  "en": "Hit points +25%."
+  "fr": "Points de vie et boucliers +25 %.",
+  "en": "Hit points and shields +25%."
  },
  "61183": {
-  "fr": "VÉTÉRANS",
-  "en": "VETERANS"
+  "fr": "MOTEUR SURPUISSANT",
+  "en": "OVERDRIVE ENGINE"
  },
  "61184": {
-  "fr": "Dégâts +15 %, points de vie +15 %, vitesse +10 %.",
-  "en": "Damage +15%, hit points +15%, speed +10%."
+  "fr": "Vitesse +20 %, dégâts +10 %, points de vie +10 %.",
+  "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61185": {
-  "fr": "MÉCHA D'ASSAUT",
-  "en": "ASSAULT MECH"
+  "fr": "MARINES À POMPE",
+  "en": "SHOTGUN MARINES"
  },
  "61186": {
-  "fr": "Exosquelette blindé et protégé par un bouclier : minigun à impulsions et roquettes.",
-  "en": "Armored, shielded exoskeleton: pulse minigun and rockets."
+  "fr": "Deux marines aux fusils à pompe : dévastateurs au contact.",
+  "en": "Two marines with shotguns: devastating up close."
  },
  "61187": {
-  "fr": "ARMEMENT AMÉLIORÉ",
-  "en": "IMPROVED WEAPONRY"
+  "fr": "MUNITIONS PERFORANTES",
+  "en": "ARMOR-PIERCING ROUNDS"
  },
  "61188": {
   "fr": "Dégâts +20 %.",
   "en": "Damage +20%."
  },
  "61189": {
-  "fr": "BLINDAGE ET BOUCLIERS",
-  "en": "PLATING AND SHIELDS"
+  "fr": "ARMURE DE COMBAT",
+  "en": "COMBAT ARMOR"
  },
  "61190": {
-  "fr": "Points de vie et boucliers +25 %.",
-  "en": "Hit points and shields +25%."
+  "fr": "Points de vie +25 %.",
+  "en": "Hit points +25%."
  },
  "61191": {
-  "fr": "MOTEUR SURPUISSANT",
-  "en": "OVERDRIVE ENGINE"
+  "fr": "VÉTÉRANS",
+  "en": "VETERANS"
  },
  "61192": {
-  "fr": "Vitesse +20 %, dégâts +10 %, points de vie +10 %.",
-  "en": "Speed +20%, damage +10%, hit points +10%."
+  "fr": "Dégâts +15 %, points de vie +15 %, vitesse +10 %.",
+  "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61193": {
-  "fr": "MARINES À POMPE",
-  "en": "SHOTGUN MARINES"
+  "fr": "GROGNARD FUEL ROD",
+  "en": "FUEL ROD GRUNT"
  },
  "61194": {
-  "fr": "Deux marines aux fusils à pompe : dévastateurs au contact.",
-  "en": "Two marines with shotguns: devastating up close."
+  "fr": "Grognard au canon Fuel Rod : tirs explosifs contre les véhicules et les bâtiments.",
+  "en": "Grunt with a fuel rod cannon: explosive shots against vehicles and buildings."
  },
  "61195": {
-  "fr": "MUNITIONS PERFORANTES",
-  "en": "ARMOR-PIERCING ROUNDS"
+  "fr": "ARMES SURCHARGÉES",
+  "en": "OVERCHARGED WEAPONS"
  },
  "61196": {
   "fr": "Dégâts +20 %.",
   "en": "Damage +20%."
  },
  "61197": {
-  "fr": "ARMURE DE COMBAT",
-  "en": "COMBAT ARMOR"
+  "fr": "ARMURE RENFORCÉE",
+  "en": "REINFORCED ARMOR"
  },
  "61198": {
   "fr": "Points de vie +25 %.",
@@ -800,12 +800,12 @@
   "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61201": {
-  "fr": "GROGNARD FUEL ROD",
-  "en": "FUEL ROD GRUNT"
+  "fr": "ESCOUADE DE RAPACES",
+  "en": "JACKAL SQUAD"
  },
  "61202": {
-  "fr": "Grognard au canon Fuel Rod : tirs explosifs contre les véhicules et les bâtiments.",
-  "en": "Grunt with a fuel rod cannon: explosive shots against vehicles and buildings."
+  "fr": "Deux Rapaces à Needler et un tireur à la carabine : boucliers et appui à distance.",
+  "en": "Two Needler Jackals and a carbine marksman: shields and ranged support."
  },
  "61203": {
   "fr": "ARMES SURCHARGÉES",
@@ -816,12 +816,12 @@
   "en": "Damage +20%."
  },
  "61205": {
-  "fr": "ARMURE RENFORCÉE",
-  "en": "REINFORCED ARMOR"
+  "fr": "BOUCLIERS RENFORCÉS",
+  "en": "REINFORCED SHIELDS"
  },
  "61206": {
-  "fr": "Points de vie +25 %.",
-  "en": "Hit points +25%."
+  "fr": "Points de vie et boucliers +25 %.",
+  "en": "Hit points and shields +25%."
  },
  "61207": {
   "fr": "VÉTÉRANS",
@@ -832,12 +832,12 @@
   "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61209": {
-  "fr": "ESCOUADE DE RAPACES",
-  "en": "JACKAL SQUAD"
+  "fr": "LANCE DE GROGNARDS",
+  "en": "GRUNT LANCE"
  },
  "61210": {
-  "fr": "Deux Rapaces à Needler et un tireur à la carabine : boucliers et appui à distance.",
-  "en": "Two Needler Jackals and a carbine marksman: shields and ranged support."
+  "fr": "Un Élite mène un Rapace et trois Grognards : bon marché et polyvalente.",
+  "en": "An Elite leads a Jackal and three Grunts: cheap and versatile."
  },
  "61211": {
   "fr": "ARMES SURCHARGÉES",
@@ -848,12 +848,12 @@
   "en": "Damage +20%."
  },
  "61213": {
-  "fr": "BOUCLIERS RENFORCÉS",
-  "en": "REINFORCED SHIELDS"
+  "fr": "ARMURE RENFORCÉE",
+  "en": "REINFORCED ARMOR"
  },
  "61214": {
-  "fr": "Points de vie et boucliers +25 %.",
-  "en": "Hit points and shields +25%."
+  "fr": "Points de vie +25 %.",
+  "en": "Hit points +25%."
  },
  "61215": {
   "fr": "VÉTÉRANS",
@@ -864,12 +864,12 @@
   "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61217": {
-  "fr": "LANCE DE GROGNARDS",
-  "en": "GRUNT LANCE"
+  "fr": "RANGERS ÉLITES",
+  "en": "ELITE RANGERS"
  },
  "61218": {
-  "fr": "Un Élite mène un Rapace et trois Grognards : bon marché et polyvalente.",
-  "en": "An Elite leads a Jackal and three Grunts: cheap and versatile."
+  "fr": "Deux Élites à réacteur dorsal, carabines et fusils à faisceau : tirent de loin.",
+  "en": "Two jump-pack Elites with carbines and beam rifles: strike from range."
  },
  "61219": {
   "fr": "ARMES SURCHARGÉES",
@@ -880,12 +880,12 @@
   "en": "Damage +20%."
  },
  "61221": {
-  "fr": "ARMURE RENFORCÉE",
-  "en": "REINFORCED ARMOR"
+  "fr": "BOUCLIERS RENFORCÉS",
+  "en": "REINFORCED SHIELDS"
  },
  "61222": {
-  "fr": "Points de vie +25 %.",
-  "en": "Hit points +25%."
+  "fr": "Points de vie et boucliers +25 %.",
+  "en": "Hit points and shields +25%."
  },
  "61223": {
   "fr": "VÉTÉRANS",
@@ -896,12 +896,12 @@
   "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61225": {
-  "fr": "RANGERS ÉLITES",
-  "en": "ELITE RANGERS"
+  "fr": "GÉNÉRAL ÉLITE",
+  "en": "ELITE GENERAL"
  },
  "61226": {
-  "fr": "Deux Élites à réacteur dorsal, carabines et fusils à faisceau : tirent de loin.",
-  "en": "Two jump-pack Elites with carbines and beam rifles: strike from range."
+  "fr": "Élite d'élite à l'épée à énergie : redoutable au corps à corps.",
+  "en": "Veteran Elite with an energy sword: deadly in melee."
  },
  "61227": {
   "fr": "ARMES SURCHARGÉES",
@@ -912,12 +912,12 @@
   "en": "Damage +20%."
  },
  "61229": {
-  "fr": "BOUCLIERS RENFORCÉS",
-  "en": "REINFORCED SHIELDS"
+  "fr": "ARMURE RENFORCÉE",
+  "en": "REINFORCED ARMOR"
  },
  "61230": {
-  "fr": "Points de vie et boucliers +25 %.",
-  "en": "Hit points and shields +25%."
+  "fr": "Points de vie +25 %.",
+  "en": "Hit points +25%."
  },
  "61231": {
   "fr": "VÉTÉRANS",
@@ -928,44 +928,44 @@
   "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61233": {
-  "fr": "GÉNÉRAL ÉLITE",
-  "en": "ELITE GENERAL"
+  "fr": "BANSHEE DU TEMPLE",
+  "en": "TEMPLE BANSHEE"
  },
  "61234": {
-  "fr": "Élite d'élite à l'épée à énergie : redoutable au corps à corps.",
-  "en": "Veteran Elite with an energy sword: deadly in melee."
+  "fr": "Banshee d'honneur à bouclier : canon à plasma et canons Fuel Rod.",
+  "en": "Shielded honor-guard Banshee: plasma cannon and fuel rod cannons."
  },
  "61235": {
-  "fr": "ARMES SURCHARGÉES",
-  "en": "OVERCHARGED WEAPONS"
+  "fr": "ARMEMENT AMÉLIORÉ",
+  "en": "IMPROVED WEAPONRY"
  },
  "61236": {
   "fr": "Dégâts +20 %.",
   "en": "Damage +20%."
  },
  "61237": {
-  "fr": "ARMURE RENFORCÉE",
-  "en": "REINFORCED ARMOR"
+  "fr": "FUSELAGE RENFORCÉ",
+  "en": "REINFORCED HULL"
  },
  "61238": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
  "61239": {
-  "fr": "VÉTÉRANS",
-  "en": "VETERANS"
+  "fr": "PILOTES D'ÉLITE",
+  "en": "ACE PILOTS"
  },
  "61240": {
-  "fr": "Dégâts +15 %, points de vie +15 %, vitesse +10 %.",
-  "en": "Damage +15%, hit points +15%, speed +10%."
+  "fr": "Vitesse +15 %, dégâts +15 %, points de vie +10 %.",
+  "en": "Speed +15%, damage +15%, hit points +10%."
  },
  "61241": {
-  "fr": "BANSHEE DU TEMPLE",
-  "en": "TEMPLE BANSHEE"
+  "fr": "GHOST À NEEDLER",
+  "en": "NEEDLER GHOST"
  },
  "61242": {
-  "fr": "Banshee d'honneur à bouclier : canon à plasma et canons Fuel Rod.",
-  "en": "Shielded honor-guard Banshee: plasma cannon and fuel rod cannons."
+  "fr": "Ghost armé d'un canon à plasma et d'un super-combineur Needler.",
+  "en": "Ghost armed with a plasma cannon and a needler supercombine."
  },
  "61243": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -976,28 +976,28 @@
   "en": "Damage +20%."
  },
  "61245": {
-  "fr": "FUSELAGE RENFORCÉ",
-  "en": "REINFORCED HULL"
+  "fr": "BLINDAGE RENFORCÉ",
+  "en": "REINFORCED PLATING"
  },
  "61246": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
  "61247": {
-  "fr": "PILOTES D'ÉLITE",
-  "en": "ACE PILOTS"
+  "fr": "MOTEUR SURPUISSANT",
+  "en": "OVERDRIVE ENGINE"
  },
  "61248": {
-  "fr": "Vitesse +15 %, dégâts +15 %, points de vie +10 %.",
-  "en": "Speed +15%, damage +15%, hit points +10%."
+  "fr": "Vitesse +20 %, dégâts +10 %, points de vie +10 %.",
+  "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61249": {
-  "fr": "GHOST À NEEDLER",
-  "en": "NEEDLER GHOST"
+  "fr": "GHOST BRUTE",
+  "en": "BRUTE GHOST"
  },
  "61250": {
-  "fr": "Ghost armé d'un canon à plasma et d'un super-combineur Needler.",
-  "en": "Ghost armed with a plasma cannon and a needler supercombine."
+  "fr": "Ghost piloté par un Brute : plus robuste que le modèle classique.",
+  "en": "Brute-piloted Ghost: tougher than the standard model."
  },
  "61251": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -1024,12 +1024,12 @@
   "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61257": {
-  "fr": "GHOST BRUTE",
-  "en": "BRUTE GHOST"
+  "fr": "GHOST GROGNARD",
+  "en": "GRUNT GHOST"
  },
  "61258": {
-  "fr": "Ghost piloté par un Brute : plus robuste que le modèle classique.",
-  "en": "Brute-piloted Ghost: tougher than the standard model."
+  "fr": "Ghost léger piloté par un Grognard : bon marché et rapide.",
+  "en": "Light Grunt-piloted Ghost: cheap and fast."
  },
  "61259": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -1056,12 +1056,12 @@
   "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61265": {
-  "fr": "GHOST GROGNARD",
-  "en": "GRUNT GHOST"
+  "fr": "SPECTRE",
+  "en": "SPECTRE"
  },
  "61266": {
-  "fr": "Ghost léger piloté par un Grognard : bon marché et rapide.",
-  "en": "Light Grunt-piloted Ghost: cheap and fast."
+  "fr": "Véhicule d'assaut à canon à plasma et tourelle à tir rapide.",
+  "en": "Assault vehicle with a plasma cannon and a rapid-fire turret."
  },
  "61267": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -1088,12 +1088,12 @@
   "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61273": {
-  "fr": "SPECTRE",
-  "en": "SPECTRE"
+  "fr": "REVENANT",
+  "en": "REVENANT"
  },
  "61274": {
-  "fr": "Véhicule d'assaut à canon à plasma et tourelle à tir rapide.",
-  "en": "Assault vehicle with a plasma cannon and a rapid-fire turret."
+  "fr": "Véhicule léger à mortier à plasma : pilonne l'infanterie et les bâtiments à distance.",
+  "en": "Light vehicle with a plasma mortar: shells infantry and buildings from range."
  },
  "61275": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -1120,12 +1120,12 @@
   "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61281": {
-  "fr": "REVENANT",
-  "en": "REVENANT"
+  "fr": "PROWLER",
+  "en": "PROWLER"
  },
  "61282": {
-  "fr": "Véhicule léger à mortier à plasma : pilonne l'infanterie et les bâtiments à distance.",
-  "en": "Light vehicle with a plasma mortar: shells infantry and buildings from range."
+  "fr": "Véhicule brute à canons à plasma et tir répété, capable d'écraser l'infanterie.",
+  "en": "Brute vehicle with plasma and repeating cannons, able to ram infantry."
  },
  "61283": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -1152,12 +1152,12 @@
   "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61289": {
-  "fr": "PROWLER",
-  "en": "PROWLER"
+  "fr": "WRAITH ANTI-AÉRIEN",
+  "en": "ANTI-AIR WRAITH"
  },
  "61290": {
-  "fr": "Véhicule brute à canons à plasma et tir répété, capable d'écraser l'infanterie.",
-  "en": "Brute vehicle with plasma and repeating cannons, able to ram infantry."
+  "fr": "Wraith à tourelles Fuel Rod : abat les appareils à longue portée (90).",
+  "en": "Wraith with fuel rod turrets: shoots down aircraft at long range (90)."
  },
  "61291": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -1184,12 +1184,12 @@
   "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61297": {
-  "fr": "WRAITH ANTI-AÉRIEN",
-  "en": "ANTI-AIR WRAITH"
+  "fr": "SHADOW",
+  "en": "SHADOW"
  },
  "61298": {
-  "fr": "Wraith à tourelles Fuel Rod : abat les appareils à longue portée (90).",
-  "en": "Wraith with fuel rod turrets: shoots down aircraft at long range (90)."
+  "fr": "Transport covenant armé d'un canon à plasma et d'une tourelle Fuel Rod.",
+  "en": "Covenant transport armed with a plasma cannon and a fuel rod turret."
  },
  "61299": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -1216,12 +1216,12 @@
   "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61305": {
-  "fr": "SHADOW",
-  "en": "SHADOW"
+  "fr": "WRAITH LOURD",
+  "en": "HEAVY WRAITH"
  },
  "61306": {
-  "fr": "Transport covenant armé d'un canon à plasma et d'une tourelle Fuel Rod.",
-  "en": "Covenant transport armed with a plasma cannon and a fuel rod turret."
+  "fr": "Wraith à bouclier : canon et mortier à plasma de grande puissance.",
+  "en": "Shielded Wraith: heavy plasma cannon and mortar."
  },
  "61307": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -1232,12 +1232,12 @@
   "en": "Damage +20%."
  },
  "61309": {
-  "fr": "BLINDAGE RENFORCÉ",
-  "en": "REINFORCED PLATING"
+  "fr": "BLINDAGE ET BOUCLIERS",
+  "en": "PLATING AND SHIELDS"
  },
  "61310": {
-  "fr": "Points de vie +25 %.",
-  "en": "Hit points +25%."
+  "fr": "Points de vie et boucliers +25 %.",
+  "en": "Hit points and shields +25%."
  },
  "61311": {
   "fr": "MOTEUR SURPUISSANT",
@@ -1248,44 +1248,44 @@
   "en": "Speed +20%, damage +10%, hit points +10%."
  },
  "61313": {
-  "fr": "WRAITH LOURD",
-  "en": "HEAVY WRAITH"
+  "fr": "BRUTE FUEL ROD",
+  "en": "FUEL ROD BRUTE"
  },
  "61314": {
-  "fr": "Wraith à bouclier : canon et mortier à plasma de grande puissance.",
-  "en": "Shielded Wraith: heavy plasma cannon and mortar."
+  "fr": "Brute au canon Fuel Rod et grenades incendiaires.",
+  "en": "Brute with a fuel rod cannon and incendiary grenades."
  },
  "61315": {
-  "fr": "ARMEMENT AMÉLIORÉ",
-  "en": "IMPROVED WEAPONRY"
+  "fr": "ARMES SURCHARGÉES",
+  "en": "OVERCHARGED WEAPONS"
  },
  "61316": {
   "fr": "Dégâts +20 %.",
   "en": "Damage +20%."
  },
  "61317": {
-  "fr": "BLINDAGE ET BOUCLIERS",
-  "en": "PLATING AND SHIELDS"
+  "fr": "ARMURE RENFORCÉE",
+  "en": "REINFORCED ARMOR"
  },
  "61318": {
-  "fr": "Points de vie et boucliers +25 %.",
-  "en": "Hit points and shields +25%."
+  "fr": "Points de vie +25 %.",
+  "en": "Hit points +25%."
  },
  "61319": {
-  "fr": "MOTEUR SURPUISSANT",
-  "en": "OVERDRIVE ENGINE"
+  "fr": "VÉTÉRANS",
+  "en": "VETERANS"
  },
  "61320": {
-  "fr": "Vitesse +20 %, dégâts +10 %, points de vie +10 %.",
-  "en": "Speed +20%, damage +10%, hit points +10%."
+  "fr": "Dégâts +15 %, points de vie +15 %, vitesse +10 %.",
+  "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61321": {
-  "fr": "BRUTE FUEL ROD",
-  "en": "FUEL ROD BRUTE"
+  "fr": "ÉLITE FUEL ROD",
+  "en": "FUEL ROD ELITE"
  },
  "61322": {
-  "fr": "Brute au canon Fuel Rod et grenades incendiaires.",
-  "en": "Brute with a fuel rod cannon and incendiary grenades."
+  "fr": "Élite au canon Fuel Rod et grenades incendiaires.",
+  "en": "Elite with a fuel rod cannon and incendiary grenades."
  },
  "61323": {
   "fr": "ARMES SURCHARGÉES",
@@ -1312,12 +1312,12 @@
   "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61329": {
-  "fr": "ÉLITE FUEL ROD",
-  "en": "FUEL ROD ELITE"
+  "fr": "ESCOUADE DE BRUTES",
+  "en": "BRUTE SQUAD"
  },
  "61330": {
-  "fr": "Élite au canon Fuel Rod et grenades incendiaires.",
-  "en": "Elite with a fuel rod cannon and incendiary grenades."
+  "fr": "Deux capitaines Brutes et deux Brutes au fusil à plasma : puissants à courte portée.",
+  "en": "Two Brute Captains and two plasma rifle Brutes: powerful at short range."
  },
  "61331": {
   "fr": "ARMES SURCHARGÉES",
@@ -1344,12 +1344,12 @@
   "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61337": {
-  "fr": "ESCOUADE DE BRUTES",
-  "en": "BRUTE SQUAD"
+  "fr": "BRUTES À RÉACTEUR",
+  "en": "JUMP PACK BRUTES"
  },
  "61338": {
-  "fr": "Deux capitaines Brutes et deux Brutes au fusil à plasma : puissants à courte portée.",
-  "en": "Two Brute Captains and two plasma rifle Brutes: powerful at short range."
+  "fr": "Deux Brutes à réacteur dorsal : bondissent au-dessus des obstacles.",
+  "en": "Two jump-pack Brutes: leap over obstacles."
  },
  "61339": {
   "fr": "ARMES SURCHARGÉES",
@@ -1376,130 +1376,98 @@
   "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61345": {
-  "fr": "BRUTES À RÉACTEUR",
-  "en": "JUMP PACK BRUTES"
- },
- "61346": {
-  "fr": "Deux Brutes à réacteur dorsal : bondissent au-dessus des obstacles.",
-  "en": "Two jump-pack Brutes: leap over obstacles."
- },
- "61347": {
-  "fr": "ARMES SURCHARGÉES",
-  "en": "OVERCHARGED WEAPONS"
- },
- "61348": {
-  "fr": "Dégâts +20 %.",
-  "en": "Damage +20%."
- },
- "61349": {
-  "fr": "ARMURE RENFORCÉE",
-  "en": "REINFORCED ARMOR"
- },
- "61350": {
-  "fr": "Points de vie +25 %.",
-  "en": "Hit points +25%."
- },
- "61351": {
-  "fr": "VÉTÉRANS",
-  "en": "VETERANS"
- },
- "61352": {
-  "fr": "Dégâts +15 %, points de vie +15 %, vitesse +10 %.",
-  "en": "Damage +15%, hit points +15%, speed +10%."
- },
- "61353": {
   "fr": "HALL — FORCES SPÉCIALES",
   "en": "HALL — SPECIAL FORCES"
  },
- "61354": {
+ "61346": {
   "fr": "SOMMET — FORCES SPÉCIALES",
   "en": "SUMMIT — SPECIAL FORCES"
  },
- "61355": {
+ "61347": {
   "fr": "USINE — FORCES SPÉCIALES",
   "en": "FACTORY — SPECIAL FORCES"
  },
- "61356": {
+ "61348": {
   "fr": "CASERNE — FORCES SPÉCIALES",
   "en": "BARRACKS — SPECIAL FORCES"
  },
- "61357": {
+ "61349": {
   "fr": "DÉPÔT VÉHIC. — FORCES SPÉCIALES",
   "en": "VEHICLE DEPOT — SPECIAL FORCES"
  },
- "61358": {
+ "61350": {
   "fr": "AÉRODROME — FORCES SPÉCIALES",
   "en": "AIR PAD — SPECIAL FORCES"
  },
- "61359": {
+ "61351": {
   "fr": "BASE DE TIRS — SOUTIEN",
   "en": "FIREBASE — SUPPORT"
  },
- "61360": {
+ "61352": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61361": {
+ "61353": {
   "fr": "Ouvre le menu de soutien de la base : troupes reprises du mod All The Units ; le verrouillage de la production est sur la page des améliorations.",
   "en": "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
  },
- "61362": {
+ "61354": {
   "fr": "STATION — SOUTIEN",
   "en": "STATION — SUPPORT"
  },
- "61363": {
+ "61355": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61364": {
+ "61356": {
   "fr": "Ouvre le menu de soutien de la base : troupes reprises du mod All The Units ; le verrouillage de la production est sur la page des améliorations.",
   "en": "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
  },
- "61365": {
+ "61357": {
   "fr": "FORTERESSE — SOUTIEN",
   "en": "FORTRESS — SUPPORT"
  },
- "61366": {
+ "61358": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61367": {
+ "61359": {
   "fr": "Ouvre le menu de soutien de la base : troupes reprises du mod All The Units ; le verrouillage de la production est sur la page des améliorations.",
   "en": "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
  },
- "61368": {
+ "61360": {
   "fr": "AVANT-POSTE — SOUTIEN",
   "en": "OUTPOST — SUPPORT"
  },
- "61369": {
+ "61361": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61370": {
+ "61362": {
   "fr": "Ouvre le menu de soutien de la base : troupes reprises du mod All The Units ; le verrouillage de la production est sur la page des améliorations.",
   "en": "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
  },
- "61371": {
+ "61363": {
   "fr": "FORT — SOUTIEN",
   "en": "KEEP — SUPPORT"
  },
- "61372": {
+ "61364": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61373": {
+ "61365": {
   "fr": "Ouvre le menu de soutien de la base : troupes reprises du mod All The Units ; le verrouillage de la production est sur la page des améliorations.",
   "en": "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
  },
- "61374": {
+ "61366": {
   "fr": "CITADELLE — SOUTIEN",
   "en": "CITADEL — SUPPORT"
  },
- "61375": {
+ "61367": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61376": {
+ "61368": {
   "fr": "Ouvre le menu de soutien de la base : troupes reprises du mod All The Units ; le verrouillage de la production est sur la page des améliorations.",
   "en": "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
  }

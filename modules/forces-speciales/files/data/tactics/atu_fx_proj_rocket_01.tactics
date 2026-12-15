@@ -3,7 +3,7 @@
 	<Weapon>
 		<Name>RocketLauncher</Name>
 		<DamagePerSecond>0</DamagePerSecond>
-		<WeaponType>Cannon</WeaponType>
+		<WeaponType>Explosive</WeaponType>
 		<Projectile>fx_proj_rocket_01</Projectile>
 		<ImpactEffect size="Medium">Tankshell</ImpactEffect>
 		<MaxVelocityLead>8</MaxVelocityLead>

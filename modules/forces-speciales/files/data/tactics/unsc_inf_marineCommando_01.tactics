@@ -4,7 +4,7 @@
 		<Name>InCoverRocketWeapon</Name>
 		<AttackRate>0.6</AttackRate>
 		<DamagePerSecond>45</DamagePerSecond>
-		<WeaponType>RocketLauncher</WeaponType>
+		<WeaponType>Grenade</WeaponType>
 		<Projectile>fx_proj_rocket_01</Projectile>
 		<ImpactEffect size="Medium">unsc_rocket_01</ImpactEffect>
 		<MaxVelocityLead>4</MaxVelocityLead>
@@ -32,7 +32,7 @@
 		<Name>InCoverShotgun</Name>
 		<AttackRate>1</AttackRate>
 		<DamagePerSecond>40</DamagePerSecond>
-		<WeaponType>Shotgun</WeaponType>
+		<WeaponType>SmallArms</WeaponType>
 		<Projectile>fx_proj_shotgun_01</Projectile>
 		<ImpactEffect size="Medium">SmallArmsBullet</ImpactEffect>
 		<MaxVelocityLead>10</MaxVelocityLead>
@@ -59,7 +59,7 @@
 		<Name>InCoverGrenadeLauncher</Name>
 		<AttackRate>3</AttackRate>
 		<DamagePerSecond>45</DamagePerSecond>
-		<WeaponType>GrenadeLauncher</WeaponType>
+		<WeaponType>Grenade</WeaponType>
 		<Projectile>fx_proj_autoGrenade_01</Projectile>
 		<ImpactEffect size="Medium">unsc_grenade_01</ImpactEffect>
 		<MaxVelocityLead>10</MaxVelocityLead>
@@ -114,7 +114,7 @@
 		<Name>GrenadeLauncher</Name>
 		<AttackRate>3</AttackRate>
 		<DamagePerSecond>35</DamagePerSecond>
-		<WeaponType>GrenadeLauncher</WeaponType>
+		<WeaponType>Grenade</WeaponType>
 		<Projectile>fx_proj_autoGrenade_01</Projectile>
 		<ImpactEffect size="Medium">unsc_grenade_01</ImpactEffect>
 		<MaxVelocityLead>10</MaxVelocityLead>
@@ -145,7 +145,7 @@
 		<Name>RocketWeapon</Name>
 		<AttackRate>0.6</AttackRate>
 		<DamagePerSecond>35</DamagePerSecond>
-		<WeaponType>RocketLauncher</WeaponType>
+		<WeaponType>Grenade</WeaponType>
 		<Projectile>fx_proj_rocket_01</Projectile>
 		<ImpactEffect size="Medium">unsc_rocket_01</ImpactEffect>
 		<MaxVelocityLead>4</MaxVelocityLead>
@@ -190,7 +190,7 @@
 		<Name>Shotgun</Name>
 		<AttackRate>1</AttackRate>
 		<DamagePerSecond>30</DamagePerSecond>
-		<WeaponType>Shotgun</WeaponType>
+		<WeaponType>SmallArms</WeaponType>
 		<Projectile>fx_proj_shotgun_01</Projectile>
 		<ImpactEffect size="Medium">SmallArmsBullet</ImpactEffect>
 		<MaxVelocityLead>10</MaxVelocityLead>

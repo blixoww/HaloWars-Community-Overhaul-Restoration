@@ -106,10 +106,6 @@
   "faction": "unsc",
   "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_veh_warthog_04"
  },
- "unsc_veh_badger_01": {
-  "faction": "unsc",
-  "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_veh_badger_01"
- },
  "unsc_inf_mechwarrior_01": {
   "faction": "unsc",
   "texture": "art\\ui\\flash\\shared\\textures\\unsc\\icons\\unit\\unsc_inf_cyclops_01"

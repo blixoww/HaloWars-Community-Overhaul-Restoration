@@ -1894,84 +1894,7 @@
 			<CircleMenuFrameIDHighlight>31</CircleMenuFrameIDHighlight>
 		</FlashUI>
         </Object></Add>
-    <Add parent="."><Object name="unsc_veh_badger_01" id="0" dbid="9734">
-		<PhysicsInfo>cobra</PhysicsInfo>
-		<ObjectClass>Squad</ObjectClass>
-		<Visual>unsc\vehicle\scorpion_01\mixedcobrascorp_02.vis</Visual>
-		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_fox</PortraitIcon>
-		<MinimapIcon size="8">Circle</MinimapIcon>
-		<MovementType>Land</MovementType>
-		<Hardpoint name="AddOnTurret" autocenter="true" yawrate="360" pitchrate="180" pitchMinAngle="-80" pitchMaxAngle="90" yawattachment="turret" pitchattachment="AddOnGun" />
-		<Hardpoint name="Turret" autocenter="true" yawrate="360" pitchrate="180" pitchMinAngle="-80" pitchMaxAngle="90" yawattachment="turret" pitchattachment="gun" />
-		<Velocity>13</Velocity>
-		<TurnRate>160</TurnRate>
-		<Hitpoints>10550</Hitpoints>
-		<AttackGradeDPS>190.9.0</AttackGradeDPS>
-		<CombatValue>14</CombatValue>
-		<LOS>80</LOS>
-		<Pop Type="Unit">3</Pop>
-		<Bounty>14</Bounty>
-		<Veterancy Level="1" XP="28" Damage="1.15" Velocity="1" Accuracy="1.6" WorkRate="1.2" WeaponRange="1" DamageTaken="0.87" />
-		<Veterancy Level="2" XP="70" Damage="1.25" Velocity="1" Accuracy="1.7" WorkRate="1.2" WeaponRange="1" DamageTaken="0.8" />
-		<Veterancy Level="3" XP="126" Damage="1.35" Velocity="1" Accuracy="1.8" WorkRate="1.2" WeaponRange="1" DamageTaken="0.74" />
-		<Veterancy Level="4" XP="134" Damage="1.5" Velocity="1" Accuracy="1.1" WorkRate="2" WeaponRange="1" DamageTaken="0.7" />
-		<Veterancy Level="5" XP="183" Damage="1.65" Velocity="1" Accuracy="2" WorkRate="2" WeaponRange="1" DamageTaken="0.65" />
-		<LevelUpEffect>fx_unitLevelUpLow</LevelUpEffect>
-		<Tactics>unsc_veh_badger_01.tactics</Tactics>
-		<RepairPoints>50</RepairPoints>
-		<ObstructionRadiusX>8</ObstructionRadiusX>
-		<ObstructionRadiusY>3</ObstructionRadiusY>
-		<ObstructionRadiusZ>8</ObstructionRadiusZ>
-		<PickRadius>3</PickRadius>
-		<PickOffset>0.9</PickOffset>
-		<PickPriority>Unit</PickPriority>
-		<SelectType>Unit</SelectType>
-		<GotoType>Vehicle</GotoType>
-		<SubSelectSort>5075</SubSelectSort>
-		<SelectedRadiusX>3.1</SelectedRadiusX>
-		<SelectedRadiusZ>3.1</SelectedRadiusZ>
-		<Sound Type="Create">play_unsc_cobra_birth</Sound>
-		<Sound Type="Death">play_unsc_cobra_death</Sound>
-		<Sound Type="Select">play_unsc_cobra_select</Sound>
-		<Sound Type="Work">play_unsc_cobra_acknowledge</Sound>
-		<Sound Type="Attack">play_unsc_cobra_attack</Sound>
-		<Sound Type="Ability">play_unsc_cobra_ability</Sound>
-		<Sound Type="Exist">start_exist_cobra</Sound>
-		<Sound Type="StopExist">stop_exist_cobra</Sound>
-		<Sound Type="StartMove">start_move_cobra</Sound>
-		<Sound Type="StopMove">stop_move_cobra</Sound>
-		<Sound Type="PieceThrownOff">play_scorpion_damage</Sound>
-		<ExtendedSoundBank>xtnd_ui_cobra.bnk</ExtendedSoundBank>
-		<DamageType direction="Full">Medium</DamageType>
-		<ObjectType>KeepsInGame</ObjectType>
-		<ObjectType>Military</ObjectType>
-		<ObjectType>NonFlying</ObjectType>
-		<ObjectType>Transportable</ObjectType>
-		<ObjectType>Unsc</ObjectType>
-		<ObjectType>GroundVehicle</ObjectType>
-		<ObjectType>Unit</ObjectType>
-		<ObjectType>Mechanical</ObjectType>
-		<ObjectType>EmpEffectNormal</ObjectType>
-		<ObjectType>CyclopsRepairable</ObjectType>
-		<ObjectType>SpartanBoard</ObjectType>
-		<ObjectType>CanBeProtected</ObjectType>
-		<ObjectType>CanCryo</ObjectType>
-		<SurfaceType>Metal</SurfaceType>
-		<RallyPoint>Military</RallyPoint>
-		<SquadModeAnim Mode="Normal">AnchorUp</SquadModeAnim>
-		<Flag>KBAware</Flag>
-		<Flag>DontRotateObstruction</Flag>
-		<Flag>OrientUnitWithGround</Flag>
-		<Flag>HasHPBar</Flag>
-		<Flag>Obscurable</Flag>
-		<Flag>Repairable</Flag>
-		<FlashUI>
-			<CircleMenuFrameIDNormal>16</CircleMenuFrameIDNormal>
-			<CircleMenuFrameIDHighlight>17</CircleMenuFrameIDHighlight>
-		</FlashUI>
-		<HPBar>UNSC_Health</HPBar>
-        </Object></Add>
-    <Add parent="."><Object name="unsc_veh_scorpionheavy_01" id="0" dbid="9735">
+    <Add parent="."><Object name="unsc_veh_scorpionheavy_01" id="0" dbid="9734">
 		<PhysicsInfo>scorpion</PhysicsInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\vehicle\scorpion_01\scorpionheavy_01.vis</Visual>
@@ -2048,7 +1971,7 @@
 		</FlashUI>
 		<HPBar>UNSC_Health</HPBar>
 	</Object></Add>
-    <Add parent="."><Object name="unsc_veh_warthogrocket_01" id="0" dbid="9736">
+    <Add parent="."><Object name="unsc_veh_warthogrocket_01" id="0" dbid="9735">
 		<PhysicsInfo>warthog</PhysicsInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\vehicle\warthog_01\warthogrocket_01.vis</Visual>
@@ -2136,7 +2059,7 @@
 		<HPBar>UNSC_Health</HPBar>
 		<TrueLOSHeight>6</TrueLOSHeight>
 	</Object></Add>
-    <Add parent="."><Object name="unsc_veh_warthoggauss_01" id="0" dbid="9737">
+    <Add parent="."><Object name="unsc_veh_warthoggauss_01" id="0" dbid="9736">
 		<PhysicsInfo>warthog</PhysicsInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\vehicle\warthog_01\warthoggauss_01.vis</Visual>
@@ -2224,7 +2147,7 @@
 		<HPBar>UNSC_Health</HPBar>
 		<TrueLOSHeight>6</TrueLOSHeight>
         </Object></Add>
-    <Add parent="."><Object name="fx_proj_gausscannon_02" id="0" dbid="9738">
+    <Add parent="."><Object name="fx_proj_gausscannon_02" id="0" dbid="9737">
 		<ObjectClass>Projectile</ObjectClass>
 		<Visual>effects\projectiles\unsc\gausscannon_01\gausscannon_02.vis</Visual>
 		<MovementType>Air</MovementType>
@@ -2238,7 +2161,7 @@
 		<Flag>DontRotateObstruction</Flag>
 		<ImpactDecal sizeX="5" sizeZ="5" timeFullyOpaque="5" fadeOutTime="10" orientation="random">decals\artilary_scorch01</ImpactDecal>
 	</Object></Add>
-    <Add parent="."><Object name="unsc_inf_marineshotgun_01" id="0" dbid="9739">
+    <Add parent="."><Object name="unsc_inf_marineshotgun_01" id="0" dbid="9738">
 		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\infantry\marine_01\marineshotgun_01.vis</Visual>
@@ -2319,7 +2242,7 @@
 		</FlashUI>
 		<HPBar>UNSC_Health</HPBar>
 	</Object></Add>
-    <Add parent="."><Object name="unsc_inf_marinegrenade_01" id="0" dbid="9740">
+    <Add parent="."><Object name="unsc_inf_marinegrenade_01" id="0" dbid="9739">
 		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\infantry\marine_01\marinegrenade_01.vis</Visual>
@@ -2398,7 +2321,7 @@
 		</FlashUI>
 		<HPBar>UNSC_Health</HPBar>
 	</Object></Add>
-    <Add parent="."><Object name="unsc_inf_marineCommandocommander_01" id="0" dbid="9741">
+    <Add parent="."><Object name="unsc_inf_marineCommandocommander_01" id="0" dbid="9740">
 		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\infantry\marineCommando_01\marineCommandocommander_01.vis</Visual>
@@ -2478,7 +2401,7 @@
 		</FlashUI>
 		<HPBar>UNSC_Health</HPBar>
 	</Object></Add>
-    <Add parent="."><Object name="fx_proj_UNSCsniperRifle_01" id="0" dbid="9742">
+    <Add parent="."><Object name="fx_proj_UNSCsniperRifle_01" id="0" dbid="9741">
 		<ObjectClass>Projectile</ObjectClass>
 		<Visual>effects/projectiles/unsc/machineGun_01/machineGun_01.vis</Visual>
 		<MovementType>Air</MovementType>
@@ -2492,7 +2415,7 @@
 		<Flag>DontRotateObstruction</Flag>
 		<ImpactDecal sizeX="1" sizeZ="1" timeFullyOpaque="5" fadeOutTime="10" orientation="random">decals\bullet_scorch01</ImpactDecal>
 	</Object></Add>
-    <Add parent="."><Object name="unsc_inf_marineCommando_01" id="0" dbid="9743">
+    <Add parent="."><Object name="unsc_inf_marineCommando_01" id="0" dbid="9742">
 		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\infantry\marineCommando_01\marineCommando_01.vis</Visual>
@@ -2570,7 +2493,7 @@
 		</FlashUI>
 		<HPBar>UNSC_Health</HPBar> 
 	</Object></Add>
-    <Add parent="."><Object name="unsc_inf_mechwarrior_01" id="0" dbid="9744">
+    <Add parent="."><Object name="unsc_inf_mechwarrior_01" id="0" dbid="9743">
 		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\infantry\mark1Suit_01\mechwarrior_03.vis</Visual>
@@ -2651,7 +2574,7 @@
 		</FlashUI>
 		<HPBar>UNSC_HealthShield</HPBar>
         </Object></Add>
-    <Add parent="."><Object name="unsc_veh_warthogtroop_01" id="0" dbid="9745">
+    <Add parent="."><Object name="unsc_veh_warthogtroop_01" id="0" dbid="9744">
 		<PhysicsInfo>warthog</PhysicsInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\vehicle\warthog_01\warthogtroop_01.vis</Visual>
@@ -2741,7 +2664,7 @@
 		<HPBar>UNSC_Health</HPBar>
 		<TrueLOSHeight>6</TrueLOSHeight>
 	</Object></Add>
-    <Add parent="."><Object name="unsc_inf_marinerocket_01" id="0" dbid="9746">
+    <Add parent="."><Object name="unsc_inf_marinerocket_01" id="0" dbid="9745">
 		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\infantry\marine_01\marinerocket_01.vis</Visual>
@@ -2820,7 +2743,7 @@
 		</FlashUI>
 		<HPBar>UNSC_Health</HPBar>
 	</Object></Add>
-    <Add parent="."><Object name="fx_proj_rocketnotracking_01" id="0" dbid="9747">
+    <Add parent="."><Object name="fx_proj_rocketnotracking_01" id="0" dbid="9746">
 		<ObjectClass>Projectile</ObjectClass>
 		<Visual>effects/projectiles/unsc/rocket_01/rocket_01.vis</Visual>
 		<MovementType>Air</MovementType>
@@ -2844,7 +2767,7 @@
 		<PerturbanceMaxTime>0.05</PerturbanceMaxTime>
 		<ImpactDecal sizeX="2" sizeZ="2" timeFullyOpaque="5" fadeOutTime="10" orientation="random">decals\missle_scorch01</ImpactDecal>
 	</Object></Add>
-    <Add parent="."><Object name="unsc_inf_marinesniper_01" id="0" dbid="9748">
+    <Add parent="."><Object name="unsc_inf_marinesniper_01" id="0" dbid="9747">
 		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\infantry\marine_01\marinesniper_01.vis</Visual>
@@ -2919,7 +2842,7 @@
 		</FlashUI>
 		<HPBar>UNSC_Health</HPBar>
         </Object></Add>
-    <Add parent="."><Object name="unsc_inf_odstbr_01" id="0" dbid="9749">
+    <Add parent="."><Object name="unsc_inf_odstbr_01" id="0" dbid="9748">
 		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\infantry\odst_01\odstbr_01.vis</Visual>
@@ -2999,7 +2922,7 @@
 		</FlashUI>
 		<HPBar>UNSC_Health</HPBar>
 	</Object></Add>
-    <Add parent="."><Object name="unsc_inf_odstshotgun_01" id="0" dbid="9750">
+    <Add parent="."><Object name="unsc_inf_odstshotgun_01" id="0" dbid="9749">
 		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
 		<ObjectClass>Squad</ObjectClass>
 		<Visual>unsc\infantry\odst_01\odstshotgun_01.vis</Visual>
@@ -4091,32 +4014,7 @@
 			<ConformToTerrain>false</ConformToTerrain>
 		</Selection>
         </Squad></Add>
-    <Add parent="."><Squad name="unsc_veh_badger_01" dbid="4625">
-		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_scorpion</PortraitIcon>
-		<MinimapIcon size="8">Square</MinimapIcon>
-		<MinimapScale>1</MinimapScale>
-		<BuildPoints>30</BuildPoints>
-		<Cost resourcetype="Supplies">450</Cost>
-		<Cost resourcetype="Power">2</Cost>
-		<SubSelectSort>5200</SubSelectSort>
-		<LeashDistance>20</LeashDistance>
-		<LeashDeadzone>5</LeashDeadzone>
-		<LeashRecallDelay>2500</LeashRecallDelay>
-		<AggroDistance>0</AggroDistance>
-		<Birth spawnpoint="bone_spawnPoint01">Flyin</Birth>
-		<HPBar offset="0,10,0">UNSC_Health</HPBar>
-		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
-		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
-		<Units>
-			<Unit count="1" role="normal">unsc_veh_badger_01</Unit>
-		</Units>
-		<Flag>Repairable</Flag>
-		<Flag>KBAware</Flag>
-		<Selection>
-			<ConformToTerrain>true</ConformToTerrain>
-		</Selection>
-        </Squad></Add>
-    <Add parent="."><Squad name="unsc_veh_scorpionheavy_01" dbid="4626">
+    <Add parent="."><Squad name="unsc_veh_scorpionheavy_01" dbid="4625">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_scorpion</PortraitIcon>
 		<MinimapIcon size="8">Square</MinimapIcon>
 		<MinimapScale>1</MinimapScale>
@@ -4142,7 +4040,7 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad></Add>
-    <Add parent="."><Squad name="unsc_veh_warthogrocket_01" dbid="4627">
+    <Add parent="."><Squad name="unsc_veh_warthogrocket_01" dbid="4626">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_warthogROF</PortraitIcon>
 		<MinimapIcon size="8">Square</MinimapIcon>
 		<MinimapScale>1</MinimapScale>
@@ -4249,7 +4147,7 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad></Add>
-    <Add parent="."><Squad name="unsc_veh_warthoggauss_01" dbid="4628">
+    <Add parent="."><Squad name="unsc_veh_warthoggauss_01" dbid="4627">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_warthogROF</PortraitIcon>
 		<MinimapIcon size="8">Square</MinimapIcon>
 		<MinimapScale>1</MinimapScale>
@@ -4356,7 +4254,7 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad></Add>
-    <Add parent="."><Squad name="atu_unsc_veh_warthogLCE_01" dbid="4629">
+    <Add parent="."><Squad name="atu_unsc_veh_warthogLCE_01" dbid="4628">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_warthogROF</PortraitIcon>
 		<MinimapIcon size="8">Square</MinimapIcon>
 		<MinimapScale>1</MinimapScale>
@@ -4463,7 +4361,7 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad></Add>
-    <Add parent="."><Squad name="unsc_inf_marineshotgun_01" formationType="Flock" dbid="4630">
+    <Add parent="."><Squad name="unsc_inf_marineshotgun_01" formationType="Flock" dbid="4629">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
 		<MinimapIcon size="8">Circle</MinimapIcon>
 		<MinimapScale>1</MinimapScale>
@@ -4570,7 +4468,7 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad></Add>
-    <Add parent="."><Squad name="unsc_inf_marinegrenade_01" formationType="Flock" dbid="4631">
+    <Add parent="."><Squad name="unsc_inf_marinegrenade_01" formationType="Flock" dbid="4630">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
 		<MinimapIcon size="8">Circle</MinimapIcon>
 		<MinimapScale>1</MinimapScale>
@@ -4678,7 +4576,7 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad></Add>
-    <Add parent="."><Squad name="unsc_inf_marineCommando_01" formationType="Flock" dbid="4632">
+    <Add parent="."><Squad name="unsc_inf_marineCommando_01" formationType="Flock" dbid="4631">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
 		<MinimapIcon size="8">Circle</MinimapIcon>
 		<MinimapScale>1</MinimapScale>
@@ -4787,7 +4685,7 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad></Add>
-    <Add parent="."><Squad name="unsc_inf_mechwarrior_01" formationType="Flock" dbid="4633">
+    <Add parent="."><Squad name="unsc_inf_mechwarrior_01" formationType="Flock" dbid="4632">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
 		<MinimapIcon size="8">Circle</MinimapIcon>
 		<MinimapScale>1</MinimapScale>
@@ -4813,7 +4711,7 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
         </Squad></Add>
-    <Add parent="."><Squad name="unsc_veh_warthogtroop_01" dbid="4634">
+    <Add parent="."><Squad name="unsc_veh_warthogtroop_01" dbid="4633">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_warthogROF</PortraitIcon>
 		<MinimapIcon size="8">Square</MinimapIcon>
 		<MinimapScale>1</MinimapScale>
@@ -4920,7 +4818,7 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad></Add>
-    <Add parent="."><Squad name="unsc_inf_marinerocket_01" formationType="Flock" dbid="4635">
+    <Add parent="."><Squad name="unsc_inf_marinerocket_01" formationType="Flock" dbid="4634">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
 		<MinimapIcon size="8">Circle</MinimapIcon>
 		<MinimapScale>1</MinimapScale>
@@ -5028,7 +4926,7 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
 	</Squad></Add>
-    <Add parent="."><Squad name="unsc_inf_marinesniper_01" formationType="Flock" dbid="4636">
+    <Add parent="."><Squad name="unsc_inf_marinesniper_01" formationType="Flock" dbid="4635">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
 		<MinimapIcon size="8">Circle</MinimapIcon>
 		<MinimapScale>1</MinimapScale>
@@ -5051,7 +4949,7 @@
 			<ConformToTerrain>true</ConformToTerrain>
 		</Selection>
         </Squad></Add>
-    <Add parent="."><Squad name="atu_unsc_inf_odst_01" formationType="Flock" dbid="4637">
+    <Add parent="."><Squad name="atu_unsc_inf_odst_01" formationType="Flock" dbid="4636">
 		<Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\odst_drop</Icon>
 		<MinimapIcon size="8">Circle</MinimapIcon>
 		<MinimapScale>1</MinimapScale>

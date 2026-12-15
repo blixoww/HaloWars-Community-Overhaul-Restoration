@@ -1,7 +1,29 @@
-Escouades : 37 — cov_air_templeBanshee_01, cov_inf_bruteJumpPack_01, cov_inf_brutefuelrod_01, cov_inf_elitefuelrod_01, cov_inf_elitegeneral_01, cov_inf_eliteranger_01, cov_inf_gruntfuelrod_01, cov_inf_gruntjackalsquad_01, cov_inf_jackalsquad_01, cov_veh_ghost_grunt_01, cov_veh_ghostbrute_01, cov_veh_heavywraith_01, cov_veh_needlerghost_01, cov_veh_prowler_01, cov_veh_revenant_01, cov_veh_shadow_01, cov_veh_spectre_01, cov_veh_wraithaa_01, cpgn_inf_brutesquad_01, unsc_air_Mjolnirvulture_01, unsc_air_falcon_01, unsc_air_pelicanGunship_01, unsc_air_rockethawk_01, unsc_air_rocketpelicanGunship_01, unsc_inf_marineCommando_01, unsc_inf_marinegrenade_01, unsc_inf_marinerocket_01, unsc_inf_marineshotgun_01, unsc_inf_marinesniper_01, unsc_inf_mechwarrior_01, unsc_inf_odst_01, unsc_veh_badger_01, unsc_veh_scorpionheavy_01, unsc_veh_warthogLCE_01, unsc_veh_warthoggauss_01, unsc_veh_warthogrocket_01, unsc_veh_warthogtroop_01
-Objets : 50 — cov_air_templeBanshee_01, cov_inf_bruteCaptain_01, cov_inf_bruteCaptainarmor_01, cov_inf_brutePlasmaRifle_01, cov_inf_brutefuelrod_01, cov_inf_eliteLeader_02, cov_inf_elitefuelrod_01, cov_inf_elitegeneral_01, cov_inf_eliteranger_01, cov_inf_gruntfuelrod_01, cov_veh_ghost_grunt_01, cov_veh_ghostbrute_01, cov_veh_heavywraith_01, cov_veh_needlerghost_01, cov_veh_prowler_01, cov_veh_revenant_01, cov_veh_shadow_01, cov_veh_spectre_01, cov_veh_wraithaa_01, fx_proj_Mjolnircannon_01, fx_proj_MjolnirvultureMissile_01, fx_proj_SpectreCannon_01, fx_proj_UNSCsniperRifle_01, fx_proj_bruteplasmaMortar_01, fx_proj_fuelRodtracking_01, fx_proj_gausscannon_02, fx_proj_mjolnirRocket_01, fx_proj_plasmaRifle_red_01, fx_proj_plasmaincendiaryGrenade_01, fx_proj_revenantMortar_01, fx_proj_rocketnotracking_01, unsc_air_Mjolnirvulture_01, unsc_air_falcon_01, unsc_air_pelicanGunship_01, unsc_air_rockethawk_01, unsc_air_rocketpelicanGunship_01, unsc_inf_marineCommando_01, unsc_inf_marineCommandocommander_01, unsc_inf_marinegrenade_01, unsc_inf_marinerocket_01, unsc_inf_marineshotgun_01, unsc_inf_marinesniper_01, unsc_inf_mechwarrior_01, unsc_inf_odstbr_01, unsc_inf_odstshotgun_01, unsc_veh_badger_01, unsc_veh_scorpionheavy_01, unsc_veh_warthoggauss_01, unsc_veh_warthogrocket_01, unsc_veh_warthogtroop_01
+Escouades : 36 — cov_air_templeBanshee_01, cov_inf_bruteJumpPack_01, cov_inf_brutefuelrod_01, cov_inf_elitefuelrod_01, cov_inf_elitegeneral_01, cov_inf_eliteranger_01, cov_inf_gruntfuelrod_01, cov_inf_gruntjackalsquad_01, cov_inf_jackalsquad_01, cov_veh_ghost_grunt_01, cov_veh_ghostbrute_01, cov_veh_heavywraith_01, cov_veh_needlerghost_01, cov_veh_prowler_01, cov_veh_revenant_01, cov_veh_shadow_01, cov_veh_spectre_01, cov_veh_wraithaa_01, cpgn_inf_brutesquad_01, unsc_air_Mjolnirvulture_01, unsc_air_falcon_01, unsc_air_pelicanGunship_01, unsc_air_rockethawk_01, unsc_air_rocketpelicanGunship_01, unsc_inf_marineCommando_01, unsc_inf_marinegrenade_01, unsc_inf_marinerocket_01, unsc_inf_marineshotgun_01, unsc_inf_marinesniper_01, unsc_inf_mechwarrior_01, unsc_inf_odst_01, unsc_veh_scorpionheavy_01, unsc_veh_warthogLCE_01, unsc_veh_warthoggauss_01, unsc_veh_warthogrocket_01, unsc_veh_warthogtroop_01
+Objets : 49 — cov_air_templeBanshee_01, cov_inf_bruteCaptain_01, cov_inf_bruteCaptainarmor_01, cov_inf_brutePlasmaRifle_01, cov_inf_brutefuelrod_01, cov_inf_eliteLeader_02, cov_inf_elitefuelrod_01, cov_inf_elitegeneral_01, cov_inf_eliteranger_01, cov_inf_gruntfuelrod_01, cov_veh_ghost_grunt_01, cov_veh_ghostbrute_01, cov_veh_heavywraith_01, cov_veh_needlerghost_01, cov_veh_prowler_01, cov_veh_revenant_01, cov_veh_shadow_01, cov_veh_spectre_01, cov_veh_wraithaa_01, fx_proj_Mjolnircannon_01, fx_proj_MjolnirvultureMissile_01, fx_proj_SpectreCannon_01, fx_proj_UNSCsniperRifle_01, fx_proj_bruteplasmaMortar_01, fx_proj_fuelRodtracking_01, fx_proj_gausscannon_02, fx_proj_mjolnirRocket_01, fx_proj_plasmaRifle_red_01, fx_proj_plasmaincendiaryGrenade_01, fx_proj_revenantMortar_01, fx_proj_rocketnotracking_01, unsc_air_Mjolnirvulture_01, unsc_air_falcon_01, unsc_air_pelicanGunship_01, unsc_air_rockethawk_01, unsc_air_rocketpelicanGunship_01, unsc_inf_marineCommando_01, unsc_inf_marineCommandocommander_01, unsc_inf_marinegrenade_01, unsc_inf_marinerocket_01, unsc_inf_marineshotgun_01, unsc_inf_marinesniper_01, unsc_inf_mechwarrior_01, unsc_inf_odstbr_01, unsc_inf_odstshotgun_01, unsc_veh_scorpionheavy_01, unsc_veh_warthoggauss_01, unsc_veh_warthogrocket_01, unsc_veh_warthogtroop_01
 Types d'armes : 3 — ShadeTurret, SniperRifle, Sword
-Fichiers : 260 (124.7 Mo)
+Fichiers : 257 (124.5 Mo)
+
+Types d'armes corrigés :
+BansheeFuelRodCannon → BansheeFuelRod
+BansheePlasmaCannon → AASmallArms
+Cannon → Explosive
+Crash → Basic
+GhostRam → WarthogRam
+GrenadeLauncher → Grenade
+HeavyPlasma → Explosive
+HornetMissileLaunhcer → Missile
+HornetTurret → SmallArms
+MortarCannon → Explosive
+Needler → AASmallArms
+PulseCannon → AASmallArms
+RocketLauncher → Grenade
+Shotgun → SmallArms
+SpartanLaser → Beam
+SuperCombine → Explosive
+VultureBarrage → Basic
+VultureCannon → Explosive
+VultureMissles → AntiAir
+WraithMortar → Explosive
 
 Écartés :
 art/covenant/air/banshee_01/banshee_01.vis (cité par art/covenant/air/banshee_01/honorbanshee_01.vis) : le mod remplace le fichier du jeu → celui du jeu
@@ -124,7 +146,6 @@ art/effects/unit_fx/unsc/repair_01.pfx (cité par art/unsc/infantry/marinecomman
 art/effects/unit_fx/unsc/repair_01.pfx (cité par art/unsc/infantry/mark1suit_01/mechwarrior_03.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/unit_fx/unsc/repair_01.pfx (cité par art/unsc/infantry/odst_01/odstbr_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/unit_fx/unsc/repair_01.pfx (cité par art/unsc/infantry/odst_01/odstshotgun_01.vis) : le mod remplace le fichier du jeu → celui du jeu
-art/effects/unit_fx/unsc/repair_01.pfx (cité par art/unsc/vehicle/scorpion_01/mixedcobrascorp_02.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/unit_fx/unsc/repair_01.pfx (cité par art/unsc/vehicle/scorpion_01/scorpionheavy_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/unit_fx/unsc/repair_01.pfx (cité par art/unsc/vehicle/warthog_01/warthoggauss_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/unit_fx/unsc/repair_01.pfx (cité par art/unsc/vehicle/warthog_01/warthogrocket_01.vis) : le mod remplace le fichier du jeu → celui du jeu
@@ -160,7 +181,6 @@ art/effects/vehicle_fx/cov/turret/shademuzzleblast_01.pfx (cité par art/covenan
 art/effects/vehicle_fx/cov/turret/shademuzzleblast_01.pfx (cité par art/covenant/vehicle/prowler_01/prowler_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/vehicle_fx/cov/turret/shademuzzleblast_01.pfx (cité par art/covenant/vehicle/shadow_01/shadow_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/vehicle_fx/cov/turret/shademuzzleblast_01.pfx (cité par art/covenant/vehicle/spectre_01/atu_spectre_01.vis) : le mod remplace le fichier du jeu → celui du jeu
-art/effects/vehicle_fx/unsc/cobra/muzzleblast_01.pfx (cité par art/unsc/vehicle/scorpion_01/mixedcobrascorp_02.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/vehicle_fx/unsc/hawk/idle_01.pfx (cité par art/unsc/air/hawk_01/rockethawk_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/vehicle_fx/unsc/hawk/laserexhaust_01.pfx (cité par art/unsc/air/hawk_01/rockethawk_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/vehicle_fx/unsc/hawk/muzzleblast.pfx (cité par art/unsc/air/hawk_01/rockethawk_01.vis) : le mod remplace le fichier du jeu → celui du jeu
@@ -197,21 +217,17 @@ art/effects/vehicle_fx/unsc/pelican/redblinkinglight_01.pfx (cité par art/unsc/
 art/effects/vehicle_fx/unsc/scorpion/cannonmuzzleblast_01.pfx (cité par art/covenant/infantry/brute_01/brute_minor_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/vehicle_fx/unsc/scorpion/cannonmuzzleblast_01.pfx (cité par art/covenant/infantry/brute_01/brute_noarmor_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/vehicle_fx/unsc/scorpion/cannonmuzzleblast_01.pfx (cité par art/covenant/infantry/brute_01/brutecaptain_01.vis) : le mod remplace le fichier du jeu → celui du jeu
-art/effects/vehicle_fx/unsc/scorpion/cannonmuzzleblast_01.pfx (cité par art/unsc/vehicle/scorpion_01/mixedcobrascorp_02.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/vehicle_fx/unsc/scorpion/cannonmuzzleblast_01.pfx (cité par art/unsc/vehicle/scorpion_01/scorpionheavy_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/vehicle_fx/unsc/warthog/gaussmuzzle_01.pfx (cité par art/unsc/vehicle/warthog_01/warthoggauss_01.vis) : le mod remplace le fichier du jeu → celui du jeu
-art/effects/vehicle_fx/unsc/warthog/muzzleblast.pfx (cité par art/unsc/vehicle/scorpion_01/mixedcobrascorp_02.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/effects/vehicle_fx/unsc/warthog/muzzleblast.pfx (cité par art/unsc/vehicle/warthog_01/warthogrocket_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/air/falcon_01/falcon_01.vis (cité par art/unsc/air/falcon_01/atu_falcon_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/air/hawk_01/hawk_01.vis (cité par art/unsc/air/hawk_01/rockethawk_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/air/pelican_01/pelican_01.vis (cité par art/unsc/air/pelican_01/pelicangunship_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/air/pelican_01/pelican_01.vis (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/air/vulture_01/vulture_01.vis (cité par art/unsc/air/vulture_01/mjolnirvulture_01.vis) : le mod remplace le fichier du jeu → celui du jeu
-art/unsc/building/turret_01/turret_01.vis (cité par art/unsc/vehicle/scorpion_01/mixedcobrascorp_02.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/building/turretaa_01/turretaa_01.vis (cité par art/unsc/air/pelican_01/pelicangunship_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/building/turretaa_01/turretaa_01.vis (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/building/turretaa_01/turretaa_01.vis (cité par art/unsc/vehicle/warthog_01/warthogrocket_01.vis) : le mod remplace le fichier du jeu → celui du jeu
-art/unsc/building/turretav_01/turretav_01.vis (cité par art/unsc/vehicle/scorpion_01/mixedcobrascorp_02.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/infantry/marine_01/marine_01.vis (cité par art/unsc/infantry/marine_01/marinegrenade_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/infantry/marine_01/marine_01.vis (cité par art/unsc/infantry/marine_01/marinerocket_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/infantry/marine_01/marine_01.vis (cité par art/unsc/infantry/marine_01/marineshotgun_01.vis) : le mod remplace le fichier du jeu → celui du jeu
@@ -230,7 +246,6 @@ art/unsc/infantry/weapons_01/assault_rifle_01/assault_rifle_01.vis (cité par ar
 art/unsc/infantry/weapons_01/assault_rifle_01/assault_rifle_01.vis (cité par art/unsc/vehicle/warthog_01/warthogtroop_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/infantry/weapons_01/sniper_rifle_01/sniper_rifle_01.vis (cité par art/unsc/infantry/marinecommando_01/marinecommando_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/infantry/weapons_01/sniper_rifle_01/sniper_rifle_01.vis (cité par art/unsc/infantry/marinecommando_01/marinecommandocommander_01.vis) : le mod remplace le fichier du jeu → celui du jeu
-art/unsc/vehicle/cobra_01/cobra_01.vis (cité par art/unsc/vehicle/scorpion_01/mixedcobrascorp_02.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/vehicle/warthog_01/warthog_01.vis (cité par art/unsc/vehicle/warthog_01/warthoggauss_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/vehicle/warthog_01/warthog_01.vis (cité par art/unsc/vehicle/warthog_01/warthogrocket_01.vis) : le mod remplace le fichier du jeu → celui du jeu
 art/unsc/vehicle/warthog_01/warthog_01.vis (cité par art/unsc/vehicle/warthog_01/warthogtroop_01.vis) : le mod remplace le fichier du jeu → celui du jeu
@@ -417,7 +432,6 @@ art/ui/flash/shared/textures/unsc/icons/unit/unsc_inf_marineCommander_01.ddx
 art/ui/flash/shared/textures/unsc/icons/unit/unsc_inf_marinegrenade_01.ddx
 art/ui/flash/shared/textures/unsc/icons/unit/unsc_inf_marineshotgun_01.ddx
 art/ui/flash/shared/textures/unsc/icons/unit/unsc_inf_marinesniper_01.ddx
-art/ui/flash/shared/textures/unsc/icons/unit/unsc_veh_badger_01.ddx
 art/ui/flash/shared/textures/unsc/icons/unit/unsc_veh_scorpionheavy_01.ddx
 art/ui/flash/shared/textures/unsc/icons/unit/unsc_veh_warthogrocket_01.ddx
 art/ui/flash/shared/textures/unsc/icons/unit/unsc_veh_warthogtroop_01.ddx
@@ -469,7 +483,6 @@ art/unsc/infantry/odst_01/odstBR_01.vis
 art/unsc/infantry/odst_01/odstshotgun_01.vis
 art/unsc/infantry/weapons_01/grenade_launcher_01/grenade_launcher_01.ugx
 art/unsc/infantry/weapons_01/grenade_launcher_01/grenade_launcher_02_df.ddx
-art/unsc/vehicle/scorpion_01/mixedcobrascorp_02.vis
 art/unsc/vehicle/scorpion_01/scorpionheavy_01.vis
 art/unsc/vehicle/warthog_01/passenger_l_01.ugx
 art/unsc/vehicle/warthog_01/troopturret_01.ugx
@@ -516,7 +529,6 @@ data/tactics/unsc_inf_marineshotgun_01.tactics
 data/tactics/unsc_inf_marinesniper_01.tactics
 data/tactics/unsc_inf_mechwarrior_03.tactics
 data/tactics/unsc_inf_odstshotgun_01.tactics
-data/tactics/unsc_veh_badger_01.tactics
 data/tactics/unsc_veh_scorpionheavy_01.tactics
 data/tactics/unsc_veh_warthoggauss_01.tactics
 data/tactics/unsc_veh_warthogrocket_01.tactics

@@ -8,14 +8,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
 <Patches>
   <Patch target="data/objects.xml">
     <!-- HALL (cov_bldg_barracks_01) -->
-    <Copy path="Object[@name='cov_bldg_barracks_01']" set-name="cov_bldg_barracks_01_fs" set-dbid="9951" />
-    <Set path="Object[@name='cov_bldg_barracks_01_fs']/DisplayNameID">61353</Set>
+    <Copy path="Object[@name='cov_bldg_barracks_01']" set-name="cov_bldg_barracks_01_fs" set-dbid="9950" />
+    <Set path="Object[@name='cov_bldg_barracks_01_fs']/DisplayNameID">61345</Set>
     <Remove path="Object[@name='cov_bldg_barracks_01_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_barracks_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_caserne</Command>
       <Command Type="Research" Position="4">corp_fs_amel_cov_caserne</Command>
     </Add>
-    <Copy path="Object[@name='cov_bldg_barracks_01_fs']" set-name="cov_bldg_barracks_01_fa" set-dbid="9952" />
+    <Copy path="Object[@name='cov_bldg_barracks_01_fs']" set-name="cov_bldg_barracks_01_fa" set-dbid="9951" />
     <Remove path="Object[@name='cov_bldg_barracks_01_fa']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_barracks_01_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_cov_caserne</Command>
@@ -102,14 +102,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="7">corp_inf_generalElite_01</Command>
     </Add>
     <!-- SOMMET (cov_bldg_lightfactory_01) -->
-    <Copy path="Object[@name='cov_bldg_lightfactory_01']" set-name="cov_bldg_lightfactory_01_fs" set-dbid="9953" />
-    <Set path="Object[@name='cov_bldg_lightfactory_01_fs']/DisplayNameID">61354</Set>
+    <Copy path="Object[@name='cov_bldg_lightfactory_01']" set-name="cov_bldg_lightfactory_01_fs" set-dbid="9952" />
+    <Set path="Object[@name='cov_bldg_lightfactory_01_fs']/DisplayNameID">61346</Set>
     <Remove path="Object[@name='cov_bldg_lightfactory_01_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_lightfactory_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_usine_legere</Command>
       <Command Type="Research" Position="4">corp_fs_amel_cov_usine_legere</Command>
     </Add>
-    <Copy path="Object[@name='cov_bldg_lightfactory_01_fs']" set-name="cov_bldg_lightfactory_01_fa" set-dbid="9954" />
+    <Copy path="Object[@name='cov_bldg_lightfactory_01_fs']" set-name="cov_bldg_lightfactory_01_fa" set-dbid="9953" />
     <Remove path="Object[@name='cov_bldg_lightfactory_01_fa']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_lightfactory_01_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_cov_usine_legere</Command>
@@ -163,14 +163,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="5">corp_veh_ghostGrognard_01</Command>
     </Add>
     <!-- USINE (cov_bldg_heavyfactory_01) -->
-    <Copy path="Object[@name='cov_bldg_heavyfactory_01']" set-name="cov_bldg_heavyfactory_01_fs" set-dbid="9955" />
-    <Set path="Object[@name='cov_bldg_heavyfactory_01_fs']/DisplayNameID">61355</Set>
+    <Copy path="Object[@name='cov_bldg_heavyfactory_01']" set-name="cov_bldg_heavyfactory_01_fs" set-dbid="9954" />
+    <Set path="Object[@name='cov_bldg_heavyfactory_01_fs']/DisplayNameID">61347</Set>
     <Remove path="Object[@name='cov_bldg_heavyfactory_01_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_heavyfactory_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_usine_lourde</Command>
       <Command Type="Research" Position="4">corp_fs_amel_cov_usine_lourde</Command>
     </Add>
-    <Copy path="Object[@name='cov_bldg_heavyfactory_01_fs']" set-name="cov_bldg_heavyfactory_01_fa" set-dbid="9956" />
+    <Copy path="Object[@name='cov_bldg_heavyfactory_01_fs']" set-name="cov_bldg_heavyfactory_01_fa" set-dbid="9955" />
     <Remove path="Object[@name='cov_bldg_heavyfactory_01_fa']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_heavyfactory_01_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_cov_usine_lourde</Command>
@@ -246,14 +246,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="7">corp_veh_wraithLourd_01</Command>
     </Add>
     <!-- CASERNE (unsc_bldg_barracks_01) -->
-    <Copy path="Object[@name='unsc_bldg_barracks_01']" set-name="unsc_bldg_barracks_01_fs" set-dbid="9957" />
-    <Set path="Object[@name='unsc_bldg_barracks_01_fs']/DisplayNameID">61356</Set>
+    <Copy path="Object[@name='unsc_bldg_barracks_01']" set-name="unsc_bldg_barracks_01_fs" set-dbid="9956" />
+    <Set path="Object[@name='unsc_bldg_barracks_01_fs']/DisplayNameID">61348</Set>
     <Remove path="Object[@name='unsc_bldg_barracks_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_barracks_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_caserne</Command>
       <Command Type="Research" Position="4">corp_fs_amel_unsc_caserne</Command>
     </Add>
-    <Copy path="Object[@name='unsc_bldg_barracks_01_fs']" set-name="unsc_bldg_barracks_01_fa" set-dbid="9958" />
+    <Copy path="Object[@name='unsc_bldg_barracks_01_fs']" set-name="unsc_bldg_barracks_01_fa" set-dbid="9957" />
     <Remove path="Object[@name='unsc_bldg_barracks_01_fa']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_barracks_01_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_unsc_caserne</Command>
@@ -329,14 +329,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="7">corp_inf_grenadier_01</Command>
     </Add>
     <!-- DÉPÔT VÉHIC. (unsc_bldg_vehicledepot_01) -->
-    <Copy path="Object[@name='unsc_bldg_vehicledepot_01']" set-name="unsc_bldg_vehicledepot_01_fs" set-dbid="9959" />
-    <Set path="Object[@name='unsc_bldg_vehicledepot_01_fs']/DisplayNameID">61357</Set>
+    <Copy path="Object[@name='unsc_bldg_vehicledepot_01']" set-name="unsc_bldg_vehicledepot_01_fs" set-dbid="9958" />
+    <Set path="Object[@name='unsc_bldg_vehicledepot_01_fs']/DisplayNameID">61349</Set>
     <Remove path="Object[@name='unsc_bldg_vehicledepot_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_depot</Command>
       <Command Type="Research" Position="4">corp_fs_amel_unsc_depot</Command>
     </Add>
-    <Copy path="Object[@name='unsc_bldg_vehicledepot_01_fs']" set-name="unsc_bldg_vehicledepot_01_fa" set-dbid="9960" />
+    <Copy path="Object[@name='unsc_bldg_vehicledepot_01_fs']" set-name="unsc_bldg_vehicledepot_01_fa" set-dbid="9959" />
     <Remove path="Object[@name='unsc_bldg_vehicledepot_01_fa']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_unsc_depot</Command>
@@ -374,14 +374,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="Research" Position="5">corp_amel_scorpion_lourd_2</Command>
       <Command Type="Research" Position="5">corp_amel_scorpion_lourd_3</Command>
     </Add>
-    <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fs']" si="activer_badger">
-      <Command Type="TrainSquad" Position="6">corp_veh_badger_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_vehicledepot_01_fa']" si="activer_badger">
-      <Command Type="Research" Position="6">corp_amel_badger_1</Command>
-      <Command Type="Research" Position="6">corp_amel_badger_2</Command>
-      <Command Type="Research" Position="6">corp_amel_badger_3</Command>
-    </Add>
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_depot</Command>
     </Add>
@@ -397,18 +389,15 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_scorpion_lourd"><!-- IA seulement (cachée : CommandEnable 0) -->
       <Command Type="TrainSquad" Position="5">corp_veh_scorpionLourd_01</Command>
     </Add>
-    <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_badger"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="6">corp_veh_badger_01</Command>
-    </Add>
     <!-- AÉRODROME (unsc_bldg_airPad_01) -->
-    <Copy path="Object[@name='unsc_bldg_airPad_01']" set-name="unsc_bldg_airPad_01_fs" set-dbid="9961" />
-    <Set path="Object[@name='unsc_bldg_airPad_01_fs']/DisplayNameID">61358</Set>
+    <Copy path="Object[@name='unsc_bldg_airPad_01']" set-name="unsc_bldg_airPad_01_fs" set-dbid="9960" />
+    <Set path="Object[@name='unsc_bldg_airPad_01_fs']/DisplayNameID">61350</Set>
     <Remove path="Object[@name='unsc_bldg_airPad_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_airPad_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_base_aerienne</Command>
       <Command Type="Research" Position="4">corp_fs_amel_unsc_base_aerienne</Command>
     </Add>
-    <Copy path="Object[@name='unsc_bldg_airPad_01_fs']" set-name="unsc_bldg_airPad_01_fa" set-dbid="9962" />
+    <Copy path="Object[@name='unsc_bldg_airPad_01_fs']" set-name="unsc_bldg_airPad_01_fa" set-dbid="9961" />
     <Remove path="Object[@name='unsc_bldg_airPad_01_fa']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_airPad_01_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_unsc_base_aerienne</Command>
@@ -484,14 +473,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="7">corp_air_vultureMjolnir_01</Command>
     </Add>
     <!-- BASE DE TIRS (unsc_bldg_command_01) -->
-    <Copy path="Object[@name='unsc_bldg_command_01']" set-name="unsc_bldg_command_01_fs" set-dbid="9963" />
-    <Set path="Object[@name='unsc_bldg_command_01_fs']/DisplayNameID">61359</Set>
+    <Copy path="Object[@name='unsc_bldg_command_01']" set-name="unsc_bldg_command_01_fs" set-dbid="9962" />
+    <Set path="Object[@name='unsc_bldg_command_01_fs']/DisplayNameID">61351</Set>
     <Remove path="Object[@name='unsc_bldg_command_01_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_command_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_qg_1</Command>
       <Command Type="Research" Position="4">corp_fs_amel_unsc_qg_1</Command>
     </Add>
-    <Copy path="Object[@name='unsc_bldg_command_01_fs']" set-name="unsc_bldg_command_01_fa" set-dbid="9964" />
+    <Copy path="Object[@name='unsc_bldg_command_01_fs']" set-name="unsc_bldg_command_01_fa" set-dbid="9963" />
     <Remove path="Object[@name='unsc_bldg_command_01_fa']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_command_01_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_unsc_qg_1</Command>
@@ -557,14 +546,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="6">corp_inf_marinesPompe_01</Command>
     </Add>
     <!-- STATION (unsc_bldg_command_02) -->
-    <Copy path="Object[@name='unsc_bldg_command_02']" set-name="unsc_bldg_command_02_fs" set-dbid="9965" />
-    <Set path="Object[@name='unsc_bldg_command_02_fs']/DisplayNameID">61362</Set>
+    <Copy path="Object[@name='unsc_bldg_command_02']" set-name="unsc_bldg_command_02_fs" set-dbid="9964" />
+    <Set path="Object[@name='unsc_bldg_command_02_fs']/DisplayNameID">61354</Set>
     <Remove path="Object[@name='unsc_bldg_command_02_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_command_02_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_qg_2</Command>
       <Command Type="Research" Position="4">corp_fs_amel_unsc_qg_2</Command>
     </Add>
-    <Copy path="Object[@name='unsc_bldg_command_02_fs']" set-name="unsc_bldg_command_02_fa" set-dbid="9966" />
+    <Copy path="Object[@name='unsc_bldg_command_02_fs']" set-name="unsc_bldg_command_02_fa" set-dbid="9965" />
     <Remove path="Object[@name='unsc_bldg_command_02_fa']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_command_02_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_unsc_qg_2</Command>
@@ -630,14 +619,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="6">corp_inf_marinesPompe_01</Command>
     </Add>
     <!-- FORTERESSE (unsc_bldg_command_03) -->
-    <Copy path="Object[@name='unsc_bldg_command_03']" set-name="unsc_bldg_command_03_fs" set-dbid="9967" />
-    <Set path="Object[@name='unsc_bldg_command_03_fs']/DisplayNameID">61365</Set>
+    <Copy path="Object[@name='unsc_bldg_command_03']" set-name="unsc_bldg_command_03_fs" set-dbid="9966" />
+    <Set path="Object[@name='unsc_bldg_command_03_fs']/DisplayNameID">61357</Set>
     <Remove path="Object[@name='unsc_bldg_command_03_fs']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_command_03_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_unsc_qg_3</Command>
       <Command Type="Research" Position="4">corp_fs_amel_unsc_qg_3</Command>
     </Add>
-    <Copy path="Object[@name='unsc_bldg_command_03_fs']" set-name="unsc_bldg_command_03_fa" set-dbid="9968" />
+    <Copy path="Object[@name='unsc_bldg_command_03_fs']" set-name="unsc_bldg_command_03_fa" set-dbid="9967" />
     <Remove path="Object[@name='unsc_bldg_command_03_fa']/Command" all="true" />
     <Add parent="Object[@name='unsc_bldg_command_03_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_unsc_qg_3</Command>
@@ -703,14 +692,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="6">corp_inf_marinesPompe_01</Command>
     </Add>
     <!-- AVANT-POSTE (cov_bldg_builder_01) -->
-    <Copy path="Object[@name='cov_bldg_builder_01']" set-name="cov_bldg_builder_01_fs" set-dbid="9969" />
-    <Set path="Object[@name='cov_bldg_builder_01_fs']/DisplayNameID">61368</Set>
+    <Copy path="Object[@name='cov_bldg_builder_01']" set-name="cov_bldg_builder_01_fs" set-dbid="9968" />
+    <Set path="Object[@name='cov_bldg_builder_01_fs']/DisplayNameID">61360</Set>
     <Remove path="Object[@name='cov_bldg_builder_01_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_builder_01_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_qg_1</Command>
       <Command Type="Research" Position="4">corp_fs_amel_cov_qg_1</Command>
     </Add>
-    <Copy path="Object[@name='cov_bldg_builder_01_fs']" set-name="cov_bldg_builder_01_fa" set-dbid="9970" />
+    <Copy path="Object[@name='cov_bldg_builder_01_fs']" set-name="cov_bldg_builder_01_fa" set-dbid="9969" />
     <Remove path="Object[@name='cov_bldg_builder_01_fa']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_builder_01_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_cov_qg_1</Command>
@@ -765,14 +754,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="5">corp_inf_brutesReacteurs_01</Command>
     </Add>
     <!-- FORT (cov_bldg_builder_02) -->
-    <Copy path="Object[@name='cov_bldg_builder_02']" set-name="cov_bldg_builder_02_fs" set-dbid="9971" />
-    <Set path="Object[@name='cov_bldg_builder_02_fs']/DisplayNameID">61371</Set>
+    <Copy path="Object[@name='cov_bldg_builder_02']" set-name="cov_bldg_builder_02_fs" set-dbid="9970" />
+    <Set path="Object[@name='cov_bldg_builder_02_fs']/DisplayNameID">61363</Set>
     <Remove path="Object[@name='cov_bldg_builder_02_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_builder_02_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_qg_2</Command>
       <Command Type="Research" Position="4">corp_fs_amel_cov_qg_2</Command>
     </Add>
-    <Copy path="Object[@name='cov_bldg_builder_02_fs']" set-name="cov_bldg_builder_02_fa" set-dbid="9972" />
+    <Copy path="Object[@name='cov_bldg_builder_02_fs']" set-name="cov_bldg_builder_02_fa" set-dbid="9971" />
     <Remove path="Object[@name='cov_bldg_builder_02_fa']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_builder_02_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_cov_qg_2</Command>
@@ -827,14 +816,14 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="TrainSquad" Position="5">corp_inf_brutesReacteurs_01</Command>
     </Add>
     <!-- CITADELLE (cov_bldg_builder_03) -->
-    <Copy path="Object[@name='cov_bldg_builder_03']" set-name="cov_bldg_builder_03_fs" set-dbid="9973" />
-    <Set path="Object[@name='cov_bldg_builder_03_fs']/DisplayNameID">61374</Set>
+    <Copy path="Object[@name='cov_bldg_builder_03']" set-name="cov_bldg_builder_03_fs" set-dbid="9972" />
+    <Set path="Object[@name='cov_bldg_builder_03_fs']/DisplayNameID">61366</Set>
     <Remove path="Object[@name='cov_bldg_builder_03_fs']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_builder_03_fs']" position="first">
       <Command Type="Research" Position="0">corp_fs_fermer_cov_qg_3</Command>
       <Command Type="Research" Position="4">corp_fs_amel_cov_qg_3</Command>
     </Add>
-    <Copy path="Object[@name='cov_bldg_builder_03_fs']" set-name="cov_bldg_builder_03_fa" set-dbid="9974" />
+    <Copy path="Object[@name='cov_bldg_builder_03_fs']" set-name="cov_bldg_builder_03_fa" set-dbid="9973" />
     <Remove path="Object[@name='cov_bldg_builder_03_fa']/Command" all="true" />
     <Add parent="Object[@name='cov_bldg_builder_03_fa']" position="first">
       <Command Type="Research" Position="0">corp_fs_retour_cov_qg_3</Command>
@@ -892,7 +881,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
   <Patch target="data/techs.xml">
     <Add parent=".">
       <Tech name="corp_fs_ouvrir_cov_caserne" type="Normal">
-        <DBID>2330</DBID>
+        <DBID>2327</DBID>
         <DisplayNameID>61001</DisplayNameID>
         <RolloverTextID>61002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -902,7 +891,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_barracks_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_cov_caserne" type="Normal">
-        <DBID>2331</DBID>
+        <DBID>2328</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -912,7 +901,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_barracks_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_cov_caserne" type="Normal">
-        <DBID>2332</DBID>
+        <DBID>2329</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -922,7 +911,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_barracks_01_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_cov_caserne" type="Normal">
-        <DBID>2333</DBID>
+        <DBID>2330</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -932,7 +921,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_barracks_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_cov_usine_legere" type="Normal">
-        <DBID>2334</DBID>
+        <DBID>2331</DBID>
         <DisplayNameID>61001</DisplayNameID>
         <RolloverTextID>61002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -942,7 +931,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_lightfactory_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_cov_usine_legere" type="Normal">
-        <DBID>2335</DBID>
+        <DBID>2332</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -952,7 +941,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_lightfactory_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_cov_usine_legere" type="Normal">
-        <DBID>2336</DBID>
+        <DBID>2333</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -962,7 +951,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_lightfactory_01_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_cov_usine_legere" type="Normal">
-        <DBID>2337</DBID>
+        <DBID>2334</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -972,7 +961,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_lightfactory_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_cov_usine_lourde" type="Normal">
-        <DBID>2338</DBID>
+        <DBID>2335</DBID>
         <DisplayNameID>61001</DisplayNameID>
         <RolloverTextID>61002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -982,7 +971,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_heavyfactory_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_cov_usine_lourde" type="Normal">
-        <DBID>2339</DBID>
+        <DBID>2336</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -992,7 +981,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_heavyfactory_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_cov_usine_lourde" type="Normal">
-        <DBID>2340</DBID>
+        <DBID>2337</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1002,7 +991,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_heavyfactory_01_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_cov_usine_lourde" type="Normal">
-        <DBID>2341</DBID>
+        <DBID>2338</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1012,7 +1001,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_heavyfactory_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_unsc_caserne" type="Normal">
-        <DBID>2342</DBID>
+        <DBID>2339</DBID>
         <DisplayNameID>61001</DisplayNameID>
         <RolloverTextID>61002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1022,7 +1011,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_barracks_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_caserne" type="Normal">
-        <DBID>2343</DBID>
+        <DBID>2340</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1032,7 +1021,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_barracks_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_unsc_caserne" type="Normal">
-        <DBID>2344</DBID>
+        <DBID>2341</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1042,7 +1031,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_barracks_01_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_unsc_caserne" type="Normal">
-        <DBID>2345</DBID>
+        <DBID>2342</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1052,7 +1041,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_barracks_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_unsc_depot" type="Normal">
-        <DBID>2346</DBID>
+        <DBID>2343</DBID>
         <DisplayNameID>61001</DisplayNameID>
         <RolloverTextID>61002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1062,7 +1051,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_vehicledepot_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_depot" type="Normal">
-        <DBID>2347</DBID>
+        <DBID>2344</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1072,7 +1061,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_vehicledepot_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_unsc_depot" type="Normal">
-        <DBID>2348</DBID>
+        <DBID>2345</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1082,7 +1071,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_vehicledepot_01_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_unsc_depot" type="Normal">
-        <DBID>2349</DBID>
+        <DBID>2346</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1092,7 +1081,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_vehicledepot_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_unsc_base_aerienne" type="Normal">
-        <DBID>2350</DBID>
+        <DBID>2347</DBID>
         <DisplayNameID>61001</DisplayNameID>
         <RolloverTextID>61002</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1102,7 +1091,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_airPad_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_base_aerienne" type="Normal">
-        <DBID>2351</DBID>
+        <DBID>2348</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1112,7 +1101,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_airPad_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_unsc_base_aerienne" type="Normal">
-        <DBID>2352</DBID>
+        <DBID>2349</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1122,7 +1111,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_airPad_01_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_unsc_base_aerienne" type="Normal">
-        <DBID>2353</DBID>
+        <DBID>2350</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1132,9 +1121,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_airPad_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_unsc_qg_1" type="Normal">
-        <DBID>2354</DBID>
-        <DisplayNameID>61360</DisplayNameID>
-        <RolloverTextID>61361</RolloverTextID>
+        <DBID>2351</DBID>
+        <DisplayNameID>61352</DisplayNameID>
+        <RolloverTextID>61353</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
@@ -1142,7 +1131,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_qg_1" type="Normal">
-        <DBID>2355</DBID>
+        <DBID>2352</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1152,7 +1141,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_unsc_qg_1" type="Normal">
-        <DBID>2356</DBID>
+        <DBID>2353</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1162,7 +1151,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_01_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_unsc_qg_1" type="Normal">
-        <DBID>2357</DBID>
+        <DBID>2354</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1172,9 +1161,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_unsc_qg_2" type="Normal">
-        <DBID>2358</DBID>
-        <DisplayNameID>61363</DisplayNameID>
-        <RolloverTextID>61364</RolloverTextID>
+        <DBID>2355</DBID>
+        <DisplayNameID>61355</DisplayNameID>
+        <RolloverTextID>61356</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
@@ -1182,7 +1171,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_02_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_qg_2" type="Normal">
-        <DBID>2359</DBID>
+        <DBID>2356</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1192,7 +1181,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_02</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_unsc_qg_2" type="Normal">
-        <DBID>2360</DBID>
+        <DBID>2357</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1202,7 +1191,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_02_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_unsc_qg_2" type="Normal">
-        <DBID>2361</DBID>
+        <DBID>2358</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1212,9 +1201,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_02_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_unsc_qg_3" type="Normal">
-        <DBID>2362</DBID>
-        <DisplayNameID>61366</DisplayNameID>
-        <RolloverTextID>61367</RolloverTextID>
+        <DBID>2359</DBID>
+        <DisplayNameID>61358</DisplayNameID>
+        <RolloverTextID>61359</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
@@ -1222,7 +1211,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_03_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_unsc_qg_3" type="Normal">
-        <DBID>2363</DBID>
+        <DBID>2360</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1232,7 +1221,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_03</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_unsc_qg_3" type="Normal">
-        <DBID>2364</DBID>
+        <DBID>2361</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1242,7 +1231,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_03_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_unsc_qg_3" type="Normal">
-        <DBID>2365</DBID>
+        <DBID>2362</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1252,9 +1241,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">unsc_bldg_command_03_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_cov_qg_1" type="Normal">
-        <DBID>2366</DBID>
-        <DisplayNameID>61369</DisplayNameID>
-        <RolloverTextID>61370</RolloverTextID>
+        <DBID>2363</DBID>
+        <DisplayNameID>61361</DisplayNameID>
+        <RolloverTextID>61362</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
@@ -1262,7 +1251,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_builder_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_cov_qg_1" type="Normal">
-        <DBID>2367</DBID>
+        <DBID>2364</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1272,7 +1261,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_builder_01</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_cov_qg_1" type="Normal">
-        <DBID>2368</DBID>
+        <DBID>2365</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1282,7 +1271,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_builder_01_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_cov_qg_1" type="Normal">
-        <DBID>2369</DBID>
+        <DBID>2366</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1292,9 +1281,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_builder_01_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_cov_qg_2" type="Normal">
-        <DBID>2370</DBID>
-        <DisplayNameID>61372</DisplayNameID>
-        <RolloverTextID>61373</RolloverTextID>
+        <DBID>2367</DBID>
+        <DisplayNameID>61364</DisplayNameID>
+        <RolloverTextID>61365</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
@@ -1302,7 +1291,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_builder_02_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_cov_qg_2" type="Normal">
-        <DBID>2371</DBID>
+        <DBID>2368</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1312,7 +1301,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_builder_02</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_cov_qg_2" type="Normal">
-        <DBID>2372</DBID>
+        <DBID>2369</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1322,7 +1311,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_builder_02_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_cov_qg_2" type="Normal">
-        <DBID>2373</DBID>
+        <DBID>2370</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1332,9 +1321,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_builder_02_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_ouvrir_cov_qg_3" type="Normal">
-        <DBID>2374</DBID>
-        <DisplayNameID>61375</DisplayNameID>
-        <RolloverTextID>61376</RolloverTextID>
+        <DBID>2371</DBID>
+        <DisplayNameID>61367</DisplayNameID>
+        <RolloverTextID>61368</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
@@ -1342,7 +1331,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_builder_03_fs</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_fermer_cov_qg_3" type="Normal">
-        <DBID>2375</DBID>
+        <DBID>2372</DBID>
         <DisplayNameID>61003</DisplayNameID>
         <RolloverTextID>61004</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1352,7 +1341,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_builder_03</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_amel_cov_qg_3" type="Normal">
-        <DBID>2376</DBID>
+        <DBID>2373</DBID>
         <DisplayNameID>61005</DisplayNameID>
         <RolloverTextID>61006</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1362,7 +1351,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         <Effects><Effect type="TransformUnit">cov_bldg_builder_03_fa</Effect></Effects>
       </Tech>
       <Tech name="corp_fs_retour_cov_qg_3" type="Normal">
-        <DBID>2377</DBID>
+        <DBID>2374</DBID>
         <DisplayNameID>61007</DisplayNameID>
         <RolloverTextID>61008</RolloverTextID>
         <ResearchPoints>0</ResearchPoints>
@@ -1890,53 +1879,10 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
           <Effect type="Data" amount="1.1" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_scorpionLourd_01</Target></Effect>
         </Effects>
       </Tech>
-      <Tech name="corp_amel_badger_1" type="Normal">
+      <Tech name="corp_amel_falcon_1" type="Normal">
         <DBID>2237</DBID>
         <DisplayNameID>61107</DisplayNameID>
         <RolloverTextID>61108</RolloverTextID>
-        <Cost resourcetype="Supplies">225</Cost><Cost resourcetype="Power">1</Cost>
-        <ResearchPoints>15</ResearchPoints>
-        <Status>OBTAINABLE</Status>
-        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
-        <Effects>
-          <Effect type="Data" amount="1" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_badger_01</Target></Effect>
-          <Effect type="Data" amount="1.2" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_badger_01</Target></Effect>
-        </Effects>
-      </Tech>
-      <Tech name="corp_amel_badger_2" type="Normal">
-        <DBID>2238</DBID>
-        <DisplayNameID>61109</DisplayNameID>
-        <RolloverTextID>61110</RolloverTextID>
-        <Cost resourcetype="Supplies">350</Cost><Cost resourcetype="Power">1</Cost>
-        <ResearchPoints>25</ResearchPoints>
-        <Status>OBTAINABLE</Status>
-        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
-        <Prereqs><TechStatus status="Active">corp_amel_badger_1</TechStatus></Prereqs>
-        <Effects>
-          <Effect type="Data" amount="2" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_badger_01</Target></Effect>
-          <Effect type="Data" amount="1.25" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_badger_01</Target></Effect>
-        </Effects>
-      </Tech>
-      <Tech name="corp_amel_badger_3" type="Normal">
-        <DBID>2239</DBID>
-        <DisplayNameID>61111</DisplayNameID>
-        <RolloverTextID>61112</RolloverTextID>
-        <Cost resourcetype="Supplies">550</Cost><Cost resourcetype="Power">2</Cost>
-        <ResearchPoints>35</ResearchPoints>
-        <Status>OBTAINABLE</Status>
-        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
-        <Prereqs><TechStatus status="Active">corp_amel_badger_2</TechStatus></Prereqs>
-        <Effects>
-          <Effect type="Data" amount="3" subtype="Techlevel" allactions="1" relativity="Absolute"><Target type="ProtoSquad">corp_veh_badger_01</Target></Effect>
-          <Effect type="Data" amount="1.2" subtype="MaximumVelocity" relativity="Percent"><Target type="ProtoUnit">corp_veh_badger_01</Target></Effect>
-          <Effect type="Data" amount="1.1" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_badger_01</Target></Effect>
-          <Effect type="Data" amount="1.1" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_badger_01</Target></Effect>
-        </Effects>
-      </Tech>
-      <Tech name="corp_amel_falcon_1" type="Normal">
-        <DBID>2240</DBID>
-        <DisplayNameID>61115</DisplayNameID>
-        <RolloverTextID>61116</RolloverTextID>
         <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -1947,9 +1893,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_falcon_2" type="Normal">
-        <DBID>2241</DBID>
-        <DisplayNameID>61117</DisplayNameID>
-        <RolloverTextID>61118</RolloverTextID>
+        <DBID>2238</DBID>
+        <DisplayNameID>61109</DisplayNameID>
+        <RolloverTextID>61110</RolloverTextID>
         <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -1961,9 +1907,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_falcon_3" type="Normal">
-        <DBID>2242</DBID>
-        <DisplayNameID>61119</DisplayNameID>
-        <RolloverTextID>61120</RolloverTextID>
+        <DBID>2239</DBID>
+        <DisplayNameID>61111</DisplayNameID>
+        <RolloverTextID>61112</RolloverTextID>
         <Cost resourcetype="Supplies">350</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -1977,9 +1923,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_pelican_1" type="Normal">
-        <DBID>2243</DBID>
-        <DisplayNameID>61123</DisplayNameID>
-        <RolloverTextID>61124</RolloverTextID>
+        <DBID>2240</DBID>
+        <DisplayNameID>61115</DisplayNameID>
+        <RolloverTextID>61116</RolloverTextID>
         <Cost resourcetype="Supplies">275</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -1990,9 +1936,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_pelican_2" type="Normal">
-        <DBID>2244</DBID>
-        <DisplayNameID>61125</DisplayNameID>
-        <RolloverTextID>61126</RolloverTextID>
+        <DBID>2241</DBID>
+        <DisplayNameID>61117</DisplayNameID>
+        <RolloverTextID>61118</RolloverTextID>
         <Cost resourcetype="Supplies">450</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2004,9 +1950,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_pelican_3" type="Normal">
-        <DBID>2245</DBID>
-        <DisplayNameID>61127</DisplayNameID>
-        <RolloverTextID>61128</RolloverTextID>
+        <DBID>2242</DBID>
+        <DisplayNameID>61119</DisplayNameID>
+        <RolloverTextID>61120</RolloverTextID>
         <Cost resourcetype="Supplies">650</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2020,9 +1966,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_albatros_1" type="Normal">
-        <DBID>2246</DBID>
-        <DisplayNameID>61131</DisplayNameID>
-        <RolloverTextID>61132</RolloverTextID>
+        <DBID>2243</DBID>
+        <DisplayNameID>61123</DisplayNameID>
+        <RolloverTextID>61124</RolloverTextID>
         <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2033,9 +1979,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_albatros_2" type="Normal">
-        <DBID>2247</DBID>
-        <DisplayNameID>61133</DisplayNameID>
-        <RolloverTextID>61134</RolloverTextID>
+        <DBID>2244</DBID>
+        <DisplayNameID>61125</DisplayNameID>
+        <RolloverTextID>61126</RolloverTextID>
         <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2048,9 +1994,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_albatros_3" type="Normal">
-        <DBID>2248</DBID>
-        <DisplayNameID>61135</DisplayNameID>
-        <RolloverTextID>61136</RolloverTextID>
+        <DBID>2245</DBID>
+        <DisplayNameID>61127</DisplayNameID>
+        <RolloverTextID>61128</RolloverTextID>
         <Cost resourcetype="Supplies">400</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>50</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2064,9 +2010,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_hawk_roquettes_1" type="Normal">
-        <DBID>2249</DBID>
-        <DisplayNameID>61139</DisplayNameID>
-        <RolloverTextID>61140</RolloverTextID>
+        <DBID>2246</DBID>
+        <DisplayNameID>61131</DisplayNameID>
+        <RolloverTextID>61132</RolloverTextID>
         <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2077,9 +2023,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_hawk_roquettes_2" type="Normal">
-        <DBID>2250</DBID>
-        <DisplayNameID>61141</DisplayNameID>
-        <RolloverTextID>61142</RolloverTextID>
+        <DBID>2247</DBID>
+        <DisplayNameID>61133</DisplayNameID>
+        <RolloverTextID>61134</RolloverTextID>
         <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2091,9 +2037,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_hawk_roquettes_3" type="Normal">
-        <DBID>2251</DBID>
-        <DisplayNameID>61143</DisplayNameID>
-        <RolloverTextID>61144</RolloverTextID>
+        <DBID>2248</DBID>
+        <DisplayNameID>61135</DisplayNameID>
+        <RolloverTextID>61136</RolloverTextID>
         <Cost resourcetype="Supplies">350</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2107,9 +2053,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_pelican_roquettes_1" type="Normal">
-        <DBID>2252</DBID>
-        <DisplayNameID>61147</DisplayNameID>
-        <RolloverTextID>61148</RolloverTextID>
+        <DBID>2249</DBID>
+        <DisplayNameID>61139</DisplayNameID>
+        <RolloverTextID>61140</RolloverTextID>
         <Cost resourcetype="Supplies">275</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2120,9 +2066,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_pelican_roquettes_2" type="Normal">
-        <DBID>2253</DBID>
-        <DisplayNameID>61149</DisplayNameID>
-        <RolloverTextID>61150</RolloverTextID>
+        <DBID>2250</DBID>
+        <DisplayNameID>61141</DisplayNameID>
+        <RolloverTextID>61142</RolloverTextID>
         <Cost resourcetype="Supplies">450</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2134,9 +2080,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_pelican_roquettes_3" type="Normal">
-        <DBID>2254</DBID>
-        <DisplayNameID>61151</DisplayNameID>
-        <RolloverTextID>61152</RolloverTextID>
+        <DBID>2251</DBID>
+        <DisplayNameID>61143</DisplayNameID>
+        <RolloverTextID>61144</RolloverTextID>
         <Cost resourcetype="Supplies">650</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2150,9 +2096,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_vulture_mjolnir_1" type="Normal">
-        <DBID>2255</DBID>
-        <DisplayNameID>61155</DisplayNameID>
-        <RolloverTextID>61156</RolloverTextID>
+        <DBID>2252</DBID>
+        <DisplayNameID>61147</DisplayNameID>
+        <RolloverTextID>61148</RolloverTextID>
         <Cost resourcetype="Supplies">600</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2163,9 +2109,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_vulture_mjolnir_2" type="Normal">
-        <DBID>2256</DBID>
-        <DisplayNameID>61157</DisplayNameID>
-        <RolloverTextID>61158</RolloverTextID>
+        <DBID>2253</DBID>
+        <DisplayNameID>61149</DisplayNameID>
+        <RolloverTextID>61150</RolloverTextID>
         <Cost resourcetype="Supplies">950</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2177,9 +2123,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_vulture_mjolnir_3" type="Normal">
-        <DBID>2257</DBID>
-        <DisplayNameID>61159</DisplayNameID>
-        <RolloverTextID>61160</RolloverTextID>
+        <DBID>2254</DBID>
+        <DisplayNameID>61151</DisplayNameID>
+        <RolloverTextID>61152</RolloverTextID>
         <Cost resourcetype="Supplies">1450</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2193,9 +2139,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_warthog_transport_1" type="Normal">
-        <DBID>2258</DBID>
-        <DisplayNameID>61163</DisplayNameID>
-        <RolloverTextID>61164</RolloverTextID>
+        <DBID>2255</DBID>
+        <DisplayNameID>61155</DisplayNameID>
+        <RolloverTextID>61156</RolloverTextID>
         <Cost resourcetype="Supplies">75</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2206,9 +2152,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_warthog_transport_2" type="Normal">
-        <DBID>2259</DBID>
-        <DisplayNameID>61165</DisplayNameID>
-        <RolloverTextID>61166</RolloverTextID>
+        <DBID>2256</DBID>
+        <DisplayNameID>61157</DisplayNameID>
+        <RolloverTextID>61158</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2220,9 +2166,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_warthog_transport_3" type="Normal">
-        <DBID>2260</DBID>
-        <DisplayNameID>61167</DisplayNameID>
-        <RolloverTextID>61168</RolloverTextID>
+        <DBID>2257</DBID>
+        <DisplayNameID>61159</DisplayNameID>
+        <RolloverTextID>61160</RolloverTextID>
         <Cost resourcetype="Supplies">175</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2236,9 +2182,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_odst_1" type="Normal">
-        <DBID>2261</DBID>
-        <DisplayNameID>61171</DisplayNameID>
-        <RolloverTextID>61172</RolloverTextID>
+        <DBID>2258</DBID>
+        <DisplayNameID>61163</DisplayNameID>
+        <RolloverTextID>61164</RolloverTextID>
         <Cost resourcetype="Supplies">100</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2251,9 +2197,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_odst_2" type="Normal">
-        <DBID>2262</DBID>
-        <DisplayNameID>61173</DisplayNameID>
-        <RolloverTextID>61174</RolloverTextID>
+        <DBID>2259</DBID>
+        <DisplayNameID>61165</DisplayNameID>
+        <RolloverTextID>61166</RolloverTextID>
         <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2267,9 +2213,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_odst_3" type="Normal">
-        <DBID>2263</DBID>
-        <DisplayNameID>61175</DisplayNameID>
-        <RolloverTextID>61176</RolloverTextID>
+        <DBID>2260</DBID>
+        <DisplayNameID>61167</DisplayNameID>
+        <RolloverTextID>61168</RolloverTextID>
         <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2289,9 +2235,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_commandos_1" type="Normal">
-        <DBID>2264</DBID>
-        <DisplayNameID>61179</DisplayNameID>
-        <RolloverTextID>61180</RolloverTextID>
+        <DBID>2261</DBID>
+        <DisplayNameID>61171</DisplayNameID>
+        <RolloverTextID>61172</RolloverTextID>
         <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2303,9 +2249,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_commandos_2" type="Normal">
-        <DBID>2265</DBID>
-        <DisplayNameID>61181</DisplayNameID>
-        <RolloverTextID>61182</RolloverTextID>
+        <DBID>2262</DBID>
+        <DisplayNameID>61173</DisplayNameID>
+        <RolloverTextID>61174</RolloverTextID>
         <Cost resourcetype="Supplies">225</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2318,9 +2264,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_commandos_3" type="Normal">
-        <DBID>2266</DBID>
-        <DisplayNameID>61183</DisplayNameID>
-        <RolloverTextID>61184</RolloverTextID>
+        <DBID>2263</DBID>
+        <DisplayNameID>61175</DisplayNameID>
+        <RolloverTextID>61176</RolloverTextID>
         <Cost resourcetype="Supplies">325</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2337,9 +2283,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_mecha_1" type="Normal">
-        <DBID>2267</DBID>
-        <DisplayNameID>61187</DisplayNameID>
-        <RolloverTextID>61188</RolloverTextID>
+        <DBID>2264</DBID>
+        <DisplayNameID>61179</DisplayNameID>
+        <RolloverTextID>61180</RolloverTextID>
         <Cost resourcetype="Supplies">200</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2350,9 +2296,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_mecha_2" type="Normal">
-        <DBID>2268</DBID>
-        <DisplayNameID>61189</DisplayNameID>
-        <RolloverTextID>61190</RolloverTextID>
+        <DBID>2265</DBID>
+        <DisplayNameID>61181</DisplayNameID>
+        <RolloverTextID>61182</RolloverTextID>
         <Cost resourcetype="Supplies">325</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2365,9 +2311,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_mecha_3" type="Normal">
-        <DBID>2269</DBID>
-        <DisplayNameID>61191</DisplayNameID>
-        <RolloverTextID>61192</RolloverTextID>
+        <DBID>2266</DBID>
+        <DisplayNameID>61183</DisplayNameID>
+        <RolloverTextID>61184</RolloverTextID>
         <Cost resourcetype="Supplies">475</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2381,9 +2327,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_marines_pompe_1" type="Normal">
-        <DBID>2270</DBID>
-        <DisplayNameID>61195</DisplayNameID>
-        <RolloverTextID>61196</RolloverTextID>
+        <DBID>2267</DBID>
+        <DisplayNameID>61187</DisplayNameID>
+        <RolloverTextID>61188</RolloverTextID>
         <Cost resourcetype="Supplies">50</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2394,9 +2340,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_marines_pompe_2" type="Normal">
-        <DBID>2271</DBID>
-        <DisplayNameID>61197</DisplayNameID>
-        <RolloverTextID>61198</RolloverTextID>
+        <DBID>2268</DBID>
+        <DisplayNameID>61189</DisplayNameID>
+        <RolloverTextID>61190</RolloverTextID>
         <Cost resourcetype="Supplies">75</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2408,9 +2354,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_marines_pompe_3" type="Normal">
-        <DBID>2272</DBID>
-        <DisplayNameID>61199</DisplayNameID>
-        <RolloverTextID>61200</RolloverTextID>
+        <DBID>2269</DBID>
+        <DisplayNameID>61191</DisplayNameID>
+        <RolloverTextID>61192</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2424,9 +2370,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_grognards_fuelrod_1" type="Normal">
-        <DBID>2273</DBID>
-        <DisplayNameID>61203</DisplayNameID>
-        <RolloverTextID>61204</RolloverTextID>
+        <DBID>2270</DBID>
+        <DisplayNameID>61195</DisplayNameID>
+        <RolloverTextID>61196</RolloverTextID>
         <Cost resourcetype="Supplies">75</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2437,9 +2383,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_grognards_fuelrod_2" type="Normal">
-        <DBID>2274</DBID>
-        <DisplayNameID>61205</DisplayNameID>
-        <RolloverTextID>61206</RolloverTextID>
+        <DBID>2271</DBID>
+        <DisplayNameID>61197</DisplayNameID>
+        <RolloverTextID>61198</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2451,9 +2397,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_grognards_fuelrod_3" type="Normal">
-        <DBID>2275</DBID>
-        <DisplayNameID>61207</DisplayNameID>
-        <RolloverTextID>61208</RolloverTextID>
+        <DBID>2272</DBID>
+        <DisplayNameID>61199</DisplayNameID>
+        <RolloverTextID>61200</RolloverTextID>
         <Cost resourcetype="Supplies">175</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2467,9 +2413,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_rapaces_1" type="Normal">
-        <DBID>2276</DBID>
-        <DisplayNameID>61211</DisplayNameID>
-        <RolloverTextID>61212</RolloverTextID>
+        <DBID>2273</DBID>
+        <DisplayNameID>61203</DisplayNameID>
+        <RolloverTextID>61204</RolloverTextID>
         <Cost resourcetype="Supplies">50</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2481,9 +2427,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_rapaces_2" type="Normal">
-        <DBID>2277</DBID>
-        <DisplayNameID>61213</DisplayNameID>
-        <RolloverTextID>61214</RolloverTextID>
+        <DBID>2274</DBID>
+        <DisplayNameID>61205</DisplayNameID>
+        <RolloverTextID>61206</RolloverTextID>
         <Cost resourcetype="Supplies">100</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2498,9 +2444,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_rapaces_3" type="Normal">
-        <DBID>2278</DBID>
-        <DisplayNameID>61215</DisplayNameID>
-        <RolloverTextID>61216</RolloverTextID>
+        <DBID>2275</DBID>
+        <DisplayNameID>61207</DisplayNameID>
+        <RolloverTextID>61208</RolloverTextID>
         <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2517,9 +2463,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_lance_grognards_1" type="Normal">
-        <DBID>2279</DBID>
-        <DisplayNameID>61219</DisplayNameID>
-        <RolloverTextID>61220</RolloverTextID>
+        <DBID>2276</DBID>
+        <DisplayNameID>61211</DisplayNameID>
+        <RolloverTextID>61212</RolloverTextID>
         <Cost resourcetype="Supplies">50</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2532,9 +2478,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_lance_grognards_2" type="Normal">
-        <DBID>2280</DBID>
-        <DisplayNameID>61221</DisplayNameID>
-        <RolloverTextID>61222</RolloverTextID>
+        <DBID>2277</DBID>
+        <DisplayNameID>61213</DisplayNameID>
+        <RolloverTextID>61214</RolloverTextID>
         <Cost resourcetype="Supplies">100</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2548,9 +2494,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_lance_grognards_3" type="Normal">
-        <DBID>2281</DBID>
-        <DisplayNameID>61223</DisplayNameID>
-        <RolloverTextID>61224</RolloverTextID>
+        <DBID>2278</DBID>
+        <DisplayNameID>61215</DisplayNameID>
+        <RolloverTextID>61216</RolloverTextID>
         <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2570,9 +2516,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_rangers_1" type="Normal">
-        <DBID>2282</DBID>
-        <DisplayNameID>61227</DisplayNameID>
-        <RolloverTextID>61228</RolloverTextID>
+        <DBID>2279</DBID>
+        <DisplayNameID>61219</DisplayNameID>
+        <RolloverTextID>61220</RolloverTextID>
         <Cost resourcetype="Supplies">50</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2583,9 +2529,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_rangers_2" type="Normal">
-        <DBID>2283</DBID>
-        <DisplayNameID>61229</DisplayNameID>
-        <RolloverTextID>61230</RolloverTextID>
+        <DBID>2280</DBID>
+        <DisplayNameID>61221</DisplayNameID>
+        <RolloverTextID>61222</RolloverTextID>
         <Cost resourcetype="Supplies">100</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2598,9 +2544,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_rangers_3" type="Normal">
-        <DBID>2284</DBID>
-        <DisplayNameID>61231</DisplayNameID>
-        <RolloverTextID>61232</RolloverTextID>
+        <DBID>2281</DBID>
+        <DisplayNameID>61223</DisplayNameID>
+        <RolloverTextID>61224</RolloverTextID>
         <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2614,9 +2560,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_general_elite_1" type="Normal">
-        <DBID>2285</DBID>
-        <DisplayNameID>61235</DisplayNameID>
-        <RolloverTextID>61236</RolloverTextID>
+        <DBID>2282</DBID>
+        <DisplayNameID>61227</DisplayNameID>
+        <RolloverTextID>61228</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2627,9 +2573,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_general_elite_2" type="Normal">
-        <DBID>2286</DBID>
-        <DisplayNameID>61237</DisplayNameID>
-        <RolloverTextID>61238</RolloverTextID>
+        <DBID>2283</DBID>
+        <DisplayNameID>61229</DisplayNameID>
+        <RolloverTextID>61230</RolloverTextID>
         <Cost resourcetype="Supplies">200</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2641,9 +2587,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_general_elite_3" type="Normal">
-        <DBID>2287</DBID>
-        <DisplayNameID>61239</DisplayNameID>
-        <RolloverTextID>61240</RolloverTextID>
+        <DBID>2284</DBID>
+        <DisplayNameID>61231</DisplayNameID>
+        <RolloverTextID>61232</RolloverTextID>
         <Cost resourcetype="Supplies">300</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2657,9 +2603,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_banshee_temple_1" type="Normal">
-        <DBID>2288</DBID>
-        <DisplayNameID>61243</DisplayNameID>
-        <RolloverTextID>61244</RolloverTextID>
+        <DBID>2285</DBID>
+        <DisplayNameID>61235</DisplayNameID>
+        <RolloverTextID>61236</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2670,9 +2616,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_banshee_temple_2" type="Normal">
-        <DBID>2289</DBID>
-        <DisplayNameID>61245</DisplayNameID>
-        <RolloverTextID>61246</RolloverTextID>
+        <DBID>2286</DBID>
+        <DisplayNameID>61237</DisplayNameID>
+        <RolloverTextID>61238</RolloverTextID>
         <Cost resourcetype="Supplies">200</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2685,9 +2631,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_banshee_temple_3" type="Normal">
-        <DBID>2290</DBID>
-        <DisplayNameID>61247</DisplayNameID>
-        <RolloverTextID>61248</RolloverTextID>
+        <DBID>2287</DBID>
+        <DisplayNameID>61239</DisplayNameID>
+        <RolloverTextID>61240</RolloverTextID>
         <Cost resourcetype="Supplies">300</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2701,9 +2647,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_ghost_needler_1" type="Normal">
-        <DBID>2291</DBID>
-        <DisplayNameID>61251</DisplayNameID>
-        <RolloverTextID>61252</RolloverTextID>
+        <DBID>2288</DBID>
+        <DisplayNameID>61243</DisplayNameID>
+        <RolloverTextID>61244</RolloverTextID>
         <Cost resourcetype="Supplies">75</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2714,9 +2660,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_ghost_needler_2" type="Normal">
-        <DBID>2292</DBID>
-        <DisplayNameID>61253</DisplayNameID>
-        <RolloverTextID>61254</RolloverTextID>
+        <DBID>2289</DBID>
+        <DisplayNameID>61245</DisplayNameID>
+        <RolloverTextID>61246</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2728,9 +2674,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_ghost_needler_3" type="Normal">
-        <DBID>2293</DBID>
-        <DisplayNameID>61255</DisplayNameID>
-        <RolloverTextID>61256</RolloverTextID>
+        <DBID>2290</DBID>
+        <DisplayNameID>61247</DisplayNameID>
+        <RolloverTextID>61248</RolloverTextID>
         <Cost resourcetype="Supplies">175</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2744,9 +2690,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_ghost_brute_1" type="Normal">
-        <DBID>2294</DBID>
-        <DisplayNameID>61259</DisplayNameID>
-        <RolloverTextID>61260</RolloverTextID>
+        <DBID>2291</DBID>
+        <DisplayNameID>61251</DisplayNameID>
+        <RolloverTextID>61252</RolloverTextID>
         <Cost resourcetype="Supplies">75</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2757,9 +2703,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_ghost_brute_2" type="Normal">
-        <DBID>2295</DBID>
-        <DisplayNameID>61261</DisplayNameID>
-        <RolloverTextID>61262</RolloverTextID>
+        <DBID>2292</DBID>
+        <DisplayNameID>61253</DisplayNameID>
+        <RolloverTextID>61254</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2771,9 +2717,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_ghost_brute_3" type="Normal">
-        <DBID>2296</DBID>
-        <DisplayNameID>61263</DisplayNameID>
-        <RolloverTextID>61264</RolloverTextID>
+        <DBID>2293</DBID>
+        <DisplayNameID>61255</DisplayNameID>
+        <RolloverTextID>61256</RolloverTextID>
         <Cost resourcetype="Supplies">175</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2787,9 +2733,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_ghost_grognard_1" type="Normal">
-        <DBID>2297</DBID>
-        <DisplayNameID>61267</DisplayNameID>
-        <RolloverTextID>61268</RolloverTextID>
+        <DBID>2294</DBID>
+        <DisplayNameID>61259</DisplayNameID>
+        <RolloverTextID>61260</RolloverTextID>
         <Cost resourcetype="Supplies">50</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2800,9 +2746,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_ghost_grognard_2" type="Normal">
-        <DBID>2298</DBID>
-        <DisplayNameID>61269</DisplayNameID>
-        <RolloverTextID>61270</RolloverTextID>
+        <DBID>2295</DBID>
+        <DisplayNameID>61261</DisplayNameID>
+        <RolloverTextID>61262</RolloverTextID>
         <Cost resourcetype="Supplies">75</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2814,9 +2760,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_ghost_grognard_3" type="Normal">
-        <DBID>2299</DBID>
-        <DisplayNameID>61271</DisplayNameID>
-        <RolloverTextID>61272</RolloverTextID>
+        <DBID>2296</DBID>
+        <DisplayNameID>61263</DisplayNameID>
+        <RolloverTextID>61264</RolloverTextID>
         <Cost resourcetype="Supplies">100</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2830,9 +2776,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_spectre_1" type="Normal">
-        <DBID>2300</DBID>
-        <DisplayNameID>61275</DisplayNameID>
-        <RolloverTextID>61276</RolloverTextID>
+        <DBID>2297</DBID>
+        <DisplayNameID>61267</DisplayNameID>
+        <RolloverTextID>61268</RolloverTextID>
         <Cost resourcetype="Supplies">100</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2843,9 +2789,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_spectre_2" type="Normal">
-        <DBID>2301</DBID>
-        <DisplayNameID>61277</DisplayNameID>
-        <RolloverTextID>61278</RolloverTextID>
+        <DBID>2298</DBID>
+        <DisplayNameID>61269</DisplayNameID>
+        <RolloverTextID>61270</RolloverTextID>
         <Cost resourcetype="Supplies">150</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2857,9 +2803,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_spectre_3" type="Normal">
-        <DBID>2302</DBID>
-        <DisplayNameID>61279</DisplayNameID>
-        <RolloverTextID>61280</RolloverTextID>
+        <DBID>2299</DBID>
+        <DisplayNameID>61271</DisplayNameID>
+        <RolloverTextID>61272</RolloverTextID>
         <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2873,9 +2819,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_revenant_1" type="Normal">
-        <DBID>2303</DBID>
-        <DisplayNameID>61283</DisplayNameID>
-        <RolloverTextID>61284</RolloverTextID>
+        <DBID>2300</DBID>
+        <DisplayNameID>61275</DisplayNameID>
+        <RolloverTextID>61276</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2886,9 +2832,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_revenant_2" type="Normal">
-        <DBID>2304</DBID>
-        <DisplayNameID>61285</DisplayNameID>
-        <RolloverTextID>61286</RolloverTextID>
+        <DBID>2301</DBID>
+        <DisplayNameID>61277</DisplayNameID>
+        <RolloverTextID>61278</RolloverTextID>
         <Cost resourcetype="Supplies">200</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2900,9 +2846,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_revenant_3" type="Normal">
-        <DBID>2305</DBID>
-        <DisplayNameID>61287</DisplayNameID>
-        <RolloverTextID>61288</RolloverTextID>
+        <DBID>2302</DBID>
+        <DisplayNameID>61279</DisplayNameID>
+        <RolloverTextID>61280</RolloverTextID>
         <Cost resourcetype="Supplies">300</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2916,9 +2862,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_prowler_1" type="Normal">
-        <DBID>2306</DBID>
-        <DisplayNameID>61291</DisplayNameID>
-        <RolloverTextID>61292</RolloverTextID>
+        <DBID>2303</DBID>
+        <DisplayNameID>61283</DisplayNameID>
+        <RolloverTextID>61284</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2929,9 +2875,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_prowler_2" type="Normal">
-        <DBID>2307</DBID>
-        <DisplayNameID>61293</DisplayNameID>
-        <RolloverTextID>61294</RolloverTextID>
+        <DBID>2304</DBID>
+        <DisplayNameID>61285</DisplayNameID>
+        <RolloverTextID>61286</RolloverTextID>
         <Cost resourcetype="Supplies">200</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2943,9 +2889,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_prowler_3" type="Normal">
-        <DBID>2308</DBID>
-        <DisplayNameID>61295</DisplayNameID>
-        <RolloverTextID>61296</RolloverTextID>
+        <DBID>2305</DBID>
+        <DisplayNameID>61287</DisplayNameID>
+        <RolloverTextID>61288</RolloverTextID>
         <Cost resourcetype="Supplies">300</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2959,9 +2905,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_wraith_aa_1" type="Normal">
-        <DBID>2309</DBID>
-        <DisplayNameID>61299</DisplayNameID>
-        <RolloverTextID>61300</RolloverTextID>
+        <DBID>2306</DBID>
+        <DisplayNameID>61291</DisplayNameID>
+        <RolloverTextID>61292</RolloverTextID>
         <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2972,9 +2918,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_wraith_aa_2" type="Normal">
-        <DBID>2310</DBID>
-        <DisplayNameID>61301</DisplayNameID>
-        <RolloverTextID>61302</RolloverTextID>
+        <DBID>2307</DBID>
+        <DisplayNameID>61293</DisplayNameID>
+        <RolloverTextID>61294</RolloverTextID>
         <Cost resourcetype="Supplies">400</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -2986,9 +2932,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_wraith_aa_3" type="Normal">
-        <DBID>2311</DBID>
-        <DisplayNameID>61303</DisplayNameID>
-        <RolloverTextID>61304</RolloverTextID>
+        <DBID>2308</DBID>
+        <DisplayNameID>61295</DisplayNameID>
+        <RolloverTextID>61296</RolloverTextID>
         <Cost resourcetype="Supplies">600</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3002,9 +2948,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_shadow_1" type="Normal">
-        <DBID>2312</DBID>
-        <DisplayNameID>61307</DisplayNameID>
-        <RolloverTextID>61308</RolloverTextID>
+        <DBID>2309</DBID>
+        <DisplayNameID>61299</DisplayNameID>
+        <RolloverTextID>61300</RolloverTextID>
         <Cost resourcetype="Supplies">175</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3015,9 +2961,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_shadow_2" type="Normal">
-        <DBID>2313</DBID>
-        <DisplayNameID>61309</DisplayNameID>
-        <RolloverTextID>61310</RolloverTextID>
+        <DBID>2310</DBID>
+        <DisplayNameID>61301</DisplayNameID>
+        <RolloverTextID>61302</RolloverTextID>
         <Cost resourcetype="Supplies">275</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3029,9 +2975,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_shadow_3" type="Normal">
-        <DBID>2314</DBID>
-        <DisplayNameID>61311</DisplayNameID>
-        <RolloverTextID>61312</RolloverTextID>
+        <DBID>2311</DBID>
+        <DisplayNameID>61303</DisplayNameID>
+        <RolloverTextID>61304</RolloverTextID>
         <Cost resourcetype="Supplies">425</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3045,9 +2991,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_wraith_lourd_1" type="Normal">
-        <DBID>2315</DBID>
-        <DisplayNameID>61315</DisplayNameID>
-        <RolloverTextID>61316</RolloverTextID>
+        <DBID>2312</DBID>
+        <DisplayNameID>61307</DisplayNameID>
+        <RolloverTextID>61308</RolloverTextID>
         <Cost resourcetype="Supplies">250</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3058,9 +3004,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_wraith_lourd_2" type="Normal">
-        <DBID>2316</DBID>
-        <DisplayNameID>61317</DisplayNameID>
-        <RolloverTextID>61318</RolloverTextID>
+        <DBID>2313</DBID>
+        <DisplayNameID>61309</DisplayNameID>
+        <RolloverTextID>61310</RolloverTextID>
         <Cost resourcetype="Supplies">400</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3073,9 +3019,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_wraith_lourd_3" type="Normal">
-        <DBID>2317</DBID>
-        <DisplayNameID>61319</DisplayNameID>
-        <RolloverTextID>61320</RolloverTextID>
+        <DBID>2314</DBID>
+        <DisplayNameID>61311</DisplayNameID>
+        <RolloverTextID>61312</RolloverTextID>
         <Cost resourcetype="Supplies">625</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3089,9 +3035,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_brute_fuelrod_1" type="Normal">
-        <DBID>2318</DBID>
-        <DisplayNameID>61323</DisplayNameID>
-        <RolloverTextID>61324</RolloverTextID>
+        <DBID>2315</DBID>
+        <DisplayNameID>61315</DisplayNameID>
+        <RolloverTextID>61316</RolloverTextID>
         <Cost resourcetype="Supplies">75</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3102,9 +3048,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_brute_fuelrod_2" type="Normal">
-        <DBID>2319</DBID>
-        <DisplayNameID>61325</DisplayNameID>
-        <RolloverTextID>61326</RolloverTextID>
+        <DBID>2316</DBID>
+        <DisplayNameID>61317</DisplayNameID>
+        <RolloverTextID>61318</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3116,9 +3062,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_brute_fuelrod_3" type="Normal">
-        <DBID>2320</DBID>
-        <DisplayNameID>61327</DisplayNameID>
-        <RolloverTextID>61328</RolloverTextID>
+        <DBID>2317</DBID>
+        <DisplayNameID>61319</DisplayNameID>
+        <RolloverTextID>61320</RolloverTextID>
         <Cost resourcetype="Supplies">175</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3132,9 +3078,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_elite_fuelrod_1" type="Normal">
-        <DBID>2321</DBID>
-        <DisplayNameID>61331</DisplayNameID>
-        <RolloverTextID>61332</RolloverTextID>
+        <DBID>2318</DBID>
+        <DisplayNameID>61323</DisplayNameID>
+        <RolloverTextID>61324</RolloverTextID>
         <Cost resourcetype="Supplies">75</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3145,9 +3091,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_elite_fuelrod_2" type="Normal">
-        <DBID>2322</DBID>
-        <DisplayNameID>61333</DisplayNameID>
-        <RolloverTextID>61334</RolloverTextID>
+        <DBID>2319</DBID>
+        <DisplayNameID>61325</DisplayNameID>
+        <RolloverTextID>61326</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3159,9 +3105,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_elite_fuelrod_3" type="Normal">
-        <DBID>2323</DBID>
-        <DisplayNameID>61335</DisplayNameID>
-        <RolloverTextID>61336</RolloverTextID>
+        <DBID>2320</DBID>
+        <DisplayNameID>61327</DisplayNameID>
+        <RolloverTextID>61328</RolloverTextID>
         <Cost resourcetype="Supplies">175</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3175,9 +3121,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_escouade_brutes_1" type="Normal">
-        <DBID>2324</DBID>
-        <DisplayNameID>61339</DisplayNameID>
-        <RolloverTextID>61340</RolloverTextID>
+        <DBID>2321</DBID>
+        <DisplayNameID>61331</DisplayNameID>
+        <RolloverTextID>61332</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3189,9 +3135,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_escouade_brutes_2" type="Normal">
-        <DBID>2325</DBID>
-        <DisplayNameID>61341</DisplayNameID>
-        <RolloverTextID>61342</RolloverTextID>
+        <DBID>2322</DBID>
+        <DisplayNameID>61333</DisplayNameID>
+        <RolloverTextID>61334</RolloverTextID>
         <Cost resourcetype="Supplies">200</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3204,9 +3150,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_escouade_brutes_3" type="Normal">
-        <DBID>2326</DBID>
-        <DisplayNameID>61343</DisplayNameID>
-        <RolloverTextID>61344</RolloverTextID>
+        <DBID>2323</DBID>
+        <DisplayNameID>61335</DisplayNameID>
+        <RolloverTextID>61336</RolloverTextID>
         <Cost resourcetype="Supplies">300</Cost><Cost resourcetype="Power">2</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3223,9 +3169,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_brutes_reacteurs_1" type="Normal">
-        <DBID>2327</DBID>
-        <DisplayNameID>61347</DisplayNameID>
-        <RolloverTextID>61348</RolloverTextID>
+        <DBID>2324</DBID>
+        <DisplayNameID>61339</DisplayNameID>
+        <RolloverTextID>61340</RolloverTextID>
         <Cost resourcetype="Supplies">75</Cost>
         <ResearchPoints>15</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3236,9 +3182,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_brutes_reacteurs_2" type="Normal">
-        <DBID>2328</DBID>
-        <DisplayNameID>61349</DisplayNameID>
-        <RolloverTextID>61350</RolloverTextID>
+        <DBID>2325</DBID>
+        <DisplayNameID>61341</DisplayNameID>
+        <RolloverTextID>61342</RolloverTextID>
         <Cost resourcetype="Supplies">125</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>25</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3250,9 +3196,9 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_amel_brutes_reacteurs_3" type="Normal">
-        <DBID>2329</DBID>
-        <DisplayNameID>61351</DisplayNameID>
-        <RolloverTextID>61352</RolloverTextID>
+        <DBID>2326</DBID>
+        <DisplayNameID>61343</DisplayNameID>
+        <RolloverTextID>61344</RolloverTextID>
         <Cost resourcetype="Supplies">175</Cost><Cost resourcetype="Power">1</Cost>
         <ResearchPoints>35</ResearchPoints>
         <Status>OBTAINABLE</Status>
@@ -3426,7 +3372,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_air_albatros_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_air_pelican_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_air_falcon_01</Target></Effect>
-      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_badger_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_scorpionLourd_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_warthogMissiles_01</Target></Effect>
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_veh_warthogGauss_01</Target></Effect>
@@ -3477,10 +3422,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_scorpionLourd_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_scorpionLourd_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_scorpionLourd_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
-      <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_badger_01</Target></Effect>
-      <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_badger_01</Target></Effect>
-      <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_badger_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_badger_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_falcon_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_falcon_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_air_falcon_01</Target></Effect>
@@ -3548,7 +3489,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <!-- IA (PLAN A-05) : troupes spéciales formables depuis le bâtiment de base, pour l'IA seulement -->
     <Add parent=".">
       <Tech name="corp_ia_cov" type="Normal">
-        <DBID>2378</DBID>
+        <DBID>2375</DBID>
         <ResearchPoints>0</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Effects>
@@ -3584,7 +3525,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
         </Effects>
       </Tech>
       <Tech name="corp_ia_unsc" type="Normal">
-        <DBID>2379</DBID>
+        <DBID>2376</DBID>
         <ResearchPoints>0</ResearchPoints>
         <Status>OBTAINABLE</Status>
         <Effects>
@@ -3598,7 +3539,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogGauss_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogMissiles_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_scorpionLourd_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_badger_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_falcon_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_pelican_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
           <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_albatros_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>

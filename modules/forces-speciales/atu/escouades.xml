@@ -1103,36 +1103,6 @@
 			<ConformToTerrain>false</ConformToTerrain>
 		</Selection>
         </Squad>
-<Squad name="unsc_veh_badger_01" dbid="65882">
-		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_scorpion</PortraitIcon>
-		<MinimapIcon size="8">Square</MinimapIcon>
-		<MinimapScale>1</MinimapScale>
-		<DisplayNameID>125372</DisplayNameID>
-		<RolloverTextID>125373</RolloverTextID>
-		<StatsNameID>25680</StatsNameID>
-		<PrereqTextID>60501</PrereqTextID>
-		<RoleTextID>504</RoleTextID>
-		<BuildPoints>30</BuildPoints>
-		<Cost resourcetype="Supplies">450</Cost>
-		<Cost resourcetype="Power">2</Cost>
-		<SubSelectSort>5200</SubSelectSort>
-		<LeashDistance>20</LeashDistance>
-		<LeashDeadzone>5</LeashDeadzone>
-		<LeashRecallDelay>2500</LeashRecallDelay>
-		<AggroDistance>0</AggroDistance>
-		<Birth spawnpoint="bone_spawnPoint01">Flyin</Birth>
-		<HPBar offset="0,10,0">UNSC_Health</HPBar>
-		<AbilityRecoveryBar Centered="UNSC_Ability_Centered">UNSC_Ability</AbilityRecoveryBar>
-		<VeterancyBar Centered="UNSC_Star_Centered">UNSC_Star</VeterancyBar>
-		<Units>
-			<Unit count="1" role="normal">unsc_veh_badger_01</Unit>
-		</Units>
-		<Flag>Repairable</Flag>
-		<Flag>KBAware</Flag>
-		<Selection>
-			<ConformToTerrain>true</ConformToTerrain>
-		</Selection>
-        </Squad>
 <Squad name="unsc_veh_scorpionheavy_01" dbid="882">
 		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\veh_scorpion</PortraitIcon>
 		<MinimapIcon size="8">Square</MinimapIcon>

@@ -4,7 +4,7 @@
 		<Name>RocketLauncher</Name>
 		<AttackRate>6</AttackRate>
 		<DamagePerSecond>80</DamagePerSecond>
-		<WeaponType>HornetMissileLaunhcer</WeaponType>
+		<WeaponType>Missile</WeaponType>
 		<Projectile>fx_proj_missile_01</Projectile>
 		<ImpactEffect size="Medium">unsc_rocket_01</ImpactEffect>
 		<MaxVelocityLead>5</MaxVelocityLead>
@@ -36,7 +36,7 @@
 		<Name>RocketLauncher2</Name>
 		<AttackRate>6</AttackRate>
 		<DamagePerSecond>80</DamagePerSecond>
-		<WeaponType>HornetMissileLaunhcer</WeaponType>
+		<WeaponType>Missile</WeaponType>
 		<Projectile>fx_proj_missile_01</Projectile>
 		<ImpactEffect size="Medium">unsc_rocket_01</ImpactEffect>
 		<MaxVelocityLead>5</MaxVelocityLead>
@@ -68,7 +68,7 @@
 		<Name>Laser</Name>
 		<AttackRate>0.5</AttackRate>
 		<DamagePerSecond>150</DamagePerSecond>
-		<WeaponType>SpartanLaser</WeaponType>
+		<WeaponType>Beam</WeaponType>
 		<Projectile>fx_proj_spartanlaser_01</Projectile>
 		<ImpactEffect size="Medium">unsc_spartanlaser_01</ImpactEffect>
 		<MaxVelocityLead>16</MaxVelocityLead>
@@ -117,7 +117,7 @@
 		<Name>Machinegun</Name>
 		<AttackRate>0.125</AttackRate>
 		<DamagePerSecond>160</DamagePerSecond>
-		<WeaponType>HornetTurret</WeaponType>
+		<WeaponType>SmallArms</WeaponType>
 		<Projectile>fx_proj_rotaryMG_01</Projectile>
 		<ImpactEffect size="Small">unsc_rifle_01</ImpactEffect>
 		<MaxVelocityLead>15</MaxVelocityLead>
