@@ -16,17 +16,15 @@
   <Patch target="data/tactics/corp_air_albatros_01.tactics" source="data/tactics/unsc_air_hornet_01.tactics">
     <Set path="Weapon[Name='RocketLauncher']/DamagePerSecond">120</Set>
     <Set path="Weapon[Name='RocketLauncher']/MaxRange">45</Set>
-    <Set path="Weapon[Name='Machinegun']/DamagePerSecond">90</Set>
     <Set path="Weapon[Name='Machinegun']/MaxRange">40</Set>
-    <Set path="Action[Name='MachinegunAttackAction']/ActionType">RangedAttack</Set>
+    <Set path="Weapon[Name='RocketLauncher']/AttackRate">3</Set>
+    <Set path="Weapon[Name='Machinegun']/DamagePerSecond">100</Set>
     <Remove path="Weapon[Name='LeftWingman']" all="true" />
     <Remove path="Weapon[Name='RightWingMan']" all="true" />
     <Remove path="Weapon[Name='ChaffWeapon']" all="true" />
-    <Remove path="Weapon/Hardpoint" all="true" />
     <Remove path="Action[Name='LeftWingmanAttackAction']" all="true" />
     <Remove path="Action[Name='RightWingmanAttackAction']" all="true" />
     <Remove path="Action[Name='Chaff']" all="true" />
-    <Remove path="Action[Name='MachinegunAttackAction']/PersistentActionType" all="true" />
     <Remove path="Tactic/PersistentAction[.='LeftWingmanAttackAction']" all="true" />
     <Remove path="Tactic/PersistentAction[.='RightWingmanAttackAction']" all="true" />
     <Remove path="Tactic/PersistentAction[.='Chaff']" all="true" />

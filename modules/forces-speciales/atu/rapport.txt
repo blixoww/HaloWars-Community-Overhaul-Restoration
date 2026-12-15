@@ -24,6 +24,24 @@ VultureBarrage → Basic
 VultureCannon → Explosive
 VultureMissles → AntiAir
 WraithMortar → Explosive
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/chingun.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/chingunpost.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/falcon_01.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/gun_l.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/gun_r.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/gunarm_l.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/gunarm_r.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/gunner_l.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/gunner_r.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/gunpost_l.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/gunpost_r.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/turbineL_01.ugx)
+texture unsc/infantry/marine_01/marine_01_df → /unsc/infantry/marine_01/marine01_df (art/unsc/air/falcon_01/turbineR_01.ugx)
+texture unsc/infantry/marine_01/marine_01_xf → /unsc/infantry/marine_01/marine01_xf (art/unsc/air/falcon_01/chingun.ugx)
+texture unsc/infantry/marine_01/marine_01_xf → /unsc/infantry/marine_01/marine01_xf (art/unsc/air/falcon_01/chingunpost.ugx)
+texture unsc/infantry/marine_01/marine_01_xf → /unsc/infantry/marine_01/marine01_xf (art/unsc/air/falcon_01/falcon_01.ugx)
+texture unsc/infantry/marine_01/marine_01_xf → /unsc/infantry/marine_01/marine01_xf (art/unsc/air/falcon_01/turbineL_01.ugx)
+texture unsc/infantry/marine_01/marine_01_xf → /unsc/infantry/marine_01/marine01_xf (art/unsc/air/falcon_01/turbineR_01.ugx)
 
 Écartés :
 art/covenant/air/banshee_01/banshee_01_df.ddx (cité par art/covenant/air/banshee_01/honorbanshee_damage_01.ugx) : le mod remplace le fichier du jeu → celui du jeu

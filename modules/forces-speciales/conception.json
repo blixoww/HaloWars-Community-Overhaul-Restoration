@@ -113,7 +113,8 @@
      "puissance": 3,
      "temps": 60
     }
-   ]
+   ],
+   "selection": "4"
   },
   "horde": {
    "nom_interne": "corp_inf_hordeGrognards_01",
@@ -277,7 +278,8 @@
      "temps": 60
     }
    ],
-   "laisse": 35
+   "laisse": 35,
+   "selection": "5"
   },
   "douglas": {
    "nom_interne": "corp_inf_douglas_01",
@@ -362,7 +364,8 @@
      "temps": 60
     }
    ],
-   "laisse": 35
+   "laisse": 35,
+   "selection": "5"
   },
   "jerome": {
    "nom_interne": "corp_inf_jerome_01",
@@ -447,7 +450,8 @@
      "temps": 60
     }
    ],
-   "laisse": 35
+   "laisse": 35,
+   "selection": "5"
   },
   "tireurs": {
    "nom_interne": "corp_inf_tireurs_01",
@@ -531,7 +535,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_inf_marinesniper_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_inf_marinesniper_01 (statistiques du mod)",
+   "selection": "2"
   },
   "marine_roquettes": {
    "nom_interne": "corp_inf_marineRoquettes_01",
@@ -615,7 +620,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_inf_marinerocket_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_inf_marinerocket_01 (statistiques du mod)",
+   "selection": "2"
   },
   "grenadier": {
    "nom_interne": "corp_inf_grenadier_01",
@@ -699,7 +705,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_inf_marinegrenade_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_inf_marinegrenade_01 (statistiques du mod)",
+   "selection": "2"
   },
   "warthog_lce": {
    "nom_interne": "corp_veh_warthogLCE_01",
@@ -783,7 +790,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : atu_unsc_veh_warthogLCE_01 (statistiques du mod)"
+   "_doc_source": "All The Units : atu_unsc_veh_warthogLCE_01 (statistiques du mod)",
+   "selection": "8"
   },
   "warthog_gauss": {
    "nom_interne": "corp_veh_warthogGauss_01",
@@ -867,7 +875,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_veh_warthoggauss_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_veh_warthoggauss_01 (statistiques du mod)",
+   "selection": "8"
   },
   "warthog_missiles": {
    "nom_interne": "corp_veh_warthogMissiles_01",
@@ -951,7 +960,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_veh_warthogrocket_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_veh_warthogrocket_01 (statistiques du mod)",
+   "selection": "8"
   },
   "scorpion_lourd": {
    "nom_interne": "corp_veh_scorpionLourd_01",
@@ -1035,7 +1045,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_veh_scorpionheavy_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_veh_scorpionheavy_01 (statistiques du mod)",
+   "selection": "10"
   },
   "falcon": {
    "nom_interne": "corp_air_falcon_01",
@@ -1225,7 +1236,8 @@
       240
      ]
     ]
-   }
+   },
+   "selection": "14"
   },
   "albatros": {
    "nom_interne": "corp_air_albatros_01",
@@ -1258,11 +1270,9 @@
      "Weapon[Name='LeftWingman']",
      "Weapon[Name='RightWingMan']",
      "Weapon[Name='ChaffWeapon']",
-     "Weapon/Hardpoint",
      "Action[Name='LeftWingmanAttackAction']",
      "Action[Name='RightWingmanAttackAction']",
      "Action[Name='Chaff']",
-     "Action[Name='MachinegunAttackAction']/PersistentActionType",
      "Tactic/PersistentAction[.='LeftWingmanAttackAction']",
      "Tactic/PersistentAction[.='RightWingmanAttackAction']",
      "Tactic/PersistentAction[.='Chaff']",
@@ -1279,16 +1289,16 @@
       45
      ],
      [
-      "Weapon[Name='Machinegun']/DamagePerSecond",
-      90
-     ],
-     [
       "Weapon[Name='Machinegun']/MaxRange",
       40
      ],
      [
-      "Action[Name='MachinegunAttackAction']/ActionType",
-      "RangedAttack"
+      "Weapon[Name='RocketLauncher']/AttackRate",
+      3
+     ],
+     [
+      "Weapon[Name='Machinegun']/DamagePerSecond",
+      100
      ]
     ],
     "ajouts": [
@@ -1385,9 +1395,14 @@
    ],
    "_doc_source": "unsc_air_albatross_01 : objet du jeu sans escouade ni tactiques (modèle avec seulement Idle). Escouade du Hornet, modèle de l'Albatross, action de réparation de l'Ingénieur (sans rayon covenant, animation Idle). PLAN R-07.",
    "unite_moins": [
-    "Hardpoint",
+    "Hardpoint[@name='LeftWingmanTurret']",
+    "Hardpoint[@name='RightWingmanTurret']",
+    "Hardpoint[@name='TurbineRL']",
+    "Hardpoint[@name='TurbineRR']",
+    "Hardpoint[@name='ChaffTurret']",
     "Flag[.='HasPivotingEngines']"
-   ]
+   ],
+   "selection": "14"
   },
   "hawk_roquettes": {
    "nom_interne": "corp_air_hawkRoquettes_01",
@@ -1483,7 +1498,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_air_rockethawk_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_air_rockethawk_01 (statistiques du mod)",
+   "selection": "12"
   },
   "pelican_roquettes": {
    "nom_interne": "corp_air_pelicanRoquettes_01",
@@ -1570,7 +1586,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_air_rocketpelicanGunship_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_air_rocketpelicanGunship_01 (statistiques du mod)",
+   "selection": "14"
   },
   "vulture_mjolnir": {
    "nom_interne": "corp_air_vultureMjolnir_01",
@@ -1657,7 +1674,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_air_Mjolnirvulture_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_air_Mjolnirvulture_01 (statistiques du mod)",
+   "selection": "16"
   },
   "warthog_transport": {
    "nom_interne": "corp_veh_warthogTransport_01",
@@ -1751,7 +1769,8 @@
      "<attach type=\"ModelRef\" name=\"PassengerTopR\" tobone=\"Bone_seat_r\" frombone=\"bone_seat\" syncanims=\"true\" disregardorient=\"false\" />",
      "<attach type=\"ModelRef\" name=\"PassengerTopB\" tobone=\"Bone_seat_b\" frombone=\"bone_seat\" syncanims=\"true\" disregardorient=\"false\" />"
     ]
-   }
+   },
+   "selection": "8"
   },
   "odst": {
    "nom_interne": "corp_inf_odst_01",
@@ -1924,7 +1943,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_inf_marineCommando_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_inf_marineCommando_01 (statistiques du mod)",
+   "selection": "4"
   },
   "mecha": {
    "nom_interne": "corp_inf_mecha_01",
@@ -2020,7 +2040,8 @@
      "Bone R Upperarm",
      "Bone L Upperarm"
     ]
-   }
+   },
+   "selection": "25"
   },
   "marines_pompe": {
    "nom_interne": "corp_inf_marinesPompe_01",
@@ -2104,7 +2125,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_inf_marineshotgun_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_inf_marineshotgun_01 (statistiques du mod)",
+   "selection": "2"
   },
   "grognards_fuelrod": {
    "nom_interne": "corp_inf_grognardsFuelRod_01",
@@ -2276,7 +2298,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_inf_jackalsquad_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_inf_jackalsquad_01 (statistiques du mod)",
+   "selection": "8"
   },
   "lance_grognards": {
    "nom_interne": "corp_inf_lanceGrognards_01",
@@ -2360,7 +2383,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_inf_gruntjackalsquad_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_inf_gruntjackalsquad_01 (statistiques du mod)",
+   "selection": "4"
   },
   "rangers": {
    "nom_interne": "corp_inf_eliteRanger_01",
@@ -2457,7 +2481,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_inf_eliteranger_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_inf_eliteranger_01 (statistiques du mod)",
+   "selection": "4"
   },
   "general_elite": {
    "nom_interne": "corp_inf_generalElite_01",
@@ -2541,7 +2566,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_inf_elitegeneral_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_inf_elitegeneral_01 (statistiques du mod)",
+   "selection": "13"
   },
   "banshee_temple": {
    "nom_interne": "corp_air_bansheeTemple_01",
@@ -2632,7 +2658,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_air_templeBanshee_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_air_templeBanshee_01 (statistiques du mod)",
+   "selection": "12"
   },
   "ghost_needler": {
    "nom_interne": "corp_veh_ghostNeedler_01",
@@ -2716,7 +2743,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_veh_needlerghost_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_veh_needlerghost_01 (statistiques du mod)",
+   "selection": "24"
   },
   "ghost_brute": {
    "nom_interne": "corp_veh_ghostBrute_01",
@@ -2800,7 +2828,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_veh_ghostbrute_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_veh_ghostbrute_01 (statistiques du mod)",
+   "selection": "24"
   },
   "ghost_grognard": {
    "nom_interne": "corp_veh_ghostGrognard_01",
@@ -2884,7 +2913,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_veh_ghost_grunt_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_veh_ghost_grunt_01 (statistiques du mod)",
+   "selection": "24"
   },
   "spectre": {
    "nom_interne": "corp_veh_spectre_01",
@@ -2977,7 +3007,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_veh_spectre_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_veh_spectre_01 (statistiques du mod)",
+   "selection": "24"
   },
   "revenant": {
    "nom_interne": "corp_veh_revenant_01",
@@ -3061,7 +3092,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_veh_revenant_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_veh_revenant_01 (statistiques du mod)",
+   "selection": "21"
   },
   "prowler": {
    "nom_interne": "corp_veh_prowler_01",
@@ -3145,7 +3177,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_veh_prowler_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_veh_prowler_01 (statistiques du mod)",
+   "selection": "24"
   },
   "wraith_aa": {
    "nom_interne": "corp_veh_wraithAA_01",
@@ -3236,7 +3269,8 @@
     "ajouter": [
      "<attach type=\"ModelRef\" name=\"Turret\" tobone=\"Bone Wraith PlasmaTurret\" frombone=\"GrannyRootBone\" syncanims=\"true\" disregardorient=\"false\" />"
     ]
-   }
+   },
+   "selection": "21"
   },
   "shadow": {
    "nom_interne": "corp_veh_shadow_01",
@@ -3320,7 +3354,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_veh_shadow_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_veh_shadow_01 (statistiques du mod)",
+   "selection": "21"
   },
   "wraith_lourd": {
    "nom_interne": "corp_veh_wraithLourd_01",
@@ -3408,7 +3443,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_veh_heavywraith_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_veh_heavywraith_01 (statistiques du mod)",
+   "selection": "21"
   },
   "brute_fuelrod": {
    "nom_interne": "corp_inf_bruteFuelRod_01",
@@ -3501,7 +3537,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_inf_brutefuelrod_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_inf_brutefuelrod_01 (statistiques du mod)",
+   "selection": "15"
   },
   "elite_fuelrod": {
    "nom_interne": "corp_inf_eliteFuelRod_01",
@@ -3585,7 +3622,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cov_inf_elitefuelrod_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cov_inf_elitefuelrod_01 (statistiques du mod)",
+   "selection": "4"
   },
   "escouade_brutes": {
    "nom_interne": "corp_inf_escouadeBrutes_01",
@@ -3669,7 +3707,8 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : cpgn_inf_brutesquad_01 (statistiques du mod)"
+   "_doc_source": "All The Units : cpgn_inf_brutesquad_01 (statistiques du mod)",
+   "selection": "15"
   },
   "brutes_reacteurs": {
    "nom_interne": "corp_inf_brutesReacteurs_01",

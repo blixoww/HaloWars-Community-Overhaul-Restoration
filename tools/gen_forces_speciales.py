@@ -371,7 +371,8 @@ def icones_hud(vanilla: Path, spec: dict, copies_par: dict, amel: dict) -> str:
         cands = [src, src.removeprefix("atu_")] + unites
         tex = next((ic["texture"] for c in cands for ic in (atu_ic.get(c.lower(), {}), van.get(c.lower(), {}))
                     if ic.get("texture")), None)
-        sel = next((ic["selection"] for c in cands for ic in (atu_ic.get(c.lower(), {}), van.get(c.lower(), {}))
+        # cercle de sélection au sol (image de hud_decal/decal_sets/hud_selection.gfx) : sans lui, cercle générique
+        sel = e.get("selection") or next((ic["selection"] for c in cands for ic in (atu_ic.get(c.lower(), {}), van.get(c.lower(), {}))
                     if ic.get("selection")), None)
         fac = "cov" if e["naissance"].startswith("cov") else "unsc"
         for owner in [e["nom_interne"]] + copies_par.get(cle, []):

@@ -14,6 +14,8 @@
       <attach type="ParticleFile" name="effects\vehicle_fx\unsc\albatross\jets_01" tobone="bone_FX02" syncanims="false" disregardorient="false" />
       <attach type="ParticleFile" name="effects\vehicle_fx\unsc\albatross\jets_01" tobone="bone_FX03" syncanims="false" disregardorient="false" />
       <attach type="ParticleFile" name="effects\vehicle_fx\unsc\albatross\jets_01" tobone="bone_FX04" syncanims="false" disregardorient="false" />
+      <attach type="ModelRef" name="Turret" tobone="BoneAlbotross" frombone="GrannyRootBone" syncanims="true" disregardorient="false" />
+      <attach type="ModelRef" name="Rocket" tobone="BoneAlbotross" frombone="GrannyRootBone" syncanims="true" disregardorient="false" />
     </component>
     <anim type="Idle" exitAction="Loop" tweenTime="0" tweenToAnimation="">
       <asset type="Anim">
@@ -23,28 +25,155 @@
     </anim>
     <anim type="MachinegunAttack" exitAction="Loop" tweenTime="0" tweenToAnimation="MachinegunAttack">
       <asset type="Anim">
-        <file>unsc\air\albatross_01\idle_01</file>
+        <file>unsc\air\hornet_01\machinegun_attack_01</file>
         <weight>1</weight>
-        <tag type="Sound" start="0" position="0.1" end="1" name="play_weapon_unsc_hornet_minigun" tobone="bone_FX01" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
-        <tag type="Attack" start="0" position="0.1" end="1" tobone="bone_FX01" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
-        <tag type="Sound" start="0" position="0.35" end="1" name="play_weapon_unsc_hornet_minigun" tobone="bone_FX02" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
-        <tag type="Attack" start="0" position="0.35" end="1" tobone="bone_FX02" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
-        <tag type="Sound" start="0" position="0.6" end="1" name="play_weapon_unsc_hornet_minigun" tobone="bone_FX03" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
-        <tag type="Attack" start="0" position="0.6" end="1" tobone="bone_FX03" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
-        <tag type="Sound" start="0" position="0.85" end="1" name="play_weapon_unsc_hornet_minigun" tobone="bone_FX04" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
-        <tag type="Attack" start="0" position="0.85" end="1" tobone="bone_FX04" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
       </asset>
-      <attach type="ParticleFile" name="effects\vehicle_fx\unsc\hornet\chaingunmuzzle_02" tobone="bone_FX01" syncanims="false" disregardorient="false" />
-      <attach type="ParticleFile" name="effects\vehicle_fx\unsc\hornet\chaingunmuzzle_02" tobone="bone_FX03" syncanims="false" disregardorient="false" />
     </anim>
     <anim type="RocketAttack" exitAction="Transition" tweenTime="5" tweenToAnimation="RocketAttack">
       <asset type="Anim">
-        <file>unsc\air\albatross_01\idle_02</file>
+        <file>unsc\air\hornet_01\idle_01</file>
         <weight>1</weight>
-        <tag type="Sound" start="0" position="0.2" end="1" name="play_unsc_hornet_rocket" tobone="bone_FX02" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
-        <tag type="Attack" start="0" position="0.2" end="1" tobone="bone_FX02" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
-        <tag type="Sound" start="0" position="0.6" end="1" name="play_unsc_hornet_rocket" tobone="bone_FX03" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
-        <tag type="Attack" start="0" position="0.6" end="1" tobone="bone_FX03" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+      </asset>
+    </anim>
+    <anim type="Walk" exitAction="Loop" tweenTime="20" tweenToAnimation="Walk">
+      <asset type="Anim">
+        <file>unsc\air\albatross_01\idle_01</file>
+        <weight>1</weight>
+      </asset>
+    </anim>
+    <anim type="Jog" exitAction="Loop" tweenTime="20" tweenToAnimation="Jog">
+      <asset type="Anim">
+        <file>unsc\air\albatross_01\idle_01</file>
+        <weight>1</weight>
+      </asset>
+    </anim>
+    <anim type="Run" exitAction="Loop" tweenTime="20" tweenToAnimation="Run">
+      <asset type="Anim">
+        <file>unsc\air\albatross_01\idle_01</file>
+        <weight>1</weight>
+      </asset>
+    </anim>
+  </model>
+  <model name="Turret">
+    <component>
+      <logic type="Tech">
+        <logicdata value="unsc_hornet_upgrade3" modelref="" weight="1">
+          <asset type="Model">
+            <uvOffset channel="0" uOfs="0" vOfs="0" />
+            <uvOffset channel="1" uOfs="0" vOfs="0" />
+            <uvOffset channel="2" uOfs="0" vOfs="0" />
+            <file>unsc\air\hornet_01\hornet_mg_01</file>
+          </asset>
+        </logicdata>
+        <logicdata value="unsc_hornet_upgrade2" modelref="" weight="1">
+          <asset type="Model">
+            <uvOffset channel="0" uOfs="0" vOfs="0" />
+            <uvOffset channel="1" uOfs="0" vOfs="0" />
+            <uvOffset channel="2" uOfs="0" vOfs="0" />
+            <file>unsc\air\hornet_01\hornet_mg_01</file>
+          </asset>
+        </logicdata>
+        <logicdata value="" modelref="" weight="1">
+          <asset type="Model">
+            <uvOffset channel="0" uOfs="0" vOfs="0" />
+            <uvOffset channel="1" uOfs="0" vOfs="0" />
+            <uvOffset channel="2" uOfs="0" vOfs="0" />
+            <file>unsc\air\hornet_01\hornet_mg_01</file>
+          </asset>
+        </logicdata>
+      </logic>
+      <asset type="Model">
+        <uvOffset channel="0" uOfs="0" vOfs="0" />
+        <uvOffset channel="1" uOfs="0" vOfs="0" />
+        <uvOffset channel="2" uOfs="0" vOfs="0" />
+        <file>unsc\air\hornet_01\hornet_mg_01</file>
+      </asset>
+    </component>
+    <anim type="MachinegunAttack" exitAction="Loop" tweenTime="0" tweenToAnimation="MachinegunAttack">
+      <asset type="Anim">
+        <file>unsc\air\hornet_01\machinegun_attack_01</file>
+        <weight>1</weight>
+        <tag type="Sound" start="0" position="0.03" end="1" name="play_weapon_unsc_hornet_minigun" tobone="GrannyRootBone" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Attack" start="0" position="0.031" end="1" tobone="bonelaunchpoint04" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+      </asset>
+      <attach type="ParticleFile" name="effects\vehicle_fx\unsc\hornet\chaingunmuzzle_02" tobone="bonelaunchpoint04" syncanims="false" disregardorient="false" />
+    </anim>
+    <anim type="Prefire" exitAction="Transition" tweenTime="5" tweenToAnimation="MachinegunAttack">
+      <asset type="Anim">
+        <file>unsc\air\hornet_01\machinegun_attack_01</file>
+        <weight>1</weight>
+      </asset>
+    </anim>
+    <anim type="Postfire" exitAction="Transition" tweenTime="5" tweenToAnimation="Idle">
+      <asset type="Anim">
+        <file>unsc\air\hornet_01\machinegun_attack_01</file>
+        <weight>1</weight>
+      </asset>
+    </anim>
+  </model>
+  <model name="Rocket">
+    <component>
+      <logic type="Tech">
+        <logicdata value="unsc_hornet_upgrade3" modelref="" weight="1">
+          <asset type="Model">
+            <uvOffset channel="0" uOfs="0" vOfs="0" />
+            <uvOffset channel="1" uOfs="0" vOfs="0" />
+            <uvOffset channel="2" uOfs="0" vOfs="0" />
+            <file>unsc\air\hornet_01\hornet_rpg_01</file>
+          </asset>
+        </logicdata>
+        <logicdata value="unsc_hornet_upgrade2" modelref="" weight="1">
+          <asset type="Model">
+            <uvOffset channel="0" uOfs="0" vOfs="0" />
+            <uvOffset channel="1" uOfs="0" vOfs="0" />
+            <uvOffset channel="2" uOfs="0" vOfs="0" />
+            <file>unsc\air\hornet_01\hornet_rpg_01</file>
+          </asset>
+        </logicdata>
+        <logicdata value="" modelref="" weight="1">
+          <asset type="Model">
+            <uvOffset channel="0" uOfs="0" vOfs="0" />
+            <uvOffset channel="1" uOfs="0" vOfs="0" />
+            <uvOffset channel="2" uOfs="0" vOfs="0" />
+            <file>unsc\air\hornet_01\hornet_rpg_01</file>
+          </asset>
+        </logicdata>
+      </logic>
+      <asset type="Model">
+        <uvOffset channel="0" uOfs="0" vOfs="0" />
+        <uvOffset channel="1" uOfs="0" vOfs="0" />
+        <uvOffset channel="2" uOfs="0" vOfs="0" />
+        <file>unsc\air\hornet_01\hornet_rpg_01</file>
+      </asset>
+    </component>
+    <anim type="RocketAttack" exitAction="Transition" tweenTime="5" tweenToAnimation="RocketAttack">
+      <asset type="Anim">
+        <file>unsc\air\hornet_01\idle_01</file>
+        <weight>1</weight>
+        <tag type="Sound" start="0" position="0.2" end="1" name="play_unsc_hornet_rocket" tobone="bonelaunchpoint01" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Attack" start="0" position="0.2" end="1" tobone="bonelaunchpoint01" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Attack" start="0" position="0.2" end="1" tobone="bonelaunchpoint02" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Sound" start="0" position="0.2" end="1" name="play_unsc_hornet_rocket" tobone="bonelaunchpoint02" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+      </asset>
+      <asset type="Anim">
+        <file>unsc\air\hornet_01\idle_02</file>
+        <weight>1</weight>
+        <tag type="Attack" start="0" position="0.113" end="1" tobone="bonelaunchpoint02" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Sound" start="0" position="0.118" end="1" name="play_unsc_hornet_rocket" tobone="bonelaunchpoint02" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Sound" start="0" position="0.21" end="1" name="play_unsc_hornet_rocket" tobone="bonelaunchpoint01" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Attack" start="0" position="0.213" end="1" tobone="bonelaunchpoint01" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+      </asset>
+    </anim>
+    <anim type="SpecialRocketAttack" exitAction="Loop" tweenTime="5" tweenToAnimation="RocketAttack">
+      <asset type="Anim">
+        <file>unsc\air\hornet_01\specialRocketAttack_01</file>
+        <weight>1</weight>
+        <tag type="Light" start="0" position="0.35" end="1" name="unsc\infantry\marine_01\marineAttack2" tobone="bonelaunchpoint01" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Sound" start="0" position="0.35" end="1" name="play_unsc_hornet_rocket" tobone="GrannyRootBone" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Attack" start="0" position="0.35" end="1" tobone="bonelaunchpoint01" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Light" start="0" position="0.35" end="1" name="unsc\infantry\marine_01\marineAttack2" tobone="bonelaunchpoint02" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Attack" start="0" position="0.35" end="1" tobone="bonelaunchpoint02" checkvisible="false" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
+        <tag type="Sound" start="0" position="0.35" end="1" name="play_unsc_hornet_rocket" tobone="GrannyRootBone" checkvisible="true" lockToGround="false" attach="false" disregardorient="false" force="0" force2="0" lifespan="0.25" loop="false" checkSelected="false" checkFOW="true" />
       </asset>
     </anim>
   </model>

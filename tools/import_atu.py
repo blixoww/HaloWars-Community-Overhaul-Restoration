@@ -270,12 +270,42 @@ def main() -> int:
         n = TYPES_ARMES.get(t, "Basic")
         corriges.add(f"{t} → {n}")
         return f"<WeaponType>{n}</WeaponType>"
+    def textures_sans_separateur(brut: bytes, dest: Path, rel: str) -> bytes:
+        """Texture citée sans « \\ » ni « / » initial (marines du Falcon : « unsc/infantry/... ») : le jeu ne la
+        trouve pas (modèle blanc). Le .ugx ne peut pas changer de longueur : le nom devient « /chemin » en ôtant un
+        « _ » du nom de fichier, et la texture est recopiée sous ce nom."""
+        for m in set(re.findall(rb"(?<=\x00)([A-Za-z][A-Za-z0-9_]*(?:/[A-Za-z0-9_]+)+_(?:df|xf|nm|sp|em|op))(?=\x00)", brut)):
+            ref = m.decode()
+            d, f = ref.rsplit("/", 1)
+            racine, suf = f[:-3], f[-3:]
+            if "_" not in racine:
+                continue
+            i = racine.index("_")
+            nouveau = f"/{d}/{racine[:i]}{racine[i + 1:]}{suf}"
+            assert len(nouveau) == len(ref)
+            src_tex = f"art/{ref}.ddx"
+            if src_tex.lower() in zi and etat(src_tex) == "mod":
+                donnees = lire(src_tex)
+            elif (VAN / src_tex).is_file():
+                donnees = (VAN / src_tex).read_bytes()
+            else:
+                manques.append(f"{src_tex} (texture de {rel})")
+                continue
+            sortie = dest / f"art{nouveau}.ddx"
+            sortie.parent.mkdir(parents=True, exist_ok=True)
+            sortie.write_bytes(donnees)
+            brut = brut.replace(b"\x00" + m + b"\x00", b"\x00" + nouveau.encode() + b"\x00")
+            corriges.add(f"texture {ref} → {nouveau} ({rel})")
+        return brut
+
     for k, (src, rel) in fichiers.items():
         cible = dest / rel
         cible.parent.mkdir(parents=True, exist_ok=True)
         brut = z.read(PRE + src)
         if k.endswith(".tactics"):
             brut = re.sub(r"<WeaponType>\s*([^<\s]+)\s*</WeaponType>", corrige, brut.decode("utf-8", "ignore")).encode("utf-8")
+        elif k.endswith(".ugx"):
+            brut = textures_sans_separateur(brut, dest, rel)
         cible.write_bytes(brut)
     taille = sum(zi[src.lower()].file_size for src, _ in fichiers.values())
     rapport = [f"Escouades : {len(escouades)} — {', '.join(sorted(escouades))}",
