@@ -283,6 +283,10 @@ class ForcesSpeciales(unittest.TestCase):
         conception = json.loads((racine / "modules/forces-speciales/conception.json").read_text("utf-8"))
         objects = {o.get("name").lower(): o for o in ET.parse(vanilla / "data/objects.xml").getroot()}
         escouades = {(q.get("name") or "").lower(): q for q in ET.parse(vanilla / "data/squads.xml").getroot()}
+        atu = racine / "modules/forces-speciales/atu"  # troupes reprises d'All The Units
+        if (atu / "objets.xml").exists():
+            objects.update({o.get("name").lower(): o for o in ET.parse(atu / "objets.xml").getroot()})
+            escouades.update({q.get("name").lower(): q for q in ET.parse(atu / "escouades.xml").getroot()})
         for cle, e in conception["escouades"].items():
             with self.subTest(cle):
                 bloc = re.split(rf"Squad\[@name='[^']*'\]\" set-name=\"{e['nom_interne']}\"", patch)[1].split("<!--", 1)[0]

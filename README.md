@@ -69,3 +69,7 @@ python -m venv .venv; .venv\Scripts\python -m pip install numpy pyinstaller pefi
 
 Un module = `modules/<id>/module.json` + `patches/*.xml` (opérations `Add`, `Set`, `Remove`, `Replace`, avec des chemins XPath insensibles à la casse) + `files/` (fichiers entiers).
 Le format est décrit en tête de `tools/hwtools/patch.py` et de `tools/hwtools/modules.py`.
+
+## Crédits
+
+Certaines troupes du module `forces-speciales` (Pélican de combat, Esprit armé, Falcon, ODST, Élites Rangers, Spectre, Revenant) reprennent les définitions, modèles et textures du mod **All The Units** (`tools/import_atu.py`, liste dans `modules/forces-speciales/atu/rapport.txt`). Mention à conserver, et accord de ses auteurs à obtenir avant toute version publique.

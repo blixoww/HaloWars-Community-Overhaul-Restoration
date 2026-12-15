@@ -2,7 +2,7 @@
   "id": "forces-speciales",
   "nom": "Forces spéciales (sous-menu des bâtiments de production)",
   "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué (troupes spéciales et, à venir, leurs améliorations) ; « Retour » rétablit le menu normal. Caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant. Une unité exclusive par leader ; héros limités à un exemplaire. Généré depuis conception.json.",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "dependances": [],
   "incompatibilites": [],
   "editions": [
@@ -48,14 +48,14 @@
     "activer_esprit": {
       "type": "bool",
       "defaut": true,
-      "description": "ESPRIT disponible"
+      "description": "ESPRIT ARMÉ disponible"
     },
     "cout_esprit": {
       "type": "int",
-      "defaut": 300,
+      "defaut": 350,
       "min": 0,
       "max": 10000,
-      "description": "Coût en ravitaillement : ESPRIT"
+      "description": "Coût en ravitaillement : ESPRIT ARMÉ"
     },
     "activer_alice": {
       "type": "bool",
@@ -132,14 +132,14 @@
     "activer_pelican": {
       "type": "bool",
       "defaut": true,
-      "description": "PÉLICAN disponible"
+      "description": "PÉLICAN DE COMBAT disponible"
     },
     "cout_pelican": {
       "type": "int",
-      "defaut": 150,
+      "defaut": 450,
       "min": 0,
       "max": 10000,
-      "description": "Coût en ravitaillement : PÉLICAN"
+      "description": "Coût en ravitaillement : PÉLICAN DE COMBAT"
     },
     "activer_essaim": {
       "type": "bool",
@@ -188,18 +188,6 @@
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : MILICE COLONIALE"
-    },
-    "activer_omega": {
-      "type": "bool",
-      "defaut": true,
-      "description": "SPARTAN OMÉGA disponible"
-    },
-    "cout_omega": {
-      "type": "int",
-      "defaut": 450,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : SPARTAN OMÉGA"
     },
     "activer_sentinelles": {
       "type": "bool",
@@ -308,6 +296,66 @@
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : ALBATROS"
+    },
+    "activer_falcon": {
+      "type": "bool",
+      "defaut": true,
+      "description": "FALCON disponible"
+    },
+    "cout_falcon": {
+      "type": "int",
+      "defaut": 300,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : FALCON"
+    },
+    "activer_odst": {
+      "type": "bool",
+      "defaut": true,
+      "description": "ODST disponible"
+    },
+    "cout_odst": {
+      "type": "int",
+      "defaut": 250,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : ODST"
+    },
+    "activer_rangers": {
+      "type": "bool",
+      "defaut": true,
+      "description": "ÉLITES RANGERS disponible"
+    },
+    "cout_rangers": {
+      "type": "int",
+      "defaut": 225,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : ÉLITES RANGERS"
+    },
+    "activer_spectre": {
+      "type": "bool",
+      "defaut": true,
+      "description": "SPECTRE disponible"
+    },
+    "cout_spectre": {
+      "type": "int",
+      "defaut": 250,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : SPECTRE"
+    },
+    "activer_revenant": {
+      "type": "bool",
+      "defaut": true,
+      "description": "REVENANT disponible"
+    },
+    "cout_revenant": {
+      "type": "int",
+      "defaut": 275,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : REVENANT"
     },
     "renfort_pv": {
       "type": "float",

@@ -1,0 +1,142 @@
+Escouades : 7 — cov_air_spirit_02, cov_inf_eliteranger_01, cov_veh_revenant_01, cov_veh_spectre_01, unsc_air_falcon_01, unsc_air_pelicanGunship_01, unsc_inf_odst_01
+Objets : 10 — cov_air_spirit_02, cov_inf_eliteranger_01, cov_veh_revenant_01, cov_veh_spectre_01, fx_proj_SpectreCannon_01, fx_proj_revenantMortar_01, unsc_air_falcon_01, unsc_air_pelicanGunship_01, unsc_inf_odstbr_01, unsc_inf_odstshotgun_01
+Types d'armes : 0 — 
+Fichiers : 74 (27.6 Mo)
+
+Écartés :
+art/covenant/infantry/elite_01/elite_01.vis (cité par art/covenant/infantry/eliteranger_01/eliteranger_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/covenant/vehicle/spectre_01/spectre_01.vis (cité par art/covenant/vehicle/spectre_01/atu_spectre_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/cov/brute/jetpackthrust_01.pfx (cité par art/covenant/infantry/brute_01/brutejumppack_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/cov/brute/jetpackthrust_01.pfx (cité par art/covenant/infantry/eliteranger_01/eliteranger_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/cov/brute/muzzleblast.pfx (cité par art/covenant/infantry/brute_01/brutejumppack_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/cov/generic/spawninf_01.pfx (cité par art/covenant/infantry/brute_01/brutejumppack_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/cov/generic/spawninf_01.pfx (cité par art/covenant/infantry/eliteranger_01/eliteranger_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/cov/generic/spawnveh_01.pfx (cité par art/covenant/vehicle/revenant_01/revenant_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/cov/generic/spawnveh_01.pfx (cité par art/covenant/vehicle/spectre_01/atu_spectre_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/cov/jackal/beamrifle_muzzleblast_01.pfx (cité par art/covenant/infantry/eliteranger_01/eliteranger_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/cov/jackal/carbine_muzzleblast_01.pfx (cité par art/covenant/infantry/eliteranger_01/eliteranger_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/cov/wraith/mortar_muzzleblast_01.pfx (cité par art/covenant/vehicle/revenant_01/revenant_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/marine/muzzleblast.pfx (cité par art/unsc/air/falcon_01/atu_falcon_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/marine/muzzleblast.pfx (cité par art/unsc/infantry/odst_01/odstbr_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/marine/shotgunblast_01.pfx (cité par art/unsc/infantry/odst_01/odstshotgun_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/marine/shotgunshell_01.pfx (cité par art/unsc/infantry/odst_01/odstshotgun_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/medic/medicheal_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/medic/medicheal_02.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/odst/missilelaunch_01.pfx (cité par art/unsc/infantry/odst_01/odstbr_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/odst/missilelaunch_01.pfx (cité par art/unsc/infantry/odst_01/odstshotgun_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/repair_01.pfx (cité par art/covenant/air/spirit_01/spirit_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/repair_01.pfx (cité par art/covenant/infantry/brute_01/brutejumppack_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/repair_01.pfx (cité par art/covenant/infantry/eliteranger_01/eliteranger_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/repair_01.pfx (cité par art/unsc/infantry/odst_01/odstbr_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/repair_01.pfx (cité par art/unsc/infantry/odst_01/odstshotgun_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/spartan/spartanlasercharge_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/spartan/spartanlasermuzzle_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/unit_fx/unsc/spartan/targetlaser_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/cov/banshee/thruster.pfx (cité par art/covenant/vehicle/spectre_01/atu_spectre_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/cov/ghost/boostglow_01.pfx (cité par art/covenant/vehicle/revenant_01/revenant_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/cov/spirit/energyfield_01.pfx (cité par art/covenant/air/spirit_01/spirit_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/cov/turret/shademuzzleblast_01.pfx (cité par art/covenant/vehicle/spectre_01/atu_spectre_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/hornet/chaingunmuzzle_02.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/hornet/rotorblades_01.pfx (cité par art/unsc/air/falcon_01/falcon_rotors_01.pfx) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/hoverjets_fl_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/hoverjets_fr_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/hoverjets_rl_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/hoverjets_rr_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/idlejets_fl_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/idlejets_fr_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/idlejets_rl_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/idlejets_rr_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/jets_fl_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/jets_fr_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/jets_rl_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/jets_rr_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/effects/vehicle_fx/unsc/pelican/redblinkinglight_01.pfx (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/unsc/air/falcon_01/falcon_01.vis (cité par art/unsc/air/falcon_01/atu_falcon_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/unsc/air/pelican_01/pelican_01.vis (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/unsc/building/turretaa_01/turretaa_01.vis (cité par art/unsc/air/pelican_01/pelicangunship_02.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/unsc/infantry/marine_01/marine_01.vis (cité par art/unsc/infantry/odst_01/odstbr_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/unsc/infantry/marine_01/marine_01.vis (cité par art/unsc/infantry/odst_01/odstshotgun_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/unsc/infantry/odst_01/odst_01.vis (cité par art/unsc/infantry/odst_01/odstbr_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/unsc/infantry/odst_01/odst_01.vis (cité par art/unsc/infantry/odst_01/odstshotgun_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+art/unsc/infantry/weapons_01/assault_rifle_01/assault_rifle_01.vis (cité par art/unsc/infantry/odst_01/odstshotgun_01.vis) : le mod remplace le fichier du jeu → celui du jeu
+capacité CovSpectreBoost (objet cov_veh_spectre_01) : inconnue du jeu → retirée
+data/tactics/fx_proj_revenantMortar_01.tactics (objet fx_proj_revenantMortar_01) : absent du mod → Tactics retiré
+
+Manques :
+art/unsc/vehicle/spectre_01/turret_idle_01.* (cité par art/covenant/vehicle/spectre_01/atu_spectre_01.vis)
+
+Fichiers :
+art/covenant/air/spirit_01/spirit_02.vis
+art/covenant/infantry/brute_01/bruteJumpPack_01.vis
+art/covenant/infantry/brute_01/brute_jumppack_01.ugx
+art/covenant/infantry/brute_01/brute_jumppack_01_df.ddx
+art/covenant/infantry/brute_01/brute_jumppack_01_xf.ddx
+art/covenant/infantry/eliteranger_01/eliteranger_01.vis
+art/covenant/infantry/weapons_01/bruteshot_01/bruteshot_01.ugx
+art/covenant/infantry/weapons_01/bruteshot_01/bruteshot_02_df.ddx
+art/covenant/infantry/weapons_01/plasma_pistol_01/plasma_pistol_02_df.ddx
+art/covenant/infantry/weapons_01/plasma_rifle_01/plasmarifle_02_df.ddx
+art/covenant/infantry/weapons_01/plasma_rifle_01/plasmarifle_red_02_df.ddx
+art/covenant/vehicle/revenant_01/death_01.uax
+art/covenant/vehicle/revenant_01/driver_01.ugx
+art/covenant/vehicle/revenant_01/driver_death_01.uax
+art/covenant/vehicle/revenant_01/driver_idle_01.uax
+art/covenant/vehicle/revenant_01/evade_left_01.uax
+art/covenant/vehicle/revenant_01/evade_right_01.uax
+art/covenant/vehicle/revenant_01/idle_01.uax
+art/covenant/vehicle/revenant_01/mortarAttack_01.uax
+art/covenant/vehicle/revenant_01/revenant_01.vis
+art/covenant/vehicle/revenant_01/revenant_01_df.ddx
+art/covenant/vehicle/revenant_01/revenant_01_xf.ddx
+art/covenant/vehicle/revenant_01/revenant_turret_01.ugx
+art/covenant/vehicle/revenant_01/revenant_turret_idle_01.uax
+art/covenant/vehicle/spectre_01/atu_spectre_01.vis
+art/covenant/vehicle/spectre_01/death_01.uax
+art/covenant/vehicle/spectre_01/driver_01.ugx
+art/covenant/vehicle/spectre_01/driver_death_01.uax
+art/covenant/vehicle/spectre_01/driver_idle_01.uax
+art/covenant/vehicle/spectre_01/gunner_01.ugx
+art/covenant/vehicle/spectre_01/gunner_death_01.uax
+art/covenant/vehicle/spectre_01/gunner_idle_01.uax
+art/covenant/vehicle/spectre_01/idle_01.uax
+art/covenant/vehicle/spectre_01/spectre_01_df.ddx
+art/covenant/vehicle/spectre_01/spectre_01_xf.ddx
+art/covenant/vehicle/spectre_01/spectre_turret_01.ugx
+art/effects/projectiles/cov/revenantMortar_01/revenantmortar_01.vis
+art/unsc/air/falcon_01/atu_falcon_01.vis
+art/unsc/air/falcon_01/chingun.ugx
+art/unsc/air/falcon_01/chingunpost.ugx
+art/unsc/air/falcon_01/falcon_rig_idle_01.uax
+art/unsc/air/falcon_01/falcon_rig_idle_02.uax
+art/unsc/air/falcon_01/falcon_rig_idle_03.uax
+art/unsc/air/falcon_01/falcon_rig_idle_04.uax
+art/unsc/air/falcon_01/falcon_rig_idle_05.uax
+art/unsc/air/falcon_01/falcon_rig_idle_06.uax
+art/unsc/air/falcon_01/falcon_rig_mgattack_01.uax
+art/unsc/air/falcon_01/falcon_rotors_01.pfx
+art/unsc/air/falcon_01/falcon_rotors_blur.ddx
+art/unsc/air/falcon_01/falcon_thrust_01.pfx
+art/unsc/air/falcon_01/falcon_thrust_big_01.pfx
+art/unsc/air/falcon_01/falcon_thrustrear_01.pfx
+art/unsc/air/falcon_01/falcon_thrustrear_big_01.pfx
+art/unsc/air/falcon_01/gun_l.ugx
+art/unsc/air/falcon_01/gun_r.ugx
+art/unsc/air/falcon_01/gunarm_l.ugx
+art/unsc/air/falcon_01/gunarm_r.ugx
+art/unsc/air/falcon_01/gunner_l.ugx
+art/unsc/air/falcon_01/gunner_r.ugx
+art/unsc/air/falcon_01/gunpost_l.ugx
+art/unsc/air/falcon_01/gunpost_r.ugx
+art/unsc/air/falcon_01/turbineL_01.ugx
+art/unsc/air/falcon_01/turbineR_01.ugx
+art/unsc/air/pelican_01/pelicanGunship_02.vis
+art/unsc/infantry/odst_01/odstBR_01.vis
+art/unsc/infantry/odst_01/odstshotgun_01.vis
+data/tactics/atu_unsc_inf_odst_01.tactics
+data/tactics/cov_air_spirit_02.tactics
+data/tactics/cov_inf_eliteranger_01.tactics
+data/tactics/cov_veh_revenant_01.tactics
+data/tactics/cov_veh_spectre_01.tactics
+data/tactics/unsc_air_falcon_01.tactics
+data/tactics/unsc_air_pelicanGunship_02.tactics
+data/tactics/unsc_inf_odstshotgun_01.tactics

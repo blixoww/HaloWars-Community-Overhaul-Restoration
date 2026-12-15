@@ -1,0 +1,659 @@
+<Objects>
+<Object name="cov_veh_revenant_01" id="0" dbid="207">
+		<PhysicsInfo>ghost</PhysicsInfo>
+		<ObjectClass>Squad</ObjectClass>
+		<Visual>covenant\vehicle\revenant_01\revenant_01.vis</Visual>
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\veh_ghost</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<DisplayNameID>126101</DisplayNameID>
+		<RolloverTextID>10135</RolloverTextID>
+		<RoleTextID>501</RoleTextID>
+		<MovementType>Land</MovementType>
+		<Velocity>35</Velocity>
+		<TurnRate>360</TurnRate>
+		<Hitpoints>2969</Hitpoints>
+		<Shieldpoints>0</Shieldpoints>
+		<AttackGradeDPS>85.5</AttackGradeDPS>
+		<CombatValue>6</CombatValue>
+		<Hardpoint name="PlasmaMortarTurret" autocenter="true" yawrate="360" pitchrate="180" pitchMinAngle="-30" pitchMaxAngle="60" yawattachment="turret" />
+		<LOS>75</LOS>
+		<Pop Type="Unit">1</Pop>
+		<Bounty>4</Bounty>
+		<Veterancy Level="1" XP="12" Damage="1.15" Velocity="1" Accuracy="1.6" WorkRate="1.2" WeaponRange="1" DamageTaken="0.87" />
+		<Veterancy Level="2" XP="30" Damage="1.25" Velocity="1" Accuracy="1.7" WorkRate="1.2" WeaponRange="1" DamageTaken="0.8" />
+		<Veterancy Level="3" XP="54" Damage="1.35" Velocity="1" Accuracy="1.8" WorkRate="1.2" WeaponRange="1" DamageTaken="0.74" />
+		<Veterancy Level="4" XP="0" Damage="1.45" Velocity="1" Accuracy="1.1" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<Veterancy Level="5" XP="0" Damage="1.55" Velocity="1" Accuracy="1.2" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<LevelUpEffect>fx_unitLevelUpLow</LevelUpEffect>
+		<AmmoMax>610</AmmoMax>
+		<AmmoRegenRate>30</AmmoRegenRate>
+		<AbilityCommand>CovWraithSpecial</AbilityCommand>
+		<Tactics>cov_veh_revenant_01.tactics</Tactics>
+		<RepairPoints>75</RepairPoints>
+		<ObstructionRadiusX>3.5</ObstructionRadiusX>
+		<ObstructionRadiusY>1.6</ObstructionRadiusY>
+		<ObstructionRadiusZ>3.5</ObstructionRadiusZ>
+		<PickRadius>3.5</PickRadius>
+		<PickOffset>1.5</PickOffset>
+		<PickPriority>Unit</PickPriority>
+		<SelectType>Unit</SelectType>
+		<GotoType>Vehicle</GotoType>
+		<SubSelectSort>600</SubSelectSort>
+		<SelectedRadiusX>2.3</SelectedRadiusX>
+		<SelectedRadiusZ>2.3</SelectedRadiusZ>
+		<Sound Type="Create">play_cov_wraith_birth</Sound>
+		<Sound Type="Death">play_wraith_death</Sound>
+		<Sound Type="Select">play_cov_wraith_select</Sound>
+		<Sound Type="Work">play_cov_wraith_acknowledge</Sound>
+		<Sound Type="Attack">play_cov_wraith_attack</Sound>
+		<Sound Type="Exist">start_exist_wraith</Sound>
+		<Sound Type="StopExist">stop_exist_wraith</Sound>
+		<Sound Type="StartMove">start_move_wraith</Sound>
+		<Sound Type="StopMove">stop_move_wraith</Sound>
+		<ExtendedSoundBank>xtnd_ui_wraith.bnk</ExtendedSoundBank>
+		<DamageType direction="Full">Shielded</DamageType>
+		<DamageType direction="Full">Medium</DamageType>
+		<ObjectType>KeepsInGame</ObjectType>
+		<ObjectType>Covenant</ObjectType>
+		<ObjectType>Military</ObjectType>
+		<ObjectType>NonFlying</ObjectType>
+		<ObjectType>Transportable</ObjectType>
+		<ObjectType>Unit</ObjectType>
+		<ObjectType>GroundVehicle</ObjectType>
+		<ObjectType>Mechanical</ObjectType>
+		<ObjectType>EmpEffectNormal</ObjectType>
+		<ObjectType>CyclopsRepairable</ObjectType>
+		<ObjectType>CanCryo</ObjectType>
+		<ObjectType>CanBeProtected</ObjectType>
+		<SurfaceType>Metal</SurfaceType>
+		<RallyPoint>Military</RallyPoint>
+		<Flag>KBAware</Flag>
+		<Flag>DontRotateObstruction</Flag>
+		<Flag>OrientUnitWithGround</Flag>
+		<Flag>HasHPBar</Flag>
+		<Flag>NoActionOverrideMove</Flag>
+		<Flag>Obscurable</Flag>
+		<Flag>Repairable</Flag>
+		<HPBar>COV_HealthShield</HPBar>
+	</Object>
+<Object name="fx_proj_revenantMortar_01" id="0" dbid="58">
+		<ObjectClass>Projectile</ObjectClass>
+		<Visual>effects\projectiles\cov\revenantmortar_01\revenantmortar_01.vis</Visual>
+		<MovementType>Air</MovementType>
+		<Velocity>50</Velocity>
+		<Lifespan>20</Lifespan>
+		<ObstructionRadiusX>0.1</ObstructionRadiusX>
+		<ObstructionRadiusZ>0.1</ObstructionRadiusZ>
+		<Sound Type="Exist">play_wraith_mortar_travel</Sound>
+		<Sound Type="StopExist">stop_wraith_mortar_travel</Sound>
+		<Flag>NoTieToGround</Flag>
+		<Flag>NonCollideable</Flag>
+		<Flag>DontRotateObstruction</Flag>
+		<Flag>IsAffectedByGravity</Flag>
+		<MaxProjectileHeight>10</MaxProjectileHeight>
+		<ImpactDecal sizeX="2" sizeZ="2" timeFullyOpaque="5" fadeOutTime="10" orientation="random">decals\plasma_scorch01</ImpactDecal>
+ 	</Object>
+<Object name="cov_veh_spectre_01" id="0" dbid="207">
+		<PhysicsInfo>ghost</PhysicsInfo>
+		<ObjectClass>Squad</ObjectClass>
+		<Visual>covenant\vehicle\spectre_01\atu_spectre_01.vis</Visual>
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\veh_ghost</PortraitIcon>
+		<MinimapIcon size="8">Square</MinimapIcon>
+		<DisplayNameID>126103</DisplayNameID>
+		<RolloverTextID>10135</RolloverTextID>
+		<RoleTextID>501</RoleTextID>
+		<MovementType>Land</MovementType>
+		<Velocity>30</Velocity>
+		<TurnRate>360</TurnRate>
+		<Hitpoints>3469</Hitpoints>
+		<Shieldpoints>0</Shieldpoints>
+		<AttackGradeDPS>85.5</AttackGradeDPS>
+		<CombatValue>6</CombatValue>
+		<Hardpoint name="Turret" autocenter="true" yawrate="360" pitchrate="180" pitchMinAngle="-30" pitchMaxAngle="60" yawattachment="turret" />
+		<LOS>75</LOS>
+		<Pop Type="Unit">2</Pop>
+		<Bounty>4</Bounty>
+		<Veterancy Level="1" XP="12" Damage="1.15" Velocity="1" Accuracy="1.6" WorkRate="1.2" WeaponRange="1" DamageTaken="0.87" />
+		<Veterancy Level="2" XP="30" Damage="1.25" Velocity="1" Accuracy="1.7" WorkRate="1.2" WeaponRange="1" DamageTaken="0.8" />
+		<Veterancy Level="3" XP="54" Damage="1.35" Velocity="1" Accuracy="1.8" WorkRate="1.2" WeaponRange="1" DamageTaken="0.74" />
+		<Veterancy Level="4" XP="0" Damage="1.45" Velocity="1" Accuracy="1.1" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<Veterancy Level="5" XP="0" Damage="1.55" Velocity="1" Accuracy="1.2" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<LevelUpEffect>fx_unitLevelUpLow</LevelUpEffect>
+		<AmmoMax>610</AmmoMax>
+		<AmmoRegenRate>30</AmmoRegenRate>
+		<Tactics>cov_veh_spectre_01.tactics</Tactics>
+		<RepairPoints>75</RepairPoints>
+		<ObstructionRadiusX>3.5</ObstructionRadiusX>
+		<ObstructionRadiusY>1.6</ObstructionRadiusY>
+		<ObstructionRadiusZ>3.5</ObstructionRadiusZ>
+		<PickRadius>3.5</PickRadius>
+		<PickOffset>1.5</PickOffset>
+		<PickPriority>Unit</PickPriority>
+		<SelectType>Unit</SelectType>
+		<GotoType>Vehicle</GotoType>
+		<SubSelectSort>600</SubSelectSort>
+		<SelectedRadiusX>2.3</SelectedRadiusX>
+		<SelectedRadiusZ>2.3</SelectedRadiusZ>
+		<Sound Type="Create">play_cov_ghost_birth</Sound>
+		<Sound Type="Death">play_cov_ghost_death</Sound>
+		<Sound Type="Select">play_cov_ghost_select</Sound>
+		<Sound Type="Work">play_cov_ghost_acknowledge</Sound>
+		<Sound Type="Attack">play_cov_ghost_attack</Sound>
+		<Sound Type="Ability">play_cov_ghost_ability</Sound>
+		<Sound Type="StartMove">start_move_ghost</Sound>
+		<Sound Type="StopMove">stop_move_ghost</Sound>
+		<Sound Type="Exist">start_exist_ghost</Sound>
+		<Sound Type="StopExist">stop_exist_ghost</Sound>
+		<ExtendedSoundBank>xtnd_ui_ghost.bnk</ExtendedSoundBank>
+		<DamageType direction="Full">Shielded</DamageType>
+		<DamageType direction="Full">Medium</DamageType>
+		<ObjectType>KeepsInGame</ObjectType>
+		<ObjectType>Covenant</ObjectType>
+		<ObjectType>Military</ObjectType>
+		<ObjectType>NonFlying</ObjectType>
+		<ObjectType>Transportable</ObjectType>
+		<ObjectType>Unit</ObjectType>
+		<ObjectType>GroundVehicle</ObjectType>
+		<ObjectType>Mechanical</ObjectType>
+		<ObjectType>EmpEffectNormal</ObjectType>
+		<ObjectType>CyclopsRepairable</ObjectType>
+		<ObjectType>CanCryo</ObjectType>
+		<ObjectType>CanBeProtected</ObjectType>
+		<SurfaceType>Metal</SurfaceType>
+		<RallyPoint>Military</RallyPoint>
+		<Flag>KBAware</Flag>
+		<Flag>DontRotateObstruction</Flag>
+		<Flag>OrientUnitWithGround</Flag>
+		<Flag>HasHPBar</Flag>
+		<Flag>NoActionOverrideMove</Flag>
+		<Flag>Obscurable</Flag>
+		<Flag>Repairable</Flag>
+		<HPBar>COV_HealthShield</HPBar>
+	</Object>
+<Object name="fx_proj_SpectreCannon_01" id="0" dbid="55">
+		<ObjectClass>Projectile</ObjectClass>
+		<Visual>effects\projectiles\cov\plasmacannon_01\plasmacannon_01.vis</Visual>
+		<MovementType>Air</MovementType>
+		<Velocity>100</Velocity>
+		<Tactics>fx_proj_plasmaCannon_01.tactics</Tactics>
+		<Lifespan>3</Lifespan>
+		<ObstructionRadiusX>0.1</ObstructionRadiusX>
+		<ObstructionRadiusZ>0.1</ObstructionRadiusZ>
+		<Flag>NoTieToGround</Flag>
+		<Flag>NonCollideable</Flag>
+		<Flag>DontRotateObstruction</Flag>
+		<ImpactDecal sizeX="2" sizeZ="2" timeFullyOpaque="5" fadeOutTime="10" orientation="random">decals\plasma_scorch01</ImpactDecal>
+	</Object>
+<Object name="cov_inf_eliteranger_01" id="0" dbid="198">
+		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
+		<ObjectClass>Squad</ObjectClass>
+		<Visual>covenant\infantry\eliteranger_01\eliteranger_01.vis</Visual>
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\inf_jackal</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<DisplayNameID>99896</DisplayNameID>
+		<RolloverTextID>99895</RolloverTextID>
+		<RoleTextID>503</RoleTextID>
+		<MovementType>Land</MovementType>
+		<Velocity>10</Velocity>
+		<Acceleration>26</Acceleration>
+		<TurnRate>540</TurnRate>
+		<Hitpoints>1000</Hitpoints>
+		<Shieldpoints>750</Shieldpoints>
+		<AttackGradeDPS>42</AttackGradeDPS>
+		<CombatValue>2</CombatValue>
+		<LOS>55</LOS>
+		<Hardpoint name="Torso" autocenter="true" singleboneik="true" relativeToUnit="true" yawrate="360" yawMaxAngle="90" yawattachment="Bip01 Spine" />
+		<SingleBoneIK>Bip01 Spine</SingleBoneIK>
+		<Pop Type="Unit">0.5</Pop>
+		<Bounty>2</Bounty>
+		<Veterancy Level="1" XP="4" Damage="1.15" Velocity="1" Accuracy="1.6" WorkRate="1.2" WeaponRange="1" DamageTaken="0.87" />
+		<Veterancy Level="2" XP="10" Damage="1.25" Velocity="1" Accuracy="1.7" WorkRate="1.2" WeaponRange="1" DamageTaken="0.8" />
+		<Veterancy Level="3" XP="18" Damage="1.35" Velocity="1" Accuracy="1.8" WorkRate="1.2" WeaponRange="1" DamageTaken="0.74" />
+		<Veterancy Level="4" XP="0" Damage="1.45" Velocity="1" Accuracy="1.1" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<Veterancy Level="5" XP="0" Damage="1.55" Velocity="1" Accuracy="1.2" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<LevelUpEffect>fx_unitLevelUpLow</LevelUpEffect>
+		<Tactics>cov_inf_eliteranger_01.tactics</Tactics>
+		<RepairPoints>25</RepairPoints>
+		<ObstructionRadiusX>1.5</ObstructionRadiusX>
+		<ObstructionRadiusY>1.8</ObstructionRadiusY>
+		<ObstructionRadiusZ>1.5</ObstructionRadiusZ>
+		<PickRadius>1.9</PickRadius>
+		<PickOffset>1.4</PickOffset>
+		<PickPriority>Unit</PickPriority>
+		<SelectType>Unit</SelectType>
+		<GotoType>Infantry</GotoType>
+		<SubSelectSort>4600</SubSelectSort>
+		<SelectedRadiusX>1</SelectedRadiusX>
+		<SelectedRadiusZ>1</SelectedRadiusZ>
+		<SquadModeAnim Mode="Sniper">AnchorDown</SquadModeAnim>
+		<SquadModeAnim Mode="Normal">AnchorUp</SquadModeAnim>
+		<Sound Type="Create">play_cov_elite_birth</Sound>
+		<Sound Type="Death">play_cov_elite_vo_death</Sound>
+		<Sound Type="Pain">play_cov_elite_vo_hit</Sound>
+		<Sound Type="Select">play_cov_elite_select</Sound>
+		<Sound Type="Work">play_cov_elite_acknowledge</Sound>
+		<Sound Type="Attack">play_cov_elite_attack</Sound>
+		<Sound Type="Ability">play_cov_elite_acknowledge</Sound>
+		<ExtendedSoundBank>xtnd_ui_jackal.bnk</ExtendedSoundBank>
+		<ObjectType>Covenant</ObjectType>
+		<DamageType direction="Full">Shielded</DamageType>
+		<DamageType direction="Full" mode="Normal">Light</DamageType>
+		<DamageType direction="Full" mode="Cover">LightInCover</DamageType>
+		<ObjectType>KeepsInGame</ObjectType>
+		<ObjectType>Military</ObjectType>
+		<ObjectType>NonFlying</ObjectType>
+		<ObjectType>Transportable</ObjectType>
+		<ObjectType>Unit</ObjectType>
+		<ObjectType>infantry</ObjectType>
+		<ObjectType>EasyInfection</ObjectType>
+		<ObjectType>CanCryo</ObjectType>
+		<ObjectType>CanBeProtected</ObjectType>
+		<ObjectType>_Infantry</ObjectType>
+		<ObjectType>CanBeFlashBanged</ObjectType>
+		<SurfaceType>EliteFlesh</SurfaceType>
+		<RallyPoint>Military</RallyPoint>
+		<AbilityCommand>CovJumppack</AbilityCommand>
+		<Flag>KBAware</Flag>
+		<Flag>DontRotateObstruction</Flag>
+		<Flag>HasHPBar</Flag>
+		<Flag>Obscurable</Flag>
+		<Flag>Repairable</Flag>
+		<HPBar>COV_HealthShield</HPBar>
+	</Object>
+<Object name="unsc_inf_odstbr_01" id="0" dbid="154">
+		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
+		<ObjectClass>Squad</ObjectClass>
+		<Visual>unsc\infantry\odst_01\odstbr_01.vis</Visual>
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<DisplayNameID>10060</DisplayNameID>
+		<RolloverTextID>10061</RolloverTextID>
+		<MovementType>Land</MovementType>
+		<Velocity>10</Velocity>
+		<Acceleration>26</Acceleration>
+		<TurnRate>540</TurnRate>
+		<Hitpoints>720</Hitpoints>
+		<AttackGradeDPS>15</AttackGradeDPS>
+		<CombatValue>0.8</CombatValue>
+		<LOS>55</LOS>
+		<Pop Type="Unit">0.25</Pop>
+		<Bounty>0.8</Bounty>
+		<RamDodgeFactor>0.5</RamDodgeFactor>
+		<Veterancy Level="1" XP="1" Damage="1.15" Velocity="1" Accuracy="1.6" WorkRate="1.2" WeaponRange="1" DamageTaken="0.87" />
+		<Veterancy Level="2" XP="3" Damage="1.25" Velocity="1" Accuracy="1.7" WorkRate="1.2" WeaponRange="1" DamageTaken="0.8" />
+		<Veterancy Level="3" XP="6" Damage="1.35" Velocity="1" Accuracy="1.8" WorkRate="1.2" WeaponRange="1" DamageTaken="0.74" />
+		<Veterancy Level="4" XP="0" Damage="1.45" Velocity="1" Accuracy="1.1" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<Veterancy Level="5" XP="0" Damage="1.55" Velocity="1" Accuracy="1.2" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<LevelUpEffect>fx_unitLevelUpLow</LevelUpEffect>
+		<AmmoMax>340</AmmoMax>
+		<AmmoRegenRate>15</AmmoRegenRate>
+		<Tactics>atu_unsc_inf_odst_01.tactics</Tactics>
+		<RepairPoints>25</RepairPoints>
+		<ObstructionRadiusX>1</ObstructionRadiusX>
+		<ObstructionRadiusY>2</ObstructionRadiusY>
+		<ObstructionRadiusZ>1</ObstructionRadiusZ>
+		<PickRadius>1</PickRadius>
+		<PickOffset>1</PickOffset>
+		<PickPriority>Unit</PickPriority>
+		<SelectType>Unit</SelectType>
+		<GotoType>Infantry</GotoType>
+		<SubSelectSort>3000</SubSelectSort>
+		<SelectedRadiusX>0.8</SelectedRadiusX>
+		<SelectedRadiusZ>0.8</SelectedRadiusZ>
+		<SquadModeAnim Mode="Lockdown">DigIn</SquadModeAnim>
+		<SquadModeAnim Mode="Normal">DigOut</SquadModeAnim>
+		<Sound Type="Create">play_unsc_odst_birth</Sound>
+		<Sound Type="Death">play_unsc_marine_vo_death</Sound>
+		<Sound Type="Pain">play_unsc_marine_vo_hit</Sound>
+		<Sound Type="Select">play_unsc_odst_select</Sound>
+		<Sound Type="Work">play_unsc_odst_acknowledge</Sound>
+		<Sound Type="Attack">play_unsc_odst_attack</Sound>
+		<Sound Type="Ability">play_unsc_odst_ability</Sound>
+		<ExtendedSoundBank>xtnd_ui_odst.bnk</ExtendedSoundBank>
+		<DamageType direction="Full" mode="Normal">Light</DamageType>
+		<DamageType direction="Full" mode="Cover">LightInCover</DamageType>
+		<ObjectType>KeepsInGame</ObjectType>
+		<ObjectType>Military</ObjectType>
+		<ObjectType>NonFlying</ObjectType>
+		<ObjectType>Transportable</ObjectType>
+		<ObjectType>Unsc</ObjectType>
+		<ObjectType>infantry</ObjectType>
+		<ObjectType>EasyInfection</ObjectType>
+		<ObjectType>_Infantry</ObjectType>
+		<ObjectType>CanBeFlashBanged</ObjectType>
+		<ObjectType>Unit</ObjectType>
+		<ObjectType>CanBeProtected</ObjectType>
+		<ObjectType>CanCryo</ObjectType>
+		<SurfaceType>Flesh</SurfaceType>
+		<RallyPoint>Military</RallyPoint>
+		<AbilityCommand>UnscMarineRockets</AbilityCommand>
+		<Flag>KBAware</Flag>
+		<Flag>DontRotateObstruction</Flag>
+		<Flag>HasTrackMask</Flag>
+		<Flag>TargetsFootOfUnit</Flag>
+		<Flag>HasHPBar</Flag>
+		<Flag>Obscurable</Flag>
+		<Flag>Repairable</Flag>
+		<SingleBoneIK>Bip01 Spine</SingleBoneIK>
+		<Hardpoint name="Torso" autocenter="true" singleboneik="true" relativeToUnit="true" yawrate="360" yawMaxAngle="90" yawattachment="Bip01 Spine" />
+		<FlashUI>
+			<CircleMenuFrameIDNormal>10</CircleMenuFrameIDNormal>
+			<CircleMenuFrameIDHighlight>11</CircleMenuFrameIDHighlight>
+		</FlashUI>
+		<HPBar>UNSC_Health</HPBar>
+	</Object>
+<Object name="unsc_inf_odstshotgun_01" id="0" dbid="3081">
+		<PhysicsReplacementInfo>dude</PhysicsReplacementInfo>
+		<ObjectClass>Squad</ObjectClass>
+		<Visual>unsc\infantry\odst_01\odstshotgun_01.vis</Visual>
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon>
+		<MinimapIcon size="8">Circle</MinimapIcon>
+		<DisplayNameID>10048</DisplayNameID>
+		<RolloverTextID>10049</RolloverTextID>
+		<MovementType>Land</MovementType>
+		<Velocity>10</Velocity>
+		<Acceleration>26</Acceleration>
+		<TurnRate>540</TurnRate>
+		<Hitpoints>1020</Hitpoints>
+		<AttackGradeDPS>15</AttackGradeDPS>
+		<CombatValue>0.01</CombatValue>
+		<LOS>55</LOS>
+		<Pop Type="Unit">0.5</Pop>
+		<Bounty>0</Bounty>
+		<RamDodgeFactor>0.5</RamDodgeFactor>
+		<Veterancy Level="1" XP="10" Damage="1.15" Velocity="1" Accuracy="1.6" WorkRate="1.2" WeaponRange="1" DamageTaken="0.87" />
+		<Veterancy Level="2" XP="25" Damage="1.25" Velocity="1" Accuracy="1.7" WorkRate="1.2" WeaponRange="1" DamageTaken="0.8" />
+		<Veterancy Level="3" XP="45" Damage="1.35" Velocity="1" Accuracy="1.8" WorkRate="1.2" WeaponRange="1" DamageTaken="0.74" />
+		<Veterancy Level="4" XP="0" Damage="1.45" Velocity="1" Accuracy="1.1" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<Veterancy Level="5" XP="0" Damage="1.55" Velocity="1" Accuracy="1.2" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<LevelUpEffect>fx_unitLevelUpLow</LevelUpEffect>
+		<AmmoMax>200</AmmoMax>
+		<AmmoRegenRate>9</AmmoRegenRate>
+		<Tactics>unsc_inf_odstshotgun_01.tactics</Tactics>
+		<RepairPoints>25</RepairPoints>
+		<ObstructionRadiusX>1</ObstructionRadiusX>
+		<ObstructionRadiusY>2</ObstructionRadiusY>
+		<ObstructionRadiusZ>1</ObstructionRadiusZ>
+		<PickRadius>2</PickRadius>
+		<PickOffset>1.5</PickOffset>
+		<PickPriority>Unit</PickPriority>
+		<SelectType>Unit</SelectType>
+		<GotoType>Infantry</GotoType>
+		<SubSelectSort>3000</SubSelectSort>
+		<SelectedRadiusX>1.3</SelectedRadiusX>
+		<SelectedRadiusZ>1.3</SelectedRadiusZ>
+		<SquadModeAnim Mode="Lockdown">DigIn</SquadModeAnim>
+		<SquadModeAnim Mode="Normal">DigOut</SquadModeAnim>
+		<Sound Type="Create">play_unsc_marine_birth</Sound>
+		<Sound Type="Death">play_unsc_marine_vo_death</Sound>
+		<Sound Type="Select">play_unsc_marine_select</Sound>
+		<Sound Type="Work">play_unsc_marine_acknowledge</Sound>
+		<Sound Type="Attack">play_unsc_marine_attack</Sound>
+		<Sound Type="Ability">play_unsc_marine_ability</Sound>
+		<Sound Type="Ability" Action="RocketAttackAction">play_unsc_marine_ability2</Sound>
+		<Sound Type="Pain">play_unsc_marine_vo_hit</Sound>
+		<ExtendedSoundBank>xtnd_ui_marine.bnk</ExtendedSoundBank>
+		<DamageType direction="Full" mode="Normal">LightArmored</DamageType>
+		<DamageType direction="Full" mode="Cover">LightInCover</DamageType>
+		<ObjectType>KeepsInGame</ObjectType>
+		<ObjectType>Military</ObjectType>
+		<ObjectType>NonFlying</ObjectType>
+		<ObjectType>Transportable</ObjectType>
+		<ObjectType>Unsc</ObjectType>
+		<ObjectType>infantry</ObjectType>
+		<ObjectType>EasyInfection</ObjectType>
+		<ObjectType>_Infantry</ObjectType>
+		<ObjectType>CanBeFlashBanged</ObjectType>
+		<ObjectType>Unit</ObjectType>
+		<ObjectType>CanBeProtected</ObjectType>
+		<ObjectType>CanCryo</ObjectType>
+		<SurfaceType>Flesh</SurfaceType>
+		<RallyPoint>Military</RallyPoint>
+		<AbilityCommand>UnscMarineRockets</AbilityCommand>
+		<Flag>KBAware</Flag>
+		<Flag>DontRotateObstruction</Flag>
+		<Flag>HasHPBar</Flag>
+		<Flag>HasTrackMask</Flag>
+		<Flag>TargetsFootOfUnit</Flag>
+		<Flag>Obscurable</Flag>
+		<Flag>Repairable</Flag>
+		<SingleBoneIK>Bip01 Spine</SingleBoneIK>
+		<Hardpoint name="Torso" autocenter="true" singleboneik="true" relativeToUnit="true" yawrate="360" yawMaxAngle="90" yawattachment="Bip01 Spine" />
+		<FlashUI>
+			<CircleMenuFrameIDNormal>6</CircleMenuFrameIDNormal>
+			<CircleMenuFrameIDHighlight>7</CircleMenuFrameIDHighlight>
+		</FlashUI>
+		<HPBar>UNSC_Health</HPBar>
+	</Object>
+<Object name="unsc_air_falcon_01" id="0" dbid="1144">
+		<PhysicsInfo>hornet</PhysicsInfo>
+		<ObjectClass>Squad</ObjectClass>
+		<Visual>unsc\air\falcon_01\atu_falcon_01.vis</Visual>
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\air_wasp</PortraitIcon>
+		<MinimapIcon size="8">Triangle</MinimapIcon>
+		<DisplayNameID>126188</DisplayNameID>
+		<RolloverTextID>22218</RolloverTextID>
+		<Flag>HasPivotingEngines</Flag>
+		<Hardpoint name="MGTurret" autocenter="true" yawrate="360" pitchrate="180" yawmaxangle="80" pitchmaxangle="40" pitchminangle="-60" yawattachment="ChingunPost" pitchattachment="Chingun" />
+		<Hardpoint name="MGTurretL" autocenter="true" yawrate="360" pitchrate="180" yawmaxangle="100" pitchmaxangle="40" pitchminangle="-60" yawattachment="GunPost L" pitchattachment="Gun L" />
+		<Hardpoint name="MGTurretR" autocenter="true" yawrate="360" pitchrate="180" yawmaxangle="100" pitchmaxangle="40" pitchminangle="-60" yawattachment="GunPost R" pitchattachment="Gun R" />
+		<MovementType>Air</MovementType>
+		<Velocity>30</Velocity>
+		<ReverseSpeed>15.0f</ReverseSpeed>
+		<TurnRate>120</TurnRate>
+		<Hitpoints>6391</Hitpoints>
+		<AttackGradeDPS>165</AttackGradeDPS>
+		<CombatValue>10</CombatValue>
+		<LOS>55</LOS>
+		<Pop Type="Unit">2</Pop>
+		<Bounty>10</Bounty>
+		<Veterancy Level="1" XP="20" Damage="1.15" Velocity="1" Accuracy="1.6" WorkRate="1.2" WeaponRange="1" DamageTaken="0.87" />
+		<Veterancy Level="2" XP="50" Damage="1.25" Velocity="1" Accuracy="1.7" WorkRate="1.2" WeaponRange="1" DamageTaken="0.8" />
+		<Veterancy Level="3" XP="90" Damage="1.35" Velocity="1" Accuracy="1.8" WorkRate="1.2" WeaponRange="1" DamageTaken="0.74" />
+		<Veterancy Level="4" XP="0" Damage="1.45" Velocity="1" Accuracy="1.1" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<Veterancy Level="5" XP="0" Damage="1.55" Velocity="1" Accuracy="1.2" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<LevelUpEffect>fx_unitLevelUpLow</LevelUpEffect>
+		<AmmoMax>60</AmmoMax>
+		<AmmoRegenRate>1</AmmoRegenRate>
+		<Tactics>unsc_air_falcon_01.tactics</Tactics>
+		<RepairPoints>150</RepairPoints>
+		<ObstructionRadiusX>10</ObstructionRadiusX>
+		<ObstructionRadiusY>4</ObstructionRadiusY>
+		<ObstructionRadiusZ>14</ObstructionRadiusZ>
+		<PickRadius>7.7</PickRadius>
+		<PickOffset>2</PickOffset>
+		<SelectedRadiusX>7.3</SelectedRadiusX>
+		<SelectedRadiusZ>2</SelectedRadiusZ>
+		<PickPriority>Unit</PickPriority>
+		<SelectType>Unit</SelectType>
+		<GotoType>Air</GotoType>
+		<SubSelectSort>7001</SubSelectSort>
+		<Sound Type="Create">play_unsc_hawk_birth</Sound>
+		<Sound Type="Death">play_unsc_hawk_death</Sound>
+		<Sound Type="Select">play_unsc_hawk_select</Sound>
+		<Sound Type="Work">play_unsc_hawk_acknowledge</Sound>
+		<Sound Type="Attack">play_unsc_hawk_attack</Sound>
+		<Sound Type="Ability">play_unsc_hawk_ability</Sound>
+		<Sound Type="Exist">start_exist_hawk</Sound>
+		<Sound Type="StopExist">stop_exist_hawk</Sound>
+		<Sound Type="StartMove">start_move_hawk</Sound>
+		<Sound Type="StopMove">stop_move_hawk</Sound>
+		<Sound Type="ImpactDeath">play_impact_death_pelican</Sound>
+		<Sound Type="PieceThrownOff">play_hornet_damage</Sound>
+		<ExtendedSoundBank>xtnd_ui_hawk.bnk</ExtendedSoundBank>
+		<DamageType direction="Full">MediumAir</DamageType>
+                <ObjectType>KeepsInGame</ObjectType>
+		<ObjectType>Military</ObjectType>
+		<ObjectType>Unsc</ObjectType>
+		<ObjectType>AirCraft</ObjectType>
+		<ObjectType>Flying</ObjectType>
+		<ObjectType>Unit</ObjectType>
+		<ObjectType>Mechanical</ObjectType>
+		<ObjectType>CanCryo</ObjectType>
+		<ObjectType>CanBeProtected</ObjectType>
+		<ObjectType>SpartanBoardFlying</ObjectType>
+		<SurfaceType>Metal</SurfaceType>
+		<RallyPoint>Military</RallyPoint>
+		<Flag>KBAware</Flag>
+		<Flag>DontRotateObstruction</Flag>
+		<Flag>HasHPBar</Flag>
+		<Flag>Obscurable</Flag>
+		<PhysicsReplacementInfo>aircraft_default</PhysicsReplacementInfo>
+		<Flag>Repairable</Flag>
+		<FlashUI>
+			<CircleMenuFrameIDNormal>26</CircleMenuFrameIDNormal>
+			<CircleMenuFrameIDHighlight>27</CircleMenuFrameIDHighlight>
+		</FlashUI>
+		<HPBar>UNSC_Health</HPBar>
+        </Object>
+<Object name="cov_air_spirit_02" id="0" dbid="965">
+		<ObjectClass>Squad</ObjectClass>
+		<PhysicsInfo>vulture</PhysicsInfo>
+		<Visual>covenant\air\spirit_01\spirit_02.vis</Visual>
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</PortraitIcon>
+		<MinimapIcon size="8">Triangle</MinimapIcon>
+		<DisplayNameID>99378</DisplayNameID>
+		<RolloverTextID>99377</RolloverTextID>
+		<RoleTextID>509</RoleTextID>
+		<MovementType>Air</MovementType>
+		<Velocity>28</Velocity>
+		<ReverseSpeed>19.0f</ReverseSpeed>
+		<TurnRate>45</TurnRate>
+		<Hitpoints>10000</Hitpoints>
+		<Shieldpoints>0</Shieldpoints>
+		<LOS>55</LOS>
+		<Hardpoint name="PlasmaTurretLeft" autocenter="true" combined="true" yawrate="360" yawmaxangle="360" yawattachment="PlasmaTurretLeft" />
+		<Hardpoint name="PlasmaTurretRight" autocenter="true" combined="true" yawrate="360" yawmaxangle="360" yawattachment="PlasmaTurretRight" />
+		<Tactics>cov_air_spirit_02.tactics</Tactics>
+		<RepairPoints>400</RepairPoints>
+		<Bounty>10</Bounty>
+		<Veterancy Level="1" XP="20" Damage="1.15" Velocity="1" Accuracy="1.6" WorkRate="1.2" WeaponRange="1" DamageTaken="0.87" />
+		<Veterancy Level="2" XP="50" Damage="1.25" Velocity="1" Accuracy="1.7" WorkRate="1.2" WeaponRange="1" DamageTaken="0.8" />
+		<Veterancy Level="3" XP="90" Damage="1.35" Velocity="1" Accuracy="1.8" WorkRate="1.2" WeaponRange="1" DamageTaken="0.74" />
+		<Veterancy Level="4" XP="0" Damage="1.45" Velocity="1" Accuracy="1.1" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<Veterancy Level="5" XP="0" Damage="1.55" Velocity="1" Accuracy="1.2" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<LevelUpEffect>fx_unitLevelUpLow</LevelUpEffect>
+		<ObstructionRadiusX>10</ObstructionRadiusX>
+		<ObstructionRadiusY>4</ObstructionRadiusY>
+		<ObstructionRadiusZ>14</ObstructionRadiusZ>
+		<PickRadius>7.7</PickRadius>
+		<PickOffset>2</PickOffset>
+		<PickPriority>Unit</PickPriority>
+		<SelectType>Unit</SelectType>
+		<SelectedRadiusX>7.3</SelectedRadiusX>
+		<SelectedRadiusZ>2</SelectedRadiusZ>
+		<Contain>Transportable</Contain>
+		<BuildPoints>15</BuildPoints>
+		<Cost ResourceType="Supplies">350</Cost>
+		<Cost ResourceType="Power">2</Cost>
+		<Pop Type="Unit">3</Pop>
+		<Sound Type="Exist">start_exist_spirit</Sound>
+		<Sound Type="StopExist">stop_exist_spirit</Sound>
+		<Sound Type="StartMove">start_move_spirit</Sound>
+		<Sound Type="StopMove">stop_move_spirit</Sound>
+		<Sound Type="Death">play_wraith_death</Sound>
+		<Command Type="Unload" Position="0" />
+		<Contain>Transportable</Contain>
+		<MaxContained>6</MaxContained>
+		<AbilityCommand>cpgnUnload</AbilityCommand>
+		<DamageType direction="Full">MediumAir</DamageType>
+		<ObjectType>Military</ObjectType>
+		<ObjectType>Covenant</ObjectType>
+		<ObjectType>Flying</ObjectType>
+		<ObjectType>Unit</ObjectType>
+		<ObjectType>SpartanBoardFlying</ObjectType>
+		<ObjectType>Garrison</ObjectType>
+		<ObjectType>_Garrison</ObjectType>
+		<ObjectType>CanBeProtected</ObjectType>
+		<SurfaceType>Metal</SurfaceType>
+		<Flag>KBAware</Flag>
+		<Flag>DontRotateObstruction</Flag>
+		<Flag>HasHPBar</Flag>
+		<Flag>KillGarrisoned</Flag>
+		<Flag>PassiveGarrisoned</Flag>
+		<Flag>Obscurable</Flag>
+		<Flag>Repairable</Flag>
+		<PhysicsReplacementInfo>aircraft_default</PhysicsReplacementInfo>
+		<HPBar>COV_Health</HPBar>
+		<FlashUI>
+			<CircleMenuFrameIDNormal>30</CircleMenuFrameIDNormal>
+			<CircleMenuFrameIDHighlight>31</CircleMenuFrameIDHighlight>
+		</FlashUI>
+	</Object>
+<Object name="unsc_air_pelicanGunship_01" id="0" dbid="168">
+		<PhysicsInfo>pelican</PhysicsInfo>
+		<ObjectClass>Squad</ObjectClass>
+		<Visual>unsc\air\pelican_01\pelicanGunship_02.vis</Visual>
+		<PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</PortraitIcon>
+		<MinimapIcon size="8">Triangle</MinimapIcon>
+		<DisplayNameID>125455</DisplayNameID>
+		<RoleTextID>125456</RoleTextID>
+		<MovementType>Air</MovementType>
+		<Velocity>30</Velocity>
+		<ReverseSpeed>19.0f</ReverseSpeed>
+		<TurnRate>90</TurnRate>
+		<Flag>HasPivotingEngines</Flag>
+		<Hardpoint name="MGTurret" autocenter="true" combined="true" yawrate="90" yawmaxangle="60" yawattachment="Cannon" />
+		<Hardpoint name="RocketTurret" autocenter="true" yawmaxangle="60" pitchmaxangle="60" yawattachment="Turretgun" pitchattachment="Turretgun" useYawAndPitchAsTolerance="true" />
+		<Hardpoint name="TurbineFL" autocenter="true" yawrate="0" yawmaxangle="0" pitchrate="60" pitchMaxAngle="20" pitchMinAngle="-20" pitchattachment="Turbine FL" />
+		<Hardpoint name="TurbineFR" autocenter="true" yawrate="0" yawmaxangle="0" pitchrate="60" pitchMaxAngle="20" pitchMinAngle="-20" pitchattachment="Turbine FR" />
+		<Hardpoint name="TurbineRL" autocenter="true" yawrate="0" yawmaxangle="0" pitchrate="60" pitchMaxAngle="30" pitchMinAngle="-30" pitchattachment="Turbine RL" />
+		<Hardpoint name="TurbineRR" autocenter="true" yawrate="0" yawmaxangle="0" pitchrate="60" pitchMaxAngle="30" pitchMinAngle="-30" pitchattachment="Turbine RR" />
+		<Hitpoints>16000</Hitpoints>
+		<LOS>75</LOS>
+		<Pop Type="Unit">4</Pop>
+		<Bounty>18</Bounty>
+		<Veterancy Level="1" XP="72" Damage="1.15" Velocity="1" Accuracy="1.6" WorkRate="1.2" WeaponRange="1" DamageTaken="0.87" />
+		<Veterancy Level="2" XP="180" Damage="1.25" Velocity="1" Accuracy="1.7" WorkRate="1.2" WeaponRange="1" DamageTaken="0.8" />
+		<Veterancy Level="3" XP="324" Damage="1.35" Velocity="1" Accuracy="1.8" WorkRate="1.2" WeaponRange="1" DamageTaken="0.74" />
+		<Veterancy Level="4" XP="0" Damage="1.45" Velocity="1" Accuracy="1.1" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<Veterancy Level="5" XP="0" Damage="1.55" Velocity="1" Accuracy="1.2" WorkRate="2" WeaponRange="1" DamageTaken="0.5" />
+		<LevelUpEffect>fx_unitLevelUp</LevelUpEffect>
+		<RepairPoints>800</RepairPoints>
+		<Tactics>unsc_air_pelicanGunship_02.tactics</Tactics>
+		<ObstructionRadiusX>12</ObstructionRadiusX>
+		<ObstructionRadiusY>3.5</ObstructionRadiusY>
+		<ObstructionRadiusZ>15</ObstructionRadiusZ>
+		<PickRadius>7.9</PickRadius>
+		<PickOffset>2.54</PickOffset>
+		<PickPriority>Unit</PickPriority>
+		<SelectType>Unit</SelectType>
+		<GotoType>Air</GotoType>
+		<SubSelectSort>7300</SubSelectSort>
+		<SelectedRadiusX>7.3</SelectedRadiusX>
+		<SelectedRadiusZ>7.3</SelectedRadiusZ>
+		<Sound Type="Create">play_unsc_transport_vo_ready</Sound>
+		<Sound Type="Select">play_unsc_grizzly_select</Sound>
+		<Sound Type="Work">play_unsc_grizzly_acknowledge</Sound>
+		<Sound Type="Attack">play_unsc_grizzly_attack</Sound>
+		<Sound Type="Ability">play_unsc_grizzly_ability</Sound>
+		<Sound Type="Death">play_unsc_pelican_death</Sound>
+		<Sound Type="Exist">start_exist_pelican</Sound>
+		<Sound Type="StopExist">stop_exist_pelican</Sound>
+		<Sound Type="StartMove">start_move_pelican</Sound>
+		<Sound Type="StopMove">stop_move_pelican</Sound>
+		<Sound Type="ImpactDeath">play_impact_death_pelican</Sound>
+		<ExtendedSoundBank>xtnd_ui_grizzly.bnk</ExtendedSoundBank>
+		<DamageType direction="Full">MediumAir</DamageType>
+		<ObjectType>Military</ObjectType>
+		<ObjectType>Unsc</ObjectType>
+		<ObjectType>Flying</ObjectType>
+		<ObjectType>Unit</ObjectType>
+		<ObjectType>AirCraft</ObjectType>
+		<ObjectType>SpartanBoardFlying</ObjectType>
+		<ObjectType>EmpEffectNormal</ObjectType>
+		<ObjectType>CanBeProtected</ObjectType>
+		<SurfaceType>Metal</SurfaceType>
+		<Flag>KBAware</Flag>
+		<Flag>DontRotateObstruction</Flag>
+		<Flag>HasHPBar</Flag>
+		<Flag>Obscurable</Flag>
+		<Flag>Repairable</Flag>
+		<PhysicsReplacementInfo>aircraft_default</PhysicsReplacementInfo>
+		<HPBar>UNSC_Health</HPBar>
+		<FlashUI>
+			<CircleMenuFrameIDNormal>30</CircleMenuFrameIDNormal>
+			<CircleMenuFrameIDHighlight>31</CircleMenuFrameIDHighlight>
+		</FlashUI>
+        </Object>
+</Objects>

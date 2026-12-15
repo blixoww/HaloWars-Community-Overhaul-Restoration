@@ -1,0 +1,4 @@
+{
+ "_doc": "Escouades reprises du mod « All The Units » (tools/import_atu.py) ; les troupes du mod sont définies dans conception.json (copie_de = escouade ATU).",
+ "escouades": ["unsc_air_pelicanGunship_01", "cov_air_spirit_02", "unsc_air_falcon_01", "unsc_inf_odst_01", "cov_inf_eliteranger_01", "cov_veh_spectre_01", "cov_veh_revenant_01"]
+}

@@ -69,6 +69,15 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
                 obj = load_xml(obj)
                 work[k] = (name, obj)
             return obj
+        if not source.exists(rel) and depuis and _key(depuis) in work:  # copie d'un fichier fourni par un module
+            brut = work[_key(depuis)][1]
+            if not isinstance(brut, bytes):
+                brut = ET.tostring(brut.getroot(), "utf-8")
+            nouveaux.add(k)
+            if brut.startswith(BOM):
+                boms.add(k)
+            work[k] = (rel, load_xml(brut))
+            return work[k][1]
         lu = rel if source.exists(rel) else depuis  # nouveau fichier : copie d'un fichier du jeu
         if not lu or not source.exists(lu):
             raise BuildError(f"fichier cible introuvable dans {source.name} : {rel}")

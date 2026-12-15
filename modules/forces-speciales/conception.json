@@ -34,12 +34,6 @@
    ],
    "max": 2,
    "existe": true
-  },
-  "CorpOmega": {
-   "leaders": [
-    "Cutter"
-   ],
-   "max": 1
   }
  },
  "escouades": {
@@ -287,19 +281,46 @@
   },
   "esprit": {
    "nom_interne": "corp_air_esprit_01",
-   "ia": 0,
-   "copie_de": "cov_air_spirit_01",
-   "cout": 300,
-   "puissance": 3,
-   "temps": 15,
+   "copie_de": "cov_air_spirit_02",
+   "cout": 350,
+   "puissance": 2,
+   "temps": 30,
    "naissance": "cov_air",
+   "types_moins": [
+    "SpartanBoardFlying"
+   ],
+   "unite": {
+    "Hitpoints": 5500,
+    "Pop": 3
+   },
+   "tactiques": {
+    "source": "cov_air_spirit_02.tactics",
+    "set": [
+     [
+      "Weapon[Name='PlasmaCannonLeft']/DamagePerSecond",
+      60
+     ],
+     [
+      "Weapon[Name='PlasmaCannonRight']/DamagePerSecond",
+      60
+     ],
+     [
+      "Weapon[Name='PlasmaCannonLeft']/MaxRange",
+      40
+     ],
+     [
+      "Weapon[Name='PlasmaCannonRight']/MaxRange",
+      40
+     ]
+    ]
+   },
    "fr": [
-    "ESPRIT",
-    "Transport de troupes Covenant : embarque jusqu'à six escouades d'infanterie et les dépose derrière les lignes ennemies."
+    "ESPRIT ARMÉ",
+    "Esprit doté de deux canons à plasma : transporte six escouades d'infanterie et les couvre à l'atterrissage. Repris du mod All The Units."
    ],
    "en": [
-    "SPIRIT",
-    "Covenant dropship: carries up to six infantry squads behind enemy lines."
+    "ARMED SPIRIT",
+    "Spirit with two plasma cannons: carries six infantry squads and covers them on landing. From the All The Units mod."
    ],
    "ameliorations": [
     {
@@ -323,16 +344,16 @@
     },
     {
      "fr": [
-      "PROPULSEURS ANTIGRAVITÉ",
-      "Vitesse +25 %."
+      "CANONS SURCHARGÉS",
+      "Dégâts +25 %."
      ],
      "en": [
-      "ANTI-GRAVITY THRUSTERS",
-      "Speed +25%."
+      "OVERCHARGED CANNONS",
+      "Damage +25%."
      ],
      "effets": [
       [
-       "MaximumVelocity",
+       "Damage",
        1.25
       ]
      ],
@@ -342,24 +363,29 @@
     },
     {
      "fr": [
-      "BLINDAGE LOURD",
-      "Points de vie +25 %."
+      "PROPULSEURS ANTIGRAVITÉ",
+      "Vitesse +25 %, points de vie +15 %."
      ],
      "en": [
-      "HEAVY PLATING",
-      "Hit points +25%."
+      "ANTI-GRAVITY THRUSTERS",
+      "Speed +25%, hit points +15%."
      ],
      "effets": [
       [
-       "Hitpoints",
+       "MaximumVelocity",
        1.25
+      ],
+      [
+       "Hitpoints",
+       1.15
       ]
      ],
      "cout": 450,
      "puissance": 3,
      "temps": 60
     }
-   ]
+   ],
+   "_doc_source": "All The Units : cov_air_spirit_02 (10 000 PV, canons 180/60 DPS portée 75) ramené à 5 500 PV, 60 DPS ; garde le transport (6). Remplace l'Esprit sans arme (retour de l'utilisateur 15/12/2026)."
   },
   "alice": {
    "nom_interne": "corp_inf_alice_01",
@@ -862,19 +888,50 @@
   },
   "pelican": {
    "nom_interne": "corp_air_pelican_01",
-   "ia": 0,
-   "copie_de": "unsc_air_pelican_01",
-   "cout": 150,
-   "puissance": 3,
-   "temps": 18,
+   "copie_de": "unsc_air_pelicanGunship_01",
+   "cout": 450,
+   "puissance": 2,
+   "temps": 40,
    "naissance": "unsc_air",
+   "types_moins": [
+    "SpartanBoardFlying"
+   ],
+   "unite": {
+    "Hitpoints": 7000,
+    "Pop": 3,
+    "LOS": 60
+   },
+   "escouade_plus": {
+    "PortraitIcon": "ui\\flash\\HUD\\hud_menu\\hud_menu_icons\\final_unsc\\air_wasp"
+   },
+   "tactiques": {
+    "source": "unsc_air_pelicanGunship_02.tactics",
+    "set": [
+     [
+      "Weapon[Name='Laser']/DamagePerSecond",
+      80
+     ],
+     [
+      "Weapon[Name='Laser']/MaxRange",
+      45
+     ],
+     [
+      "Weapon[Name='Machinegun']/DamagePerSecond",
+      80
+     ],
+     [
+      "Weapon[Name='Machinegun']/MaxRange",
+      40
+     ]
+    ]
+   },
    "fr": [
-    "PÉLICAN",
-    "Transport de troupes UNSC : embarque jusqu'à six escouades et les dépose n'importe où sur la carte."
+    "PÉLICAN DE COMBAT",
+    "Pélican armé d'une mitrailleuse rotative et d'un laser lourd : appui aérien puissant contre les véhicules. Repris du mod All The Units."
    ],
    "en": [
-    "PELICAN",
-    "UNSC dropship: carries up to six squads anywhere on the map."
+    "PELICAN GUNSHIP",
+    "Pelican armed with a rotary machine gun and a heavy laser: strong air support against vehicles. From the All The Units mod."
    ],
    "ameliorations": [
     {
@@ -892,49 +949,54 @@
        1.25
       ]
      ],
-     "cout": 100,
+     "cout": 150,
      "puissance": 1,
-     "temps": 20
+     "temps": 25
     },
     {
      "fr": [
-      "RÉACTEURS AMÉLIORÉS",
-      "Vitesse +25 %."
+      "CANONS ROTATIFS",
+      "Dégâts +25 %."
      ],
      "en": [
-      "UPGRADED ENGINES",
-      "Speed +25%."
+      "ROTARY CANNONS",
+      "Damage +25%."
      ],
      "effets": [
       [
-       "MaximumVelocity",
+       "Damage",
        1.25
       ]
      ],
-     "cout": 200,
+     "cout": 300,
      "puissance": 2,
      "temps": 40
     },
     {
      "fr": [
-      "CONTRE-MESURES",
-      "Points de vie +25 %."
+      "RÉACTEURS DE COMBAT",
+      "Vitesse +20 %, dégâts +15 %."
      ],
      "en": [
-      "COUNTERMEASURES",
-      "Hit points +25%."
+      "COMBAT ENGINES",
+      "Speed +20%, damage +15%."
      ],
      "effets": [
       [
-       "Hitpoints",
-       1.25
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Damage",
+       1.15
       ]
      ],
-     "cout": 300,
+     "cout": 450,
      "puissance": 3,
      "temps": 60
     }
-   ]
+   ],
+   "_doc_source": "All The Units : unsc_air_pelicanGunship_01 (16 000 PV, laser 150 DPS portée 80) ramené à 7 000 PV, 80 DPS. Remplace le Pélican de transport (inutile, sans arme : retour de l'utilisateur 15/12/2026)."
   },
   "essaim": {
    "nom_interne": "corp_inf_essaimGrognards_01",
@@ -1268,98 +1330,13 @@
     }
    ]
   },
-  "omega": {
-   "nom_interne": "corp_inf_spartanOmega_01",
-   "copie_de": "cpgn_inf_spartanOmegaMg_01",
-   "cout": 450,
-   "puissance": 1,
-   "temps": 30,
-   "naissance": "unsc_air",
-   "fr": [
-    "SPARTAN OMÉGA",
-    "Spartan de l'équipe Oméga à la mitrailleuse lourde, déposé sur la plateforme par Pélican. Héros : un seul exemplaire. Exclusif au capitaine Cutter."
-   ],
-   "en": [
-    "OMEGA SPARTAN",
-    "Omega Team Spartan with a heavy machine gun, dropped on the pad by Pelican. Hero: only one at a time. Captain Cutter only."
-   ],
-   "pop": "CorpOmega",
-   "laisse": 35,
-   "ameliorations": [
-    {
-     "fr": [
-      "BOUCLIERS AMÉLIORÉS",
-      "Boucliers +25 %."
-     ],
-     "en": [
-      "IMPROVED SHIELDS",
-      "Shields +25%."
-     ],
-     "effets": [
-      [
-       "Shieldpoints",
-       1.25
-      ]
-     ],
-     "cout": 250,
-     "puissance": 1,
-     "temps": 20
-    },
-    {
-     "fr": [
-      "ARMEMENT PERFECTIONNÉ",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "REFINED WEAPONRY",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 500,
-     "puissance": 2,
-     "temps": 40
-    },
-    {
-     "fr": [
-      "ÉQUIPE OMÉGA",
-      "Dégâts +20 %, points de vie +25 %, recharge des boucliers +50 %."
-     ],
-     "en": [
-      "OMEGA TEAM",
-      "Damage +20%, hit points +25%, shield recharge +50%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.2
-      ],
-      [
-       "Hitpoints",
-       1.25
-      ],
-      [
-       "ShieldRegenRate",
-       1.5
-      ]
-     ],
-     "cout": 750,
-     "puissance": 3,
-     "temps": 60
-    }
-   ]
-  },
   "sentinelles": {
    "nom_interne": "corp_air_sentinelles_01",
    "copie_de": "for_air_sentinel_01",
    "cout": 300,
    "puissance": 1,
    "temps": 25,
-   "naissance": "unsc_air",
+   "naissance": "unsc_qg_vehicule",
    "fr": [
     "SENTINELLES",
     "Deux Sentinelles forerunner reprogrammées par le professeur Anders : rayon à énergie, vol. Exclusif au professeur Anders."
@@ -2106,7 +2083,7 @@
     "SpartanBoardFlying"
    ],
    "unite": {
-    "Visual": "unsc\\air\\albatross_01\\albatross_01.vis",
+    "Visual": "unsc\\air\\albatross_01\\corp_albatros_01.vis",
     "Hitpoints": 3500,
     "Velocity": 13,
     "LOS": 50,
@@ -2153,24 +2130,163 @@
       "Action[Name='RepairOther']/WorkRate",
       0.12
      ]
+    ],
+    "ajouts": [
+     [
+      ".",
+      "<Weapon><Name>Machinegun</Name><AttackRate>0.125</AttackRate><DamagePerSecond>60</DamagePerSecond><WeaponType>HornetTurret</WeaponType><Projectile>fx_proj_rotaryMG_01</Projectile><ImpactEffect size=\"Small\">unsc_rifle_01</ImpactEffect><MaxVelocityLead>15</MaxVelocityLead><MaxRange>35</MaxRange><Accuracy>0.2</Accuracy><MaxDeviation>0.2</MaxDeviation><MovingAccuracy>0.2</MovingAccuracy><MovingMaxDeviation>0.2</MovingMaxDeviation><AccuracyDistanceFactor>0.2</AccuracyDistanceFactor><AccuracyDeviationFactor>0.2</AccuracyDeviationFactor><TargetPriority type=\"Infantry\">6</TargetPriority><TargetPriority type=\"Aircraft\">8</TargetPriority><TargetPriority type=\"GroundVehicle\">8</TargetPriority><TargetPriority type=\"Building\">2</TargetPriority><SmallArmsDeflectable /></Weapon>"
+     ],
+     [
+      ".",
+      "<Action><Name>MachinegunAttackAction</Name><ActionType>RangedAttack</ActionType><Anim>MachinegunAttack</Anim><Weapon>Machinegun</Weapon><MainAttack /></Action>"
+     ],
+     [
+      "Tactic",
+      "<TargetRule><Relation>Enemy</Relation><Action>MachinegunAttackAction</Action></TargetRule>"
+     ]
     ]
    },
    "fr": [
     "ALBATROS",
-    "Lourd vaisseau de transport de l'UNSC, retiré du jeu final. Sans arme, il répare automatiquement les unités alliées proches (véhicules, infanterie, appareils)."
+    "Lourd vaisseau de l'UNSC, retiré du jeu final : quatre mitrailleuses et équipes de réparation qui remettent en état les unités alliées proches."
    ],
    "en": [
     "ALBATROSS",
-    "Heavy UNSC transport ship, cut from the final game. Unarmed, it automatically repairs nearby allied units (vehicles, infantry, aircraft)."
+    "Heavy UNSC ship, cut from the final game: four machine guns and repair crews that fix nearby allied units."
    ],
    "ameliorations": [
     {
      "fr": [
-      "BLINDAGE RENFORCÉ",
+      "MITRAILLEUSES LOURDES",
+      "Dégâts +30 %."
+     ],
+     "en": [
+      "HEAVY MACHINE GUNS",
+      "Damage +30%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.3
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 25
+    },
+    {
+     "fr": [
+      "ÉQUIPES DE MAINTENANCE",
+      "Vitesse de réparation +30 %, points de vie +15 %."
+     ],
+     "en": [
+      "MAINTENANCE CREWS",
+      "Repair rate +30%, hit points +15%."
+     ],
+     "effets": [
+      [
+       "WorkRate",
+       1.3,
+       "RepairOther"
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 35
+    },
+    {
+     "fr": [
+      "CUIRASSE VOLANTE",
+      "Points de vie +25 %, dégâts +15 %, vitesse +15 %."
+     ],
+     "en": [
+      "FLYING BATTLESHIP",
+      "Hit points +25%, damage +15%, speed +15%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.15
+      ]
+     ],
+     "cout": 400,
+     "puissance": 2,
+     "temps": 50
+    }
+   ],
+   "_doc_source": "unsc_air_albatross_01 : objet du jeu sans escouade ni tactiques (modèle avec seulement Idle). Escouade du Hornet, modèle de l'Albatross, action de réparation de l'Ingénieur (sans rayon covenant, animation Idle). PLAN R-07."
+  },
+  "falcon": {
+   "nom_interne": "corp_air_falcon_01",
+   "copie_de": "unsc_air_falcon_01",
+   "cout": 300,
+   "puissance": 1,
+   "temps": 30,
+   "naissance": "unsc_air",
+   "types_moins": [
+    "SpartanBoardFlying"
+   ],
+   "unite": {
+    "Hitpoints": 4500,
+    "Pop": 2
+   },
+   "tactiques": {
+    "source": "unsc_air_falcon_01.tactics",
+    "set": [
+     [
+      "Weapon[Name='Chingun']/DamagePerSecond",
+      50
+     ],
+     [
+      "Weapon[Name='Chingun']/MaxRange",
+      40
+     ],
+     [
+      "Weapon[Name='GunnerL']/DamagePerSecond",
+      30
+     ],
+     [
+      "Weapon[Name='GunnerR']/DamagePerSecond",
+      30
+     ],
+     [
+      "Weapon[Name='GunnerL']/MaxRange",
+      35
+     ],
+     [
+      "Weapon[Name='GunnerR']/MaxRange",
+      35
+     ]
+    ]
+   },
+   "fr": [
+    "FALCON",
+    "Hélicoptère UNSC coupé du jeu final : mitrailleuse de nez et deux mitrailleurs aux portes, efficace contre l'infanterie. Repris du mod All The Units."
+   ],
+   "en": [
+    "FALCON",
+    "UNSC helicopter cut from the final game: nose gun and two door gunners, effective against infantry. From the All The Units mod."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BLINDAGE LÉGER",
       "Points de vie +25 %."
      ],
      "en": [
-      "REINFORCED PLATING",
+      "LIGHT ARMOR",
       "Hit points +25%."
      ],
      "effets": [
@@ -2179,37 +2295,352 @@
        1.25
       ]
      ],
-     "cout": 150,
+     "cout": 100,
      "puissance": 1,
      "temps": 20
     },
     {
      "fr": [
-      "ÉQUIPES DE MAINTENANCE",
-      "Vitesse de réparation +30 %."
+      "MITRAILLEURS VÉTÉRANS",
+      "Dégâts +25 %."
      ],
      "en": [
-      "MAINTENANCE CREWS",
-      "Repair rate +30%."
+      "VETERAN GUNNERS",
+      "Damage +25%."
      ],
      "effets": [
       [
-       "WorkRate",
-       1.3,
-       "RepairOther"
+       "Damage",
+       1.25
       ]
      ],
      "cout": 250,
+     "puissance": 1,
+     "temps": 35
+    },
+    {
+     "fr": [
+      "ROTORS AMÉLIORÉS",
+      "Vitesse +20 %, points de vie +15 %."
+     ],
+     "en": [
+      "UPGRADED ROTORS",
+      "Speed +20%, hit points +15%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ]
+     ],
+     "cout": 400,
+     "puissance": 2,
+     "temps": 50
+    }
+   ],
+   "_doc_source": "All The Units : unsc_air_falcon_01 (modèle du jeu complété par le mod : atu_falcon_01.vis), 6 391 PV → 4 500."
+  },
+  "odst": {
+   "nom_interne": "corp_inf_odst_01",
+   "copie_de": "atu_unsc_inf_odst_01",
+   "cout": 250,
+   "puissance": 1,
+   "temps": 25,
+   "naissance": "unsc_qg_infanterie",
+   "types_plus": [
+    "KeepsInGame",
+    "Transportable",
+    "CanBeProtected"
+   ],
+   "tactiques": {
+    "source": "unsc_inf_odstshotgun_01.tactics",
+    "set": [
+     [
+      "Weapon[Name='Shotgun']/DamagePerSecond",
+      45
+     ],
+     [
+      "Weapon[Name='InCoverShotgun']/DamagePerSecond",
+      45
+     ],
+     [
+      "Weapon[Name='SpecialWeapon']/DamagePerSecond",
+      120
+     ]
+    ]
+   },
+   "fr": [
+    "ODST",
+    "Quatre soldats de choc : deux fusils à pompe, un fusil d'assaut et un fusil de combat. Robustes, redoutables au contact. Base, menu Soutien. Repris du mod All The Units."
+   ],
+   "en": [
+    "ODST",
+    "Four shock troopers: two shotguns, an assault rifle and a battle rifle. Tough and deadly up close. Base, Support menu. From the All The Units mod."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "ARMURE ODST",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "ODST ARMOR",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "MUNITIONS PERFORANTES",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "AP ROUNDS",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 200,
      "puissance": 1,
      "temps": 30
     },
     {
      "fr": [
-      "RÉACTEURS AMÉLIORÉS",
+      "TROUPES DE CHOC",
+      "Dégâts +15 %, points de vie +15 %, vitesse +10 %."
+     ],
+     "en": [
+      "SHOCK TROOPS",
+      "Damage +15%, hit points +15%, speed +10%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.15
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ],
+      [
+       "MaximumVelocity",
+       1.1
+      ]
+     ],
+     "cout": 350,
+     "puissance": 2,
+     "temps": 45
+    }
+   ],
+   "_doc_source": "All The Units : unsc_inf_odst_01 du mod (2 ODST fusil à pompe, 1 ODST, 1 ODST fusil de combat ; textures du mod), fusil à pompe 130 DPS → 45."
+  },
+  "rangers": {
+   "nom_interne": "corp_inf_eliteRanger_01",
+   "copie_de": "cov_inf_eliteranger_01",
+   "cout": 225,
+   "puissance": 1,
+   "temps": 25,
+   "naissance": "cov_infanterie",
+   "unite": {
+    "Hitpoints": 700,
+    "Shieldpoints": 400
+   },
+   "tactiques": {
+    "source": "cov_inf_eliteranger_01.tactics",
+    "set": [
+     [
+      "Weapon[Name='CarbineRifle']/DamagePerSecond",
+      30
+     ],
+     [
+      "Weapon[Name='SniperRifle']/DamagePerSecond",
+      30
+     ],
+     [
+      "Weapon[Name='SniperRifle']/MaxRange",
+      55
+     ],
+     [
+      "Weapon[Name='CarbineRifle']/MaxRange",
+      40
+     ]
+    ]
+   },
+   "fr": [
+    "ÉLITES RANGERS",
+    "Deux Élites en armure d'assaut à réacteurs dorsaux, armés de carabines et de fusils à faisceau : bondissent par-dessus le terrain. Base, menu Soutien. Repris du mod All The Units."
+   ],
+   "en": [
+    "ELITE RANGERS",
+    "Two Elites in jump-pack assault armor with carbines and beam rifles: leap over terrain. Base, Support menu. From the All The Units mod."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BOUCLIERS RENFORCÉS",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED SHIELDS",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ],
+      [
+       "Shieldpoints",
+       1.25
+      ]
+     ],
+     "cout": 125,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "TIREURS D'ÉLITE",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "MARKSMEN",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 35
+    },
+    {
+     "fr": [
+      "RÉACTEURS DORSAUX",
+      "Vitesse +15 %, dégâts +15 %."
+     ],
+     "en": [
+      "JUMP JETS",
+      "Speed +15%, damage +15%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.15
+      ],
+      [
+       "Damage",
+       1.15
+      ]
+     ],
+     "cout": 375,
+     "puissance": 2,
+     "temps": 50
+    }
+   ],
+   "_doc_source": "All The Units : cov_inf_eliteranger_01 (modèle et textures du mod), 1 000 PV + 750 bouclier → 700 + 400, 42 DPS → 30."
+  },
+  "spectre": {
+   "nom_interne": "corp_veh_spectre_01",
+   "copie_de": "cov_veh_spectre_01",
+   "cout": 250,
+   "puissance": 1,
+   "temps": 25,
+   "naissance": "cov_vehicule",
+   "unite": {
+    "Hitpoints": 2800,
+    "Pop": 2
+   },
+   "tactiques": {
+    "source": "cov_veh_spectre_01.tactics",
+    "set": [
+     [
+      "Weapon[Name='PlasmaCannon']/DamagePerSecond",
+      70
+     ],
+     [
+      "Weapon[Name='PlasmaCannon']/MaxRange",
+      35
+     ],
+     [
+      "Weapon[Name='RepeatingPlasmaCannon']/DamagePerSecond",
+      90
+     ]
+    ]
+   },
+   "fr": [
+    "SPECTRE",
+    "Véhicule de combat Covenant coupé du jeu final : pilote et mitrailleur, canon à plasma efficace contre l'infanterie et les appareils. Repris du mod All The Units."
+   ],
+   "en": [
+    "SPECTRE",
+    "Covenant combat vehicle cut from the final game: driver and gunner, plasma cannon effective against infantry and aircraft. From the All The Units mod."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BLINDAGE DU SPECTRE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "SPECTRE PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "CANON À RÉPÉTITION",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "REPEATING CANNON",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 35
+    },
+    {
+     "fr": [
+      "PROPULSEURS BOOSTÉS",
       "Vitesse +20 %, points de vie +15 %."
      ],
      "en": [
-      "UPGRADED THRUSTERS",
+      "BOOSTED THRUSTERS",
       "Speed +20%, hit points +15%."
      ],
      "effets": [
@@ -2224,10 +2655,123 @@
      ],
      "cout": 350,
      "puissance": 2,
-     "temps": 40
+     "temps": 45
     }
    ],
-   "_doc_source": "unsc_air_albatross_01 : objet du jeu sans escouade ni tactiques (modèle avec seulement Idle). Escouade du Hornet, modèle de l'Albatross, action de réparation de l'Ingénieur (sans rayon covenant, animation Idle). PLAN R-07."
+   "_doc_source": "All The Units : cov_veh_spectre_01 (modèle du jeu complété par le mod : atu_spectre_01.vis), 3 469 PV → 2 800, 160 DPS → 70."
+  },
+  "revenant": {
+   "nom_interne": "corp_veh_revenant_01",
+   "copie_de": "cov_veh_revenant_01",
+   "cout": 275,
+   "puissance": 1,
+   "temps": 30,
+   "naissance": "cov_vehicule",
+   "unite": {
+    "Hitpoints": 2400,
+    "Pop": 2
+   },
+   "tactiques": {
+    "source": "cov_veh_revenant_01.tactics",
+    "set": [
+     [
+      "Weapon[Name='PlasmaMortar']/DamagePerSecond",
+      60
+     ],
+     [
+      "Weapon[Name='UpgradedPlasmaMortar']/DamagePerSecond",
+      80
+     ],
+     [
+      "Weapon[Name='PlasmaBurnMortar']/DamagePerSecond",
+      60
+     ],
+     [
+      "Weapon[Name='PlasmaMortar']/MaxRange",
+      50
+     ],
+     [
+      "Weapon[Name='UpgradedPlasmaMortar']/MaxRange",
+      50
+     ],
+     [
+      "Weapon[Name='PlasmaBurnMortar']/MaxRange",
+      50
+     ]
+    ]
+   },
+   "fr": [
+    "REVENANT",
+    "Artillerie légère Brute : mortier à plasma à longue portée, rapide mais peu blindé. Repris du mod All The Units."
+   ],
+   "en": [
+    "REVENANT",
+    "Light Brute artillery: long-range plasma mortar, fast but lightly armored. From the All The Units mod."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BLINDAGE BRUTE",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "BRUTE PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 100,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "MORTIER SURCHARGÉ",
+      "Dégâts +25 %."
+     ],
+     "en": [
+      "OVERCHARGED MORTAR",
+      "Damage +25%."
+     ],
+     "effets": [
+      [
+       "Damage",
+       1.25
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 35
+    },
+    {
+     "fr": [
+      "CHÂSSIS ALLÉGÉ",
+      "Vitesse +20 %, portée +10 %."
+     ],
+     "en": [
+      "LIGHTENED CHASSIS",
+      "Speed +20%, range +10%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "MaximumRange",
+       1.1
+      ]
+     ],
+     "cout": 350,
+     "puissance": 2,
+     "temps": 45
+    }
+   ],
+   "_doc_source": "All The Units : cov_veh_revenant_01 (modèle et textures du mod), mortier 120 DPS portée 60 → 60 DPS portée 50."
   }
  },
  "batiments": [
@@ -2294,6 +2838,16 @@
      {
       "escouade": "wraith_siege"
      }
+    ],
+    "2": [
+     {
+      "escouade": "spectre"
+     }
+    ],
+    "3": [
+     {
+      "escouade": "revenant"
+     }
     ]
    }
   },
@@ -2359,12 +2913,7 @@
     ],
     "2": [
      {
-      "escouade": "omega",
-      "leader": "unsc_LeaderCutter"
-     },
-     {
-      "escouade": "sentinelles",
-      "leader": "unsc_LeaderAnders"
+      "escouade": "falcon"
      }
     ],
     "3": [
@@ -2393,9 +2942,20 @@
     ]
    },
    "emplacements": {
+    "1": [
+     {
+      "escouade": "odst"
+     }
+    ],
     "2": [
      {
       "escouade": "tireurs_rebelles"
+     }
+    ],
+    "3": [
+     {
+      "escouade": "sentinelles",
+      "leader": "unsc_LeaderAnders"
      }
     ]
    }
@@ -2427,6 +2987,11 @@
     "2": [
      {
       "escouade": "rapaces_aiguilleurs"
+     }
+    ],
+    "3": [
+     {
+      "escouade": "rangers"
      }
     ]
    }

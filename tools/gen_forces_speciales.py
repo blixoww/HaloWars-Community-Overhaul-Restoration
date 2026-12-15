@@ -102,6 +102,8 @@ def manques_transit(vanilla: Path, tactiques: str, covenant: bool, aerien: bool)
     if aerien or not tactiques:
         return []
     f = vanilla / "data" / "tactics" / tactiques
+    if not f.exists() and (MOD / "files" / "data" / "tactics" / tactiques).exists():
+        f = MOD / "files" / "data" / "tactics" / tactiques
     if not f.exists():
         f = next((x for x in f.parent.iterdir() if x.name.lower() == tactiques.lower()), f)
     regles = {t.findtext("TargetType") for t in ET.parse(f).getroot().iter("TargetRule")}
@@ -306,17 +308,44 @@ def vis_equipage(vanilla: Path, spec: dict) -> str:
     return spec["nom"]
 
 
+ATU_OBJETS_DBID, ATU_ESCOUADES_DBID = 9701, 4601
+
+
+def atu(objects: dict, squads: dict) -> str:
+    """Ajoute à objects/squads les définitions reprises d'All The Units et renvoie les opérations qui les
+    ajoutent au jeu (identifiants propres au module : 9701+ objets, 4601+ escouades)."""
+    d = MOD / "atu"
+    if not (d / "objets.xml").is_file():
+        return ""
+    ops = {"objects": [], "squads": [], "weapontypes": []}
+    for fichier, cible, dico, debut in (("objets.xml", "objects", objects, ATU_OBJETS_DBID),
+                                         ("escouades.xml", "squads", squads, ATU_ESCOUADES_DBID)):
+        for i, e in enumerate(ET.parse(d / fichier).getroot()):
+            e.set("dbid", str(debut + i))
+            # textes du mod (anglais seulement, absents du jeu) : les copies du module ont les leurs
+            for t in ("DisplayNameID", "RolloverTextID", "RoleTextID", "StatsNameID", "PrereqTextID"):
+                for x in e.findall(t):
+                    e.remove(x)
+            dico[e.get("name").lower()] = e
+            ops[cible].append(f'\n    <Add parent=".">{ET.tostring(e, "unicode").strip()}</Add>')
+    armes = ET.parse(d / "armes.xml").getroot()
+    ops["weapontypes"] = [f'\n    <Add parent=".">{ET.tostring(w, "unicode").strip()}</Add>' for w in armes]
+    return "".join(f'\n  <Patch target="data/{c}.xml">{"".join(o)}\n  </Patch>' for c, o in ops.items() if o)
+
+
 def ecrire_copies(vanilla: Path, objects: dict, modeles: list) -> None:
     """copies.txt : fichiers graphiques des troupes absents des archives de l'escarmouche (modèles de la
     campagne, animations des créatures de certaines cartes). L'installeur les recopie depuis le jeu du joueur :
     sans eux, l'unité est invisible ou sans animation (le Rhino l'était)."""
     from art_deps import Index
-    ix = Index(vanilla)
+    ix = Index(vanilla, MOD / "files")
     tactiques = vanilla / "data" / "tactics"
     lignes, total = [], set()
     for cle, vis, tac in modeles:
         visuels = [vis] if vis else []
         t = tactiques / (tac or "")
+        if tac and not t.is_file():  # tactiques reprises d'All The Units
+            t = MOD / "files" / "data" / "tactics" / tac
         if tac and t.is_file():  # projectiles des armes : leurs modèles aussi
             for proj in set(re.findall(r"<Projectile>([^<]+)<", t.read_text("utf-8", "replace"))):
                 o = objects.get(proj.strip().lower())
@@ -341,6 +370,9 @@ def main() -> int:
     modeles: list = []
     tac_ops: list = []
     squads = index(data / "squads.xml", "Squad")
+    # Troupes reprises d'All The Units (tools/import_atu.py) : objets et escouades ajoutés au jeu (05-atu.xml),
+    # puis utilisables comme les autres (copie_de)
+    atu_ops = atu(objects, squads)
     techs = index(data / "techs.xml", "Tech")
     leaders = index(data / "leaders.xml", "Leader", "Name")
     strings = {lang: {e.get("_locID"): (e.text or "").strip() for e in
@@ -421,7 +453,8 @@ def main() -> int:
             # Les sources viennent souvent de la campagne ou des créatures neutres de la carte : on retire ce qui
             # les rattache à ces rôles (type Creep, drapeaux Rebel / formation instantanée…), on leur donne une
             # laisse de troupe normale (laisse 0 = l'escouade ne va pas au contact) et notre nom.
-            net = [f'\n    <Set path="Object{q(cop)}/DisplayNameID">{nom}</Set>' if unit.find("DisplayNameID") is not None else "",
+            net = [f'\n    <Set path="Object{q(cop)}/DisplayNameID">{nom}</Set>' if unit.find("DisplayNameID") is not None
+                   else f'\n    <Add parent="Object{q(cop)}"><DisplayNameID>{nom}</DisplayNameID></Add>',
                    f'\n    <Set path="Object{q(cop)}/RolloverTextID">{desc}</Set>' if unit.find("RolloverTextID") is not None else ""]
             for t in UNITE_TYPES_RETIRES + tuple(e.get("types_moins", [])):
                 if any((x.text or "").strip() == t for x in unit.findall("ObjectType")):
@@ -701,6 +734,8 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
   </Patch>
 </Patches>
 """, "utf-8")
+    (pdir / "05-atu.xml").write_text(HEADER + "<!-- Définitions reprises du mod All The Units (tools/import_atu.py) -->\n"
+                                     "<Patches>" + atu_ops + "\n</Patches>\n", "utf-8")
     (pdir / "20-escouades.xml").write_text(HEADER + f"""<Patches>
   <Patch target="data/objects.xml">{''.join(obj_ops)}
   </Patch>

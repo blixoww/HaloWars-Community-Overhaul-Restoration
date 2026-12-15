@@ -14,8 +14,12 @@ ESCARMOUCHE = {"root.era", "scenarioshared.era"}
 
 
 class Index:
-    def __init__(self, vanilla: Path):
+    def __init__(self, vanilla: Path, module: Path | None = None):
+        """module : dossier files/ d'un module ; ses fichiers comptent comme présents en escarmouche (le mod les
+        installe) et leurs dépendances sont suivies (modèles repris d'un autre mod)."""
         self.root = Path(vanilla)
+        self.module = {p.relative_to(module).as_posix().lower(): p for p in Path(module).rglob("*") if p.is_file()} \
+            if module and Path(module).is_dir() else {}
         idx = json.loads((self.root / "_index.json").read_text("utf-8"))
         self.eras: dict[str, set[str]] = {}
         for k, v in idx["files"].items():
@@ -24,13 +28,17 @@ class Index:
             self.eras.setdefault(k.lower(), set()).update(v)
 
     def connu(self, p: str) -> bool:
-        return p.lower() in self.eras
+        return p.lower() in self.eras or p.lower() in self.module
 
     def en_escarmouche(self, p: str) -> bool:
+        if p.lower() in self.module:
+            return True
         e = {x.lower() for x in self.eras.get(p.lower(), set())}
         return bool(e & ESCARMOUCHE) or any(x.endswith("_update.era") for x in e)
 
     def lire(self, p: str) -> bytes | None:
+        if p.lower() in self.module:
+            return self.module[p.lower()].read_bytes()
         f = self.root / p
         return f.read_bytes() if f.is_file() else None
 
