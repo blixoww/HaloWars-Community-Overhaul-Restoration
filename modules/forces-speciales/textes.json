@@ -784,162 +784,130 @@
   "en": "Damage +15%, hit points +20%, speed +15%."
  },
  "61197": {
-  "fr": "POLICE D'ARCADIA",
-  "en": "ARCADIA POLICE"
- },
- "61198": {
-  "fr": "Quatre policiers coloniaux armés de pistolets : bon marché et vite formés, ils éclairent, capturent et retardent l'ennemi en début de partie. Base, menu Soutien.",
-  "en": "Four colonial police officers with pistols: cheap and quick to train, they scout, capture and delay the enemy early on. Base, Support menu."
- },
- "61199": {
-  "fr": "GILETS PARE-BALLES",
-  "en": "BODY ARMOR"
- },
- "61200": {
-  "fr": "Points de vie +30 %.",
-  "en": "Hit points +30%."
- },
- "61201": {
-  "fr": "ARMES DE SERVICE",
-  "en": "SERVICE WEAPONS"
- },
- "61202": {
-  "fr": "Dégâts +30 %.",
-  "en": "Damage +30%."
- },
- "61203": {
-  "fr": "RÉSERVISTES",
-  "en": "RESERVISTS"
- },
- "61204": {
-  "fr": "Dégâts +15 %, points de vie +20 %, vitesse +10 %.",
-  "en": "Damage +15%, hit points +20%, speed +10%."
- },
- "61205": {
   "fr": "ALBATROS",
   "en": "ALBATROSS"
  },
- "61206": {
+ "61198": {
   "fr": "Lourd vaisseau de transport de l'UNSC, retiré du jeu final. Sans arme, il répare automatiquement les unités alliées proches (véhicules, infanterie, appareils).",
   "en": "Heavy UNSC transport ship, cut from the final game. Unarmed, it automatically repairs nearby allied units (vehicles, infantry, aircraft)."
  },
- "61207": {
+ "61199": {
   "fr": "BLINDAGE RENFORCÉ",
   "en": "REINFORCED PLATING"
  },
- "61208": {
+ "61200": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "61209": {
+ "61201": {
   "fr": "ÉQUIPES DE MAINTENANCE",
   "en": "MAINTENANCE CREWS"
  },
- "61210": {
+ "61202": {
   "fr": "Vitesse de réparation +30 %.",
   "en": "Repair rate +30%."
  },
- "61211": {
+ "61203": {
   "fr": "RÉACTEURS AMÉLIORÉS",
   "en": "UPGRADED THRUSTERS"
  },
- "61212": {
+ "61204": {
   "fr": "Vitesse +20 %, points de vie +15 %.",
   "en": "Speed +20%, hit points +15%."
  },
- "61213": {
+ "61205": {
   "fr": "HALL — FORCES SPÉCIALES",
   "en": "HALL — SPECIAL FORCES"
  },
- "61214": {
+ "61206": {
   "fr": "SOMMET — FORCES SPÉCIALES",
   "en": "SUMMIT — SPECIAL FORCES"
  },
- "61215": {
+ "61207": {
   "fr": "USINE — FORCES SPÉCIALES",
   "en": "FACTORY — SPECIAL FORCES"
  },
- "61216": {
+ "61208": {
   "fr": "CASERNE — FORCES SPÉCIALES",
   "en": "BARRACKS — SPECIAL FORCES"
  },
- "61217": {
+ "61209": {
   "fr": "DÉPÔT VÉHIC. — FORCES SPÉCIALES",
   "en": "VEHICLE DEPOT — SPECIAL FORCES"
  },
- "61218": {
+ "61210": {
   "fr": "AÉRODROME — FORCES SPÉCIALES",
   "en": "AIR PAD — SPECIAL FORCES"
  },
- "61219": {
+ "61211": {
   "fr": "BASE DE TIRS — SOUTIEN",
   "en": "FIREBASE — SUPPORT"
  },
- "61220": {
+ "61212": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61221": {
+ "61213": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61222": {
+ "61214": {
   "fr": "STATION — SOUTIEN",
   "en": "STATION — SUPPORT"
  },
- "61223": {
+ "61215": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61224": {
+ "61216": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61225": {
+ "61217": {
   "fr": "FORTERESSE — SOUTIEN",
   "en": "FORTRESS — SUPPORT"
  },
- "61226": {
+ "61218": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61227": {
+ "61219": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61228": {
+ "61220": {
   "fr": "AVANT-POSTE — SOUTIEN",
   "en": "OUTPOST — SUPPORT"
  },
- "61229": {
+ "61221": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61230": {
+ "61222": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61231": {
+ "61223": {
   "fr": "FORT — SOUTIEN",
   "en": "KEEP — SUPPORT"
  },
- "61232": {
+ "61224": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61233": {
+ "61225": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61234": {
+ "61226": {
   "fr": "CITADELLE — SOUTIEN",
   "en": "CITADEL — SUPPORT"
  },
- "61235": {
+ "61227": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61236": {
+ "61228": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  }
