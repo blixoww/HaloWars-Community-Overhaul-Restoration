@@ -1563,112 +1563,6 @@
     ]
    }
   },
-  "warthog_reco": {
-   "nom_interne": "corp_veh_warthogReco_01",
-   "copie_de": "unsc_veh_warthog_01",
-   "unite_source": "unsc_veh_warthogLCE_01",
-   "cout": 300,
-   "puissance": 1,
-   "temps": 30,
-   "naissance": "unsc_vehicule",
-   "unite": {
-    "Hitpoints": 3000,
-    "LOS": 100
-   },
-   "tactiques": {
-    "source": "unsc_veh_warthog_01.tactics",
-    "remove": [
-     "Action[Name='GaussCannonAttackAction']/StartDisabled",
-     "Action[Name='GrenadeLauncherAttackAction']/StartDisabled"
-    ],
-    "set": [
-     [
-      "Tactic/TargetRule[Action='MachinegunAttackAction']/Action",
-      "GaussCannonAttackAction"
-     ],
-     [
-      "Weapon[Name='GaussCannon']/MaxRange",
-      55
-     ]
-    ]
-   },
-   "fr": [
-    "WARTHOG DE RECONNAISSANCE",
-    "Warthog de l'édition collector, jamais utilisé : canon Gauss anti-véhicule et lance-grenades d'emblée, vision étendue (100), châssis renforcé (3 000 PV) ; mitrailleur et grenadier à bord dès le départ."
-   ],
-   "en": [
-    "RECON WARTHOG",
-    "Collector's edition Warthog, never used: anti-vehicle Gauss cannon and grenade launcher from the start, extended sight (100), reinforced chassis (3,000 HP); gunner and grenadier aboard from the start."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "OPTIQUES AVANCÉES",
-      "Portée de tir +15 %."
-     ],
-     "en": [
-      "ADVANCED OPTICS",
-      "Weapon range +15%."
-     ],
-     "effets": [
-      [
-       "MaximumRange",
-       1.15
-      ]
-     ],
-     "cout": 150,
-     "puissance": 1,
-     "temps": 25
-    },
-    {
-     "fr": [
-      "BLINDAGE COMPOSITE",
-      "Points de vie +30 %."
-     ],
-     "en": [
-      "COMPOSITE ARMOR",
-      "Hit points +30%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.3
-      ]
-     ],
-     "cout": 250,
-     "puissance": 1,
-     "temps": 35
-    },
-    {
-     "fr": [
-      "GAUSS SURCHARGÉ",
-      "Dégâts +25 %, vitesse +15 %."
-     ],
-     "en": [
-      "OVERCHARGED GAUSS",
-      "Damage +25%, speed +15%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ],
-      [
-       "MaximumVelocity",
-       1.15
-      ]
-     ],
-     "cout": 400,
-     "puissance": 2,
-     "temps": 50
-    }
-   ],
-   "equipage": {
-    "source": "unsc\\vehicle\\warthog_01\\warthogLCE_01.vis",
-    "tech": "Unsc_warthog_upgrade3",
-    "nom": "unsc\\vehicle\\warthog_01\\corp_warthogReco_01.vis"
-   }
-  },
   "wraith_siege": {
    "nom_interne": "corp_veh_wraithSiege_01",
    "copie_de": "cov_veh_wraith_01",
@@ -2200,127 +2094,6 @@
      "temps": 45
     }
    ]
-  },
-  "warthog_transport": {
-   "nom_interne": "corp_veh_warthogTransport_01",
-   "copie_de": "unsc_veh_warthog_01",
-   "cout": 125,
-   "puissance": 0,
-   "temps": 15,
-   "naissance": "unsc_qg_vehicule",
-   "unite": {
-    "Hitpoints": 2800,
-    "LOS": 75
-   },
-   "equipage": {
-    "source": "unsc\\vehicle\\warthog_01\\warthog_01.vis",
-    "tech": "Unsc_warthog_upgrade3",
-    "nom": "unsc\\vehicle\\warthog_01\\corp_warthogTransport_01.vis",
-    "retirer": [
-     "Turret"
-    ],
-    "ajouter": [
-     "<attach type=\"ModelRef\" name=\"Gunner\" tobone=\"bone_turret_01\" frombone=\"GrannyRootBone\" syncanims=\"true\" disregardorient=\"false\" />"
-    ]
-   },
-   "tactiques": {
-    "source": "unsc_veh_warthog_01.tactics",
-    "remove": [
-     "Action[Name='MachinegunAttackAction']/StartDisabled",
-     "Tactic/TargetRule[Action='GaussCannonAttackAction']",
-     "Tactic/TargetRule[Action='GrenadeLauncherAttackAction']"
-    ],
-    "set": [
-     [
-      "Weapon[Name='Machinegun']/DamagePerSecond",
-      50
-     ],
-     [
-      "Weapon[Name='Machinegun']/MaxRange",
-      35
-     ],
-     [
-      "Weapon[Name='Machinegun']/Hardpoint",
-      "PassengerTurret"
-     ]
-    ]
-   },
-   "fr": [
-    "WARTHOG DE TRANSPORT",
-    "Warthog sans tourelle, des marines à l'arrière qui tirent au fusil : rapide et bon marché, pour se déplacer et harceler l'infanterie. Base, menu Soutien."
-   ],
-   "en": [
-    "TROOP WARTHOG",
-    "Turretless Warthog with marines in the back firing their rifles: fast and cheap, to move around and harass infantry. Base, Support menu."
-   ],
-   "ameliorations": [
-    {
-     "fr": [
-      "FUSILS AMÉLIORÉS",
-      "Dégâts +25 %."
-     ],
-     "en": [
-      "IMPROVED RIFLES",
-      "Damage +25%."
-     ],
-     "effets": [
-      [
-       "Damage",
-       1.25
-      ]
-     ],
-     "cout": 100,
-     "puissance": 1,
-     "temps": 15
-    },
-    {
-     "fr": [
-      "CHÂSSIS RENFORCÉ",
-      "Points de vie +30 %."
-     ],
-     "en": [
-      "REINFORCED CHASSIS",
-      "Hit points +30%."
-     ],
-     "effets": [
-      [
-       "Hitpoints",
-       1.3
-      ]
-     ],
-     "cout": 200,
-     "puissance": 2,
-     "temps": 30
-    },
-    {
-     "fr": [
-      "PILOTES CHEVRONNÉS",
-      "Vitesse +20 %, dégâts +15 %, points de vie +15 %."
-     ],
-     "en": [
-      "SEASONED DRIVERS",
-      "Speed +20%, damage +15%, hit points +15%."
-     ],
-     "effets": [
-      [
-       "MaximumVelocity",
-       1.2
-      ],
-      [
-       "Damage",
-       1.15
-      ],
-      [
-       "Hitpoints",
-       1.15
-      ]
-     ],
-     "cout": 300,
-     "puissance": 3,
-     "temps": 45
-    }
-   ],
-   "_doc_source": "Le Warthog de transport de Halo 3 (banquettes) n'existe pas dans les fichiers de Halo Wars ; approximation choisie par l'utilisateur (15/12/2026) : modèle du Warthog sans tourelle, passager (Bone Sniper) et mitrailleur sans arme montée (bone_turret_01), pilote intégré au modèle."
   }
  },
  "batiments": [
@@ -2438,11 +2211,6 @@
       "escouade": "elephant_assaut",
       "leader": "unsc_LeaderCutter"
      }
-    ],
-    "2": [
-     {
-      "escouade": "warthog_reco"
-     }
     ]
    }
   },
@@ -2486,11 +2254,6 @@
     ]
    },
    "emplacements": {
-    "1": [
-     {
-      "escouade": "warthog_transport"
-     }
-    ],
     "2": [
      {
       "escouade": "tireurs_rebelles"

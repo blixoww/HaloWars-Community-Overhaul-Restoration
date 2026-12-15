@@ -592,354 +592,290 @@
   "en": "Damage +15%, speed +20%."
  },
  "61149": {
-  "fr": "WARTHOG DE RECONNAISSANCE",
-  "en": "RECON WARTHOG"
- },
- "61150": {
-  "fr": "Warthog de l'édition collector, jamais utilisé : canon Gauss anti-véhicule et lance-grenades d'emblée, vision étendue (100), châssis renforcé (3 000 PV) ; mitrailleur et grenadier à bord dès le départ.",
-  "en": "Collector's edition Warthog, never used: anti-vehicle Gauss cannon and grenade launcher from the start, extended sight (100), reinforced chassis (3,000 HP); gunner and grenadier aboard from the start."
- },
- "61151": {
-  "fr": "OPTIQUES AVANCÉES",
-  "en": "ADVANCED OPTICS"
- },
- "61152": {
-  "fr": "Portée de tir +15 %.",
-  "en": "Weapon range +15%."
- },
- "61153": {
-  "fr": "BLINDAGE COMPOSITE",
-  "en": "COMPOSITE ARMOR"
- },
- "61154": {
-  "fr": "Points de vie +30 %.",
-  "en": "Hit points +30%."
- },
- "61155": {
-  "fr": "GAUSS SURCHARGÉ",
-  "en": "OVERCHARGED GAUSS"
- },
- "61156": {
-  "fr": "Dégâts +25 %, vitesse +15 %.",
-  "en": "Damage +25%, speed +15%."
- },
- "61157": {
   "fr": "WRAITH DE SIÈGE",
   "en": "SIEGE WRAITH"
  },
- "61158": {
+ "61150": {
   "fr": "Wraith de l'édition collector, jamais utilisé : mortier à plasma longue portée (90) et plus puissant, vision étendue (70), blindage renforcé (9 500 PV). Idéal contre les bases et les défenses.",
   "en": "Collector's edition Wraith, never used: longer-range (90), stronger plasma mortar, extended sight (70), reinforced armor (9,500 HP). Built to crack bases and defenses."
  },
- "61159": {
+ "61151": {
   "fr": "PLASMA CONCENTRÉ",
   "en": "FOCUSED PLASMA"
  },
- "61160": {
+ "61152": {
   "fr": "Dégâts +20 %.",
   "en": "Damage +20%."
  },
- "61161": {
+ "61153": {
   "fr": "CARAPACE DE SIÈGE",
   "en": "SIEGE SHELL"
  },
- "61162": {
+ "61154": {
   "fr": "Points de vie +25 %, boucliers +25 %.",
   "en": "Hit points +25%, shields +25%."
  },
- "61163": {
+ "61155": {
   "fr": "ARTILLERIE DU CONCLAVE",
   "en": "CONCLAVE ARTILLERY"
  },
- "61164": {
+ "61156": {
   "fr": "Dégâts +20 %, portée +10 %.",
   "en": "Damage +20%, range +10%."
  },
- "61165": {
+ "61157": {
   "fr": "LANCE D'ÉLITE",
   "en": "ELITE LANCE"
  },
- "61166": {
+ "61158": {
   "fr": "Un Élite au fusil plasma mène trois Grognards armés de Needlers : formation prévue par le jeu, jamais proposée. Tous leaders.",
   "en": "A plasma rifle Elite leads three Needler Grunts: a formation planned in the game files but never offered. All leaders."
  },
- "61167": {
+ "61159": {
   "fr": "AIGUILLES SURCHARGÉES",
   "en": "SUPERCHARGED NEEDLES"
  },
- "61168": {
+ "61160": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
- "61169": {
+ "61161": {
   "fr": "ARMURE DE LANCE",
   "en": "LANCE ARMOR"
  },
- "61170": {
+ "61162": {
   "fr": "Points de vie +30 %.",
   "en": "Hit points +30%."
  },
- "61171": {
+ "61163": {
   "fr": "FERVEUR",
   "en": "FERVOR"
  },
- "61172": {
+ "61164": {
   "fr": "Dégâts +15 %, points de vie +20 %, vitesse +15 %.",
   "en": "Damage +15%, hit points +20%, speed +15%."
  },
- "61173": {
+ "61165": {
   "fr": "MONITEURS",
   "en": "MONITORS"
  },
- "61174": {
+ "61166": {
   "fr": "Deux Moniteurs forerunners asservis par l'Alliance : rayon à énergie, vol, passage par les portails forerunners. Tous leaders.",
   "en": "Two Forerunner Monitors enslaved by the Covenant: energy beam, flight, travel through Forerunner portals. All leaders."
  },
- "61175": {
+ "61167": {
   "fr": "BLINDAGE ANCIEN",
   "en": "ANCIENT PLATING"
  },
- "61176": {
+ "61168": {
   "fr": "Points de vie +25 %.",
   "en": "Hit points +25%."
  },
- "61177": {
+ "61169": {
   "fr": "RAYON FOCALISÉ",
   "en": "FOCUSED BEAM"
+ },
+ "61170": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "61171": {
+  "fr": "PROTOCOLE DE GARDIEN",
+  "en": "CUSTODIAN PROTOCOL"
+ },
+ "61172": {
+  "fr": "Dégâts +15 %, vitesse +20 %, points de vie +20 %.",
+  "en": "Damage +15%, speed +20%, hit points +20%."
+ },
+ "61173": {
+  "fr": "TIREURS D'ÉLITE",
+  "en": "SNIPERS"
+ },
+ "61174": {
+  "fr": "Trois tireurs d'élite ralliés : fusils de précision à longue portée contre l'infanterie. Base, menu Soutien.",
+  "en": "Three rallied snipers: long-range rifles against infantry. Base, Support menu."
+ },
+ "61175": {
+  "fr": "LUNETTES",
+  "en": "SCOPES"
+ },
+ "61176": {
+  "fr": "Portée +15 %.",
+  "en": "Range +15%."
+ },
+ "61177": {
+  "fr": "BALLES PERFORANTES",
+  "en": "ARMOR-PIERCING ROUNDS"
  },
  "61178": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
  "61179": {
-  "fr": "PROTOCOLE DE GARDIEN",
-  "en": "CUSTODIAN PROTOCOL"
- },
- "61180": {
-  "fr": "Dégâts +15 %, vitesse +20 %, points de vie +20 %.",
-  "en": "Damage +15%, speed +20%, hit points +20%."
- },
- "61181": {
-  "fr": "TIREURS D'ÉLITE",
-  "en": "SNIPERS"
- },
- "61182": {
-  "fr": "Trois tireurs d'élite ralliés : fusils de précision à longue portée contre l'infanterie. Base, menu Soutien.",
-  "en": "Three rallied snipers: long-range rifles against infantry. Base, Support menu."
- },
- "61183": {
-  "fr": "LUNETTES",
-  "en": "SCOPES"
- },
- "61184": {
-  "fr": "Portée +15 %.",
-  "en": "Range +15%."
- },
- "61185": {
-  "fr": "BALLES PERFORANTES",
-  "en": "ARMOR-PIERCING ROUNDS"
- },
- "61186": {
-  "fr": "Dégâts +25 %.",
-  "en": "Damage +25%."
- },
- "61187": {
   "fr": "VÉTÉRANS",
   "en": "VETERANS"
  },
- "61188": {
+ "61180": {
   "fr": "Dégâts +15 %, points de vie +25 %, vitesse +15 %.",
   "en": "Damage +15%, hit points +25%, speed +15%."
  },
- "61189": {
+ "61181": {
   "fr": "LEVÉE DE GROGNARDS",
   "en": "GRUNT LEVY"
  },
- "61190": {
+ "61182": {
   "fr": "Six Grognards enrôlés à la hâte : bon marché et vite formés, pour tenir un point ou capturer. Base, menu Soutien.",
   "en": "Six hastily drafted Grunts: cheap and quick to train, to hold or capture a point. Base, Support menu."
  },
- "61191": {
+ "61183": {
   "fr": "PISTOLETS SURCHARGÉS",
   "en": "OVERCHARGED PISTOLS"
+ },
+ "61184": {
+  "fr": "Dégâts +25 %.",
+  "en": "Damage +25%."
+ },
+ "61185": {
+  "fr": "RÉSERVOIRS RENFORCÉS",
+  "en": "REINFORCED TANKS"
+ },
+ "61186": {
+  "fr": "Points de vie +30 %.",
+  "en": "Hit points +30%."
+ },
+ "61187": {
+  "fr": "FANATISME",
+  "en": "FANATICISM"
+ },
+ "61188": {
+  "fr": "Dégâts +15 %, points de vie +20 %, vitesse +15 %.",
+  "en": "Damage +15%, hit points +20%, speed +15%."
+ },
+ "61189": {
+  "fr": "RAPACES À NEEDLER",
+  "en": "NEEDLER JACKALS"
+ },
+ "61190": {
+  "fr": "Quatre Rapaces à bouclier armés de Needlers : solides et efficaces contre l'infanterie. Base, menu Soutien.",
+  "en": "Four shielded Jackals with Needlers: sturdy and effective against infantry. Base, Support menu."
+ },
+ "61191": {
+  "fr": "AIGUILLES SURCHARGÉES",
+  "en": "SUPERCHARGED NEEDLES"
  },
  "61192": {
   "fr": "Dégâts +25 %.",
   "en": "Damage +25%."
  },
  "61193": {
-  "fr": "RÉSERVOIRS RENFORCÉS",
-  "en": "REINFORCED TANKS"
+  "fr": "BOUCLIERS RENFORCÉS",
+  "en": "REINFORCED SHIELDS"
  },
  "61194": {
-  "fr": "Points de vie +30 %.",
-  "en": "Hit points +30%."
+  "fr": "Boucliers +30 %.",
+  "en": "Shields +30%."
  },
  "61195": {
-  "fr": "FANATISME",
-  "en": "FANATICISM"
+  "fr": "CHASSEURS",
+  "en": "HUNTERS"
  },
  "61196": {
   "fr": "Dégâts +15 %, points de vie +20 %, vitesse +15 %.",
   "en": "Damage +15%, hit points +20%, speed +15%."
  },
  "61197": {
-  "fr": "RAPACES À NEEDLER",
-  "en": "NEEDLER JACKALS"
- },
- "61198": {
-  "fr": "Quatre Rapaces à bouclier armés de Needlers : solides et efficaces contre l'infanterie. Base, menu Soutien.",
-  "en": "Four shielded Jackals with Needlers: sturdy and effective against infantry. Base, Support menu."
- },
- "61199": {
-  "fr": "AIGUILLES SURCHARGÉES",
-  "en": "SUPERCHARGED NEEDLES"
- },
- "61200": {
-  "fr": "Dégâts +25 %.",
-  "en": "Damage +25%."
- },
- "61201": {
-  "fr": "BOUCLIERS RENFORCÉS",
-  "en": "REINFORCED SHIELDS"
- },
- "61202": {
-  "fr": "Boucliers +30 %.",
-  "en": "Shields +30%."
- },
- "61203": {
-  "fr": "CHASSEURS",
-  "en": "HUNTERS"
- },
- "61204": {
-  "fr": "Dégâts +15 %, points de vie +20 %, vitesse +15 %.",
-  "en": "Damage +15%, hit points +20%, speed +15%."
- },
- "61205": {
-  "fr": "WARTHOG DE TRANSPORT",
-  "en": "TROOP WARTHOG"
- },
- "61206": {
-  "fr": "Warthog sans tourelle, des marines à l'arrière qui tirent au fusil : rapide et bon marché, pour se déplacer et harceler l'infanterie. Base, menu Soutien.",
-  "en": "Turretless Warthog with marines in the back firing their rifles: fast and cheap, to move around and harass infantry. Base, Support menu."
- },
- "61207": {
-  "fr": "FUSILS AMÉLIORÉS",
-  "en": "IMPROVED RIFLES"
- },
- "61208": {
-  "fr": "Dégâts +25 %.",
-  "en": "Damage +25%."
- },
- "61209": {
-  "fr": "CHÂSSIS RENFORCÉ",
-  "en": "REINFORCED CHASSIS"
- },
- "61210": {
-  "fr": "Points de vie +30 %.",
-  "en": "Hit points +30%."
- },
- "61211": {
-  "fr": "PILOTES CHEVRONNÉS",
-  "en": "SEASONED DRIVERS"
- },
- "61212": {
-  "fr": "Vitesse +20 %, dégâts +15 %, points de vie +15 %.",
-  "en": "Speed +20%, damage +15%, hit points +15%."
- },
- "61213": {
   "fr": "HALL — FORCES SPÉCIALES",
   "en": "HALL — SPECIAL FORCES"
  },
- "61214": {
+ "61198": {
   "fr": "SOMMET — FORCES SPÉCIALES",
   "en": "SUMMIT — SPECIAL FORCES"
  },
- "61215": {
+ "61199": {
   "fr": "USINE — FORCES SPÉCIALES",
   "en": "FACTORY — SPECIAL FORCES"
  },
- "61216": {
+ "61200": {
   "fr": "CASERNE — FORCES SPÉCIALES",
   "en": "BARRACKS — SPECIAL FORCES"
  },
- "61217": {
+ "61201": {
   "fr": "DÉPÔT VÉHIC. — FORCES SPÉCIALES",
   "en": "VEHICLE DEPOT — SPECIAL FORCES"
  },
- "61218": {
+ "61202": {
   "fr": "AÉRODROME — FORCES SPÉCIALES",
   "en": "AIR PAD — SPECIAL FORCES"
  },
- "61219": {
+ "61203": {
   "fr": "BASE DE TIRS — SOUTIEN",
   "en": "FIREBASE — SUPPORT"
  },
- "61220": {
+ "61204": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61221": {
+ "61205": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61222": {
+ "61206": {
   "fr": "STATION — SOUTIEN",
   "en": "STATION — SUPPORT"
  },
- "61223": {
+ "61207": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61224": {
+ "61208": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61225": {
+ "61209": {
   "fr": "FORTERESSE — SOUTIEN",
   "en": "FORTRESS — SUPPORT"
  },
- "61226": {
+ "61210": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61227": {
+ "61211": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61228": {
+ "61212": {
   "fr": "AVANT-POSTE — SOUTIEN",
   "en": "OUTPOST — SUPPORT"
  },
- "61229": {
+ "61213": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61230": {
+ "61214": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61231": {
+ "61215": {
   "fr": "FORT — SOUTIEN",
   "en": "KEEP — SUPPORT"
  },
- "61232": {
+ "61216": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61233": {
+ "61217": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61234": {
+ "61218": {
   "fr": "CITADELLE — SOUTIEN",
   "en": "CITADEL — SUPPORT"
  },
- "61235": {
+ "61219": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61236": {
+ "61220": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  }

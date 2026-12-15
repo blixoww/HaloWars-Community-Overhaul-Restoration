@@ -2,7 +2,7 @@
   "id": "forces-speciales",
   "nom": "Forces spéciales (sous-menu des bâtiments de production)",
   "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué (troupes spéciales et, à venir, leurs améliorations) ; « Retour » rétablit le menu normal. Caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant. Une unité exclusive par leader ; héros limités à un exemplaire. Généré depuis conception.json.",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "dependances": [],
   "incompatibilites": [],
   "editions": [
@@ -225,18 +225,6 @@
       "max": 10000,
       "description": "Coût en ravitaillement : ÉLÉPHANT D'ASSAUT"
     },
-    "activer_warthog_reco": {
-      "type": "bool",
-      "defaut": true,
-      "description": "WARTHOG DE RECONNAISSANCE disponible"
-    },
-    "cout_warthog_reco": {
-      "type": "int",
-      "defaut": 300,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : WARTHOG DE RECONNAISSANCE"
-    },
     "activer_wraith_siege": {
       "type": "bool",
       "defaut": true,
@@ -308,18 +296,6 @@
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : RAPACES À NEEDLER"
-    },
-    "activer_warthog_transport": {
-      "type": "bool",
-      "defaut": true,
-      "description": "WARTHOG DE TRANSPORT disponible"
-    },
-    "cout_warthog_transport": {
-      "type": "int",
-      "defaut": 125,
-      "min": 0,
-      "max": 10000,
-      "description": "Coût en ravitaillement : WARTHOG DE TRANSPORT"
     },
     "renfort_pv": {
       "type": "float",
