@@ -109,7 +109,7 @@ Proposition détaillée : [docs/integration-troupes.md](docs/integration-troupes
 | J-01 | Structure des triggerscripts et des modes existants (CapFlag, ScoreRace, WaveAttack) | 🔧 | Format compris (variables, déclencheurs, conditions et effets avec SigID) ; **catalogue de 637 signatures** : `tools/trigger_catalog.py` → `docs/triggers-catalogue.md` / `.json`. Reste : analyse des modes existants |
 | J-02 | Générateur de triggerscripts en Python | ⬜ | S'appuie sur le catalogue (signatures réelles uniquement) |
 | J-03 | Domination | ⬜ | |
-| J-04 | Défense (vagues) | ⬜ | Basé sur WaveAttack |
+| J-04 | Défense (vagues) | 🔧 | **v0.20.0**, module `conditions-victoire` 0.6.0 : mode **DÉFENSE** du salon (`CorpDefense`, script du monde `CorpDefenseWorld`, `tools/gen_modes.py`). Vagues Covenant du joueur PNJ « Creeps » de la carte (présent sur toutes les cartes d'escarmouche, ennemi de tous) contre la base de chaque joueur humain ou IA : 1re après 300 s, puis toutes les 120 s, 12 compositions croissantes (Grognards → Locust), au-delà la plus forte doublée ; apparition aux 2/3 du chemin base → centre, signalée sur la minicarte ; escouades oisives relancées toutes les 30 s ; dernière vague repoussée → survivants vainqueurs. Réglages : nombre de vagues, délais. **À tester en jeu** : apparition des Covenant quand aucun joueur ne l'est (modèles chargés ?), victoire avec deux équipes encore en jeu |
 | J-05 | Survie | ⬜ | |
 | J-06 | Conquête | ⬜ | |
 | J-07 | Annihilation | ⬜ | |
