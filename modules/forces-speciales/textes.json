@@ -816,98 +816,130 @@
   "en": "Damage +15%, hit points +20%, speed +10%."
  },
  "61205": {
+  "fr": "ALBATROS",
+  "en": "ALBATROSS"
+ },
+ "61206": {
+  "fr": "Lourd vaisseau de transport de l'UNSC, retiré du jeu final. Sans arme, il répare automatiquement les unités alliées proches (véhicules, infanterie, appareils).",
+  "en": "Heavy UNSC transport ship, cut from the final game. Unarmed, it automatically repairs nearby allied units (vehicles, infantry, aircraft)."
+ },
+ "61207": {
+  "fr": "BLINDAGE RENFORCÉ",
+  "en": "REINFORCED PLATING"
+ },
+ "61208": {
+  "fr": "Points de vie +25 %.",
+  "en": "Hit points +25%."
+ },
+ "61209": {
+  "fr": "ÉQUIPES DE MAINTENANCE",
+  "en": "MAINTENANCE CREWS"
+ },
+ "61210": {
+  "fr": "Vitesse de réparation +30 %.",
+  "en": "Repair rate +30%."
+ },
+ "61211": {
+  "fr": "RÉACTEURS AMÉLIORÉS",
+  "en": "UPGRADED THRUSTERS"
+ },
+ "61212": {
+  "fr": "Vitesse +20 %, points de vie +15 %.",
+  "en": "Speed +20%, hit points +15%."
+ },
+ "61213": {
   "fr": "HALL — FORCES SPÉCIALES",
   "en": "HALL — SPECIAL FORCES"
  },
- "61206": {
+ "61214": {
   "fr": "SOMMET — FORCES SPÉCIALES",
   "en": "SUMMIT — SPECIAL FORCES"
  },
- "61207": {
+ "61215": {
   "fr": "USINE — FORCES SPÉCIALES",
   "en": "FACTORY — SPECIAL FORCES"
  },
- "61208": {
+ "61216": {
   "fr": "CASERNE — FORCES SPÉCIALES",
   "en": "BARRACKS — SPECIAL FORCES"
  },
- "61209": {
+ "61217": {
   "fr": "DÉPÔT VÉHIC. — FORCES SPÉCIALES",
   "en": "VEHICLE DEPOT — SPECIAL FORCES"
  },
- "61210": {
+ "61218": {
   "fr": "AÉRODROME — FORCES SPÉCIALES",
   "en": "AIR PAD — SPECIAL FORCES"
  },
- "61211": {
+ "61219": {
   "fr": "BASE DE TIRS — SOUTIEN",
   "en": "FIREBASE — SUPPORT"
  },
- "61212": {
+ "61220": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61213": {
+ "61221": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61214": {
+ "61222": {
   "fr": "STATION — SOUTIEN",
   "en": "STATION — SUPPORT"
  },
- "61215": {
+ "61223": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61216": {
+ "61224": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61217": {
+ "61225": {
   "fr": "FORTERESSE — SOUTIEN",
   "en": "FORTRESS — SUPPORT"
  },
- "61218": {
+ "61226": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61219": {
+ "61227": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61220": {
+ "61228": {
   "fr": "AVANT-POSTE — SOUTIEN",
   "en": "OUTPOST — SUPPORT"
  },
- "61221": {
+ "61229": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61222": {
+ "61230": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61223": {
+ "61231": {
   "fr": "FORT — SOUTIEN",
   "en": "KEEP — SUPPORT"
  },
- "61224": {
+ "61232": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61225": {
+ "61233": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  },
- "61226": {
+ "61234": {
   "fr": "CITADELLE — SOUTIEN",
   "en": "CITADEL — SUPPORT"
  },
- "61227": {
+ "61235": {
   "fr": "SOUTIEN",
   "en": "SUPPORT"
  },
- "61228": {
+ "61236": {
   "fr": "Ouvre le menu de soutien de la base : troupes simples et pratiques ; le verrouillage de la production s'y trouve désormais.",
   "en": "Opens the base support menu: simple, handy troops; the production lock is now there."
  }

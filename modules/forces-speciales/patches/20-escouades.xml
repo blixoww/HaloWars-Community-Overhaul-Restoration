@@ -127,6 +127,23 @@
     <Set path="Object[@name='corp_inf_policeArcadia_01']/Velocity">11</Set>
     <Add parent="Object[@name='corp_inf_policeArcadia_01']"><Pop Type="Unit">0.25</Pop></Add>
     <Set path="Object[@name='corp_inf_policeArcadia_01']/Tactics">corp_inf_policeArcadia_01.tactics</Set>
+    <Copy path="Object[@name='unsc_air_hornet_01']" set-name="corp_air_albatros_01" set-dbid="9927" />
+    <Set path="Object[@name='corp_air_albatros_01']/DisplayNameID">61205</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/RolloverTextID">61206</Set>
+    <Remove path="Object[@name='corp_air_albatros_01']/ObjectType[.='SpartanBoardFlying']" all="true" />
+    <Set path="Object[@name='corp_air_albatros_01']/Visual">unsc\air\albatross_01\albatross_01.vis</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/Hitpoints">3500</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/Velocity">13</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/LOS">50</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/Pop">2</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/ObstructionRadiusX">8</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/ObstructionRadiusY">8</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/ObstructionRadiusZ">11</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/PickRadius">5</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/PickOffset">2.6</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/SelectedRadiusX">7.3</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/SelectedRadiusZ">7.3</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/Tactics">corp_air_albatros_01.tactics</Set>
   </Patch>
   <Patch target="data/squads.xml">
     <!-- ÉLITES NEEDLER : copie de cpgn_inf_needlerElite_01 -->
@@ -548,5 +565,21 @@
     </Add>
     <Set path="Squad[@name='corp_inf_policeArcadia_01']/Units/Unit">corp_inf_policeArcadia_01</Set>
     <Add parent="Squad[@name='corp_inf_policeArcadia_01']"><PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\inf_marine</PortraitIcon></Add>
+    <!-- ALBATROS : copie de unsc_air_hornet_01 -->
+    <Copy path="Squad[@name='unsc_air_hornet_01']" set-name="corp_air_albatros_01" set-dbid="4426" />
+    <Remove path="Squad[@name='corp_air_albatros_01']/Cost" all="true" optional="true" />
+    <Remove path="Squad[@name='corp_air_albatros_01']/BuildPoints" optional="true" />
+    <Remove path="Squad[@name='corp_air_albatros_01']/Birth" optional="true" />
+    <Remove path="Squad[@name='corp_air_albatros_01']/DisplayNameID" optional="true" />
+    <Remove path="Squad[@name='corp_air_albatros_01']/RolloverTextID" optional="true" />
+    <Add parent="Squad[@name='corp_air_albatros_01']">
+      <DisplayNameID>61205</DisplayNameID>
+      <RolloverTextID>61206</RolloverTextID>
+      <BuildPoints>40</BuildPoints>
+      <Cost resourcetype="Supplies">{{cout_albatros}}</Cost>
+      <Cost resourcetype="Power">2</Cost>
+      <Birth trainerAnim="TrainAir" spawnpoint="bone_spawnPoint03">Trained</Birth>
+    </Add>
+    <Set path="Squad[@name='corp_air_albatros_01']/Units/Unit">corp_air_albatros_01</Set>
   </Patch>
 </Patches>

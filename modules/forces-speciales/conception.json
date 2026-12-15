@@ -2223,6 +2223,140 @@
     }
    ],
    "_doc_source": "cpgn_npc_arcadiaPolice_01 (campagne, Arcadia) : sans population, lente (8), pistolet 6 DPS, ni capture ni icône. Troupe de début de partie demandée par l'utilisateur (15/12/2026), pendant UNSC de la Levée de Grognards."
+  },
+  "albatros": {
+   "nom_interne": "corp_air_albatros_01",
+   "copie_de": "unsc_air_hornet_01",
+   "cout": 300,
+   "puissance": 2,
+   "temps": 40,
+   "naissance": "unsc_air",
+   "types_moins": [
+    "SpartanBoardFlying"
+   ],
+   "unite": {
+    "Visual": "unsc\\air\\albatross_01\\albatross_01.vis",
+    "Hitpoints": 3500,
+    "Velocity": 13,
+    "LOS": 50,
+    "Pop": 2,
+    "ObstructionRadiusX": 8,
+    "ObstructionRadiusY": 8,
+    "ObstructionRadiusZ": 11,
+    "PickRadius": 5,
+    "PickOffset": 2.6,
+    "SelectedRadiusX": 7.3,
+    "SelectedRadiusZ": 7.3
+   },
+   "tactiques": {
+    "source": "cov_inf_engineer_01.tactics",
+    "remove": [
+     "Tactic/TargetRule[Action='Capture']",
+     "Tactic/TargetRule[Action='GatherCollectables']",
+     "Tactic/TargetRule[Action='RepairScarab']",
+     "Tactic/TargetRule[Action='Garrison']",
+     "Tactic/TargetRule[Action='GarrisonSpirit']",
+     "Tactic/TargetRule[Action='GarrisonHotDrop']",
+     "Action[Name='Capture']",
+     "Action[Name='GatherCollectables']",
+     "Action[Name='RepairScarab']",
+     "Action[Name='Garrison']",
+     "Action[Name='GarrisonSpirit']",
+     "Action[Name='UngarrisonSpirit']",
+     "Action[Name='GarrisonHotDrop']",
+     "Action[Name='UngarrisonHotDrop']",
+     "Action[Name='RepairOther']/ProtoObject",
+     "Tactic/TargetRule[Action='UngarrisonHotDrop']",
+     "Tactic/TargetRule[Action='UngarrisonSpirit']"
+    ],
+    "set": [
+     [
+      "Action[Name='RepairOther']/Anim",
+      "Idle"
+     ],
+     [
+      "Action[Name='RepairOther']/WorkRange",
+      8
+     ],
+     [
+      "Action[Name='RepairOther']/WorkRate",
+      0.12
+     ]
+    ]
+   },
+   "fr": [
+    "ALBATROS",
+    "Lourd vaisseau de transport de l'UNSC, retiré du jeu final. Sans arme, il répare automatiquement les unités alliées proches (véhicules, infanterie, appareils)."
+   ],
+   "en": [
+    "ALBATROSS",
+    "Heavy UNSC transport ship, cut from the final game. Unarmed, it automatically repairs nearby allied units (vehicles, infantry, aircraft)."
+   ],
+   "ameliorations": [
+    {
+     "fr": [
+      "BLINDAGE RENFORCÉ",
+      "Points de vie +25 %."
+     ],
+     "en": [
+      "REINFORCED PLATING",
+      "Hit points +25%."
+     ],
+     "effets": [
+      [
+       "Hitpoints",
+       1.25
+      ]
+     ],
+     "cout": 150,
+     "puissance": 1,
+     "temps": 20
+    },
+    {
+     "fr": [
+      "ÉQUIPES DE MAINTENANCE",
+      "Vitesse de réparation +30 %."
+     ],
+     "en": [
+      "MAINTENANCE CREWS",
+      "Repair rate +30%."
+     ],
+     "effets": [
+      [
+       "WorkRate",
+       1.3,
+       "RepairOther"
+      ]
+     ],
+     "cout": 250,
+     "puissance": 1,
+     "temps": 30
+    },
+    {
+     "fr": [
+      "RÉACTEURS AMÉLIORÉS",
+      "Vitesse +20 %, points de vie +15 %."
+     ],
+     "en": [
+      "UPGRADED THRUSTERS",
+      "Speed +20%, hit points +15%."
+     ],
+     "effets": [
+      [
+       "MaximumVelocity",
+       1.2
+      ],
+      [
+       "Hitpoints",
+       1.15
+      ]
+     ],
+     "cout": 350,
+     "puissance": 2,
+     "temps": 40
+    }
+   ],
+   "_doc_source": "unsc_air_albatross_01 : objet du jeu sans escouade ni tactiques (modèle avec seulement Idle). Escouade du Hornet, modèle de l'Albatross, action de réparation de l'Ingénieur (sans rayon covenant, animation Idle). PLAN R-07."
   }
  },
  "batiments": [
@@ -2360,6 +2494,11 @@
      {
       "escouade": "sentinelles",
       "leader": "unsc_LeaderAnders"
+     }
+    ],
+    "3": [
+     {
+      "escouade": "albatros"
      }
     ]
    }

@@ -74,4 +74,27 @@
     <Add parent="Tactic"><TargetRule><Relation>Enemy</Relation><TargetType>CapturePoint</TargetType><TargetState>Capturable</TargetState><Action>Capture</Action></TargetRule></Add>
     <Add parent="Tactic"><TargetRule><Relation>Neutral</Relation><TargetType>CapturePoint</TargetType><TargetState>Capturable</TargetState><Action>Capture</Action></TargetRule></Add>
   </Patch>
+  <!-- ALBATROS : tactiques propres, d'après cov_inf_engineer_01.tactics -->
+  <Patch target="data/tactics/corp_air_albatros_01.tactics" source="data/tactics/cov_inf_engineer_01.tactics">
+    <Set path="Action[Name='RepairOther']/Anim">Idle</Set>
+    <Set path="Action[Name='RepairOther']/WorkRange">8</Set>
+    <Set path="Action[Name='RepairOther']/WorkRate">0.12</Set>
+    <Remove path="Tactic/TargetRule[Action='Capture']" all="true" />
+    <Remove path="Tactic/TargetRule[Action='GatherCollectables']" all="true" />
+    <Remove path="Tactic/TargetRule[Action='RepairScarab']" all="true" />
+    <Remove path="Tactic/TargetRule[Action='Garrison']" all="true" />
+    <Remove path="Tactic/TargetRule[Action='GarrisonSpirit']" all="true" />
+    <Remove path="Tactic/TargetRule[Action='GarrisonHotDrop']" all="true" />
+    <Remove path="Action[Name='Capture']" all="true" />
+    <Remove path="Action[Name='GatherCollectables']" all="true" />
+    <Remove path="Action[Name='RepairScarab']" all="true" />
+    <Remove path="Action[Name='Garrison']" all="true" />
+    <Remove path="Action[Name='GarrisonSpirit']" all="true" />
+    <Remove path="Action[Name='UngarrisonSpirit']" all="true" />
+    <Remove path="Action[Name='GarrisonHotDrop']" all="true" />
+    <Remove path="Action[Name='UngarrisonHotDrop']" all="true" />
+    <Remove path="Action[Name='RepairOther']/ProtoObject" all="true" />
+    <Remove path="Tactic/TargetRule[Action='UngarrisonHotDrop']" all="true" />
+    <Remove path="Tactic/TargetRule[Action='UngarrisonSpirit']" all="true" />
+  </Patch>
 </Patches>

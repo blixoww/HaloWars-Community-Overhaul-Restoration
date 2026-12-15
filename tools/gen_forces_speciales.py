@@ -423,7 +423,7 @@ def main() -> int:
             # laisse de troupe normale (laisse 0 = l'escouade ne va pas au contact) et notre nom.
             net = [f'\n    <Set path="Object{q(cop)}/DisplayNameID">{nom}</Set>' if unit.find("DisplayNameID") is not None else "",
                    f'\n    <Set path="Object{q(cop)}/RolloverTextID">{desc}</Set>' if unit.find("RolloverTextID") is not None else ""]
-            for t in UNITE_TYPES_RETIRES:
+            for t in UNITE_TYPES_RETIRES + tuple(e.get("types_moins", [])):
                 if any((x.text or "").strip() == t for x in unit.findall("ObjectType")):
                     net.append(f'\n    <Remove path="Object{q(cop)}/ObjectType[.=\'{t}\']" all="true" />')
             # Troupe covenante copiée d'une créature (rebelles) : types de la faction (améliorations et pouvoirs
@@ -496,8 +496,9 @@ def main() -> int:
             power = f'<Cost resourcetype="Power">{am["puissance"]}</Cost>' if am.get("puissance") else ""
             effs = [f'<Effect type="Data" amount="{i}" subtype="Techlevel" allactions="1" relativity="Absolute">'
                     f'<Target type="ProtoSquad">{new}</Target></Effect>']
-            for sub, val in am["effets"]:
+            for sub, val, *action in am["effets"]:  # 3e valeur facultative : action visée (WorkRate)
                 extra = ' allactions="1"' if sub in ("Damage", "MaximumRange") else ""
+                extra = f' action="{action[0]}"' if action else extra
                 for cop in copies_par[cle]:
                     effs.append(f'<Effect type="Data" amount="{val}" subtype="{sub}"{extra} relativity="Percent">'
                                 f'<Target type="ProtoUnit">{cop}</Target></Effect>')

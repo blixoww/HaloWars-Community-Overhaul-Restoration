@@ -2,7 +2,7 @@
   "id": "forces-speciales",
   "nom": "Forces spéciales (sous-menu des bâtiments de production)",
   "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué (troupes spéciales et, à venir, leurs améliorations) ; « Retour » rétablit le menu normal. Caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant. Une unité exclusive par leader ; héros limités à un exemplaire. Généré depuis conception.json.",
-  "version": "0.7.4",
+  "version": "0.8.0",
   "dependances": [],
   "incompatibilites": [],
   "editions": [
@@ -308,6 +308,18 @@
       "min": 0,
       "max": 10000,
       "description": "Coût en ravitaillement : POLICE D'ARCADIA"
+    },
+    "activer_albatros": {
+      "type": "bool",
+      "defaut": true,
+      "description": "ALBATROS disponible"
+    },
+    "cout_albatros": {
+      "type": "int",
+      "defaut": 300,
+      "min": 0,
+      "max": 10000,
+      "description": "Coût en ravitaillement : ALBATROS"
     },
     "renfort_pv": {
       "type": "float",
