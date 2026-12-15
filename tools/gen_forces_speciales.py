@@ -289,6 +289,17 @@ def vis_equipage(vanilla: Path, spec: dict) -> str:
         return logic
 
     out = re.sub(r'<logic type="Tech">.*?</logic>', bloc, src, flags=re.S)
+    # « retirer » : pièces ôtées du modèle principal (tourelle) ; « ajouter » : fixations ajoutées (marine)
+    defaut = re.search(r'<model name="Default">.*?</model>', out, re.S)
+    corps = defaut.group(0)
+    for nom in spec.get("retirer", []):
+        corps, k = re.subn(rf'\s*<attach type="ModelRef" name="{nom}"[^>]*/>', "", corps)
+        if not k:
+            raise SystemExit(f"{spec['nom']} : pièce « {nom} » absente du modèle")
+    if spec.get("ajouter"):
+        i = corps.index("<attach ")
+        corps = corps[:i] + "".join(a + "\n      " for a in spec["ajouter"]) + corps[i:]
+    out = out[:defaut.start()] + corps + out[defaut.end():]
     dest = MOD / "files" / "art" / Path(*spec["nom"].replace("\\", "/").split("/"))
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, "utf-8")

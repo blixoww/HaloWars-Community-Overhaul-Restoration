@@ -125,6 +125,13 @@
     <Add parent="Object[@name='corp_inf_rapacesAiguilleurs_01']"><ObjectType>Covenant</ObjectType></Add>
     <Add parent="Object[@name='corp_inf_rapacesAiguilleurs_01']"><ObjectType>CanBeProtected</ObjectType></Add>
     <Set path="Object[@name='corp_inf_rapacesAiguilleurs_01']/Tactics">corp_inf_rapacesAiguilleurs_01.tactics</Set>
+    <Copy path="Object[@name='unsc_veh_warthog_01']" set-name="corp_veh_warthogTransport_01" set-dbid="9927" />
+    <Set path="Object[@name='corp_veh_warthogTransport_01']/DisplayNameID">61205</Set>
+    <Set path="Object[@name='corp_veh_warthogTransport_01']/RolloverTextID">61206</Set>
+    <Set path="Object[@name='corp_veh_warthogTransport_01']/Hitpoints">2800</Set>
+    <Set path="Object[@name='corp_veh_warthogTransport_01']/LOS">75</Set>
+    <Set path="Object[@name='corp_veh_warthogTransport_01']/Visual">unsc\vehicle\warthog_01\corp_warthogTransport_01.vis</Set>
+    <Set path="Object[@name='corp_veh_warthogTransport_01']/Tactics">corp_veh_warthogTransport_01.tactics</Set>
   </Patch>
   <Patch target="data/squads.xml">
     <!-- ÉLITES NEEDLER : copie de cpgn_inf_needlerElite_01 -->
@@ -439,7 +446,7 @@
       <BuildPoints>30</BuildPoints>
       <Cost resourcetype="Supplies">{{cout_warthog_reco}}</Cost>
       <Cost resourcetype="Power">1</Cost>
-      <Birth anim0="Train" trainerAnim="TrainVehicles" spawnpoint="bone_spawnPoint01" endPoint="bone_endPoint01">Trained</Birth>
+      <Birth anim0="Train" anim1="Train" anim2="Train" trainerAnim="TrainVehicles" spawnpoint="bone_spawnPoint01" endPoint="bone_endPoint01">Trained</Birth>
     </Add>
     <Set path="Squad[@name='corp_veh_warthogReco_01']/Units/Unit">corp_veh_warthogReco_01</Set>
     <!-- WRAITH DE SIÈGE : copie de cov_veh_wraith_01 -->
@@ -546,5 +553,20 @@
     </Add>
     <Set path="Squad[@name='corp_inf_rapacesAiguilleurs_01']/Units/Unit">corp_inf_rapacesAiguilleurs_01</Set>
     <Remove path="Squad[@name='corp_inf_rapacesAiguilleurs_01']/Flag[.='Rebel']" all="true" />
+    <!-- WARTHOG DE TRANSPORT : copie de unsc_veh_warthog_01 -->
+    <Copy path="Squad[@name='unsc_veh_warthog_01']" set-name="corp_veh_warthogTransport_01" set-dbid="4426" />
+    <Remove path="Squad[@name='corp_veh_warthogTransport_01']/Cost" all="true" optional="true" />
+    <Remove path="Squad[@name='corp_veh_warthogTransport_01']/BuildPoints" optional="true" />
+    <Remove path="Squad[@name='corp_veh_warthogTransport_01']/Birth" optional="true" />
+    <Remove path="Squad[@name='corp_veh_warthogTransport_01']/DisplayNameID" optional="true" />
+    <Remove path="Squad[@name='corp_veh_warthogTransport_01']/RolloverTextID" optional="true" />
+    <Add parent="Squad[@name='corp_veh_warthogTransport_01']">
+      <DisplayNameID>61205</DisplayNameID>
+      <RolloverTextID>61206</RolloverTextID>
+      <BuildPoints>15</BuildPoints>
+      <Cost resourcetype="Supplies">{{cout_warthog_transport}}</Cost>
+      <Birth anim0="Train" trainerAnim="TrainVehicles" spawnpoint="bone_spawnPoint01" endPoint="bone_endPoint01">Trained</Birth>
+    </Add>
+    <Set path="Squad[@name='corp_veh_warthogTransport_01']/Units/Unit">corp_veh_warthogTransport_01</Set>
   </Patch>
 </Patches>
