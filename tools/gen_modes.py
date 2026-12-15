@@ -14,10 +14,6 @@ perdre). Les déclencheurs sont écrits avec hwtools.triggers, d'après les sign
       (R : distance du centre aux bases de l'équipe 1) ; cycle : zone centrale, zone décalée, sa symétrique.
       Pause sans zone, annonce 10 s avant (flèche, icône grise), zone active ; l'équipe seule dans la zone marque
       3, 2 puis 1 pt/s selon ce qu'elle y a déjà pris. Score en direct ; victoire à {{colline_victoire}} points.
-  DÉFENSE — script du monde : vagues Covenant du joueur PNJ de la carte (« Creeps », ennemi de tous) contre la
-      base de chaque joueur (humain ou IA) : première après {{defense_premiere}} s, puis toutes les
-      {{defense_intervalle}} s, de plus en plus fortes (VAGUES) ; apparition entre la base et le centre, signalée sur
-      la minicarte ; escouades oisives relancées. Dernière vague ({{defense_vagues}}) repoussée : les survivants gagnent.
   IA (SkirmishAI_raw_.triggerscript, le script que le jeu charge) — chaque IA cherche ces marqueurs au début de la partie :
       colline : toutes les 15 s, si la zone est vide ou tenue par l'ennemi (sinon toutes les 45 s, pour la garder),
           elle demande à son décideur une mission sur la zone, par le mécanisme du jeu (SpecialMission =
@@ -403,174 +399,6 @@ def colline(b: Bloc) -> None:
         b.e("SetPlayerState", Player=p_gagne, PlayerState=gagne), *act("gagne")], conditionnel=True)
 
 
-# Défense : composition des vagues de chaque joueur (escouades Covenant du jeu) ; au-delà, la dernière doublée
-VAGUES = (
-    ("cov_inf_grunt_01", 2),
-    ("cov_inf_grunt_01", 2, "cov_inf_jackal_01", 1),
-    ("cov_inf_grunt_01", 2, "cov_inf_jackal_01", 1, "cov_veh_ghost_01", 1),
-    ("cov_inf_grunt_01", 2, "cov_inf_jackal_01", 2, "cov_veh_ghost_01", 2),
-    ("cov_inf_grunt_01", 3, "cov_inf_jackal_01", 1, "cov_inf_eliteCommando_01", 1, "cov_veh_ghost_01", 2),
-    ("cov_inf_brute_01", 2, "cov_inf_jackal_01", 2, "cov_veh_bruteChopper_01", 2),
-    ("cov_inf_grunt_01", 3, "cov_inf_eliteCommando_01", 2, "cov_veh_ghost_01", 2, "cov_veh_wraith_01", 1),
-    ("cov_inf_brute_01", 2, "cov_inf_hunter_01", 1, "cov_veh_bruteChopper_01", 2, "cov_air_banshee_01", 2),
-    ("cov_inf_eliteCommando_01", 2, "cov_inf_hunter_01", 2, "cov_veh_ghost_01", 2, "cov_veh_wraith_01", 2),
-    ("cov_inf_brute_01", 3, "cov_inf_hunter_01", 2, "cov_veh_bruteChopper_01", 2, "cov_veh_wraith_01", 1,
-     "cov_air_banshee_01", 2),
-    ("cov_inf_eliteCommando_01", 3, "cov_inf_hunter_01", 2, "cov_veh_wraith_01", 2, "cov_air_banshee_01", 3,
-     "cov_veh_locust_01", 1),
-    ("cov_inf_brute_01", 3, "cov_inf_eliteCommando_01", 3, "cov_inf_hunter_01", 3, "cov_veh_wraith_01", 3,
-     "cov_air_banshee_01", 3, "cov_veh_locust_01", 1),
-)
-
-
-def defense(b: Bloc) -> None:
-    """Vagues Covenant du joueur PNJ de la carte (« Creeps », ennemi de tous) contre la base de chaque joueur.
-    Première vague après {{defense_premiere}} s, puis toutes les {{defense_intervalle}} s ; elles apparaissent entre la
-    base et le centre de la carte (aux 2/3 du chemin) et attaquent la base en route. Les escouades de vague restées
-    oisives sont relancées toutes les 30 s sur une base au hasard. Après la dernière ({{defense_vagues}}), quand
-    toutes les vagues sont détruites, les joueurs encore en jeu gagnent. Les règles de l'escarmouche restent."""
-    faux, vrai = b.v("Bool", False), b.v("Bool", True)
-    en_jeu, gagne = b.v("PlayerState", "Playing"), b.v("PlayerState", "Won")
-    premier, au_hasard = b.v("ListPosition", "First"), b.v("ListPosition", "Random")
-    nom_pnj, pnjs, assaillant = b.v("String", "Creeps"), b.v("PlayerList"), b.v("Player")
-    tous, defenseurs = b.v("PlayerList"), b.v("PlayerList")
-    type_base, bases, centre = b.v("ObjectType", "MainBaseBuilding"), b.v("UnitList"), b.v("Vector")
-    it_init, p_init, it, p, it_fin, p_fin = (b.v("Iterator"), b.v("Player"), b.v("Iterator"), b.v("Player"),
-                                             b.v("Iterator"), b.v("Player"))
-    bases_p, lieu_b, origine, depart = b.v("UnitList"), b.v("Vector"), b.v("Vector"), b.v("Vector")
-    f_lerp, r_tirage, wraith = b.v("Float", 0.66), b.v("Float", 20), b.v("ProtoSquad", "cov_veh_wraith_01")
-    listes = [b.v("ProtoSquadList", ",".join(n for i in range(0, len(v), 2) for n in [v[i]] * v[i + 1])) for v in VAGUES]
-    courante, reste, ps = b.v("ProtoSquadList"), b.v("ProtoSquadList"), b.v("ProtoSquad")
-    vague_l, toutes, vivants, oisifs, filtre = (b.v("SquadList"), b.v("SquadList"), b.v("SquadList"),
-                                                b.v("SquadList"), b.v("EntityFilterSet"))
-    toutes_bases, cible_u, cible_l = b.v("UnitList"), b.v("Unit"), b.v("Vector")
-    n, total = b.v("Integer", 0), b.v("Integer", "{{defense_vagues}}")
-    n0, n1 = b.v("Integer", 0), b.v("Integer", 1)
-    nmax = b.v("Integer", len(VAGUES))
-    plus = b.v("MathOperator", "Add")
-    egal, sup_egal, sup = b.v("Operator", "EqualTo"), b.v("Operator", "GreaterThanOrEqualTo"), b.v("Operator", "GreaterThan")
-    d_premiere, d_inter, zero_t = b.v("Time", "{{defense_premiere}}000"), b.v("Time", "{{defense_intervalle}}000"), b.v("Time", 0)
-    trois, seconde, trente = b.v("Time", 3000), b.v("Time", 1000), b.v("Time", 30000)
-    prochain, relance = b.v("Time"), b.v("Time")
-    chrono, fini = b.v("Integer"), b.v("Integer", 0)
-    lib, msg_intro, msg_vague, msg_derniere, msg_victoire = (b.v("LocStringID", i) for i in (60215, 60214, 60216, 60217, 60218))
-    duree = b.v("Time", 8000)
-    etiq, txt_n, txt_t = b.v("String", "VAGUE"), b.v("String"), b.v("String", "/ {{defense_vagues}}")
-    blanc, point = b.v("Color", "252,252,252"), b.v("MessagePoint", 12)
-    droite, gauche = b.v("MessageJustify", 2), b.v("MessageJustify", 0)
-    x1, x2, x3, y = b.v("Float", 615), b.v("Float", 625), b.v("Float", 650), b.v("Float", 27)
-    i1, i2, i3 = b.v("MessageIndex", 1), b.v("MessageIndex", 2), b.v("MessageIndex", 3)
-
-    T = {k: b.id_trigger() for k in ("init", "tri", "tri_j", "tick", "vague", "creer_chrono", "derniere", *(f"l{i}" for i in
-         range(len(VAGUES))), "double", "joueur", "cible", "creer", "relance", "relance2", "fin", "fin2", "gagne", "gagne_j", "ui")}
-    tv = {k: b.v("Trigger", i) for k, i in T.items()}
-    act = lambda *ks: [b.e("TriggerActivate", Trigger=tv[k]) for k in ks]  # noqa: E731
-    est = lambda v, x, op=egal: b.c("CompareInteger", FirstInteger=v, CompareType=op, SecondInteger=x)  # noqa: E731
-
-    b.trigger(T["init"], "Défense : départ", [
-        b.c("TriggerActiveTime", CompareType=sup_egal, CompareTime=trois)], [
-        b.e("GetNPCPlayersByName", NPCPlayerName=nom_pnj, NPCPlayerList=pnjs),
-        b.e("GetPlayers", IncludeGaia=faux, PlayerState=en_jeu, PlayerList=tous),
-        b.e("GetUnits", FilterObjectType=type_base, FoundUnits=bases),
-        b.e("GetMeanLocation", UnitList=bases, MeanLocation=centre),
-        b.e("IteratorPlayerList", PlayerList=tous, InitializedIterator=it_init),
-        *act("tri")], actif=True)
-    # Défenseurs : les joueurs humains et les IA d'escarmouche (pas les PNJ de la carte)
-    b.trigger(T["tri"], "Défense : défenseurs", [b.c("NextPlayer", PlayerIterator=it_init, NextPlayer=p_init)],
-              act("tri_j", "tri"), act("creer_chrono"), conditionnel=True)
-    b.trigger(T["tri_j"], "Défense : joueur ou IA ?", [
-        b.c("PlayerIsHuman", Player=p_init), b.c("PlayerIsComputerAI", Player=p_init)],
-        [b.e("PlayerListAdd", AddPlayer=p_init, OutputList=defenseurs, ClearExisting=faux)], conditionnel=True, ou=True)
-    b.trigger(T["creer_chrono"], "Défense : premier compte à rebours", [
-        b.c("CanGetOnePlayer", PlayerList=pnjs, ListPosition=premier, FoundPlayer=assaillant)], [
-        b.e("TimerCreate", CountUp=faux, StartTime=d_premiere, StopTime=zero_t, Label=lib, PlayerList=defenseurs,
-            TimerID=chrono),
-        b.e("ShowMessage", PlayerList=defenseurs, Message=msg_intro, duration=duree),
-        b.e("UserMessage", PlayerList=defenseurs, String=etiq, MessageIndex=i1, XPos=x1, YPos=y,
-            MessageJustify=droite, MessagePoint=point, Color=blanc, Enabled=vrai),
-        b.e("GetGameTime", ResultTime=prochain), b.e("GetGameTime", DeltaTime=trente, ResultTime=relance),
-        *act("ui", "tick")], conditionnel=True)
-    b.trigger(T["tick"], "Défense : chaque seconde", [b.c("GameTimeReached", TestTime=prochain)], [
-        b.e("MathTime", FirstTime=prochain, MathOperator=plus, SecondTime=seconde, ResultTime=prochain),
-        *act("vague", "relance", "fin", "tick")])
-    b.trigger(T["ui"], "Défense : affichage", [], [
-        b.e("AsString", Int=n, String=txt_n),
-        b.e("UserMessage", PlayerList=defenseurs, String=txt_n, MessageIndex=i2, XPos=x2, YPos=y,
-            MessageJustify=gauche, MessagePoint=point, Color=blanc, Enabled=vrai),
-        b.e("UserMessage", PlayerList=defenseurs, String=txt_t, MessageIndex=i3, XPos=x3, YPos=y,
-            MessageJustify=gauche, MessagePoint=point, Color=blanc, Enabled=vrai)])
-
-    # --- Vague : compte à rebours fini → numéro, composition, prochain compte à rebours, joueurs un par un -------
-    b.trigger(T["vague"], "Défense : vague ?", [est(fini, n0), b.c("TimerIsDone", TimerID=chrono)], [
-        b.e("TimerDestroy", TimerID=chrono),
-        b.e("MathInt", FirstInt=n, MathOperator=plus, SecondInt=n1, ResultInt=n),
-        *act(*(f"l{i}" for i in range(len(VAGUES))), "double", "derniere", "ui"),
-        b.e("IteratorPlayerList", PlayerList=defenseurs, InitializedIterator=it),
-        *act("joueur")], conditionnel=True)
-    for i, lst in enumerate(listes):
-        b.trigger(T[f"l{i}"], f"Défense : composition {i + 1}", [est(n, b.v("Integer", i + 1))],
-                  [b.e("CopyProtoSquadList", SourceList=lst, DestList=courante)], conditionnel=True)
-    b.trigger(T["double"], "Défense : au-delà, dernière doublée", [est(n, nmax, sup)], [
-        b.e("ProtoSquadListAdd", AddProtoSquadList=listes[-1], ClearExisting=vrai, DestList=courante),
-        b.e("ProtoSquadListAdd", AddProtoSquadList=listes[-1], ClearExisting=faux, DestList=courante)], conditionnel=True)
-    b.trigger(T["derniere"], "Défense : dernière vague ?", [est(n, total, sup_egal)], [
-        b.e("CopyInt", IntSource=n1, IntCopy=fini),
-        b.e("ShowMessage", PlayerList=defenseurs, Message=msg_derniere, duration=duree)],
-        [b.e("TimerCreate", CountUp=faux, StartTime=d_inter, StopTime=zero_t, Label=lib, PlayerList=defenseurs,
-             TimerID=chrono),
-         b.e("ShowMessage", PlayerList=defenseurs, Message=msg_vague, duration=duree)], conditionnel=True)
-    b.trigger(T["joueur"], "Défense : joueur suivant", [b.c("NextPlayer", PlayerIterator=it, NextPlayer=p)],
-              act("cible"), conditionnel=True)
-    b.trigger(T["cible"], "Défense : base du joueur", [
-        b.c("PlayerInState", Player=p, PlayerState=en_jeu),
-        b.c("CanGetUnits", FilterPlayer=p, FilterObjectType=type_base, FoundUnits=bases_p)], [
-        b.e("GetMeanLocation", UnitList=bases_p, MeanLocation=lieu_b),
-        b.e("LerpLocation", Location1=lieu_b, Location2=centre, LerpPercent=f_lerp, Result=origine),
-        b.e("CopyLocation", LocationSource=origine, LocationCopy=depart),
-        b.e("RandomLocation", OrigLocation=origine, OuterRadius=r_tirage, TestObstructions=vrai, TestPathing=vrai,
-            TestProtoSquad=wraith, RandLocation=depart),
-        b.e("CopyProtoSquadList", SourceList=courante, DestList=reste),
-        b.e("FlareMinimapNormal", FlaringPlayer=p, FlareLocation=depart),
-        *act("creer")], act("joueur"), conditionnel=True)
-    b.trigger(T["creer"], "Défense : escouade de la vague", [
-        b.c("CanRemoveOneProtoSquad", ProtoSquadList=reste, ListPosition=premier, RemovedProtoSquad=ps)], [
-        b.e("CreateSquad", ProtoSquad=ps, CreateLocation=depart, SquadOwner=assaillant, AddToSquadList=vague_l,
-            RallyPoint=lieu_b, AttackMoveRallyPoint=vrai),
-        *act("creer")], [
-        b.e("Move", SquadList=vague_l, TargetLocation=lieu_b, AttackMove=vrai),
-        b.e("SquadListAdd", DestList=toutes, AddList=vague_l, ClearExisting=faux),
-        b.e("SquadListRemove", SourceList=vague_l, RemoveAll=vrai),
-        *act("joueur")], conditionnel=True)
-
-    # --- Escouades de vague oisives (cible détruite) : relancées sur une base au hasard -----------------------
-    b.trigger(T["relance"], "Défense : relance ?", [b.c("GameTimeReached", TestTime=relance)], [
-        b.e("GetGameTime", DeltaTime=trente, ResultTime=relance),
-        b.e("GetSquads", FilterPlayer=assaillant, FilterSquadList=toutes, FoundSquads=vivants),
-        b.e("FilterClear", EntityFilterSet=filtre),
-        b.e("FilterAddIsIdle", EntityFilterSet=filtre, InvertFilter=faux),
-        b.e("SquadListFilter", SourceSquadList=vivants, EntityFilterSet=filtre, PassedSquadList=oisifs),
-        *act("relance2")], conditionnel=True)
-    b.trigger(T["relance2"], "Défense : relancer les oisives", [
-        b.c("CanGetOneSquad", SquadList=oisifs, ListPosition=premier, FoundSquad=b.v("Squad")),
-        b.c("CanGetUnits", FilterPlayerList=defenseurs, FilterObjectType=type_base, FoundUnits=toutes_bases),
-        b.c("CanGetOneUnit", UnitList=toutes_bases, ListPosition=au_hasard, FoundUnit=cible_u)], [
-        b.e("GetLocation", Unit=cible_u, OutputLocation=cible_l),
-        b.e("Move", SquadList=oisifs, TargetLocation=cible_l, AttackMove=vrai)], conditionnel=True)
-
-    # --- Victoire : dernière vague lancée et toutes les vagues détruites -----------------------------------
-    b.trigger(T["fin"], "Défense : dernière vague lancée ?", [est(fini, n1)], act("fin2"), conditionnel=True)
-    b.trigger(T["fin2"], "Défense : vagues repoussées ?", [
-        b.c("CanGetSquads", True, FilterPlayer=assaillant, FilterSquadList=toutes)], [
-        b.e("TriggerDeactivate", Trigger=tv["tick"]),
-        b.e("ShowMessage", PlayerList=defenseurs, Message=msg_victoire, duration=duree),
-        b.e("IteratorPlayerList", PlayerList=defenseurs, InitializedIterator=it_fin), *act("gagne")],
-        conditionnel=True)
-    b.trigger(T["gagne"], "Défense : survivants", [b.c("NextPlayer", PlayerIterator=it_fin, NextPlayer=p_fin)],
-              act("gagne_j", "gagne"), conditionnel=True)
-    b.trigger(T["gagne_j"], "Défense : victoire du survivant", [b.c("PlayerInState", Player=p_fin, PlayerState=en_jeu)],
-              [b.e("SetPlayerState", Player=p_fin, PlayerState=gagne)], conditionnel=True)
-
-
 def ia(b: Bloc, iv: dict[str, int]) -> None:
     """Ajouts au script de l'IA d'escarmouche (une instance par joueur IA)."""
     moi = iv["joueur"]
@@ -712,8 +540,6 @@ def main() -> int:
     usure(b_usure)
     b_colline = Bloc(monde, sigs)
     colline(b_colline)
-    b_defense = Bloc(monde, sigs)
-    defense(b_defense)
     b_ia = Bloc(vanilla / TS / SCRIPT_IA, sigs, marge=200)
     ia(b_ia, variables_ia(vanilla / TS / SCRIPT_IA))
 
@@ -726,8 +552,7 @@ Voir tools/gen_modes.py.
 <Patches>
   <Patch target="data/gamemodes.xml">
 """ + mode("CorpAttrition", "CorpAttritionPlayer.triggerscript", "SkirmishWorld.triggerscript", 60200, 60201, "aneantissement") \
-        + mode("CorpKingOfTheHill", "SkirmishPlayer.triggerscript", "CorpHillWorld.triggerscript", 60202, 60203, "roi_colline") \
-        + mode("CorpDefense", "SkirmishPlayer.triggerscript", "CorpDefenseWorld.triggerscript", 60212, 60213, "defense") + """  </Patch>
+        + mode("CorpKingOfTheHill", "SkirmishPlayer.triggerscript", "CorpHillWorld.triggerscript", 60202, 60203, "roi_colline") + """  </Patch>
 
 """ + objets() + """
   <!-- ANÉANTISSEMENT : guerre d'usure -->
@@ -739,11 +564,6 @@ Voir tools/gen_modes.py.
   <Patch target="data/triggerscripts/corphillworld.triggerscript" source="data/triggerscripts/skirmishworld.triggerscript" si="roi_colline">
     <Set path="." attribute="Name">CorpHillWorld.triggerscript</Set>
 """ + b_colline.operations() + """  </Patch>
-
-  <!-- DÉFENSE : vagues Covenant -->
-  <Patch target="data/triggerscripts/corpdefenseworld.triggerscript" source="data/triggerscripts/skirmishworld.triggerscript" si="defense">
-    <Set path="." attribute="Name">CorpDefenseWorld.triggerscript</Set>
-""" + b_defense.operations() + """  </Patch>
 
   <!-- IA : jouer l'objectif du mode (sans effet dans les autres modes : les marqueurs n'y existent pas) -->
   <Patch target="data/triggerscripts/skirmishai_raw_.triggerscript">

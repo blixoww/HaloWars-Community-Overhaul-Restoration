@@ -1,8 +1,8 @@
 {
   "id": "conditions-victoire",
   "nom": "Conditions de victoire (nouveaux modes du salon)",
-  "description": "Cahier des charges §4.2 (PLAN G-10). Ajoute des modes de jeu, choisis dans le salon d'escarmouche comme Standard ou Match à mort : ANÉANTISSEMENT (guerre d'usure : un nombre limité de renforts pour toute la partie, chaque escouade militaire perdue en consomme un, à zéro le joueur est éliminé) et ROI DE LA COLLINE (des zones apparaissent tour à tour, annoncées 10 s avant, avec des pauses sans zone ; l'équipe seule dans la zone marque 3, puis 2, puis 1 point par seconde à mesure qu'elle la domine ; score affiché en direct). et DÉFENSE (des vagues Covenant de plus en plus fortes attaquent la base de chaque joueur à intervalles réguliers ; toutes repoussées : victoire des survivants). Les IA jouent l'objectif. Les autres règles de l'escarmouche standard restent. Scripts générés par tools/gen_modes.py.",
-  "version": "0.6.0",
+  "description": "Cahier des charges §4.2 (PLAN G-10). Ajoute des modes de jeu, choisis dans le salon d'escarmouche comme Standard ou Match à mort : ANÉANTISSEMENT (guerre d'usure : un nombre limité de renforts pour toute la partie, chaque escouade militaire perdue en consomme un, à zéro le joueur est éliminé) et ROI DE LA COLLINE (des zones apparaissent tour à tour, annoncées 10 s avant, avec des pauses sans zone ; l'équipe seule dans la zone marque 3, puis 2, puis 1 point par seconde à mesure qu'elle la domine ; score affiché en direct). Les IA jouent l'objectif. Les autres règles de l'escarmouche standard restent. Scripts générés par tools/gen_modes.py.",
+  "version": "0.5.0",
   "ordre": 92,
   "dependances": [],
   "incompatibilites": [],
@@ -61,32 +61,6 @@
       "min": 10,
       "max": 100,
       "description": "ROI DE LA COLLINE : rayon de la zone (mètres)"
-    },
-    "defense": {
-      "type": "bool",
-      "defaut": true,
-      "description": "Mode DÉFENSE (vagues Covenant)"
-    },
-    "defense_vagues": {
-      "type": "int",
-      "defaut": 12,
-      "min": 1,
-      "max": 30,
-      "description": "DÉFENSE : nombre de vagues (au-delà de 12, la plus forte doublée)"
-    },
-    "defense_premiere": {
-      "type": "int",
-      "defaut": 300,
-      "min": 60,
-      "max": 1200,
-      "description": "DÉFENSE : délai avant la première vague (secondes)"
-    },
-    "defense_intervalle": {
-      "type": "int",
-      "defaut": 120,
-      "min": 30,
-      "max": 600,
-      "description": "DÉFENSE : temps entre deux vagues (secondes)"
     }
   }
 }

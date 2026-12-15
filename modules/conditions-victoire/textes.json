@@ -46,33 +46,5 @@
  "60211": {
   "fr": "Zone fermée. Une nouvelle zone apparaîtra bientôt.",
   "en": "Zone closed. A new zone will appear soon."
- },
- "60212": {
-  "fr": "DÉFENSE",
-  "en": "DEFENSE"
- },
- "60213": {
-  "fr": "Des vagues Covenant de plus en plus fortes attaquent la base de chaque joueur à intervalles réguliers, en plus de l'adversaire. Repoussez toutes les vagues pour gagner ; les autres règles de l'escarmouche restent.",
-  "en": "Ever stronger Covenant waves attack every player's base at regular intervals, on top of the opponent. Repel every wave to win; the other skirmish rules still apply."
- },
- "60214": {
-  "fr": "Défense : des vagues Covenant vont attaquer votre base. Préparez vos défenses.",
-  "en": "Defense: Covenant waves will attack your base. Prepare your defenses."
- },
- "60215": {
-  "fr": "PROCHAINE VAGUE",
-  "en": "NEXT WAVE"
- },
- "60216": {
-  "fr": "Une vague ennemie arrive : elle est signalée sur la minicarte.",
-  "en": "An enemy wave is coming: it is flagged on the minimap."
- },
- "60217": {
-  "fr": "Dernière vague ! Repoussez-la pour gagner.",
-  "en": "Final wave! Repel it to win."
- },
- "60218": {
-  "fr": "Toutes les vagues ont été repoussées.",
-  "en": "Every wave has been repelled."
  }
 }
