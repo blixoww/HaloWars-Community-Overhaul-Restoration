@@ -317,6 +317,9 @@ class ForcesSpeciales(unittest.TestCase):
         objets = {o.get("name").lower(): o for o in ET.parse(build / "data/objects.xml").getroot()}
         conception = json.loads((racine / "modules/forces-speciales/conception.json").read_text("utf-8"))
         squads = {(q.get("name") or "").lower(): q for q in ET.parse(build / "data/squads.xml").getroot()}
+        sys.path.insert(0, str(racine / "tools"))
+        import art_deps
+        index_art = art_deps.Index(racine / "_vanilla", racine / "modules/forces-speciales/files")
         types_armes = {w.findtext("Name") for w in ET.parse(build / "data/weapontypes.xml").getroot()}
         for cle, e in conception["escouades"].items():
             for u in squads[e["nom_interne"].lower()].findall("Units/Unit"):
@@ -331,7 +334,8 @@ class ForcesSpeciales(unittest.TestCase):
                     # définis mais jamais fixés : ni visibles, ni tireurs)
                     modeles = {m.group(1).lower(): m.group(0) for m in re.finditer(r'<model name="([^"]+)">.*?</model>', vis, re.S)}
                     defaut = (re.search(r'defaultmodel="([^"]+)"', vis) or [None, ""])[1].lower()
-                    pile = [defaut if defaut in modeles else next(iter(modeles))]
+                    pile_0 = defaut if defaut in modeles else next(iter(modeles))
+                    pile = [pile_0]
                     vus = set()
                     while pile:
                         n = pile.pop().lower()
@@ -340,6 +344,11 @@ class ForcesSpeciales(unittest.TestCase):
                         vus.add(n)
                         pile += re.findall(r'<attach type="ModelRef" name="([^"]+)"', modeles[n])
                         pile += re.findall(r'modelref="([^"]+)"', modeles[n])
+                    # modèle principal présent (Commandos invisibles : .ugx jamais repris)
+                    corps_ = re.search(r'<asset type="Model">.*?<file>([^<]+)</file>', modeles[pile_0], re.S)
+                    if corps_:
+                        rel = "art/" + corps_.group(1).replace("\\", "/") + ".ugx"
+                        self.assertTrue(index_art.connu(rel.lower()), f"modèle absent : {rel}")
                     tags: dict[str, str] = {}
                     for n in vus:
                         for m in re.finditer(r'<anim type="([^"]+)".*?</anim>', modeles[n], re.S):

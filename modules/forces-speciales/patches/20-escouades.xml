@@ -43,13 +43,17 @@
     <Copy path="Object[@name='unsc_air_pelicanGunship_01']" set-name="corp_air_pelican_01" set-dbid="9914" />
     <Add parent="Object[@name='corp_air_pelican_01']"><DisplayNameID>61113</DisplayNameID></Add>
     <Remove path="Object[@name='corp_air_pelican_01']/ObjectType[.='SpartanBoardFlying']" all="true" />
+    <Set path="Object[@name='corp_air_pelican_01']/Hitpoints">20000</Set>
+    <Set path="Object[@name='corp_air_pelican_01']/Tactics">corp_air_pelican_01.tactics</Set>
     <Copy path="Object[@name='unsc_air_hornet_01']" set-name="corp_air_albatros_01" set-dbid="9915" />
     <Set path="Object[@name='corp_air_albatros_01']/DisplayNameID">61121</Set>
     <Set path="Object[@name='corp_air_albatros_01']/RolloverTextID">61122</Set>
+    <Remove path="Object[@name='corp_air_albatros_01']/Hardpoint" all="true" optional="true" />
+    <Remove path="Object[@name='corp_air_albatros_01']/Flag[.='HasPivotingEngines']" all="true" optional="true" />
     <Remove path="Object[@name='corp_air_albatros_01']/ObjectType[.='SpartanBoardFlying']" all="true" />
     <Set path="Object[@name='corp_air_albatros_01']/Visual">unsc\air\albatross_01\corp_albatros_01.vis</Set>
-    <Set path="Object[@name='corp_air_albatros_01']/Hitpoints">3500</Set>
-    <Set path="Object[@name='corp_air_albatros_01']/Velocity">13</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/Hitpoints">6000</Set>
+    <Set path="Object[@name='corp_air_albatros_01']/Velocity">18</Set>
     <Set path="Object[@name='corp_air_albatros_01']/LOS">50</Set>
     <Set path="Object[@name='corp_air_albatros_01']/Pop">2</Set>
     <Set path="Object[@name='corp_air_albatros_01']/ObstructionRadiusX">8</Set>

@@ -1136,11 +1136,11 @@
    ],
    "fr": [
     "PÉLICAN D'ASSAUT",
-    "Pélican armé d'un laser et d'une mitrailleuse lourde : très solide, il appuie l'assaut au sol."
+    "Pélican armé d'un laser et d'une mitrailleuse lourde : très solide (20 000 PV), il écrase les troupes au sol."
    ],
    "en": [
     "GUNSHIP PELICAN",
-    "Pelican armed with a laser and a heavy machine gun: very tough, it supports ground assaults."
+    "Pelican armed with a laser and a heavy machine gun: very tough (20,000 HP), it crushes ground forces."
    ],
    "ameliorations": [
     {
@@ -1209,7 +1209,23 @@
      "temps": 35
     }
    ],
-   "_doc_source": "All The Units : unsc_air_pelicanGunship_01 (statistiques du mod)"
+   "_doc_source": "All The Units : unsc_air_pelicanGunship_01 (statistiques du mod)",
+   "unite": {
+    "Hitpoints": 20000
+   },
+   "tactiques": {
+    "source": "unsc_air_pelicanGunship_02.tactics",
+    "set": [
+     [
+      "Weapon[Name='Laser']/DamagePerSecond",
+      260
+     ],
+     [
+      "Weapon[Name='Machinegun']/DamagePerSecond",
+      240
+     ]
+    ]
+   }
   },
   "albatros": {
    "nom_interne": "corp_air_albatros_01",
@@ -1223,8 +1239,8 @@
    ],
    "unite": {
     "Visual": "unsc\\air\\albatross_01\\corp_albatros_01.vis",
-    "Hitpoints": 3500,
-    "Velocity": 13,
+    "Hitpoints": 6000,
+    "Velocity": 18,
     "LOS": 50,
     "Pop": 2,
     "ObstructionRadiusX": 8,
@@ -1237,59 +1253,63 @@
     "FlightLevel": 0
    },
    "tactiques": {
-    "source": "cov_inf_engineer_01.tactics",
+    "source": "unsc_air_hornet_01.tactics",
     "remove": [
-     "Tactic/TargetRule[Action='Capture']",
-     "Tactic/TargetRule[Action='GatherCollectables']",
-     "Tactic/TargetRule[Action='RepairScarab']",
-     "Tactic/TargetRule[Action='Garrison']",
-     "Tactic/TargetRule[Action='GarrisonSpirit']",
-     "Tactic/TargetRule[Action='GarrisonHotDrop']",
-     "Action[Name='Capture']",
-     "Action[Name='GatherCollectables']",
-     "Action[Name='RepairScarab']",
-     "Action[Name='Garrison']",
-     "Action[Name='GarrisonSpirit']",
-     "Action[Name='UngarrisonSpirit']",
-     "Action[Name='GarrisonHotDrop']",
-     "Action[Name='UngarrisonHotDrop']",
-     "Action[Name='RepairOther']/ProtoObject",
-     "Tactic/TargetRule[Action='UngarrisonHotDrop']",
-     "Tactic/TargetRule[Action='UngarrisonSpirit']"
+     "Weapon[Name='LeftWingman']",
+     "Weapon[Name='RightWingMan']",
+     "Weapon[Name='ChaffWeapon']",
+     "Weapon/Hardpoint",
+     "Action[Name='LeftWingmanAttackAction']",
+     "Action[Name='RightWingmanAttackAction']",
+     "Action[Name='Chaff']",
+     "Action[Name='MachinegunAttackAction']/PersistentActionType",
+     "Tactic/PersistentAction[.='LeftWingmanAttackAction']",
+     "Tactic/PersistentAction[.='RightWingmanAttackAction']",
+     "Tactic/PersistentAction[.='Chaff']",
+     "Tactic/TargetRule[Action='LeftWingmanAttackAction']",
+     "Tactic/TargetRule[Action='RightWingmanAttackAction']"
     ],
     "set": [
      [
-      "Action[Name='RepairOther']/Anim",
-      "Idle"
+      "Weapon[Name='RocketLauncher']/DamagePerSecond",
+      120
      ],
      [
-      "Action[Name='RepairOther']/WorkRange",
-      8
+      "Weapon[Name='RocketLauncher']/MaxRange",
+      45
      ],
      [
-      "Action[Name='RepairOther']/WorkRate",
-      0.12
+      "Weapon[Name='Machinegun']/DamagePerSecond",
+      90
+     ],
+     [
+      "Weapon[Name='Machinegun']/MaxRange",
+      40
+     ],
+     [
+      "Action[Name='MachinegunAttackAction']/ActionType",
+      "RangedAttack"
      ]
     ],
     "ajouts": [
      [
       ".",
-      "<Weapon><Name>Machinegun</Name><AttackRate>0.125</AttackRate><DamagePerSecond>60</DamagePerSecond><WeaponType>SmallArms</WeaponType><Projectile>fx_proj_rotaryMG_01</Projectile><ImpactEffect size=\"Small\">unsc_rifle_01</ImpactEffect><MaxVelocityLead>15</MaxVelocityLead><MaxRange>35</MaxRange><Accuracy>0.2</Accuracy><MaxDeviation>0.2</MaxDeviation><MovingAccuracy>0.2</MovingAccuracy><MovingMaxDeviation>0.2</MovingMaxDeviation><AccuracyDistanceFactor>0.2</AccuracyDistanceFactor><AccuracyDeviationFactor>0.2</AccuracyDeviationFactor><TargetPriority type=\"Infantry\">6</TargetPriority><TargetPriority type=\"Aircraft\">8</TargetPriority><TargetPriority type=\"GroundVehicle\">8</TargetPriority><TargetPriority type=\"Building\">2</TargetPriority><SmallArmsDeflectable /></Weapon><Action><Name>MachinegunAttackAction</Name><ActionType>RangedAttack</ActionType><Anim>MachinegunAttack</Anim><Weapon>Machinegun</Weapon><MainAttack /></Action>",
+      "<Action><Name>RepairOther</Name><ActionType>RepairOther</ActionType><Anim>Idle</Anim><WorkRange>10</WorkRange><WorkRate>0.3</WorkRate><AllowReinforce /><AutoRepair AutoRepairIdleTime=\"1000\" AutoRepairThreshold=\"0.99\" AutoRepairSearchDistance=\"45\" /></Action>",
       "first"
      ],
      [
       "Tactic",
-      "<TargetRule><Relation>Enemy</Relation><Action>MachinegunAttackAction</Action></TargetRule>"
+      "<TargetRule><Relation>Ally</Relation><TargetType>Military</TargetType><Action>RepairOther</Action></TargetRule>"
      ]
     ]
    },
    "fr": [
     "ALBATROS",
-    "Lourd vaisseau de l'UNSC, retiré du jeu final : quatre mitrailleuses et équipes de réparation qui remettent en état les unités alliées proches."
+    "Lourd vaisseau de l'UNSC, retiré du jeu final : roquettes et mitrailleuses, et équipes de réparation qui remettent en état les unités alliées proches."
    ],
    "en": [
     "ALBATROSS",
-    "Heavy UNSC ship, cut from the final game: four machine guns and repair crews that fix nearby allied units."
+    "Heavy UNSC ship, cut from the final game: rockets and machine guns, plus repair crews that fix nearby allied units."
    ],
    "ameliorations": [
     {
@@ -1363,7 +1383,11 @@
      "temps": 50
     }
    ],
-   "_doc_source": "unsc_air_albatross_01 : objet du jeu sans escouade ni tactiques (modèle avec seulement Idle). Escouade du Hornet, modèle de l'Albatross, action de réparation de l'Ingénieur (sans rayon covenant, animation Idle). PLAN R-07."
+   "_doc_source": "unsc_air_albatross_01 : objet du jeu sans escouade ni tactiques (modèle avec seulement Idle). Escouade du Hornet, modèle de l'Albatross, action de réparation de l'Ingénieur (sans rayon covenant, animation Idle). PLAN R-07.",
+   "unite_moins": [
+    "Hardpoint",
+    "Flag[.='HasPivotingEngines']"
+   ]
   },
   "hawk_roquettes": {
    "nom_interne": "corp_air_hawkRoquettes_01",

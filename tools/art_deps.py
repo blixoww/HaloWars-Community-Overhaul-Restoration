@@ -68,7 +68,7 @@ class Index:
                 if self.connu(dmg):
                     pile.append(dmg)
             elif p.endswith(".ugx"):
-                for m in re.findall(rb"\\([A-Za-z0-9_\\]+)", data):
+                for m in re.findall(rb"[\\/]([A-Za-z0-9_\\/]+)", data):  # textures en « \ » ou « / » (Falcon)
                     pile += self._art(m.decode(), (".ddx",))
         return vus
 

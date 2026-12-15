@@ -516,6 +516,9 @@ def main() -> int:
             net = [f'\n    <Set path="Object{q(cop)}/DisplayNameID">{nom}</Set>' if unit.find("DisplayNameID") is not None
                    else f'\n    <Add parent="Object{q(cop)}"><DisplayNameID>{nom}</DisplayNameID></Add>',
                    f'\n    <Set path="Object{q(cop)}/RolloverTextID">{desc}</Set>' if unit.find("RolloverTextID") is not None else ""]
+            # « unite_moins » : éléments ôtés de la copie (points d'arme du Hornet absents du modèle de l'Albatros…)
+            for chemin in (e.get("unite_moins", []) if rang == 0 else ()):
+                net.append(f'\n    <Remove path="Object{q(cop)}/{chemin}" all="true" optional="true" />')
             for t in UNITE_TYPES_RETIRES + tuple(e.get("types_moins", [])):
                 if any((x.text or "").strip() == t for x in unit.findall("ObjectType")):
                     net.append(f'\n    <Remove path="Object{q(cop)}/ObjectType[.=\'{t}\']" all="true" />')

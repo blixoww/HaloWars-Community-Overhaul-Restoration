@@ -452,8 +452,8 @@
   "en": "GUNSHIP PELICAN"
  },
  "61114": {
-  "fr": "Pélican armé d'un laser et d'une mitrailleuse lourde : très solide, il appuie l'assaut au sol.",
-  "en": "Pelican armed with a laser and a heavy machine gun: very tough, it supports ground assaults."
+  "fr": "Pélican armé d'un laser et d'une mitrailleuse lourde : très solide (20 000 PV), il écrase les troupes au sol.",
+  "en": "Pelican armed with a laser and a heavy machine gun: very tough (20,000 HP), it crushes ground forces."
  },
  "61115": {
   "fr": "ARMEMENT AMÉLIORÉ",
@@ -484,8 +484,8 @@
   "en": "ALBATROSS"
  },
  "61122": {
-  "fr": "Lourd vaisseau de l'UNSC, retiré du jeu final : quatre mitrailleuses et équipes de réparation qui remettent en état les unités alliées proches.",
-  "en": "Heavy UNSC ship, cut from the final game: four machine guns and repair crews that fix nearby allied units."
+  "fr": "Lourd vaisseau de l'UNSC, retiré du jeu final : roquettes et mitrailleuses, et équipes de réparation qui remettent en état les unités alliées proches.",
+  "en": "Heavy UNSC ship, cut from the final game: rockets and machine guns, plus repair crews that fix nearby allied units."
  },
  "61123": {
   "fr": "MITRAILLEUSES LOURDES",

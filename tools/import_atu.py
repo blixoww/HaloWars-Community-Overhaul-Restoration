@@ -132,7 +132,9 @@ def main() -> int:
             for ref in set(re.findall(r'(?:>|")([A-Za-z0-9_\-. ]+(?:\\[A-Za-z0-9_\-. ]+)+)(?:<|")', texte)):
                 art_ref(ref, rel)
         elif ext == ".ugx":
-            for ref in set(re.findall(rb"[A-Za-z0-9_\-]+(?:\\[A-Za-z0-9_\-.]+)+", brut)):
+            # textures citées avec « \ » ou « / » (Falcon : /unsc/air/falcon_01/falcon_01_df, jamais reprises avant :
+            # le jeu ne les trouvait qu'avec Anders, dont l'archive les contient)
+            for ref in set(re.findall(rb"[A-Za-z0-9_\-]*(?:[\\/][A-Za-z0-9_\-.]+)+", brut)):
                 art_ref(ref.decode("ascii", "ignore"), rel, discret=True)
 
     def renommer(rel: str, pourquoi: str) -> str:
@@ -153,10 +155,14 @@ def main() -> int:
         r = ref.replace("\\", "/").strip("/").lower()
         r = r[4:] if r.startswith("art/") else r
         base = re.sub(r"\.(tga|dds|ddx|ugx|uax|pfx|vis|dmg|lgt|tfx)$", "", r)
-        for ext in EXTS:
-            if etat(f"art/{base}{ext}") != "absent":
+        # Tous les fichiers de ce nom (modèle .ugx ET .vis homonyme…) : s'arrêter au premier (.vis) laissait les
+        # Commandos sans modèle (invisibles) et des Brutes sans pièces. Un .vis seul n'est suivi qu'à défaut d'autre.
+        explicite = r[len(base):] if r[len(base):] in EXTS else ""  # extension écrite (.tga → .ddx : non)
+        trouves = [ext for ext in EXTS if (not explicite or ext == explicite) and etat(f"art/{base}{ext}") != "absent"]
+        if trouves:
+            for ext in [e for e in trouves if e != ".vis"] or trouves:
                 fichier(f"art/{base}{ext}", depuis)
-                return
+            return
         if not discret:
             manques.append(f"art/{base}.* (cité par {depuis})")
 
