@@ -1,0 +1,64 @@
+<!-- Généré par tools/gen_ia_tactique.py : ne pas modifier à la main -->
+<!--
+PLAN A-11 : l'IA protège ses héros.
+Le jeu n'en fait rien : un Spartan, l'Arbiter ou le Chef Brute reste dans sa mission jusqu'à sa mort. Toutes les
+3 s, chaque escouade de type Hero de l'IA (héros du mod compris) dont la vie tombe sous {{repli_seuil}} (part de
+ses points de vie) est retirée de sa mission (AIRemoveFromMissions, comme pour les missions terminées,
+déclencheur 1338) et renvoyée à sa base (MyBaseLocation, déplacement simple, comme les ouvriers au
+déclencheur 601). Tant qu'il reste sous le seuil, l'ordre est renouvelé : le décideur ne peut pas le renvoyer
+au front ; il défend la base s'il y est attaqué.
+-->
+<Patches>
+  <Patch target="data/triggerscripts/skirmishai_raw_.triggerscript">
+    <Add parent="TriggerVars" si="repli_heros">
+      <TriggerVar ID="30595" Type="Time" Name="" IsNull="false">3000</TriggerVar>
+      <TriggerVar ID="30596" Type="Time" Name="" IsNull="false" />
+      <TriggerVar ID="30597" Type="SquadList" Name="" IsNull="false" />
+      <TriggerVar ID="30598" Type="Iterator" Name="" IsNull="false" />
+      <TriggerVar ID="30599" Type="Squad" Name="" IsNull="false" />
+      <TriggerVar ID="30600" Type="Float" Name="" IsNull="false" />
+      <TriggerVar ID="30601" Type="SquadList" Name="" IsNull="false" />
+      <TriggerVar ID="30602" Type="Bool" Name="" IsNull="false">False</TriggerVar>
+      <TriggerVar ID="30603" Type="Bool" Name="" IsNull="false">True</TriggerVar>
+      <TriggerVar ID="30604" Type="Trigger" Name="" IsNull="false">6294</TriggerVar>
+      <TriggerVar ID="30605" Type="Time" Name="" IsNull="true" />
+      <TriggerVar ID="30606" Type="Trigger" Name="" IsNull="false">6295</TriggerVar>
+      <TriggerVar ID="30607" Type="Trigger" Name="" IsNull="false">6294</TriggerVar>
+      <TriggerVar ID="30608" Type="ObjectType" Name="" IsNull="false">Hero</TriggerVar>
+      <TriggerVar ID="30609" Type="PlayerList" Name="" IsNull="true" />
+      <TriggerVar ID="30610" Type="ProtoSquad" Name="" IsNull="true" />
+      <TriggerVar ID="30611" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="30612" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="30613" Type="Vector" Name="" IsNull="true" />
+      <TriggerVar ID="30614" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="30615" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="30616" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="30617" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="30618" Type="Bool" Name="" IsNull="true" />
+      <TriggerVar ID="30619" Type="Integer" Name="" IsNull="true" />
+      <TriggerVar ID="30620" Type="Trigger" Name="" IsNull="false">6296</TriggerVar>
+      <TriggerVar ID="30621" Type="Unit" Name="" IsNull="true" />
+      <TriggerVar ID="30622" Type="UnitList" Name="" IsNull="true" />
+      <TriggerVar ID="30623" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="30624" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="30625" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="30626" Type="Float" Name="" IsNull="true" />
+      <TriggerVar ID="30627" Type="Trigger" Name="" IsNull="false">6297</TriggerVar>
+      <TriggerVar ID="30628" Type="Trigger" Name="" IsNull="false">6296</TriggerVar>
+      <TriggerVar ID="30629" Type="Operator" Name="" IsNull="false">LessThan</TriggerVar>
+      <TriggerVar ID="30630" Type="Float" Name="" IsNull="false">{{repli_seuil}}</TriggerVar>
+      <TriggerVar ID="30631" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="30632" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="30633" Type="SquadList" Name="" IsNull="true" />
+      <TriggerVar ID="30634" Type="Unit" Name="" IsNull="true" />
+      <TriggerVar ID="30635" Type="Squad" Name="" IsNull="true" />
+    </Add>
+    <Add parent="Triggers" si="repli_heros">
+      <Trigger ID="6293" Name="CORP IA : repli des héros, départ" Active="true" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And /></TriggerConditions><TriggerEffectsOnTrue><Effect ID="13180" Type="GetGameTime" DBID="265" Version="1" CommentOut="false"><Input Name="DeltaTime" SigID="1" Optional="true">30595</Input><Output Name="ResultTime" SigID="2" Optional="false">30596</Output></Effect><Effect ID="13181" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">30604</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="6294" Name="CORP IA : repli des héros, tour" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="5972" Type="GameTimeReached" DBID="268" Version="1" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="TestTime" SigID="1" Optional="false">30596</Input><Output Name="TimeRemaining" SigID="2" Optional="true">30605</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="13182" Type="GetGameTime" DBID="265" Version="1" CommentOut="false"><Input Name="DeltaTime" SigID="1" Optional="true">30595</Input><Output Name="ResultTime" SigID="2" Optional="false">30596</Output></Effect><Effect ID="13183" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">30606</Input></Effect><Effect ID="13184" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">30607</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="6295" Name="CORP IA : repli des héros, liste" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="true" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="5973" Type="CanGetSquads" DBID="4" Version="9" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FilterPlayer" SigID="3" Optional="true">69</Input><Input Name="FilterPlayerList" SigID="12" Optional="true">30609</Input><Input Name="FilterProtoSquad" SigID="6" Optional="true">30610</Input><Input Name="FilterLocation" SigID="1" Optional="true">30611</Input><Input Name="FilterRadius" SigID="2" Optional="true">30612</Input><Input Name="FilterBoxForward" SigID="15" Optional="true">30613</Input><Input Name="FilterBoxHalfX" SigID="16" Optional="true">30614</Input><Input Name="FilterBoxHalfY" SigID="17" Optional="true">30615</Input><Input Name="FilterBoxHalfZ" SigID="18" Optional="true">30616</Input><Input Name="FilterSquadList" SigID="10" Optional="true">30617</Input><Input Name="FilterObjectType" SigID="11" Optional="true">30608</Input><Input Name="IgnoreAirUnits" SigID="19" Optional="true">30618</Input><Output Name="FoundSquads" SigID="9" Optional="true">30597</Output><Output Name="FoundSquadCount" SigID="7" Optional="true">30619</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="13185" Type="IteratorSquadList" DBID="153" Version="1" CommentOut="false"><Input Name="SquadList" SigID="1" Optional="false">30597</Input><Output Name="InitializedIterator" SigID="2" Optional="false">30598</Output></Effect><Effect ID="13186" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">30620</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="6296" Name="CORP IA : repli des héros, suivant" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="true" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="5974" Type="NextSquad" DBID="141" Version="1" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="SquadIterator" SigID="1" Optional="false">30598</Input><Output Name="NextSquad" SigID="2" Optional="false">30599</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="13187" Type="GetHealth" DBID="174" Version="3" CommentOut="false"><Input Name="Unit" SigID="7" Optional="true">30621</Input><Input Name="UnitList" SigID="8" Optional="true">30622</Input><Input Name="Squad" SigID="1" Optional="true">30599</Input><Input Name="SquadList" SigID="2" Optional="true">30623</Input><Output Name="Hitpoints" SigID="3" Optional="true">30624</Output><Output Name="HitpointsPercent" SigID="4" Optional="true">30600</Output><Output Name="Shieldpoints" SigID="5" Optional="true">30625</Output><Output Name="ShieldpointsPercent" SigID="6" Optional="true">30626</Output></Effect><Effect ID="13188" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">30627</Input></Effect><Effect ID="13189" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">30628</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="6297" Name="CORP IA : repli des héros, affaibli ?" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="true" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="5975" Type="ComparePercent" DBID="175" Version="1" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="FirstPercent" SigID="1" Optional="false">30600</Input><Input Name="CompareType" SigID="2" Optional="false">30629</Input><Input Name="SecondPercent" SigID="3" Optional="false">30630</Input></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="13190" Type="SquadListAdd" DBID="149" Version="1" CommentOut="false"><Input Name="AddSquad" SigID="2" Optional="true">30599</Input><Input Name="AddList" SigID="3" Optional="true">30631</Input><Input Name="AddMoreList" SigID="4" Optional="true">30632</Input><Output Name="DestList" SigID="1" Optional="false">30601</Output><Output Name="ClearExisting" SigID="5" Optional="false">30603</Output></Effect><Effect ID="13191" Type="AIRemoveFromMissions" DBID="612" Version="1" CommentOut="false"><Input Name="SquadList" SigID="1" Optional="false">30601</Input></Effect><Effect ID="13192" Type="Move" DBID="66" Version="6" CommentOut="false"><Input Name="Squad" SigID="1" Optional="true">30599</Input><Input Name="SquadList" SigID="5" Optional="true">30633</Input><Input Name="TargetUnit" SigID="6" Optional="true">30634</Input><Input Name="TargetSquad" SigID="7" Optional="true">30635</Input><Input Name="TargetLocation" SigID="2" Optional="true">519</Input><Input Name="AttackMove" SigID="8" Optional="true">30602</Input><Input Name="QueueOrder" SigID="9" Optional="true">30602</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+    </Add>
+  </Patch>
+</Patches>

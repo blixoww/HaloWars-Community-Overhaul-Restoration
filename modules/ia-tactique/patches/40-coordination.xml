@@ -1,0 +1,43 @@
+<!-- Généré par tools/gen_ia_tactique.py : ne pas modifier à la main -->
+<!--
+PLAN A-03 : attaques coordonnées entre IA alliées.
+Le script de l'IA ne coordonne pas les IA d'une même équipe : chacune choisit ses cibles seule (les échanges avec
+un allié ne visent qu'un humain : fusées, messages). Toutes les {{coordination_intervalle}} s, une IA qui a au
+moins un allié en jeu multiplie la valeur des cibles du premier adversaire encore en jeu (créatures neutres
+exclues) par AISetPlayerAssetModifier, l'effet que le jeu emploie pour ses attaques éclair (déclencheur 2518).
+Les IA d'une équipe voient la même liste d'adversaires, dans le même ordre : elles visent le même joueur, puis
+le suivant quand il est éliminé. Sans allié (chacun pour soi), rien ne change. Les autres adversaires gardent
+leur multiplicateur (celui de l'attaque éclair du jeu n'est pas écrasé).
+-->
+<Patches>
+  <Patch target="data/triggerscripts/skirmishai_raw_.triggerscript">
+    <Add parent="TriggerVars" si="coordination">
+      <TriggerVar ID="30495" Type="Bool" Name="" IsNull="false">False</TriggerVar>
+      <TriggerVar ID="30496" Type="PlayerState" Name="" IsNull="false">Playing</TriggerVar>
+      <TriggerVar ID="30497" Type="PlayerList" Name="" IsNull="false" />
+      <TriggerVar ID="30498" Type="PlayerList" Name="" IsNull="false" />
+      <TriggerVar ID="30499" Type="Player" Name="" IsNull="false" />
+      <TriggerVar ID="30500" Type="Integer" Name="" IsNull="false" />
+      <TriggerVar ID="30501" Type="Time" Name="" IsNull="false" />
+      <TriggerVar ID="30502" Type="Time" Name="" IsNull="false">{{coordination_intervalle}}000</TriggerVar>
+      <TriggerVar ID="30503" Type="Trigger" Name="" IsNull="false">6194</TriggerVar>
+      <TriggerVar ID="30504" Type="Time" Name="" IsNull="true" />
+      <TriggerVar ID="30505" Type="Time" Name="" IsNull="false">{{coordination_intervalle}}000</TriggerVar>
+      <TriggerVar ID="30506" Type="Diplomacy" Name="" IsNull="false">Ally</TriggerVar>
+      <TriggerVar ID="30507" Type="Diplomacy" Name="" IsNull="false">Enemy</TriggerVar>
+      <TriggerVar ID="30508" Type="Player" Name="" IsNull="true" />
+      <TriggerVar ID="30509" Type="Trigger" Name="" IsNull="false">6195</TriggerVar>
+      <TriggerVar ID="30510" Type="Trigger" Name="" IsNull="false">6194</TriggerVar>
+      <TriggerVar ID="30511" Type="Operator" Name="" IsNull="false">GreaterThan</TriggerVar>
+      <TriggerVar ID="30512" Type="Integer" Name="" IsNull="false">0</TriggerVar>
+      <TriggerVar ID="30513" Type="ListPosition" Name="" IsNull="false">First</TriggerVar>
+      <TriggerVar ID="30514" Type="Float" Name="" IsNull="false">{{priorite_cible_commune}}</TriggerVar>
+      <TriggerVar ID="30515" Type="PlayerList" Name="" IsNull="true" />
+    </Add>
+    <Add parent="Triggers" si="coordination">
+      <Trigger ID="6193" Name="CORP IA : cible commune, départ" Active="true" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And /></TriggerConditions><TriggerEffectsOnTrue><Effect ID="13080" Type="GetGameTime" DBID="265" Version="1" CommentOut="false"><Input Name="DeltaTime" SigID="1" Optional="true">30502</Input><Output Name="ResultTime" SigID="2" Optional="false">30501</Output></Effect><Effect ID="13081" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">30503</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="6194" Name="CORP IA : cible commune, choix" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="false" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="5872" Type="GameTimeReached" DBID="268" Version="1" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="TestTime" SigID="1" Optional="false">30501</Input><Output Name="TimeRemaining" SigID="2" Optional="true">30504</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="13082" Type="GetGameTime" DBID="265" Version="1" CommentOut="false"><Input Name="DeltaTime" SigID="1" Optional="true">30505</Input><Output Name="ResultTime" SigID="2" Optional="false">30501</Output></Effect><Effect ID="13083" Type="GetPlayers2" DBID="431" Version="2" CommentOut="false"><Input Name="IncludeGaia" SigID="2" Optional="false">30495</Input><Input Name="IncludeSelf" SigID="3" Optional="false">30495</Input><Input Name="PlayerState" SigID="7" Optional="false">30496</Input><Input Name="TestPlayer" SigID="5" Optional="false">69</Input><Input Name="RelationType" SigID="6" Optional="false">30506</Input><Output Name="PlayerList" SigID="1" Optional="false">30497</Output></Effect><Effect ID="13084" Type="PlayerListGetSize" DBID="970" Version="1" CommentOut="false"><Input Name="PlayerList" SigID="1" Optional="false">30497</Input><Output Name="Size" SigID="2" Optional="false">30500</Output></Effect><Effect ID="13085" Type="GetPlayers2" DBID="431" Version="2" CommentOut="false"><Input Name="IncludeGaia" SigID="2" Optional="false">30495</Input><Input Name="IncludeSelf" SigID="3" Optional="false">30495</Input><Input Name="PlayerState" SigID="7" Optional="false">30496</Input><Input Name="TestPlayer" SigID="5" Optional="false">69</Input><Input Name="RelationType" SigID="6" Optional="false">30507</Input><Output Name="PlayerList" SigID="1" Optional="false">30498</Output></Effect><Effect ID="13086" Type="PlayerListRemove" DBID="125" Version="2" CommentOut="false"><Input Name="SourceList" SigID="1" Optional="false">30498</Input><Input Name="RemovePlayer" SigID="2" Optional="true">30508</Input><Input Name="RemovePlayerList" SigID="3" Optional="true">15883</Input><Input Name="RemoveAll" SigID="4" Optional="false">30495</Input></Effect><Effect ID="13087" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">30509</Input></Effect><Effect ID="13088" Type="TriggerActivate" DBID="31" Version="1" CommentOut="false"><Input Name="Trigger" SigID="1" Optional="false">30510</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+      <Trigger ID="6195" Name="CORP IA : cible commune, application" Active="false" EvaluateFrequency="0" EvalLimit="0" CommentOut="false" ConditionalTrigger="true" X="0" Y="0" GroupID="-1" TemplateID="-1"><TriggerConditions><And><Condition ID="5873" Type="CompareInteger" DBID="14" Version="1" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="CompareType" SigID="2" Optional="false">30511</Input><Input Name="FirstInteger" SigID="1" Optional="false">30500</Input><Input Name="SecondInteger" SigID="3" Optional="false">30512</Input></Condition><Condition ID="5874" Type="CanGetOnePlayer" DBID="434" Version="1" CommentOut="false" Invert="false" Async="false" AsyncParameterKey="0"><Input Name="PlayerList" SigID="1" Optional="false">30498</Input><Input Name="ListPosition" SigID="2" Optional="false">30513</Input><Output Name="FoundPlayer" SigID="3" Optional="false">30499</Output></Condition></And></TriggerConditions><TriggerEffectsOnTrue><Effect ID="13089" Type="AISetPlayerAssetModifier" DBID="1035" Version="1" CommentOut="false"><Input Name="Player" SigID="4" Optional="false">69</Input><Input Name="ModifyPlayer" SigID="1" Optional="true">30499</Input><Input Name="ModifyPlayerList" SigID="2" Optional="true">30515</Input><Input Name="Modifier" SigID="3" Optional="false">30514</Input></Effect></TriggerEffectsOnTrue><TriggerEffectsOnFalse></TriggerEffectsOnFalse></Trigger>
+    </Add>
+  </Patch>
+</Patches>

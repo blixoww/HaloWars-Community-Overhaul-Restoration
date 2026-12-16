@@ -436,3 +436,20 @@ class IATactique(unittest.TestCase):
         self.assertEqual(valeurs["10973"], "Defend")
         self.assertIn("1371", [o.text for o in triggers["2190"].iter("Output")])
         self.assertNotIn("27608", valeurs)
+
+    def test_aucun_identifiant_en_double_dans_le_script_construit(self):
+        # Plusieurs modules ajoutent des variables, déclencheurs, conditions et effets au script de l'IA, chacun
+        # dans sa plage (marges de Bloc) : un recouvrement ferait pointer un déclencheur vers la variable d'un autre.
+        racine = Path(__file__).resolve().parents[1]
+        construit = racine / "build/_t/data/triggerscripts/skirmishai_raw_.triggerscript"
+        jeu = racine / "_vanilla/data/triggerscripts/skirmishai_raw_.triggerscript"
+        if not (construit.exists() and jeu.exists()):
+            self.skipTest("build/_t absent")
+        r, v = ET.parse(construit).getroot(), ET.parse(jeu).getroot()
+        for section in ("TriggerVars", "Triggers"):
+            ids = [x.get("ID") for x in r.find(section)]
+            self.assertEqual(len(ids), len(set(ids)), section)
+        for balise in ("Condition", "Effect"):  # le jeu a déjà des doublons : seuls les ajouts sont vérifiés
+            maxi = max(int(x.get("ID")) for x in v.iter(balise))
+            ids = [x.get("ID") for x in r.iter(balise) if int(x.get("ID")) > maxi]
+            self.assertEqual(len(ids), len(set(ids)), balise)

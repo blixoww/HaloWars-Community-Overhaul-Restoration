@@ -1,8 +1,8 @@
 {
   "id": "ia-tactique",
   "nom": "IA tactique (contre-unités, cibles prioritaires, attaques groupées)",
-  "description": "Cahier des charges §3.1 et §3.2 (PLAN A-02). L'IA d'escarmouche a un système de contre-unités : elle analyse l'armée adverse (infanterie, véhicules, blindés légers, aérien, lourd, bâtiments) et forme ce qui la contre. Il était bridé : actif seulement après 5 minutes, réévalué toutes les 150 s en Facile et Normal, et faussé par une erreur d'origine (le besoin en anti-blindés légers était calculé avec la catégorie « lourd »). Le module corrige l'erreur, l'active plus tôt, le rend plus réactif et prolonge ses courbes aux niveaux Cauchemar du salon. Il ajoute aussi des cibles prioritaires : l'IA concentre ses tirs sur les héros ennemis (Spartans, Arbiter, Chef Brute, Prophète), puis sur le Scarab et le Vautour. Ses attaques sont groupées (elle rassemble la plupart de ses troupes avant d'attaquer au lieu d'envoyer la moitié en avance), ses défenseurs partent sans attendre, elle attaque plus souvent et riposte juste après avoir repoussé un assaut.",
-  "version": "0.4.0",
+  "description": "Cahier des charges §3.1 et §3.2 (PLAN A-02). L'IA d'escarmouche a un système de contre-unités : elle analyse l'armée adverse (infanterie, véhicules, blindés légers, aérien, lourd, bâtiments) et forme ce qui la contre. Il était bridé : actif seulement après 5 minutes, réévalué toutes les 150 s en Facile et Normal, et faussé par une erreur d'origine (le besoin en anti-blindés légers était calculé avec la catégorie « lourd »). Le module corrige l'erreur, l'active plus tôt, le rend plus réactif et prolonge ses courbes aux niveaux Cauchemar du salon. Il ajoute aussi des cibles prioritaires : l'IA concentre ses tirs sur les héros ennemis (Spartans, Arbiter, Chef Brute, Prophète), puis sur le Scarab et le Vautour. Ses attaques sont groupées (elle rassemble la plupart de ses troupes avant d'attaquer au lieu d'envoyer la moitié en avance), ses défenseurs partent sans attendre, elle attaque plus souvent et riposte juste après avoir repoussé un assaut. Les IA d'une même équipe se concentrent sur le même adversaire. Elle retire du combat ses héros affaiblis et les ramène à sa base.",
+  "version": "0.5.0",
   "ordre": 94,
   "dependances": [],
   "incompatibilites": [],
@@ -106,6 +106,37 @@
       "min": 0.01,
       "max": 0.5,
       "description": "Riposte : seuil de lancement après une défense (plus bas = contre-attaque plus rapide ; normal : 0,5)"
+    },
+    "coordination": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Attaques coordonnées : les IA d'une même équipe visent le même adversaire (sans effet en chacun pour soi)"
+    },
+    "coordination_intervalle": {
+      "type": "int",
+      "defaut": 30,
+      "min": 10,
+      "max": 300,
+      "description": "Attaques coordonnées : intervalle entre deux choix de la cible commune (secondes)"
+    },
+    "priorite_cible_commune": {
+      "type": "float",
+      "defaut": 2.0,
+      "min": 1.0,
+      "max": 10,
+      "description": "Attaques coordonnées : priorité de l'adversaire visé (multiplicateur de valeur de ses unités et bâtiments)"
+    },
+    "repli_heros": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Protection des héros : l'IA ramène à sa base ses héros affaiblis (Spartans, Arbiter, Chef Brute, héros du mod) au lieu de les laisser mourir"
+    },
+    "repli_seuil": {
+      "type": "float",
+      "defaut": 0.35,
+      "min": 0.1,
+      "max": 0.8,
+      "description": "Protection des héros : part de vie sous laquelle un héros se replie"
     }
   }
 }
