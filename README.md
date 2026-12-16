@@ -20,7 +20,7 @@ build/            mod compilé (généré)
 
 1. Lancer `HaloWars-CORP-Installateur-<version>.exe` (dossier `dist/`, produit par `construire.bat`).
 2. Éventuellement cocher ou décocher des modules (édition unique : Remaniée).
-3. Facultatif : **Réglages…** d'un module (unités autorisées, conditions de victoire, troupes spéciales), et **Enregistrer…** / **Charger…** une configuration.
+3. Facultatif : **Réglages…** d'un module (troupes spéciales, bâtiments, unités autorisées, conditions de victoire), et **Enregistrer…** / **Charger…** une configuration.
 4. Cliquer sur **Installer / mettre à jour**. Pour revenir au jeu d'origine : **Désinstaller**.
 
 **Dans le jeu** (salon d'escarmouche, clic sur un joueur ou une IA) : ligne « Couleur » (couleurs de sa faction) ; chaque validation passe à la couleur suivante. Nouveaux modes de jeu dans le choix du mode : ANÉANTISSEMENT (guerre d'usure : renforts limités, chaque escouade perdue en coûte un) et ROI DE LA COLLINE (zones successives sur la carte, à tenir seul pour marquer des points). La ligne du salon demande la case « Fonctions en jeu », qui ajoute `version.dll` au dossier du jeu (retiré à la désinstallation). Détails : `docs/natif.md`.

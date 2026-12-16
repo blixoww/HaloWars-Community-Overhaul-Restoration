@@ -1,0 +1,50 @@
+{
+ "_doc": "Bâtiments ajoutés (PLAN R-04, G-04). Tourelles : copie de la tourelle du jeu de la faction (emplacement de tourelle, menu, améliorations de la base), avec le modèle, les armes (tactiques), les points d'arme, la taille et la portée de vue de la tourelle « source ». « position » = case du menu de l'emplacement de tourelle (0 = tourelle du jeu). Généré par tools/gen_batiments.py.",
+ "identifiants": {
+  "_doc": "Plages réservées au module (voir PLAN M-09)",
+  "objets_dbid": 10101,
+  "textes": 62001
+ },
+ "tourelles": {
+  "mitrailleuse": {
+   "faction": "unsc",
+   "source": "cpgn_scn11_mgunturret_01",
+   "position": 1,
+   "cout": 250,
+   "temps": 30,
+   "pv": 6000,
+   "nom": ["MITRAILLEUSE LOURDE", "HEAVY MACHINE GUN"],
+   "desc": ["Tourelle de la campagne armée d'une mitrailleuse lourde à cadence élevée : redoutable contre l'infanterie, faible contre les blindés.", "Campaign turret armed with a rapid-fire heavy machine gun: deadly against infantry, weak against armor."]
+  },
+  "canon": {
+   "faction": "unsc",
+   "source": "cpgn_scn11_cannonturret_01",
+   "position": 2,
+   "cout": 300,
+   "temps": 30,
+   "pv": 6000,
+   "nom": ["CANON LOURD", "HEAVY CANNON"],
+   "desc": ["Tourelle de la campagne armée d'un canon perforant : redoutable contre les véhicules, faible contre l'infanterie.", "Campaign turret armed with an armor-piercing cannon: deadly against vehicles, weak against infantry."]
+  },
+  "rebelle": {
+   "faction": "unsc",
+   "source": "creep_rebel_turret_01",
+   "position": 3,
+   "cout": 125,
+   "temps": 15,
+   "pv": 3000,
+   "nom": ["TOURELLE REBELLE", "REBEL TURRET"],
+   "desc": ["Tourelle légère récupérée chez les rebelles : peu solide, mais bon marché et vite construite.", "Light turret salvaged from the rebels: fragile, but cheap and quick to build."]
+  },
+  "spectre": {
+   "faction": "cov",
+   "source": "cov_bldg_shadeTurret_01",
+   "position": 1,
+   "cout": 200,
+   "temps": 20,
+   "pv": 4500,
+   "nom": ["TOURELLE SPECTRE", "SHADE TURRET"],
+   "desc": ["Tourelle à plasma de la campagne : tir rapide efficace contre l'infanterie, moins solide que la tourelle standard.", "Campaign plasma turret: rapid fire effective against infantry, less sturdy than the standard turret."]
+  }
+ }
+}

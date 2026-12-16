@@ -35,6 +35,7 @@ def main() -> int:
     version = (ROOT / "VERSION").read_text("utf-8").strip()
     step("Tests unitaires", [PY, "-m", "unittest", "discover", "-s", "tests"])
     step("Génération du module forces-speciales", [PY, "tools/gen_forces_speciales.py"])
+    step("Génération du module batiments", [PY, "tools/gen_batiments.py"])
 
     vanilla = ROOT / "_vanilla"
     if not vanilla.is_dir():

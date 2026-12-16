@@ -1,0 +1,62 @@
+{
+  "id": "batiments",
+  "nom": "Bâtiments et défenses",
+  "description": "Cahier des charges §5.2 et §6.1 (PLAN R-04, G-04) : bâtiments de la campagne rendus constructibles. Tourelles : choix sur les emplacements de tourelles de la base (UNSC : mitrailleuse lourde, canon lourd, tourelle rebelle ; Covenant : tourelle Spectre). La campagne n'est pas modifiée. Généré par tools/gen_batiments.py.",
+  "version": "0.1.0",
+  "ordre": 85,
+  "dependances": [],
+  "incompatibilites": [],
+  "editions": [
+    "remaniee"
+  ],
+  "reglages": {
+    "activer_mitrailleuse": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Mitrailleuse lourde constructible"
+    },
+    "cout_mitrailleuse": {
+      "type": "int",
+      "defaut": 250,
+      "min": 0,
+      "max": 5000,
+      "description": "Mitrailleuse lourde : coût (ravitaillement)"
+    },
+    "activer_canon": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Canon lourd constructible"
+    },
+    "cout_canon": {
+      "type": "int",
+      "defaut": 300,
+      "min": 0,
+      "max": 5000,
+      "description": "Canon lourd : coût (ravitaillement)"
+    },
+    "activer_rebelle": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Tourelle rebelle constructible"
+    },
+    "cout_rebelle": {
+      "type": "int",
+      "defaut": 125,
+      "min": 0,
+      "max": 5000,
+      "description": "Tourelle rebelle : coût (ravitaillement)"
+    },
+    "activer_spectre": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Tourelle spectre constructible"
+    },
+    "cout_spectre": {
+      "type": "int",
+      "defaut": 200,
+      "min": 0,
+      "max": 5000,
+      "description": "Tourelle spectre : coût (ravitaillement)"
+    }
+  }
+}

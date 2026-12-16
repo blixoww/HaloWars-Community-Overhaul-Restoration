@@ -404,6 +404,34 @@ class ForcesSpeciales(unittest.TestCase):
 
 
 
+class Batiments(unittest.TestCase):
+    def test_tourelles_construites(self):
+        """Chaque tourelle : objet, modèle et tactiques présents, case du menu de l'emplacement, activation."""
+        racine = Path(__file__).resolve().parents[1]
+        construit = racine / "build/_t/data/objects.xml"
+        if not construit.exists():
+            self.skipTest("build/_t absent")
+        spec = json.loads((racine / "modules/batiments/conception.json").read_text("utf-8"))
+        objets = {o.get("name"): o for o in ET.parse(construit).getroot()}
+        techs = (racine / "build/_t/data/techs.xml").read_text("utf-8")
+        copies = (racine / "modules/batiments/copies.txt").read_text("utf-8").lower()
+        for cle, t in spec["tourelles"].items():
+            with self.subTest(cle):
+                nom = f"corp_bldg_{cle}_01"
+                o = objets[nom]
+                self.assertEqual(o.findtext("Visual"), objets[t["source"]].findtext("Visual"))
+                self.assertTrue((racine / "_vanilla/data/tactics" / o.findtext("Tactics")).is_file())
+                self.assertEqual(len(o.findall("Visual")), 1)
+                self.assertEqual(o.find("Socket").text, "TurretSocket")
+                vis = "art/" + o.findtext("Visual").replace("\\", "/").lower()
+                self.assertTrue((racine / "_vanilla" / vis).is_file() or vis in copies)
+                empl = "unsc_bldg_turretSocket_01" if t["faction"] == "unsc" else "cov_bldg_turretSocket_01"
+                cmds = {(c.get("Position"), c.text) for c in objets[empl].findall("Command")}
+                self.assertIn((str(t["position"]), nom), cmds)
+                self.assertEqual(len({p for p, _ in cmds}), len(cmds))  # une case par tourelle
+                self.assertIn(f'<Target type="ProtoUnit">{nom}</Target>', techs)
+
+
 class Declencheurs(unittest.TestCase):
     def test_parametres_facultatifs_presents(self):
         """Le jeu plante si un paramètre facultatif manque : il doit pointer vers une variable vide."""

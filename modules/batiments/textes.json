@@ -1,0 +1,34 @@
+{
+ "62001": {
+  "fr": "MITRAILLEUSE LOURDE",
+  "en": "HEAVY MACHINE GUN"
+ },
+ "62002": {
+  "fr": "Tourelle de la campagne armée d'une mitrailleuse lourde à cadence élevée : redoutable contre l'infanterie, faible contre les blindés.",
+  "en": "Campaign turret armed with a rapid-fire heavy machine gun: deadly against infantry, weak against armor."
+ },
+ "62003": {
+  "fr": "CANON LOURD",
+  "en": "HEAVY CANNON"
+ },
+ "62004": {
+  "fr": "Tourelle de la campagne armée d'un canon perforant : redoutable contre les véhicules, faible contre l'infanterie.",
+  "en": "Campaign turret armed with an armor-piercing cannon: deadly against vehicles, weak against infantry."
+ },
+ "62005": {
+  "fr": "TOURELLE REBELLE",
+  "en": "REBEL TURRET"
+ },
+ "62006": {
+  "fr": "Tourelle légère récupérée chez les rebelles : peu solide, mais bon marché et vite construite.",
+  "en": "Light turret salvaged from the rebels: fragile, but cheap and quick to build."
+ },
+ "62007": {
+  "fr": "TOURELLE SPECTRE",
+  "en": "SHADE TURRET"
+ },
+ "62008": {
+  "fr": "Tourelle à plasma de la campagne : tir rapide efficace contre l'infanterie, moins solide que la tourelle standard.",
+  "en": "Campaign plasma turret: rapid fire effective against infantry, less sturdy than the standard turret."
+ }
+}
