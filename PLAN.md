@@ -10,7 +10,15 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 ---
 
-## Point de reprise du 16/12/2026 — v0.31.0
+## Point de reprise du 16/12/2026 — préparation audiovisuelle
+
+L’installateur reste en **0.31.0**. Cette étape ajoute un outil de diagnostic et précise le périmètre. Aucun changement de rendu ou de musique dans le jeu.
+
+- **S-01 / S-02 en cours** — `.venv\Scripts\python.exe tools/audio_inventory.py --search skyline` lit les index locaux sans extraire de média. Résultats et limites en annexe C.
+- **Suite audio** — Identifier les événements musicaux de Halo Wars, relier les segments musicaux d’ODST aux scènes et valider à l’écoute un premier extrait. Tester une transition réversible, puis mesurer les coupures, les répétitions et le volume par rapport aux dialogues.
+- **Suite visuelle** — Prototype sur une carte témoin (annexe C). E-03 reste prévu pour les murs et la pose libre. Les essais T-21 à T-27 restent à faire.
+
+### Lot précédent — v0.31.0
 
 **R-13 🧪** — Chaque bâtiment ajouté sur un emplacement ordinaire propose deux recherches exclusives en cases 1 et 2. La recherche transforme uniquement l’exemplaire sélectionné (`UniqueProtoUnitInstance` et `TransformUnit`). La variante conserve la démolition en case 4. Le choix reste acquis jusqu’à démolition ou destruction. Valeurs provisoires, sans automatisation pour l’IA.
 
@@ -42,6 +50,7 @@ Ces points sont tranchés : ne pas les reproposer sans demande explicite.
 
 | Sujet | Décision | Date |
 |---|---|---|
+| Direction audiovisuelle | Remaster modulaire, musiques et éléments des autres Halo, sans ray tracing. Voir annexe C. | 16/12/2026 |
 | Éditions | Une seule édition, la **Remaniée** (Classique+ et Étendue retirées) | 14/12/2026 |
 | Troupes et véhicules | **Liste close** : les 42 troupes actuelles (dont celles reprises d'All The Units). Aucune nouvelle troupe, variante d'infanterie ou de véhicule | 16/12/2026 |
 | Troupes à garder | Élites Needler (Arbiter) et Horde de Grognards (Chef Brute), case 1 de la caserne Covenant ; Spartans Alice, Douglas et Jérôme à la caserne UNSC | 15/12/2026 |
@@ -169,8 +178,8 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
-| S-01 | Lire et reconstruire les banques Wwise (`.pck` / `.bnk`) | ⬜ | Préalable à toute la phase |
-| S-02 | Musiques de Halo 2, 3, ODST, Reach et 4, extraites de MCC chez le joueur | ⬜ | Exemple du cahier : « Skyline » (ODST) en combat |
+| S-01 | Lire et reconstruire les banques Wwise (`.pck` / `.bnk`) | 🔧 | Lecture et vérification de l’index AKPK de Halo Wars DE. Décodage, événements et reconstruction à étudier. |
+| S-02 | Musiques de Halo 2, 3, ODST, Reach et 4, extraites de MCC chez le joueur | 🔧 | Inventaire local des cinq jeux. « Skyline » (ODST) à identifier et à tester en combat. |
 | S-03 | Musique selon l'intensité, transitions préparation / engagement / combat majeur | ⬜ | |
 | S-04 | Enrichir les sons des armes, véhicules, unités, explosions et bâtiments | ⬜ | |
 | S-05 | Plus de variations sonores | ⬜ | |
@@ -239,7 +248,7 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
-| Q-01 | Tests automatiques et liste de tests en jeu | 🔧 | 33 tests automatiques (`tests/`) ; tests en jeu ci-dessous |
+| Q-01 | Tests automatiques et liste de tests en jeu | 🔧 | 36 tests automatiques (`tests/`) ; tests en jeu ci-dessous |
 | Q-02 | Compatibilité multijoueur | ❓ | |
 | Q-03 | Identité visuelle et page de présentation | ⬜ | |
 | Q-04 | Versions publiques | ⬜ | |
@@ -313,7 +322,7 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 | 7 | Cartes | C-01 à C-05 |
 | 8 | Modes de jeu | G-10 (liste close) |
 | 9 | Nouvelles missions | K-01 à K-10 |
-| 10 | Démos E3 ; Command & Conquer 3 et Kane's Wrath ; autres Halo | Annexes A et B ; S-02 |
+| 10 | Démos E3 ; Command & Conquer 3 et Kane's Wrath ; autres Halo | Annexes A, B et C ; S-02 |
 | 11 | Modularité, contenu existant d'abord, moteur ensuite | Principes, M-01 à M-12, N-01, E-* |
 
 ---
@@ -328,3 +337,28 @@ Sources : Halopedia (démos E3 2007 et 2008, contenu coupé). Les unités sont h
 ## Annexe B — Références de conception : Command & Conquer 3 et Kane's Wrath (§10)
 
 Ce qu'on en retient, sans rien en reprendre (ni nom, ni contenu) : mise en scène des affrontements (V-12, V-15) ; richesse des mécaniques de base et des capacités (G-04, G-12).
+
+## Annexe C — Remaster graphique et sonore
+
+### Direction et références
+
+Conserver la lisibilité à la caméra stratégique, les couleurs des joueurs et les silhouettes des factions. Utiliser les ressources de la copie locale du joueur et des créations originales. Aucun fichier Microsoft dans le dépôt ou l’installateur. MCC reste facultative. Sans épisode installé ou si le format est inconnu, conserver le contenu de Halo Wars. Ne pas élargir la liste des troupes ni les modes.
+
+- [E3 2007](https://www.youtube.com/watch?v=DceRcyVRYSE) — Base habitée et voies de circulation (2 min 02), contraste des phares et du tunnel (6 min 01), épaves et fumées (7 min 03), lumière du Scarab (9 min 03). [Galerie](https://www.halopedia.org/Halo_Wars_E3_2007_Demo#Base_building) et [E3 2008](https://www.halopedia.org/Halo_Wars_E3_2008_Demo) pour comparer les bases et les menus.
+- Halo 2 et 3 pour les ambiances Covenant et les paysages, ODST pour les lumières urbaines et la musique, Reach pour les installations militaires, Halo 4 pour les effets Forerunner. Étudier sons, éléments de décor et effets compatibles, avec une sélection indépendante des musiques.
+- Command & Conquer 3 et Kane’s Wrath pour la mise en scène des affrontements (annexe B).
+
+### Modules envisagés et validation
+
+1. **Effets visuels et dégâts** (V-01, V-04, V-09 à V-16). Prototype sur une seule carte. Comparer poussière, fumée, étincelles, plasma, boucliers, traces d’impact et épaves. Étudier des états de dégâts à 75, 50 et 25 % des PV selon les possibilités du moteur.
+2. **Éclairage, textures HD et post-traitement** (V-02, V-06, V-08). Étudier phares, balisage, ombres et lumières locales. Prioriser les textures visibles à hauteur de jeu, préserver reliefs, transparence et niveaux de détail. ReShade facultatif et réversible. Ray tracing exclu.
+3. **Environnements, bases vivantes et animations** (R-17, V-03, V-05, V-07, V-11 à V-15). Végétation, météo, faune, personnel décoratif, appareils stationnés, logistique et renforts. Vérifier les collisions et les sorties des bâtiments. Les formats binaires et la destruction physique restent à étudier.
+4. **Musique et effets sonores** (S-01 à S-06). Préparation, engagement et bataille majeure avec transitions et retour au calme. Conserver les alertes et les voix. Éviter les répétitions et différencier les factions.
+5. Intégrer les options à l’édition Remaniée. Comparer des captures avant/après à caméra identique, la fluidité et la mémoire vidéo en bataille dense. Prévoir plusieurs niveaux de qualité et vérifier le retour au rendu d’origine.
+
+### Inventaire local du 16/12/2026
+
+- Halo Wars DE — `Sounds.pck` contient 433 entrées de banques (83 identifiants distincts) et 42 385 entrées média. Les bornes des entrées ont été contrôlées. Ces nombres incluent les variantes linguistiques et ne représentent pas un nombre de morceaux.
+- Halo 3, ODST et Reach — sept fichiers FSB5 par épisode. Dans ODST, aucun des 16 431 noms de `sfx.fsb` ne contient « skyline ». Examiner les noms internes et les segments avant de conclure.
+- Halo 2 — 17 PCK sans signature AKPK. Halo 4 — 14 PCK AKPK et 8 autres PCK. L’extension seule ne suffit pas pour choisir le lecteur.
+- Graphismes — 1 055 PFX, 2 726 VIS et 139 DMG avec en-tête XML, 4 592 DDX avec signature DDS. Vérifier la prise en charge en jeu des modifications. Les 101 LGT restent à documenter.
