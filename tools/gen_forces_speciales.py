@@ -8,6 +8,7 @@ Usage : python tools/gen_forces_speciales.py [_vanilla]
   patches/20-escouades.xml  copies `corp_` des escouades (et des unités des héros) : la campagne
                             n'est jamais modifiée ;
   patches/30-heros.xml      catégories de population des héros et plafonds des leaders ;
+  patches/40-match-a-mort.xml  améliorations des troupes données au départ en match à mort ;
   textes.json               noms et descriptions (FR, EN) ;
   module.json               réglages cout_<escouade> (valeurs par défaut = conception).
 Le jeu d'origine extrait sert à vérifier les noms et à reprendre le nom des bâtiments.
@@ -36,47 +37,11 @@ def q(name: str) -> str:
     return f"[@name='{name}']"
 
 
-# Script de l'IA réellement chargé : SkirmishAI_raw_ (nom écrit dans xgameFinal.exe, RVA 0x14E772) ;
-# skirmishai.triggerscript (compilé, sans noms) n'est pas utilisé : nos ajouts y restaient sans effet.
-SCRIPT_IA = "data/triggerscripts/skirmishai_raw_.triggerscript"
-
-
-def mon_joueur(root: ET.Element) -> int:
-    v = [x for x in root.find("TriggerVars") if x.get("Name") == "MyPlayer" and x.get("Type") == "Player"]
-    if len(v) != 1:
-        raise SystemExit("script de l'IA : variable MyPlayer introuvable")
-    return int(v[0].get("ID"))
-LISTES_IA = {"unsc": "data/aidata/unsctrainlists.ai", "cov": "data/aidata/covtrainlists.ai"}
 DBID_TECH_ACTIVATE = 60
 UNITE_TYPES_RETIRES = ("Creep", "Rebel")  # rattachement aux créatures de la carte
 ESCOUADE_DRAPEAUX_RETIRES = ("Rebel", "Forerunner", "InstantTrainWithRecharge", "AlwaysAttackReviveUnits")
 LAISSE_MIN = 15
 
-
-def script_ia(vanilla: Path, factions: list[str]) -> str:
-    """Ajoute au déclencheur de démarrage (ID 20, « Start ») du script de l'IA une activation de corp_ia_<faction>."""
-    root = ET.parse(vanilla / SCRIPT_IA).getroot()
-    moi = mon_joueur(root)
-    t20 = root.find("Triggers/Trigger[@ID='20']")
-    if t20 is None or t20.get("Name") != "Start" or t20.get("Active") != "true":
-        raise SystemExit("script de l'IA : déclencheur 20 « Start » introuvable")
-    effet = 1 + max(int(e.get("ID")) for e in root.iter("Effect"))
-    var = 1 + max(int(v.get("ID")) for v in root.find("TriggerVars"))
-    vs, es = [], []
-    for k, f in enumerate(factions):
-        vs.append(f'<TriggerVar ID="{var + k}" Type="Tech" Name="" IsNull="false">corp_ia_{f}</TriggerVar>')
-        es.append(f'<Effect ID="{effet + k}" Type="" DBID="{DBID_TECH_ACTIVATE}" Version="1" CommentOut="false">'
-                  f'<Input Name="" SigID="1" Optional="false">{moi}</Input>'
-                  f'<Input Name="" SigID="2" Optional="false">{var + k}</Input></Effect>')
-    return f"""
-  <Patch target="{SCRIPT_IA}">
-    <Add parent="TriggerVars">
-      {(chr(10) + '      ').join(vs)}
-    </Add>
-    <Add parent="Triggers/Trigger[@ID='20']/TriggerEffectsOnTrue" position="first">
-      {(chr(10) + '      ').join(es)}
-    </Add>
-  </Patch>"""
 
 
 # Actions et règles de cible du Grognard du jeu (cov_inf_grunt_01.tactics) pour les transits
@@ -146,100 +111,6 @@ def match_a_mort(vanilla: Path, techs: dict[str, list[str]]) -> str:
   </Patch>"""
 
 
-def production_ia(vanilla: Path, troupes: list, leaders: dict) -> str:
-    """Production directe par l'IA (réglage ia_production). Les listes de production seules ne suffisaient
-    pas : en partie, l'IA ne formait pas les troupes du mod. Toutes les {{ia_intervalle}} s (après
-    {{ia_debut}} s), l'IA essaie les troupes à tour de rôle et commande la première possible à l'un de ses
-    bâtiments, par BuildingCommand (effet que le script de l'IA utilise déjà, déclencheur 3086) : coût payé,
-    temps de formation normal. Possible = leader de la troupe, moins que l'objectif (« ia » de conception.json,
-    en comptant les escouades en formation), bâtiment possédé, réacteurs, ressources et population."""
-    sys.path.insert(0, str(Path(__file__).parent))
-    from hwtools.triggers import Bloc, signatures
-    ts = vanilla / "data" / "triggerscripts"
-    b = Bloc(vanilla / SCRIPT_IA, signatures(ts), marge=400)
-    vus, liste = set(), []
-    for t in troupes:
-        if t[1] not in vus:
-            vus.add(t[1])
-            liste.append(t)
-    nom_leader = {(l.findtext("Tech") or "").lower(): n for n, l in leaders.items()}
-    moi, n = mon_joueur(ET.parse(vanilla / SCRIPT_IA).getroot()), len(liste)
-    faux, vrai = b.v("Bool", False), b.v("Bool", True)
-    inf, inf_egal, sup = b.v("Operator", "LessThan"), b.v("Operator", "LessThanOrEqualTo"), b.v("Operator", "GreaterThan")
-    plus, moins = b.v("MathOperator", "Add"), b.v("MathOperator", "Subtract")
-    zero_f, un_f, un, zero = b.v("Float", 0), b.v("Float", 1), b.v("Integer", 1), b.v("Integer", 0)
-    debut, pas, prochain = b.v("Time", "{{ia_debut}}000"), b.v("Time", "{{ia_intervalle}}000"), b.v("Time")
-    reacteurs, rot, essais, nb = b.v("Float"), b.v("Integer", 0), b.v("Integer"), b.v("Integer", n)
-    hasard, liste_bat, bat, etat = b.v("ListPosition", "Random"), b.v("UnitList"), b.v("Unit"), b.v("BuildingCommandState")
-    T = {k: b.id_trigger() for k in ["init", "tick", *(f"d{i}" for i in range(n)), *(f"t{i}" for i in range(n)),
-                                     *(f"s{i}" for i in range(n))]}
-    act = lambda *ks: [b.e("TriggerActivate", Trigger=b.v("Trigger", T[k])) for k in ks]  # noqa: E731
-    couts = [(b.v("Cost"), b.v("Float")) for _ in liste]
-    b.trigger(T["init"], "CORP IA : troupes du mod, départ", [], [
-        b.e("GetGameTime", DeltaTime=debut, ResultTime=prochain),
-        *(e for (_, sq, *_), (c, r) in zip(liste, couts) for e in (
-            b.e("GetCost", Player=moi, ProtoSquad=b.v("ProtoSquad", sq), Cost=c),
-            b.e("CostToFloat", Cost=c, SupplyCoefficient=zero_f, PowerCoefficient=un_f, ChargesCoefficient=zero_f,
-                Result=r))),
-        *act("tick")], actif=True)
-    b.trigger(T["tick"], "CORP IA : troupes du mod, essai", [b.c("GameTimeReached", TestTime=prochain)], [
-        b.e("GetGameTime", DeltaTime=pas, ResultTime=prochain),
-        b.e("GetPlayerEconomy", Player=moi, Power=reacteurs),
-        b.e("CopyInt", IntSource=nb, IntCopy=essais),
-        *act(*(f"d{i}" for i in range(n)), "tick")])
-    for i, (cle, sq, batiment, vise, leader) in enumerate(liste):
-        suivant = (i + 1) % n
-        b.trigger(T[f"d{i}"], f"CORP IA : départ du tour à {cle}",
-                  [b.c("CompareInteger", FirstInteger=rot, CompareType=b.v("Operator", "EqualTo"), SecondInteger=b.v("Integer", i))],
-                  act(f"t{i}"), conditionnel=True)
-        cond = []
-        if leader:
-            cond.append(b.c("PlayerUsingLeader", Player=moi, Leader=b.v("Leader", nom_leader[leader.lower()])))
-        psq = b.v("ProtoSquad", sq)
-        c, r = couts[i]
-        cond += [
-            b.c("ComparePlayerSquadCount", Player=moi, ProtoSquad=psq, CompareType=inf, CompareCount=b.v("Integer", vise),
-                IncludeTraining=vrai),
-            b.c("CanGetUnits", FilterPlayer=moi, FilterObjectType=b.v("ObjectType", batiment), FoundUnits=liste_bat),
-            b.c("CanGetOneUnit", UnitList=liste_bat, ListPosition=hasard, FoundUnit=bat),
-            b.c("CompareFloat", FirstFloat=r, CompareType=inf_egal, SecondFloat=reacteurs),
-            b.c("CanPayCost", Player=moi, ResourceAmount=c),
-            b.c("CheckPop", Player=moi, ProtoSquad=psq, CheckBids=vrai)]
-        b.trigger(T[f"t{i}"], f"CORP IA : {cle} possible ?", cond, [
-            b.e("BuildingCommand", Unit=bat, ProtoSquad=psq, Count=un, NoCost=faux, Player=moi, BuildingCommandState=etat),
-            b.e("CopyInt", IntSource=b.v("Integer", suivant), IntCopy=rot)], [
-            b.e("MathInt", FirstInt=essais, MathOperator=moins, SecondInt=un, ResultInt=essais), *act(f"s{i}")],
-            conditionnel=True)
-        b.trigger(T[f"s{i}"], f"CORP IA : après {cle}",
-                  [b.c("CompareInteger", FirstInteger=essais, CompareType=sup, SecondInteger=zero)],
-                  act(f"t{suivant}"), conditionnel=True)
-    ops = b.operations().replace('<Add parent="TriggerVars">', '<Add parent="TriggerVars" si="ia_production">') \
-                        .replace('<Add parent="Triggers">', '<Add parent="Triggers" si="ia_production">')
-    return f"""
-  <Patch target="{SCRIPT_IA}">
-{ops}  </Patch>"""
-
-
-def listes_ia(lignes: dict[str, list[tuple[str, str, int]]], vanilla: Path) -> str:
-    """Lignes des troupes dans les listes de production de l'IA, au MILIEU de chaque liste.
-    L'IA commande la première ligne non satisfaite (skirmishai, déclencheurs 2317 → 131 → 136) et, quand
-    tout est satisfait, multiplie les quantités et repart du début : en fin de liste, une troupe n'était
-    formée qu'une fois toute l'armée prévue réunie, souvent jamais (population pleine)."""
-    out = []
-    for f, rows in sorted(lignes.items()):
-        tables = ET.parse(vanilla / LISTES_IA[f]).getroot().iter("Table")
-        adds = []
-        for t in tables:
-            milieu = len(t.findall("Row")) // 2
-            # insérées au même index : dans l'ordre inverse pour garder l'ordre de conception.json
-            adds += [f"""
-    <Add parent="Table[@Name='{t.get('Name')}']" position="{milieu}" si="activer_{k}">
-      <Row><c>{sq}</c><c>{n}</c></Row>
-    </Add>""" for k, sq, n in reversed(rows)]
-        out.append(f"""
-  <Patch target="{LISTES_IA[f]}">{''.join(adds)}
-  </Patch>""")
-    return "".join(out)
 
 
 def fichier_art(vanilla: Path, vis: str) -> Path | None:
@@ -619,7 +490,7 @@ def main() -> int:
 
     # --- Bâtiments --------------------------------------------------------------------------------
     b_ops, t_ops, var_ops = [], [], {}
-    ia_cmds, ia_effets, ia_lignes, ia_prod, dm_techs = {}, {}, {}, [], {}
+    dm_techs = {}
     for b in spec["batiments"]:
       # « variantes » : autres modèles du même bâtiment (niveaux du QG) ; un double de menu par modèle
       for rang_b, bat_nom in enumerate([b["batiment"]] + b.get("variantes", [])):
@@ -654,8 +525,7 @@ def main() -> int:
                 sq = spec["escouades"][en["escouade"]]["nom_interne"]
                 # Une escouade est indisponible tant qu'une technologie ne l'active pas : le jeu active les
                 # siennes dans unsc_basic / cov_basic (sinon le bouton reste grisé, même conditions remplies).
-                # Escouade d'un leader : activée par la technologie du leader seulement (l'IA, qui la forme
-                # depuis le bâtiment de base, reste ainsi limitée aux troupes de son leader).
+                # Escouade d'un leader : activée par la technologie du leader seulement.
                 activer = (f'<Effect type="Data" amount="1" subtype="Enable" relativity="Absolute">'
                            f'<Target type="ProtoSquad">{sq}</Target></Effect>')
                 porteur = en.get("leader") or basic
@@ -670,20 +540,7 @@ def main() -> int:
                              f'<Target type="ProtoUnit">{unite}</Target></Effect>')
                     if r_eff not in var_ops.setdefault(basic, []):
                         var_ops[basic].append(r_eff)
-                # IA (PLAN A-05) : commande cachée sur le bâtiment de base, désactivée pour tous, activée par
-                # corp_ia_<faction> que le script de l'IA d'escarmouche active pour ses joueurs.
                 faction = "unsc" if basic == "unsc_basic" else "cov"
-                esc = spec["escouades"][en["escouade"]]
-                vise = esc.get("ia", 1 if esc.get("pop") else 2)
-                if vise:
-                    ia_cmds.setdefault(name, []).append((en["escouade"], f'<Command Type="TrainSquad" Position="{pos}">{sq}</Command>'))
-                    ce = (f'<Effect type="Data" amount="{{a}}" subtype="CommandEnable" commandType="TrainSquad" '
-                          f'CommandData="{sq}" relativity="Absolute"><Target type="ProtoUnit">{name}</Target></Effect>')
-                    var_ops.setdefault(basic, []).append(ce.format(a=0))
-                    ia_effets.setdefault(faction, []).append(ce.format(a=1))
-                    if premier:  # QG : n'importe lequel de ses niveaux (type d'objet commun)
-                        ia_lignes.setdefault(faction, []).append((en["escouade"], sq, vise))
-                        ia_prod.append((en["escouade"], sq, b.get("type_ia", name), vise, en.get("leader")))
                 ups = amel.get(en["escouade"], [])
                 for u in ups:
                     if u not in dm_techs.setdefault(faction, []):
@@ -723,10 +580,7 @@ def main() -> int:
     <Add parent="Object{q(name)}" position="first">
       <Command Type="Research" Position="{ouvreur}">{t_open}</Command>
     </Add>""" + (f"""
-    <Remove path="Object{q(name)}/Command[@Type='{deplace}']" all="true" />""" if deplace else "") + "".join(f"""
-    <Add parent="Object{q(name)}" si="activer_{k}"><!-- IA seulement (cachée : CommandEnable 0) -->
-      {c}
-    </Add>""" for k, c in ia_cmds.get(name, [])))
+    <Remove path="Object{q(name)}/Command[@Type='{deplace}']" all="true" />""" if deplace else ""))
         obj_dbid += 2
         ouvrir = (texte(titre["fr"], titre["en"]), texte(*titre["aide"])) if "aide" in titre else t_ouvrir
         for tname, target, (n, r) in ((t_open, twin, ouvrir), (t_close, name, t_fermer), (t_amel, twin_a, t_ameliorer),
@@ -743,30 +597,11 @@ def main() -> int:
       </Tech>""")
             tech_dbid += 1
 
-    ia_techs = []
-    for faction, effs in ia_effets.items():
-        ia_techs.append(f"""      <Tech name="corp_ia_{faction}" type="Normal">
-        <DBID>{tech_dbid}</DBID>
-        <ResearchPoints>0</ResearchPoints>
-        <Status>OBTAINABLE</Status>
-        <Effects>
-          {(chr(10) + '          ').join(effs)}
-        </Effects>
-      </Tech>""")
-        tech_dbid += 1
     reglages["renfort_pv"] = {"type": "float", "defaut": 1.2, "min": 0.5, "max": 3.0,
                               "description": "Points de vie et boucliers des troupes du mod (multiplicateur)"}
     reglages["renfort_degats"] = {"type": "float", "defaut": 1.15, "min": 0.5, "max": 3.0,
                                   "description": "Dégâts des troupes du mod (multiplicateur)"}
-    reglages["ia_production"] = {"type": "bool", "defaut": True, "description":
-                                 "IA : formation directe des troupes du mod (en plus de ses listes de production)"}
-    reglages["ia_debut"] = {"type": "int", "defaut": 300, "min": 0, "max": 1800,
-                            "description": "IA : délai avant sa première troupe du mod (secondes)"}
-    reglages["ia_intervalle"] = {"type": "int", "defaut": 30, "min": 10, "max": 300,
-                                 "description": "IA : intervalle entre deux commandes de troupes du mod (secondes)"}
     dm_patch = match_a_mort(vanilla, dm_techs)
-    ia_patch = (script_ia(vanilla, sorted(ia_effets)) + listes_ia(ia_lignes, vanilla)
-                + production_ia(vanilla, ia_prod, leaders))
 
     variants = "".join(f"""
     <Add parent="Tech{q(t)}/Effects">
@@ -811,10 +646,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
 {chr(10).join(up_ops)}
     </Add>
     <!-- Variantes par leader : masquées par défaut (technologie de faction), activées par le leader -->{variants}
-    <!-- IA (PLAN A-05) : troupes spéciales formables depuis le bâtiment de base, pour l'IA seulement -->
-    <Add parent=".">
-{chr(10).join(ia_techs)}
-    </Add>
   </Patch>
 </Patches>
 """, "utf-8")
@@ -837,12 +668,7 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
   </Patch>
 </Patches>
 """, "utf-8")
-    (pdir / "40-ia.xml").write_text(HEADER + f"""<!--
-IA d'escarmouche (PLAN A-05) : au démarrage, le script de l'IA active corp_ia_unsc et corp_ia_cov pour son
-joueur (les troupes spéciales deviennent formables depuis ses bâtiments de base, celles d'un leader seulement
-avec ce leader) ; chaque liste de production de sa faction les reçoit au milieu (sinon presque jamais formées).
--->
-<Patches>{ia_patch}{dm_patch}
+    (pdir / "40-match-a-mort.xml").write_text(HEADER + f"""<Patches>{dm_patch}
 </Patches>
 """, "utf-8")
     (pdir / "15-icones.xml").write_text(HEADER + "<Patches>" + icones_hud(vanilla, spec, copies_par, amel)

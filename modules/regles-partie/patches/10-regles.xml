@@ -1,31 +1,10 @@
 <!--
-Règles de partie (cahier des charges §4.2, PLAN G-01 et G-11).
-Réglages neutres par défaut : Scale avec un facteur 1 et Set sans changement de valeur ne
-touchent rien, donc aucun fichier n'est réécrit tant que les réglages restent ceux du jeu.
-Vitesse = multiplicateur ; une durée (BuildPoints, ResearchPoints) est divisée par la vitesse (|inverse).
+Unités autorisées (cahier des charges §4.2, PLAN G-11) : on retire la commande de production (et l'apparition
+gratuite des héros). Les réglages d'économie (ravitaillement, vitesses, population, coûts, PLAN G-01) ont été
+retirés à la demande de l'utilisateur (v0.26.0).
 -->
 <Patches>
-  <Patch target="data/leaders.xml">
-    <Set path="Leader/Resource[@Type='Supplies']" all="true">{{ressources_depart}}</Set>
-    <Scale path="Leader/Pop[@Type='Unit']" all="true" factor="{{population}}" />
-    <Scale path="Leader/Pop[@Type='Unit']" attribute="Max" all="true" factor="{{population}}" />
-  </Patch>
-
-  <Patch target="data/techs.xml">
-    <Scale path="Tech/ResearchPoints" all="true" factor="{{vitesse_recherche|inverse}}" />
-    <Scale path="Tech/Cost[@resourcetype='Supplies']" all="true" factor="{{cout_ameliorations}}" />
-    <Scale path="//Effect[@subtype='PopCap']" attribute="amount" all="true" factor="{{population}}" />
-  </Patch>
-
-  <Patch target="data/squads.xml">
-    <Scale path="Squad/BuildPoints" all="true" factor="{{vitesse_production|inverse}}" />
-    <Scale path="Squad/Cost[@resourcetype='Supplies']" all="true" factor="{{cout_unites}}" />
-  </Patch>
-
   <Patch target="data/objects.xml">
-    <Scale path="Object[ObjectClass='Building']/BuildPoints" all="true" factor="{{vitesse_construction|inverse}}" />
-    <Scale path="Object[ObjectClass='Building']/Cost[@ResourceType='Supplies']" all="true" factor="{{cout_batiments}}" />
-    <!-- Unités autorisées (G-11) : on retire la commande de production (et l'apparition gratuite des héros) -->
     <Remove path="Object/Command[.='cov_veh_scarab_01']" all="true" optional="true" si="!autoriser_scarab" />
     <Remove path="Object/Command[.='unsc_inf_spartan_01']" all="true" optional="true" si="!autoriser_spartans" />
     <Remove path="Object/Command[.='unsc_air_vulture_01']" all="true" optional="true" si="!autoriser_vautour" />
@@ -35,19 +14,5 @@ Vitesse = multiplicateur ; une durée (BuildPoints, ResearchPoints) est divisée
     <Remove path="Object/ChildObjects/Object[.='cov_inf_arbiter_01']" all="true" optional="true" si="!autoriser_heros_covenant" />
     <Remove path="Object/ChildObjects/Object[.='cov_inf_bruteChief_01']" all="true" optional="true" si="!autoriser_heros_covenant" />
     <Remove path="Object/ChildObjects/Object[.='cov_inf_prophet_01']" all="true" optional="true" si="!autoriser_heros_covenant" />
-  </Patch>
-
-  <!-- Génération du ravitaillement : cadence de collecte des plateformes et entrepôts -->
-  <Patch target="data/tactics/unsc_bldg_supplypad_01.tactics">
-    <Scale path="Action[Name='GatherSupplies']/WorkRate" factor="{{vitesse_ressources}}" />
-  </Patch>
-  <Patch target="data/tactics/unsc_bldg_supplypad_02.tactics">
-    <Scale path="Action[Name='GatherSupplies']/WorkRate" factor="{{vitesse_ressources}}" />
-  </Patch>
-  <Patch target="data/tactics/cov_bldg_supplydepot_01.tactics">
-    <Scale path="Action[Name='GatherSupplies']/WorkRate" factor="{{vitesse_ressources}}" />
-  </Patch>
-  <Patch target="data/tactics/cov_bldg_supplydepot_02.tactics">
-    <Scale path="Action[Name='GatherSupplies']/WorkRate" factor="{{vitesse_ressources}}" />
   </Patch>
 </Patches>

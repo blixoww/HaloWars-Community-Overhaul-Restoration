@@ -18,7 +18,7 @@
 namespace {
 constexpr uintptr_t RVA_CHAINE = 0x90C50, RVA_LIBERER = 0x6831C0, RVA_ALLOC = 0x1774910;
 constexpr uintptr_t RVA_SET_COULEUR = 0x87D70, RVA_ACTIVER_COULEUR = 0x87DF0;
-constexpr int kAction = 108, kLignesMax = 6;  // 108 couleur, 109-111 réglages de l'IA (niveau, économie, combat)
+constexpr int kAction = 108, kLignesMax = 6;  // 108 couleur
 
 struct Salon {
     const char *nom;
@@ -120,11 +120,7 @@ void ajouter_lignes(const Salon &s, void *ecran, int e) {
     if (e < 0 || e >= kEmplacements || !occupe(s, ecran, e)) return;
     wchar_t t[64];
     texte_ligne(e, civ_emplacement(s, ecran, e), t, 64);
-    bool ok = ajouter_ligne(s, ecran, e, kAction, t);
-    for (int r = 0; ok && r < kReglagesIa && est_ia(s, ecran, e); ++r) {
-        ia_texte(e, r, t, 64);
-        ok = ajouter_ligne(s, ecran, e, kAction + 1 + r, t);
-    }
+    ajouter_ligne(s, ecran, e, kAction, t);
     void *liste = static_cast<uint8_t *>(ecran) + s.liste;
     reinterpret_cast<void (*)(void *, int)>(vfunc(liste, 0x160))(liste, 0);
 }
@@ -139,15 +135,7 @@ void renommer(void *ligne, const wchar_t *t) {
 void choisir(const Salon &s, void *ecran, void *ligne, int action) {
     int e = static_cast<int8_t>(reinterpret_cast<char (*)(void *)>(vfunc(ligne, 0x118))(ligne));
     if (e < 0 || e >= kEmplacements) return;
-    if (action > kAction) {  // réglage de l'IA : valeur suivante
-        int r = action - kAction - 1;
-        ia_suivant(e, r);
-        wchar_t t[64];
-        ia_texte(e, r, t, 64);
-        renommer(ligne, t);
-        corp_log("salon %s, emplacement %d : %ls", s.nom, e + 1, t);
-        return;
-    }
+    if (action != kAction) return;
     const Faction *f = faction_de_civ(civ_emplacement(s, ecran, e));
     if (!f) return;
     // Couleur suivante de la faction, en sautant celles déjà prises par un autre emplacement (toutes
@@ -207,7 +195,7 @@ extern "C" __attribute__((naked)) void corp_relais_hl() {
     __asm__ volatile(
         "cmpl $108, %eax\n\t"
         "jb 1f\n\t"
-        "cmpl $111, %eax\n\t"
+        "cmpl $108, %eax\n\t"
         "ja 1f\n\t"
         "movl %eax, %r8d\n\t"
         "subq $32, %rsp\n\t"
@@ -224,7 +212,7 @@ extern "C" __attribute__((naked)) void corp_relais_el() {
     __asm__ volatile(
         "cmpl $108, %eax\n\t"
         "jb 1f\n\t"
-        "cmpl $111, %eax\n\t"
+        "cmpl $108, %eax\n\t"
         "ja 1f\n\t"
         "movl %eax, %r8d\n\t"
         "subq $32, %rsp\n\t"

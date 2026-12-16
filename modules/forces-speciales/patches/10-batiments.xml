@@ -80,27 +80,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Add parent="Object[@name='cov_bldg_barracks_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_cov_caserne</Command>
     </Add>
-    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_elites_needler"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_inf_needlerElites_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_horde"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_inf_hordeGrognards_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_grognards_fuelrod"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_inf_grognardsFuelRod_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_rapaces"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_inf_escouadeRapaces_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_lance_grognards"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_inf_lanceGrognards_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_rangers"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="6">corp_inf_eliteRanger_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_barracks_01']" si="activer_general_elite"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="7">corp_inf_generalElite_01</Command>
-    </Add>
     <!-- SOMMET (cov_bldg_lightfactory_01) -->
     <Copy path="Object[@name='cov_bldg_lightfactory_01']" set-name="cov_bldg_lightfactory_01_fs" set-dbid="9952" />
     <Set path="Object[@name='cov_bldg_lightfactory_01_fs']/DisplayNameID">61346</Set>
@@ -149,18 +128,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     </Add>
     <Add parent="Object[@name='cov_bldg_lightfactory_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_cov_usine_legere</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_lightfactory_01']" si="activer_banshee_temple"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_air_bansheeTemple_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_lightfactory_01']" si="activer_ghost_needler"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_veh_ghostNeedler_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_lightfactory_01']" si="activer_ghost_brute"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_veh_ghostBrute_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_lightfactory_01']" si="activer_ghost_grognard"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_veh_ghostGrognard_01</Command>
     </Add>
     <!-- USINE (cov_bldg_heavyfactory_01) -->
     <Copy path="Object[@name='cov_bldg_heavyfactory_01']" set-name="cov_bldg_heavyfactory_01_fs" set-dbid="9954" />
@@ -227,24 +194,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Add parent="Object[@name='cov_bldg_heavyfactory_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_cov_usine_lourde</Command>
     </Add>
-    <Add parent="Object[@name='cov_bldg_heavyfactory_01']" si="activer_spectre"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_veh_spectre_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_heavyfactory_01']" si="activer_revenant"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_veh_revenant_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_heavyfactory_01']" si="activer_prowler"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_veh_prowler_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_heavyfactory_01']" si="activer_wraith_aa"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_veh_wraithAA_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_heavyfactory_01']" si="activer_shadow"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="6">corp_veh_shadow_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_heavyfactory_01']" si="activer_wraith_lourd"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="7">corp_veh_wraithLourd_01</Command>
-    </Add>
     <!-- CASERNE (unsc_bldg_barracks_01) -->
     <Copy path="Object[@name='unsc_bldg_barracks_01']" set-name="unsc_bldg_barracks_01_fs" set-dbid="9956" />
     <Set path="Object[@name='unsc_bldg_barracks_01_fs']/DisplayNameID">61348</Set>
@@ -310,24 +259,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Add parent="Object[@name='unsc_bldg_barracks_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_caserne</Command>
     </Add>
-    <Add parent="Object[@name='unsc_bldg_barracks_01']" si="activer_alice"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_inf_alice_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_barracks_01']" si="activer_douglas"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_inf_douglas_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_barracks_01']" si="activer_jerome"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_inf_jerome_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_barracks_01']" si="activer_tireurs"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_inf_tireurs_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_barracks_01']" si="activer_marine_roquettes"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="6">corp_inf_marineRoquettes_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_barracks_01']" si="activer_grenadier"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="7">corp_inf_grenadier_01</Command>
-    </Add>
     <!-- DÉPÔT VÉHIC. (unsc_bldg_vehicledepot_01) -->
     <Copy path="Object[@name='unsc_bldg_vehicledepot_01']" set-name="unsc_bldg_vehicledepot_01_fs" set-dbid="9958" />
     <Set path="Object[@name='unsc_bldg_vehicledepot_01_fs']/DisplayNameID">61349</Set>
@@ -376,18 +307,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     </Add>
     <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_depot</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_warthog_lce"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_veh_warthogLCE_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_warthog_gauss"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_veh_warthogGauss_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_warthog_missiles"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_veh_warthogMissiles_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_vehicledepot_01']" si="activer_scorpion_lourd"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_veh_scorpionLourd_01</Command>
     </Add>
     <!-- AÉRODROME (unsc_bldg_airPad_01) -->
     <Copy path="Object[@name='unsc_bldg_airPad_01']" set-name="unsc_bldg_airPad_01_fs" set-dbid="9960" />
@@ -454,24 +373,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
     <Add parent="Object[@name='unsc_bldg_airPad_01']" position="first">
       <Command Type="Research" Position="0">corp_fs_ouvrir_unsc_base_aerienne</Command>
     </Add>
-    <Add parent="Object[@name='unsc_bldg_airPad_01']" si="activer_falcon"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_air_falcon_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_airPad_01']" si="activer_pelican"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_air_pelican_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_airPad_01']" si="activer_albatros"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_air_albatros_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_airPad_01']" si="activer_hawk_roquettes"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_air_hawkRoquettes_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_airPad_01']" si="activer_pelican_roquettes"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="6">corp_air_pelicanRoquettes_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_airPad_01']" si="activer_vulture_mjolnir"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="7">corp_air_vultureMjolnir_01</Command>
-    </Add>
     <!-- BASE DE TIRS (unsc_bldg_command_01) -->
     <Copy path="Object[@name='unsc_bldg_command_01']" set-name="unsc_bldg_command_01_fs" set-dbid="9962" />
     <Set path="Object[@name='unsc_bldg_command_01_fs']/DisplayNameID">61351</Set>
@@ -530,21 +431,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="Research" Position="3">corp_fs_ouvrir_unsc_qg_1</Command>
     </Add>
     <Remove path="Object[@name='unsc_bldg_command_01']/Command[@Type='TrainLock']" all="true" />
-    <Add parent="Object[@name='unsc_bldg_command_01']" si="activer_warthog_transport"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_veh_warthogTransport_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_01']" si="activer_odst"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_inf_odst_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_01']" si="activer_commandos"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_inf_commandos_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_01']" si="activer_mecha"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_inf_mecha_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_01']" si="activer_marines_pompe"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="6">corp_inf_marinesPompe_01</Command>
-    </Add>
     <!-- STATION (unsc_bldg_command_02) -->
     <Copy path="Object[@name='unsc_bldg_command_02']" set-name="unsc_bldg_command_02_fs" set-dbid="9964" />
     <Set path="Object[@name='unsc_bldg_command_02_fs']/DisplayNameID">61354</Set>
@@ -603,21 +489,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="Research" Position="3">corp_fs_ouvrir_unsc_qg_2</Command>
     </Add>
     <Remove path="Object[@name='unsc_bldg_command_02']/Command[@Type='TrainLock']" all="true" />
-    <Add parent="Object[@name='unsc_bldg_command_02']" si="activer_warthog_transport"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_veh_warthogTransport_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_02']" si="activer_odst"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_inf_odst_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_02']" si="activer_commandos"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_inf_commandos_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_02']" si="activer_mecha"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_inf_mecha_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_02']" si="activer_marines_pompe"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="6">corp_inf_marinesPompe_01</Command>
-    </Add>
     <!-- FORTERESSE (unsc_bldg_command_03) -->
     <Copy path="Object[@name='unsc_bldg_command_03']" set-name="unsc_bldg_command_03_fs" set-dbid="9966" />
     <Set path="Object[@name='unsc_bldg_command_03_fs']/DisplayNameID">61357</Set>
@@ -676,21 +547,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="Research" Position="3">corp_fs_ouvrir_unsc_qg_3</Command>
     </Add>
     <Remove path="Object[@name='unsc_bldg_command_03']/Command[@Type='TrainLock']" all="true" />
-    <Add parent="Object[@name='unsc_bldg_command_03']" si="activer_warthog_transport"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_veh_warthogTransport_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_03']" si="activer_odst"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_inf_odst_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_03']" si="activer_commandos"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_inf_commandos_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_03']" si="activer_mecha"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_inf_mecha_01</Command>
-    </Add>
-    <Add parent="Object[@name='unsc_bldg_command_03']" si="activer_marines_pompe"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="6">corp_inf_marinesPompe_01</Command>
-    </Add>
     <!-- AVANT-POSTE (cov_bldg_builder_01) -->
     <Copy path="Object[@name='cov_bldg_builder_01']" set-name="cov_bldg_builder_01_fs" set-dbid="9968" />
     <Set path="Object[@name='cov_bldg_builder_01_fs']/DisplayNameID">61360</Set>
@@ -741,18 +597,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="Research" Position="3">corp_fs_ouvrir_cov_qg_1</Command>
     </Add>
     <Remove path="Object[@name='cov_bldg_builder_01']/Command[@Type='TrainLock']" all="true" />
-    <Add parent="Object[@name='cov_bldg_builder_01']" si="activer_brute_fuelrod"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_inf_bruteFuelRod_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_builder_01']" si="activer_elite_fuelrod"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_inf_eliteFuelRod_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_builder_01']" si="activer_escouade_brutes"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_inf_escouadeBrutes_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_builder_01']" si="activer_brutes_reacteurs"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_inf_brutesReacteurs_01</Command>
-    </Add>
     <!-- FORT (cov_bldg_builder_02) -->
     <Copy path="Object[@name='cov_bldg_builder_02']" set-name="cov_bldg_builder_02_fs" set-dbid="9970" />
     <Set path="Object[@name='cov_bldg_builder_02_fs']/DisplayNameID">61363</Set>
@@ -803,18 +647,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="Research" Position="3">corp_fs_ouvrir_cov_qg_2</Command>
     </Add>
     <Remove path="Object[@name='cov_bldg_builder_02']/Command[@Type='TrainLock']" all="true" />
-    <Add parent="Object[@name='cov_bldg_builder_02']" si="activer_brute_fuelrod"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_inf_bruteFuelRod_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_builder_02']" si="activer_elite_fuelrod"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_inf_eliteFuelRod_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_builder_02']" si="activer_escouade_brutes"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_inf_escouadeBrutes_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_builder_02']" si="activer_brutes_reacteurs"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_inf_brutesReacteurs_01</Command>
-    </Add>
     <!-- CITADELLE (cov_bldg_builder_03) -->
     <Copy path="Object[@name='cov_bldg_builder_03']" set-name="cov_bldg_builder_03_fs" set-dbid="9972" />
     <Set path="Object[@name='cov_bldg_builder_03_fs']/DisplayNameID">61366</Set>
@@ -865,18 +697,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Command Type="Research" Position="3">corp_fs_ouvrir_cov_qg_3</Command>
     </Add>
     <Remove path="Object[@name='cov_bldg_builder_03']/Command[@Type='TrainLock']" all="true" />
-    <Add parent="Object[@name='cov_bldg_builder_03']" si="activer_brute_fuelrod"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="1">corp_inf_bruteFuelRod_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_builder_03']" si="activer_elite_fuelrod"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="2">corp_inf_eliteFuelRod_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_builder_03']" si="activer_escouade_brutes"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="3">corp_inf_escouadeBrutes_01</Command>
-    </Add>
-    <Add parent="Object[@name='cov_bldg_builder_03']" si="activer_brutes_reacteurs"><!-- IA seulement (cachée : CommandEnable 0) -->
-      <Command Type="TrainSquad" Position="5">corp_inf_brutesReacteurs_01</Command>
-    </Add>
   </Patch>
   <Patch target="data/techs.xml">
     <Add parent=".">
@@ -3243,7 +3063,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_needlerElites_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fa</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_elites_needler_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fa</Target></Effect>
@@ -3251,7 +3070,6 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_hordeGrognards_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_hordeGrognards_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_hordeGrognards_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fs</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_1" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fa</Target></Effect>
       <Effect type="Data" amount="0" subtype="CommandEnable" commandType="Research" CommandData="corp_amel_horde_2" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01_fa</Target></Effect>
@@ -3259,14 +3077,12 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_grognardsFuelRod_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_grognardsFuelRod_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_grognardsFuelRod_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_grognardsFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeRapaces_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeRapaces_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeRapaces_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeRapaces_01_2</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeRapaces_01_2</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeRapaces_01_2</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escouadeRapaces_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_lanceGrognards_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_lanceGrognards_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_lanceGrognards_01</Target></Effect>
@@ -3276,82 +3092,57 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_lanceGrognards_01_3</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_lanceGrognards_01_3</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_lanceGrognards_01_3</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_lanceGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_eliteRanger_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_eliteRanger_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_eliteRanger_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_eliteRanger_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_generalElite_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_generalElite_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_generalElite_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_generalElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_bansheeTemple_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_bansheeTemple_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_air_bansheeTemple_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_bansheeTemple_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_lightfactory_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_ghostNeedler_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_ghostNeedler_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_ghostNeedler_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_ghostNeedler_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_lightfactory_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_ghostBrute_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_ghostBrute_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_ghostBrute_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_ghostBrute_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_lightfactory_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_ghostGrognard_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_ghostGrognard_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_ghostGrognard_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_ghostGrognard_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_lightfactory_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_spectre_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_spectre_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_spectre_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_spectre_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_revenant_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_revenant_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_revenant_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_revenant_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_prowler_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_prowler_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_prowler_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_prowler_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithAA_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithAA_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithAA_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_wraithAA_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_shadow_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_shadow_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_shadow_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_shadow_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithLourd_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithLourd_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_wraithLourd_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_wraithLourd_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_bruteFuelRod_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_bruteFuelRod_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_bruteFuelRod_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_bruteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_eliteFuelRod_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_eliteFuelRod_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_eliteFuelRod_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_eliteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeBrutes_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeBrutes_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeBrutes_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeBrutes_01_2</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeBrutes_01_2</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_escouadeBrutes_01_2</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escouadeBrutes_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_brutesReacteurs_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_brutesReacteurs_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_brutesReacteurs_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_brutesReacteurs_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_bruteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_02</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_eliteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_02</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escouadeBrutes_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_02</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_brutesReacteurs_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_02</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_bruteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_03</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_eliteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_03</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escouadeBrutes_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_03</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_brutesReacteurs_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_03</Target></Effect>
     </Add>
     <Add parent="Tech[@name='covenant_LeaderBrute']/Effects">
       <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">corp_inf_hordeGrognards_01</Target></Effect>
@@ -3385,71 +3176,54 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_alice_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_alice_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_alice_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_alice_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_douglas_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_douglas_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_douglas_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_douglas_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_jerome_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_jerome_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_jerome_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_tireurs_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_tireurs_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_tireurs_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_tireurs_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_marineRoquettes_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_marineRoquettes_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_marineRoquettes_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_marineRoquettes_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_grenadier_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_grenadier_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_grenadier_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_grenadier_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogLCE_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogLCE_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogLCE_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogLCE_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogGauss_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogGauss_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogGauss_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogGauss_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogMissiles_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogMissiles_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogMissiles_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogMissiles_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_scorpionLourd_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_scorpionLourd_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_scorpionLourd_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_scorpionLourd_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_falcon_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_falcon_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_air_falcon_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_falcon_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_pelican_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_pelican_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_air_pelican_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_pelican_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_albatros_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_albatros_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_air_albatros_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_albatros_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_hawkRoquettes_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_hawkRoquettes_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_air_hawkRoquettes_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_hawkRoquettes_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_pelicanRoquettes_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_pelicanRoquettes_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_air_pelicanRoquettes_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_pelicanRoquettes_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_vultureMjolnir_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_air_vultureMjolnir_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_air_vultureMjolnir_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_vultureMjolnir_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogTransport_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogTransport_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_veh_warthogTransport_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogTransport_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_odst_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_odst_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_odst_01</Target></Effect>
@@ -3459,109 +3233,18 @@ de type des tourelles UNSC. Seul le bâtiment cliqué change.
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_odst_01_3</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_odst_01_3</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_odst_01_3</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_odst_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_commandos_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_commandos_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_commandos_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_commandos_01_2</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_commandos_01_2</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_commandos_01_2</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_commandos_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_mecha_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_mecha_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_mecha_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_mecha_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Hitpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_marinesPompe_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_pv}}" subtype="Shieldpoints" relativity="Percent"><Target type="ProtoUnit">corp_inf_marinesPompe_01</Target></Effect>
       <Effect type="Data" amount="{{renfort_degats}}" subtype="Damage" allactions="1" relativity="Percent"><Target type="ProtoUnit">corp_inf_marinesPompe_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_marinesPompe_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_01</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogTransport_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_02</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_odst_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_02</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_commandos_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_02</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_mecha_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_02</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_marinesPompe_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_02</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogTransport_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_03</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_odst_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_03</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_commandos_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_03</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_mecha_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_03</Target></Effect>
-      <Effect type="Data" amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_marinesPompe_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_03</Target></Effect>
-    </Add>
-    <!-- IA (PLAN A-05) : troupes spéciales formables depuis le bâtiment de base, pour l'IA seulement -->
-    <Add parent=".">
-      <Tech name="corp_ia_cov" type="Normal">
-        <DBID>2375</DBID>
-        <ResearchPoints>0</ResearchPoints>
-        <Status>OBTAINABLE</Status>
-        <Effects>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_needlerElites_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_hordeGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_grognardsFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escouadeRapaces_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_lanceGrognards_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_eliteRanger_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_generalElite_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_bansheeTemple_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_lightfactory_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_ghostNeedler_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_lightfactory_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_ghostBrute_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_lightfactory_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_ghostGrognard_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_lightfactory_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_spectre_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_revenant_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_prowler_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_wraithAA_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_shadow_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_wraithLourd_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_heavyfactory_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_bruteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_eliteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escouadeBrutes_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_brutesReacteurs_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_bruteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_02</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_eliteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_02</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escouadeBrutes_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_02</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_brutesReacteurs_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_02</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_bruteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_03</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_eliteFuelRod_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_03</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_escouadeBrutes_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_03</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_brutesReacteurs_01" relativity="Absolute"><Target type="ProtoUnit">cov_bldg_builder_03</Target></Effect>
-        </Effects>
-      </Tech>
-      <Tech name="corp_ia_unsc" type="Normal">
-        <DBID>2376</DBID>
-        <ResearchPoints>0</ResearchPoints>
-        <Status>OBTAINABLE</Status>
-        <Effects>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_alice_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_douglas_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_jerome_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_tireurs_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_marineRoquettes_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_grenadier_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_barracks_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogLCE_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogGauss_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogMissiles_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_scorpionLourd_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_vehicledepot_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_falcon_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_pelican_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_albatros_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_hawkRoquettes_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_pelicanRoquettes_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_air_vultureMjolnir_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_airPad_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogTransport_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_odst_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_commandos_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_mecha_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_marinesPompe_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_01</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogTransport_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_02</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_odst_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_02</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_commandos_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_02</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_mecha_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_02</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_marinesPompe_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_02</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_veh_warthogTransport_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_03</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_odst_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_03</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_commandos_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_03</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_mecha_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_03</Target></Effect>
-          <Effect type="Data" amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="corp_inf_marinesPompe_01" relativity="Absolute"><Target type="ProtoUnit">unsc_bldg_command_03</Target></Effect>
-        </Effects>
-      </Tech>
     </Add>
   </Patch>
 </Patches>

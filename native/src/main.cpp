@@ -80,7 +80,6 @@ static DWORD WINAPI demarrer(LPVOID) {
     corp_log("HaloWars-CORP natif chargé (base 0x%llx)", (unsigned long long)game_base());
     bool ok = couleurs_init();  // attend que le jeu ait chargé ses données
     corp_log("couleurs : %s", ok ? "actives" : "désactivées");
-    if (ok) corp_log("réglages des IA : %s", ia_init() ? "actifs" : "désactivés");
     if (ok) corp_log("salon : %s", salon_init() ? "lignes du menu des emplacements actives" : "désactivé");
     return 0;
 }

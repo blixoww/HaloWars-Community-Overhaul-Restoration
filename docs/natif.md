@@ -34,18 +34,10 @@ La palette 13 (bordeaux) est celle du joueur des créatures et des rebelles (jou
 
 **Une couleur par joueur** : à la création des joueurs, les couleurs choisies sont appliquées d'abord (la première l'emporte en cas de doublon), puis chaque joueur resté « d'origine » garde sa couleur par défaut si elle est libre et n'est pas la 13 (le jeu la donne au 7e joueur), sinon reçoit la première couleur libre de sa faction (journal : `couleur … déjà prise ou réservée -> …`). Dans le salon, le choix saute les couleurs prises par n'importe quel autre emplacement.
 
-## Réglages de chaque IA
+## Réglages de chaque IA (retirés)
 
-Menu d'un emplacement d'IA : « Niveau », « Économie », « Combat » (actions 109 à 111, après « Couleur », 108).
-Enregistrés dans `jeu.ini`, section `[ia]` (`emplacementN_niveau`, `_economie`, `_combat` : rang dans la liste).
-
-- Niveau : à la création des joueurs, `joueur+0x308` (difficulté, écrite en `0x2EE0E5`) reçoit 1,33 / 1,67 / 2.
-- Économie, Combat : la création d'une IA (`0x14E220`, arguments IA et numéro de joueur) lit la difficulté
-  (`0x14E390`) puis charge sa propre copie de `aidifficultysettings.xml` (`0x150640`) : tableau `ia+0x80`
-  (pointeur +8, nombre u16 +0x10), éléments de 0x70 octets (nom en +0, courbe en +0x40 : points
-  {entrée, sortie} en flottants, pointeur +0, nombre u16 +8). Après la création, les sorties des courbes
-  EconMultiplier, DeathMatchMultiplier (économie), DamageGivenMultiplier (×) et DamageTakenMultiplier (÷)
-  de cette IA sont multipliées. Le script de l'IA lit ces courbes et applique lui-même les modificateurs.
+Les lignes « Niveau », « Économie » et « Combat » des emplacements d'IA (v0.22, `ia.cpp`) ont été retirées
+en v0.26.0 à la demande de l'utilisateur : les IA jouent avec la difficulté du jeu, sans modification.
 
 ## Rétro-ingénierie (Steam, horodatage PE 0x592EFDFA, adresses en RVA)
 

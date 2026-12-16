@@ -4006,7 +4006,6 @@
    ],
    "ouvreur": 3,
    "deplace": "TrainLock",
-   "type_ia": "MainBaseBuilding",
    "titre": {
     "fr": "SOUTIEN",
     "en": "SUPPORT",
@@ -4052,7 +4051,6 @@
    ],
    "ouvreur": 3,
    "deplace": "TrainLock",
-   "type_ia": "MainBaseBuilding",
    "titre": {
     "fr": "SOUTIEN",
     "en": "SUPPORT",
@@ -4155,6 +4153,5 @@
   "techs_dbid": 2201,
   "textes": 61001
  },
- "_doc_ia": "Escouade par escouade, « ia » = nombre visé dans chaque liste de production de l'IA de sa faction (défaut : 1 pour un héros, 2 sinon ; 0 = jamais, ex. transports).",
  "_doc_ameliorations": "3 niveaux par troupe, emplacement 8 - emplacement de la troupe (1->7, 2->6, 3->5), chaînés par prérequis. Effets 'Data' en pourcentage sur l'unité copiée : Damage, Hitpoints, Shieldpoints, MaximumVelocity, ShieldRegenRate (tous utilisés par les améliorations du jeu)."
 }

@@ -19,11 +19,11 @@ build/            mod compilé (généré)
 ## Installer le mod (joueurs)
 
 1. Lancer `HaloWars-CORP-Installateur-<version>.exe` (dossier `dist/`, produit par `construire.bat`).
-2. Choisir l'expérience (Classique+, Étendue, Remaniée), éventuellement cocher ou décocher des modules.
-3. Facultatif : **Réglages…** d'un module (règles de partie, conditions de victoire, troupes spéciales, IA tactique), et **Enregistrer…** / **Charger…** une configuration.
+2. Éventuellement cocher ou décocher des modules (édition unique : Remaniée).
+3. Facultatif : **Réglages…** d'un module (unités autorisées, conditions de victoire, troupes spéciales), et **Enregistrer…** / **Charger…** une configuration.
 4. Cliquer sur **Installer / mettre à jour**. Pour revenir au jeu d'origine : **Désinstaller**.
 
-**Dans le jeu** (salon d'escarmouche, clic sur un joueur ou une IA) : ligne « Couleur » (couleurs de sa faction) et, pour une IA, lignes « Niveau » (au-delà de Légendaire, jusqu'à Cauchemar), « Économie » et « Combat » ; chaque validation passe à la valeur suivante. Nouveaux modes de jeu dans le choix du mode : ANÉANTISSEMENT (guerre d'usure : renforts limités, chaque escouade perdue en coûte un) et ROI DE LA COLLINE (zones successives sur la carte, à tenir seul pour marquer des points). Les lignes du salon demandent la case « Fonctions en jeu », qui ajoute `version.dll` au dossier du jeu (retiré à la désinstallation). Détails : `docs/natif.md`.
+**Dans le jeu** (salon d'escarmouche, clic sur un joueur ou une IA) : ligne « Couleur » (couleurs de sa faction) ; chaque validation passe à la couleur suivante. Nouveaux modes de jeu dans le choix du mode : ANÉANTISSEMENT (guerre d'usure : renforts limités, chaque escouade perdue en coûte un) et ROI DE LA COLLINE (zones successives sur la carte, à tenir seul pour marquer des points). La ligne du salon demande la case « Fonctions en jeu », qui ajoute `version.dll` au dossier du jeu (retiré à la désinstallation). Détails : `docs/natif.md`.
 
 **Installation manuelle** : bouton « Exporter (installation manuelle)… » de l'installeur (ou les dossiers prêts de `dist/installation-manuelle/`). Placer le dossier où l'on veut, puis écrire son chemin complet dans `%LOCALAPPDATA%\Halo Wars\ModManifest.txt`. Pour désinstaller, vider ce fichier.
 

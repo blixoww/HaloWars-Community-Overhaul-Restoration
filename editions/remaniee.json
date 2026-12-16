@@ -1,11 +1,10 @@
 {
   "id": "remaniee",
   "nom": "Remaniée",
-  "description": "Halo Wars enrichi : troupes réintégrées, nouveaux modes, IA améliorée et règles stratégiques ; chaque module se désactive à part.",
+  "description": "Halo Wars enrichi : troupes réintégrées, nouveaux modes et règles stratégiques ; chaque module se désactive à part.",
   "modules": [
     "forces-speciales",
     "regles-partie",
-    "conditions-victoire",
-    "ia-tactique"
+    "conditions-victoire"
   ]
 }
