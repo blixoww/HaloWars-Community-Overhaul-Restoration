@@ -232,4 +232,163 @@
       <Icon type="techicon" name="corp_amel_brutes_reacteurs_3" texture="art\ui\flash\shared\textures\covenant\icons\unit\cov_inf_brute_01" owner="corp_amel_brutes_reacteurs_3">-1</Icon>
     </Add>
   </Patch>
+  <Patch target="art/ui/flash/hud/hud_decal/hud_decal.xml">
+    <Add parent=".">
+      <Icon type="uniticon" name="covInfantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_needlerElites_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_hordeGrognards_01">-1</Icon>
+      <Icon type="uniticon" name="Hero" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_alice_01">-1</Icon>
+      <Icon type="staticdecal" name="StaticDecalTextureSpartan" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_alice_01">-1</Icon>
+      <Icon type="uniticon" name="Hero" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_douglas_01">-1</Icon>
+      <Icon type="uniticon" name="Hero" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_douglas_01">-1</Icon>
+      <Icon type="staticdecal" name="StaticDecalTextureSpartan" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_douglas_01">-1</Icon>
+      <Icon type="staticdecal" name="StaticDecalTextureSpartan" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_douglas_01">-1</Icon>
+      <Icon type="uniticon" name="Hero" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_jerome_01">-1</Icon>
+      <Icon type="uniticon" name="Hero" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_jerome_01">-1</Icon>
+      <Icon type="staticdecal" name="StaticDecalTextureSpartan" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_jerome_01">-1</Icon>
+      <Icon type="staticdecal" name="StaticDecalTextureSpartan" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_jerome_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_tireurs_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_tireurs_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_marineRoquettes_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_marineRoquettes_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_grenadier_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_grenadier_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_veh_warthogLCE_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_warthogLCE_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_veh_warthogGauss_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_warthogGauss_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_veh_warthogMissiles_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_warthogMissiles_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="9" SizeZ="9" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_veh_scorpionLourd_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="9" SizeZ="9" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_scorpionLourd_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="7" SizeY="-2" SizeZ="7" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_falcon_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureAir" name2="DecalMaskAir" SizeX="7" SizeY="-2" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_air_falcon_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="9" SizeY="-2" SizeZ="9" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_pelican_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureAir" name2="DecalMaskInfantry" SizeX="9" SizeY="-2" SizeZ="9" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_air_pelican_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeY="-2.5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_albatros_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureAir" name2="DecalMaskInfantry" SizeX="5" SizeY="-1" SizeZ="5" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_air_albatros_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeY="-2.5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_hawkRoquettes_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureAir" name2="DecalMaskAir" SizeX="7" SizeY="-2" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_air_hawkRoquettes_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="9" SizeY="-2" SizeZ="9" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_pelicanRoquettes_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureAir" name2="DecalMaskInfantry" SizeX="9" SizeY="-2" SizeZ="9" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_air_pelicanRoquettes_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="9" SizeY="-3" SizeZ="9" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_vultureMjolnir_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureAir" name2="DecalMaskInfantry" SizeX="9" SizeY="-1" SizeZ="9" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_air_vultureMjolnir_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_veh_warthogTransport_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_warthogTransport_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_odst_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_odst_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_odst_01_2">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_odst_01_2">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_odst_01_3">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_odst_01_3">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_commandos_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_commandos_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_commandos_01_2">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_commandos_01_2">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_mecha_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_mecha_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_marinesPompe_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_marinesPompe_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_grognardsFuelRod_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_escouadeRapaces_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_escouadeRapaces_01_2">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_lanceGrognards_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_lanceGrognards_01_2">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_lanceGrognards_01_3">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_eliteRanger_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_generalElite_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="6" SizeY="-2.5" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_air_bansheeTemple_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_ghostNeedler_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_ghostBrute_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_ghostGrognard_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_spectre_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_revenant_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_prowler_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="10" SizeZ="10" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_wraithAA_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="10" SizeZ="10" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_shadow_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="10" SizeZ="10" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_wraithLourd_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="7" SizeY="-1" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_bruteFuelRod_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_eliteFuelRod_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="7" SizeY="-1" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_escouadeBrutes_01">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="7" SizeY="-1" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_escouadeBrutes_01_2">-1</Icon>
+      <Icon type="uniticon" name="covInfantry" SizeX="7" SizeY="-1" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_brutesReacteurs_01">-1</Icon>
+    </Add>
+  </Patch>
+  <Patch target="art/ui/flash/hud/hud_decal/hud_decal_cov.xml">
+    <Add parent=".">
+      <Icon type="uniticon" name="Infantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_needlerElites_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_needlerElites_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_hordeGrognards_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_hordeGrognards_01">-1</Icon>
+      <Icon type="uniticon" name="unscHero" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_alice_01">-1</Icon>
+      <Icon type="uniticon" name="unscHero" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_douglas_01">-1</Icon>
+      <Icon type="uniticon" name="unscHero" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_douglas_01">-1</Icon>
+      <Icon type="uniticon" name="unscHero" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_jerome_01">-1</Icon>
+      <Icon type="uniticon" name="unscHero" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_jerome_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_tireurs_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_marineRoquettes_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_grenadier_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_veh_warthogLCE_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_veh_warthogGauss_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_veh_warthogMissiles_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="9" SizeZ="9" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_veh_scorpionLourd_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="7" SizeY="-2" SizeZ="7" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_falcon_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="9" SizeY="-2" SizeZ="9" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_pelican_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeY="-1" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_albatros_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeY="-2" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_hawkRoquettes_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="9" SizeY="-2" SizeZ="9" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_pelicanRoquettes_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="9" SizeY="-1" SizeZ="9" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_air_vultureMjolnir_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_veh_warthogTransport_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_odst_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_odst_01_2">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_odst_01_3">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_commandos_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_commandos_01_2">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_mecha_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_marinesPompe_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_grognardsFuelRod_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_grognardsFuelRod_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_escouadeRapaces_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_escouadeRapaces_01_2">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_escouadeRapaces_01_2">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_lanceGrognards_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_lanceGrognards_01">-1</Icon>
+      <Icon type="uniticon" name="unscInfantry" SizeX="5" SizeZ="5" Intensity1="8" Intensity2="28" Intensity3="18" owner="corp_inf_lanceGrognards_01_2">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_lanceGrognards_01_3">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_lanceGrognards_01_3">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_eliteRanger_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_eliteRanger_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_generalElite_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_generalElite_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeY="-2.5" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_air_bansheeTemple_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="6" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_air_bansheeTemple_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_ghostNeedler_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="12" SizeZ="12" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_ghostNeedler_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_ghostBrute_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="12" SizeZ="12" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_ghostBrute_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_ghostGrognard_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="12" SizeZ="12" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_ghostGrognard_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_spectre_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="16" SizeZ="12" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_spectre_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_revenant_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="16" SizeZ="12" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_revenant_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="7" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_prowler_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="16" SizeZ="12" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_prowler_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="10" SizeZ="10" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_wraithAA_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="10" SizeZ="10" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_wraithAA_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="10" SizeZ="10" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_shadow_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="10" SizeZ="10" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_shadow_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="10" SizeZ="10" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_wraithLourd_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureVehicle" name2="DecalMaskVehicle" SizeX="10" SizeZ="10" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_veh_wraithLourd_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="7" SizeY="-1" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_bruteFuelRod_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="17" SizeY="-1" SizeZ="17" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_bruteFuelRod_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_eliteFuelRod_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="6" SizeZ="6" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_eliteFuelRod_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="7" SizeY="-1" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_escouadeBrutes_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="17" SizeY="-1" SizeZ="17" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_escouadeBrutes_01">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="7" SizeY="-1" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_escouadeBrutes_01_2">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="17" SizeY="-1" SizeZ="17" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_escouadeBrutes_01_2">-1</Icon>
+      <Icon type="uniticon" name="Infantry" SizeX="7" SizeY="-1" SizeZ="7" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_brutesReacteurs_01">-1</Icon>
+      <Icon type="clumpdecal" name="DecalTextureInfantry" name2="DecalMaskInfantry" SizeX="17" SizeY="-1" SizeZ="17" Intensity1="8" Intensity2="18" Intensity3="28" owner="corp_inf_brutesReacteurs_01">-1</Icon>
+    </Add>
+  </Patch>
 </Patches>

@@ -8,16 +8,23 @@ perdre). Les déclencheurs sont écrits avec hwtools.triggers, d'après les sign
 
   ANÉANTISSEMENT (guerre d'usure) — script de joueur : chaque seconde, les escouades militaires disparues depuis la
       seconde précédente sont décomptées des renforts du joueur ({{renforts}} au départ, affichés en haut de l'écran).
-      À zéro : défaite.
+      À zéro : défaite. Un marqueur invisible (corp_usure_marqueur) signale le mode au script de l'IA.
   ROI DE LA COLLINE — script du monde : zones successives ({{colline_rayon}} m) au centre de la carte (moyenne
       des bases de départ), sur un sol praticable par un char, jamais à moins de 0,55 R d'une base de départ
       (R : distance du centre aux bases de l'équipe 1) ; cycle : zone centrale, zone décalée, sa symétrique.
       Pause sans zone, annonce 10 s avant (flèche, icône grise), zone active ; l'équipe seule dans la zone marque
       3, 2 puis 1 pt/s selon ce qu'elle y a déjà pris. Score en direct ; victoire à {{colline_victoire}} points.
+  IA (SkirmishAI_raw_.triggerscript, le script que le jeu charge) — chaque IA cherche ces marqueurs au début de la partie :
+      colline : toutes les 15 s, si la zone est vide ou tenue par l'ennemi (sinon toutes les 45 s, pour la garder),
+          elle demande à son décideur une mission sur la zone, par le mécanisme du jeu (SpecialMission =
+          « CreateMissionAtLocation », comme le mode drapeau) : le décideur y envoie ses réserves ;
+      usure : elle lance ses attaques deux fois moins vite (DecreasePerSecond × 0,5) : elle attend un meilleur
+          rapport de force avant d'engager ses escouades.
 """
 from __future__ import annotations
 
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -29,9 +36,28 @@ TS = "data/triggerscripts"
 HEADER = "<!-- Généré par tools/gen_modes.py : ne pas modifier à la main -->\n"
 
 # Objets du module (identifiants 9980 et plus ; forces-speciales utilise 9901 et suivants)
-FLECHE, ICONE = "corp_colline_fleche", "corp_colline_icone"
+FLECHE, ICONE, MARQUEUR = "corp_colline_fleche", "corp_colline_icone", "corp_usure_marqueur"
+COLLINE_MARQUEUR = "corp_colline_marqueur"
 BALISE = "corp_colline_balise"  # petite icône grise permanente : zone en cours ou prochaine zone
 PALIERS = (30, 75)  # points déjà pris par une équipe dans la zone : 3 pts/s en dessous de 30, 2 jusqu'à 75, puis 1
+
+# Script de l'IA réellement chargé (nom écrit dans xgameFinal.exe) : SkirmishAI_raw_, aux variables nommées.
+# skirmishai.triggerscript (compilé) n'est pas utilisé : la v0.15 y ajoutait ces déclencheurs sans effet.
+SCRIPT_IA = "skirmishai_raw_.triggerscript"
+IA_NOMS = {"joueur": "MyPlayer", "mission": "SpecialMission", "lieu": "SpecialTargetLocation",
+           "missions": "NumDeciderMissions", "decroissance": "DecreasePerSecond"}
+
+
+def variables_ia(script: Path) -> dict[str, int]:
+    tv = ET.parse(script).getroot().find("TriggerVars")
+    out = {}
+    for k, nom in IA_NOMS.items():
+        v = [x for x in tv if x.get("Name") == nom]
+        if len(v) != 1:
+            raise SystemExit(f"script de l'IA : variable {nom} introuvable ou en double")
+        out[k] = int(v[0].get("ID"))
+    return out
+
 
 def usure(b: Bloc) -> None:
     moi = 0  # variable 0 du script de joueur : le joueur (fournie par le jeu)
@@ -52,6 +78,8 @@ def usure(b: Bloc) -> None:
     droite, gauche, point = b.v("MessageJustify", 2), b.v("MessageJustify", 0), b.v("MessagePoint", 12)
     msg_debut, msg_fin, duree = b.v("LocStringID", 60204), b.v("LocStringID", 60205), b.v("Time", 10000)
     prochain, plus = b.v("Time"), b.v("MathOperator", "Add")
+    bases, lieu_base = b.v("UnitList"), b.v("Vector")
+    type_base, marqueur = b.v("ObjectType", "MainBaseBuilding"), b.v("ProtoObject", MARQUEUR)
 
     t_init, t_tick, t_test = b.id_trigger(), b.id_trigger(), b.id_trigger()
     v_tick, v_test = b.v("Trigger", t_tick), b.v("Trigger", t_test)
@@ -67,6 +95,10 @@ def usure(b: Bloc) -> None:
             MessagePoint=point, Color=couleur, Enabled=vrai),
         *afficher(),
         b.e("ShowMessage", Player=moi, Message=msg_debut, duration=duree),
+        # Marqueur invisible à la base du joueur : il signale le mode au script de l'IA
+        b.e("GetUnits", FilterPlayer=moi, FilterObjectType=type_base, FoundUnits=bases),
+        b.e("GetMeanLocation", UnitList=bases, MeanLocation=lieu_base),
+        b.e("CreateObject", ProtoObject=marqueur, Player=moi, Location=lieu_base),
         b.e("GetGameTime", ResultTime=prochain),
         b.e("TriggerActivate", Trigger=v_tick)], actif=True)
     # Boucle d'une seconde comme celles du jeu (GameTimeReached + MathTime, le déclencheur se réactive)
@@ -127,7 +159,8 @@ def colline(b: Bloc) -> None:
     it_vue, it_perd, it_gagne = b.v("Iterator"), b.v("Iterator"), b.v("Iterator")
     p_vue, p_perd, p_gagne = b.v("Player"), b.v("Player"), b.v("Player")
     gaia = b.v("Player", 0)
-    fleche_type, icone_type = b.v("ProtoObject", FLECHE), b.v("IconType", ICONE)
+    fleche_type, marqueur_type, icone_type = (b.v("ProtoObject", FLECHE), b.v("ProtoObject", COLLINE_MARQUEUR),
+                                              b.v("IconType", ICONE))
     fleche, icone, revelateurs = b.v("Object"), b.v("Object"), b.v("ObjectList")
     balise_type, balise, gris_balise = b.v("IconType", BALISE), b.v("Object"), b.v("Color", "170,170,170")
     # Comme la capture du drapeau du jeu (capflagworld) : une icône de minicarte n'est dessinée que si le lieu est
@@ -182,6 +215,8 @@ def colline(b: Bloc) -> None:
         b.e("GetPlayers", IncludeGaia=faux, PlayerState=en_jeu, PlayerList=tous),
         b.e("GetUnits", FilterObjectType=type_base, FoundUnits=bases),
         b.e("GetMeanLocation", UnitList=bases, MeanLocation=centre),
+        # marqueur permanent du mode (lu par le script de l'IA)
+        b.e("CreateObject", ProtoObject=marqueur_type, Player=gaia, Location=centre),
         b.e("TowSetVisible", visible=vrai),
         b.e("AsString", Int=victoire, String=txtv),
         message(1, etiq1, "e1", y, droite, bleu), message(3, etiq2, "e2", y, droite, rouge),
@@ -364,8 +399,84 @@ def colline(b: Bloc) -> None:
         b.e("SetPlayerState", Player=p_gagne, PlayerState=gagne), *act("gagne")], conditionnel=True)
 
 
+def ia(b: Bloc, iv: dict[str, int]) -> None:
+    """Ajouts au script de l'IA d'escarmouche (une instance par joueur IA)."""
+    moi = iv["joueur"]
+    IA_DECROISSANCE, IA_MISSION_SPECIALE, IA_LIEU_MISSION, IA_MISSIONS_DECIDEUR = (
+        iv["decroissance"], iv["mission"], iv["lieu"], iv["missions"])
+    IA_PAS_DE_MISSION, IA_MISSION_LIEU = b.v("String", "NotSet"), b.v("String", "CreateMissionAtLocation")
+    sup_egal, inf_egal, egal = (b.v("Operator", "GreaterThanOrEqualTo"), b.v("Operator", "LessThanOrEqualTo"),
+                                b.v("Operator", "EqualTo"))
+    cinq, dix, minute = b.v("Time", 5000), b.v("Time", 10000), b.v("Time", 60000)
+    vrai, faux = b.v("Bool", True), b.v("Bool", False)
+    en_jeu = b.v("PlayerState", "Playing")
+    ennemi, allie = b.v("Diplomacy", "Enemy"), b.v("Diplomacy", "Ally")
+    fleche, mode_colline, mode_usure = (b.v("ProtoObject", FLECHE), b.v("ProtoObject", COLLINE_MARQUEUR),
+                                        b.v("ProtoObject", MARQUEUR))
+    objets, marqueurs, colline, ennemis, allies = (b.v("ObjectList"), b.v("ObjectList"), b.v("Vector"),
+                                                   b.v("PlayerList"), b.v("PlayerList"))
+    rayon = b.v("Float", "{{colline_rayon}}")
+    militaire = b.v("ObjectType", "Military")
+    garde, quatre, zero, deux = b.v("Integer", 0), b.v("Integer", 4), b.v("Integer", 0), b.v("Integer", 2)
+    demi, mult = b.v("Float", 0.5), b.v("MathOperator", "Multiply")
+
+    ids = {k: b.id_trigger() for k in ("attente", "cherche", "usure", "encore", "tick", "zone", "besoin", "garde",
+                                       "mission")}
+    tv = {k: b.v("Trigger", i) for k, i in ids.items()}
+
+    # Recherche des marqueurs de mode toutes les 5 s pendant la première minute (partie ordinaire : rien ensuite)
+    b.trigger(ids["attente"], "CORP : attente des marqueurs de mode",
+              [b.c("TriggerActiveTime", CompareType=sup_egal, CompareTime=cinq)],
+              [b.e("TriggerActivate", Trigger=tv["cherche"])], actif=True)
+    b.trigger(ids["cherche"], "CORP : roi de la colline ?",
+              [b.c("CanGetObjects", FilterProtoObject=mode_colline, FoundObjects=marqueurs)], [
+        b.e("GetPlayers2", IncludeGaia=faux, IncludeSelf=faux, PlayerState=en_jeu, TestPlayer=moi, RelationType=ennemi,
+            PlayerList=ennemis),
+        b.e("GetPlayers2", IncludeGaia=faux, IncludeSelf=vrai, PlayerState=en_jeu, TestPlayer=moi, RelationType=allie,
+            PlayerList=allies),
+        b.e("TriggerActivate", Trigger=tv["tick"])],
+        [b.e("TriggerActivate", Trigger=tv["usure"])], conditionnel=True)
+    b.trigger(ids["usure"], "CORP : guerre d'usure ?",
+              [b.c("CanGetObjects", FilterProtoObject=mode_usure, FilterPlayer=moi, FoundObjects=marqueurs)], [
+        # Attaques lancées deux fois moins vite : l'IA attend un meilleur rapport de force (chaque perte compte)
+        b.e("MathFloat", FirstFloat=IA_DECROISSANCE, MathOperator=mult, SecondFloat=demi, ResultFloat=IA_DECROISSANCE)],
+        [b.e("TriggerActivate", Trigger=tv["encore"])], conditionnel=True)
+    b.trigger(ids["encore"], "CORP : chercher encore ?", [b.c("GameTime", CompareType=inf_egal, CompareTime=minute)],
+              [b.e("TriggerActivate", Trigger=tv["attente"])], conditionnel=True)
+
+    # Colline : toutes les 10 s, s'il y a une zone (annoncée ou active : l'IA s'y place dès l'annonce)
+    b.trigger(ids["tick"], "CORP : colline, toutes les 10 s",
+              [b.c("TriggerActiveTime", CompareType=sup_egal, CompareTime=dix)], [
+        b.e("TriggerActivate", Trigger=tv["tick"]),
+        b.e("TriggerActivate", Trigger=tv["zone"])])
+    b.trigger(ids["zone"], "CORP : zone en cours ?", [b.c("CanGetObjects", FilterProtoObject=fleche, FoundObjects=objets)], [
+        b.e("GetMeanLocation", ObjectList=objets, MeanLocation=colline),
+        b.e("TriggerActivate", Trigger=tv["besoin"])], conditionnel=True)
+
+    def present(joueurs, invert=False):
+        return b.c("CanGetSquads", invert=invert, FilterPlayerList=joueurs, FilterLocation=colline, FilterRadius=rayon,
+                   FilterObjectType=militaire, IgnoreAirUnits=vrai)
+
+    # Zone ennemie ou vide : y aller ; tenue par notre camp : y renvoyer des troupes toutes les 40 s
+    b.trigger(ids["besoin"], "CORP : zone à prendre ?", [present(ennemis), present(allies, invert=True)], [
+        b.e("CopyInt", IntSource=zero, IntCopy=garde),
+        b.e("TriggerActivate", Trigger=tv["mission"])], [
+        b.e("IntIncrement", OriginalInt=garde, IncrementedInt=garde),
+        b.e("TriggerActivate", Trigger=tv["garde"])], conditionnel=True, ou=True)
+    b.trigger(ids["garde"], "CORP : renforcer la zone ?",
+              [b.c("CompareInteger", FirstInteger=garde, CompareType=sup_egal, SecondInteger=quatre)], [
+        b.e("CopyInt", IntSource=zero, IntCopy=garde),
+        b.e("TriggerActivate", Trigger=tv["mission"])], conditionnel=True)
+    # Mission demandée au décideur comme le fait le jeu (déclencheurs 2833 / 2824 / 2746), s'il est libre
+    b.trigger(ids["mission"], "CORP : mission sur la zone", [
+        b.c("CompareString", FirstString=IA_PAS_DE_MISSION, CompareType=egal, SecondString=IA_MISSION_SPECIALE),
+        b.c("CompareInteger", FirstInteger=IA_MISSIONS_DECIDEUR, CompareType=inf_egal, SecondInteger=deux)], [
+        b.e("CopyString", StringSource=IA_MISSION_LIEU, StringCopy=IA_MISSION_SPECIALE),
+        b.e("CopyLocation", LocationSource=colline, LocationCopy=IA_LIEU_MISSION)], conditionnel=True)
+
+
 def objets() -> str:
-    """Objets du module : flèche, icône et balise de la colline."""
+    """Objets du module : flèche, icône et marqueur de la colline, marqueur de la guerre d'usure."""
     return f"""  <Patch target="data/objects.xml">
     <!-- Flèche au centre de la zone (celle des tutoriels), rattachée à Gaïa, aussi sur la minicarte -->
     <Copy path="Object[@name='fx_vertArrowPointer_01']" set-name="{FLECHE}" set-dbid="9980" si="roi_colline" />
@@ -386,6 +497,20 @@ def objets() -> str:
     <Add parent="Object[@name='{BALISE}']" si="roi_colline"><Flag>AlwaysVisibleOnMinimap</Flag></Add>
     <Add parent="Object[@name='{ICONE}']" si="roi_colline"><Flag>AlwaysVisibleOnMinimap</Flag></Add>
     <Add parent="Object[@name='{FLECHE}']" si="roi_colline"><Flag>AlwaysVisibleOnMinimap</Flag></Add>
+    <!-- Marqueurs invisibles des modes (lus par le script de l'IA) -->
+    <Copy path="Object[@name='fx_creepDisruptionPowerNullRing']" set-name="{MARQUEUR}" set-dbid="9982" si="aneantissement" />
+    <Remove path="Object[@name='{MARQUEUR}']/Lifespan" si="aneantissement" />
+    <Add parent="Object[@name='{MARQUEUR}']" si="aneantissement">
+      <ObjectClass>Object</ObjectClass>
+      <Flag>NonCollideable</Flag>
+      <Flag>VisibleForOwnerOnly</Flag>
+    </Add>
+    <Copy path="Object[@name='fx_creepDisruptionPowerNullRing']" set-name="{COLLINE_MARQUEUR}" set-dbid="9983" si="roi_colline" />
+    <Remove path="Object[@name='{COLLINE_MARQUEUR}']/Lifespan" si="roi_colline" />
+    <Add parent="Object[@name='{COLLINE_MARQUEUR}']" si="roi_colline">
+      <ObjectClass>Object</ObjectClass>
+      <Flag>NonCollideable</Flag>
+    </Add>
   </Patch>
 """
 
@@ -415,11 +540,13 @@ def main() -> int:
     usure(b_usure)
     b_colline = Bloc(monde, sigs)
     colline(b_colline)
+    b_ia = Bloc(vanilla / TS / SCRIPT_IA, sigs, marge=200)
+    ia(b_ia, variables_ia(vanilla / TS / SCRIPT_IA))
 
     out = HEADER + """<!--
 Conditions de victoire (cahier des charges §4.2, PLAN G-10) : modes ajoutés à gamemodes.xml, proposés par le salon
 avec les autres (il les énumère tous, 19 au plus). Scripts créés depuis ceux de l'escarmouche standard
-(<Patch source=…>) + déclencheurs ajoutés.
+(<Patch source=…>) + déclencheurs ajoutés ; l'IA d'escarmouche reconnaît les modes par leurs marqueurs.
 Voir tools/gen_modes.py.
 -->
 <Patches>
@@ -437,6 +564,10 @@ Voir tools/gen_modes.py.
   <Patch target="data/triggerscripts/corphillworld.triggerscript" source="data/triggerscripts/skirmishworld.triggerscript" si="roi_colline">
     <Set path="." attribute="Name">CorpHillWorld.triggerscript</Set>
 """ + b_colline.operations() + """  </Patch>
+
+  <!-- IA : jouer l'objectif du mode (sans effet dans les autres modes : les marqueurs n'y existent pas) -->
+  <Patch target="data/triggerscripts/skirmishai_raw_.triggerscript">
+""" + b_ia.operations() + """  </Patch>
 </Patches>
 """
     (MOD / "patches" / "10-modes.xml").write_text(out, "utf-8")

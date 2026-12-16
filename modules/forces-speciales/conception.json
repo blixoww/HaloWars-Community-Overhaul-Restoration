@@ -536,7 +536,8 @@
     }
    ],
    "_doc_source": "All The Units : unsc_inf_marinesniper_01 (statistiques du mod)",
-   "selection": "2"
+   "selection": "2",
+   "decal": "unsc_inf_marine_01"
   },
   "marine_roquettes": {
    "nom_interne": "corp_inf_marineRoquettes_01",
@@ -621,7 +622,8 @@
     }
    ],
    "_doc_source": "All The Units : unsc_inf_marinerocket_01 (statistiques du mod)",
-   "selection": "2"
+   "selection": "2",
+   "decal": "unsc_inf_marine_01"
   },
   "grenadier": {
    "nom_interne": "corp_inf_grenadier_01",
@@ -706,7 +708,8 @@
     }
    ],
    "_doc_source": "All The Units : unsc_inf_marinegrenade_01 (statistiques du mod)",
-   "selection": "2"
+   "selection": "2",
+   "decal": "unsc_inf_marine_01"
   },
   "warthog_lce": {
    "nom_interne": "corp_veh_warthogLCE_01",
@@ -876,7 +879,8 @@
     }
    ],
    "_doc_source": "All The Units : unsc_veh_warthoggauss_01 (statistiques du mod)",
-   "selection": "8"
+   "selection": "8",
+   "decal": "unsc_veh_warthog_01"
   },
   "warthog_missiles": {
    "nom_interne": "corp_veh_warthogMissiles_01",
@@ -961,7 +965,8 @@
     }
    ],
    "_doc_source": "All The Units : unsc_veh_warthogrocket_01 (statistiques du mod)",
-   "selection": "8"
+   "selection": "8",
+   "decal": "unsc_veh_warthog_01"
   },
   "scorpion_lourd": {
    "nom_interne": "corp_veh_scorpionLourd_01",
@@ -1046,7 +1051,8 @@
     }
    ],
    "_doc_source": "All The Units : unsc_veh_scorpionheavy_01 (statistiques du mod)",
-   "selection": "10"
+   "selection": "10",
+   "decal": "unsc_veh_scorpion_01"
   },
   "falcon": {
    "nom_interne": "corp_air_falcon_01",
@@ -1237,7 +1243,8 @@
      ]
     ]
    },
-   "selection": "14"
+   "selection": "14",
+   "decal": "unsc_air_pelican_01"
   },
   "albatros": {
    "nom_interne": "corp_air_albatros_01",
@@ -1499,7 +1506,8 @@
     }
    ],
    "_doc_source": "All The Units : unsc_air_rockethawk_01 (statistiques du mod)",
-   "selection": "12"
+   "selection": "12",
+   "decal": "unsc_air_hawk_01"
   },
   "pelican_roquettes": {
    "nom_interne": "corp_air_pelicanRoquettes_01",
@@ -1587,7 +1595,8 @@
     }
    ],
    "_doc_source": "All The Units : unsc_air_rocketpelicanGunship_01 (statistiques du mod)",
-   "selection": "14"
+   "selection": "14",
+   "decal": "unsc_air_pelican_01"
   },
   "vulture_mjolnir": {
    "nom_interne": "corp_air_vultureMjolnir_01",
@@ -1675,7 +1684,8 @@
     }
    ],
    "_doc_source": "All The Units : unsc_air_Mjolnirvulture_01 (statistiques du mod)",
-   "selection": "16"
+   "selection": "16",
+   "decal": "unsc_air_vulture_01"
   },
   "warthog_transport": {
    "nom_interne": "corp_veh_warthogTransport_01",
@@ -1770,7 +1780,8 @@
      "<attach type=\"ModelRef\" name=\"PassengerTopB\" tobone=\"Bone_seat_b\" frombone=\"bone_seat\" syncanims=\"true\" disregardorient=\"false\" />"
     ]
    },
-   "selection": "8"
+   "selection": "8",
+   "decal": "unsc_veh_warthog_01"
   },
   "odst": {
    "nom_interne": "corp_inf_odst_01",
@@ -1944,7 +1955,8 @@
     }
    ],
    "_doc_source": "All The Units : unsc_inf_marineCommando_01 (statistiques du mod)",
-   "selection": "4"
+   "selection": "4",
+   "decal": "unsc_inf_marine_01"
   },
   "mecha": {
    "nom_interne": "corp_inf_mecha_01",
@@ -2041,7 +2053,8 @@
      "Bone L Upperarm"
     ]
    },
-   "selection": "25"
+   "selection": "25",
+   "decal": "unsc_inf_cyclops_01"
   },
   "marines_pompe": {
    "nom_interne": "corp_inf_marinesPompe_01",
@@ -2126,7 +2139,8 @@
     }
    ],
    "_doc_source": "All The Units : unsc_inf_marineshotgun_01 (statistiques du mod)",
-   "selection": "2"
+   "selection": "2",
+   "decal": "unsc_inf_marine_01"
   },
   "grognards_fuelrod": {
    "nom_interne": "corp_inf_grognardsFuelRod_01",
@@ -2384,7 +2398,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_inf_gruntjackalsquad_01 (statistiques du mod)",
-   "selection": "4"
+   "selection": "4",
+   "decal": "cov_inf_eliteCommando_01"
   },
   "rangers": {
    "nom_interne": "corp_inf_eliteRanger_01",
@@ -2482,7 +2497,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_inf_eliteranger_01 (statistiques du mod)",
-   "selection": "4"
+   "selection": "4",
+   "decal": "cov_inf_eliteCommando_01"
   },
   "general_elite": {
    "nom_interne": "corp_inf_generalElite_01",
@@ -2567,7 +2583,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_inf_elitegeneral_01 (statistiques du mod)",
-   "selection": "13"
+   "selection": "13",
+   "decal": "cov_inf_eliteCommando_01"
   },
   "banshee_temple": {
    "nom_interne": "corp_air_bansheeTemple_01",
@@ -2659,7 +2676,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_air_templeBanshee_01 (statistiques du mod)",
-   "selection": "12"
+   "selection": "12",
+   "decal": "cov_air_banshee_01"
   },
   "ghost_needler": {
    "nom_interne": "corp_veh_ghostNeedler_01",
@@ -2744,7 +2762,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_veh_needlerghost_01 (statistiques du mod)",
-   "selection": "24"
+   "selection": "24",
+   "decal": "cov_veh_ghost_01"
   },
   "ghost_brute": {
    "nom_interne": "corp_veh_ghostBrute_01",
@@ -2829,7 +2848,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_veh_ghostbrute_01 (statistiques du mod)",
-   "selection": "24"
+   "selection": "24",
+   "decal": "cov_veh_ghost_01"
   },
   "ghost_grognard": {
    "nom_interne": "corp_veh_ghostGrognard_01",
@@ -2914,7 +2934,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_veh_ghost_grunt_01 (statistiques du mod)",
-   "selection": "24"
+   "selection": "24",
+   "decal": "cov_veh_ghost_01"
   },
   "spectre": {
    "nom_interne": "corp_veh_spectre_01",
@@ -3008,7 +3029,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_veh_spectre_01 (statistiques du mod)",
-   "selection": "24"
+   "selection": "24",
+   "decal": "cov_veh_brutechopper_01"
   },
   "revenant": {
    "nom_interne": "corp_veh_revenant_01",
@@ -3093,7 +3115,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_veh_revenant_01 (statistiques du mod)",
-   "selection": "21"
+   "selection": "21",
+   "decal": "cov_veh_brutechopper_01"
   },
   "prowler": {
    "nom_interne": "corp_veh_prowler_01",
@@ -3178,7 +3201,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_veh_prowler_01 (statistiques du mod)",
-   "selection": "24"
+   "selection": "24",
+   "decal": "cov_veh_brutechopper_01"
   },
   "wraith_aa": {
    "nom_interne": "corp_veh_wraithAA_01",
@@ -3270,7 +3294,8 @@
      "<attach type=\"ModelRef\" name=\"Turret\" tobone=\"Bone Wraith PlasmaTurret\" frombone=\"GrannyRootBone\" syncanims=\"true\" disregardorient=\"false\" />"
     ]
    },
-   "selection": "21"
+   "selection": "21",
+   "decal": "cov_veh_wraith_01"
   },
   "shadow": {
    "nom_interne": "corp_veh_shadow_01",
@@ -3355,7 +3380,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_veh_shadow_01 (statistiques du mod)",
-   "selection": "21"
+   "selection": "21",
+   "decal": "cov_veh_wraith_01"
   },
   "wraith_lourd": {
    "nom_interne": "corp_veh_wraithLourd_01",
@@ -3444,7 +3470,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_veh_heavywraith_01 (statistiques du mod)",
-   "selection": "21"
+   "selection": "21",
+   "decal": "cov_veh_wraith_01"
   },
   "brute_fuelrod": {
    "nom_interne": "corp_inf_bruteFuelRod_01",
@@ -3538,7 +3565,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_inf_brutefuelrod_01 (statistiques du mod)",
-   "selection": "15"
+   "selection": "15",
+   "decal": "cov_inf_brute_01"
   },
   "elite_fuelrod": {
    "nom_interne": "corp_inf_eliteFuelRod_01",
@@ -3623,7 +3651,8 @@
     }
    ],
    "_doc_source": "All The Units : cov_inf_elitefuelrod_01 (statistiques du mod)",
-   "selection": "4"
+   "selection": "4",
+   "decal": "cov_inf_eliteCommando_01"
   },
   "escouade_brutes": {
    "nom_interne": "corp_inf_escouadeBrutes_01",
@@ -3708,7 +3737,8 @@
     }
    ],
    "_doc_source": "All The Units : cpgn_inf_brutesquad_01 (statistiques du mod)",
-   "selection": "15"
+   "selection": "15",
+   "decal": "cov_inf_brute_01"
   },
   "brutes_reacteurs": {
    "nom_interne": "corp_inf_brutesReacteurs_01",
@@ -4040,7 +4070,8 @@
       "escouade": "marines_pompe"
      }
     ]
-   }
+   },
+   "type_ia": "MainBaseBuilding"
   },
   {
    "cle": "cov_qg",
@@ -4080,7 +4111,8 @@
       "escouade": "brutes_reacteurs"
      }
     ]
-   }
+   },
+   "type_ia": "MainBaseBuilding"
   }
  ],
  "naissances": {
@@ -4153,5 +4185,7 @@
   "techs_dbid": 2201,
   "textes": 61001
  },
- "_doc_ameliorations": "3 niveaux par troupe, emplacement 8 - emplacement de la troupe (1->7, 2->6, 3->5), chaînés par prérequis. Effets 'Data' en pourcentage sur l'unité copiée : Damage, Hitpoints, Shieldpoints, MaximumVelocity, ShieldRegenRate (tous utilisés par les améliorations du jeu)."
+ "_doc_ia": "Escouade par escouade, « ia » = nombre visé dans chaque liste de production de l'IA de sa faction (défaut : 1 pour un héros, 2 sinon ; 0 = jamais, ex. transports).",
+ "_doc_ameliorations": "3 niveaux par troupe, emplacement 8 - emplacement de la troupe (1->7, 2->6, 3->5), chaînés par prérequis. Effets 'Data' en pourcentage sur l'unité copiée : Damage, Hitpoints, Shieldpoints, MaximumVelocity, ShieldRegenRate (tous utilisés par les améliorations du jeu).",
+ "_doc_decal": "Escouade par escouade, « decal » = unité du jeu dont la copie reprend le cercle de sélection au sol (hud_decal), quand son unité d'origine n'en a pas."
 }

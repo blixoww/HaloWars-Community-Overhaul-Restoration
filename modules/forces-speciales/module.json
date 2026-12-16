@@ -2,7 +2,7 @@
   "id": "forces-speciales",
   "nom": "Forces spéciales (sous-menu des bâtiments de production)",
   "description": "Emplacement 0 des bâtiments de production : ouvre un sous-menu propre au bâtiment cliqué (troupes spéciales et, à venir, leurs améliorations) ; « Retour » rétablit le menu normal. Caserne, dépôt et base aérienne UNSC ; caserne et usine légère Covenant. Une unité exclusive par leader ; héros limités à un exemplaire. Généré depuis conception.json.",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "dependances": [],
   "incompatibilites": [],
   "editions": [
@@ -513,19 +513,24 @@
       "max": 10000,
       "description": "Coût en ravitaillement : BRUTES À RÉACTEUR"
     },
-    "renfort_pv": {
-      "type": "float",
-      "defaut": 1.2,
-      "min": 0.5,
-      "max": 3.0,
-      "description": "Points de vie et boucliers des troupes du mod (multiplicateur)"
+    "ia_production": {
+      "type": "bool",
+      "defaut": true,
+      "description": "IA : formation directe des troupes du mod (en plus de ses listes de production)"
     },
-    "renfort_degats": {
-      "type": "float",
-      "defaut": 1.15,
-      "min": 0.5,
-      "max": 3.0,
-      "description": "Dégâts des troupes du mod (multiplicateur)"
+    "ia_debut": {
+      "type": "int",
+      "defaut": 300,
+      "min": 0,
+      "max": 1800,
+      "description": "IA : délai avant sa première troupe du mod (secondes)"
+    },
+    "ia_intervalle": {
+      "type": "int",
+      "defaut": 30,
+      "min": 10,
+      "max": 300,
+      "description": "IA : intervalle entre deux commandes de troupes du mod (secondes)"
     }
   }
 }

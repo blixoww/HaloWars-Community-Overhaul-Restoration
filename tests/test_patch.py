@@ -373,22 +373,35 @@ class ForcesSpeciales(unittest.TestCase):
             with self.subTest(cle):
                 self.assertIn(f'subtype="Enable" relativity="Absolute"><Target type="ProtoSquad">{esc["nom_interne"]}<', patch)
 
-    def test_ameliorations_en_match_a_mort(self):
+    def test_ia_forme_les_troupes_speciales(self):
         racine = Path(__file__).resolve().parents[1] / "modules/forces-speciales"
-        dm = (racine / "patches/40-match-a-mort.xml").read_text("utf-8")
-        self.assertIn('target="data/triggerscripts/deathmatchplayer.triggerscript"', dm)
+        conception = json.loads((racine / "conception.json").read_text("utf-8"))
+        ia = (racine / "patches/40-ia.xml").read_text("utf-8")
+        batiments = (racine / "patches/10-batiments.xml").read_text("utf-8")
+        # le jeu charge SkirmishAI_raw_ (pas skirmishai.triggerscript, compilé et inutilisé)
+        self.assertNotIn('target="data/triggerscripts/skirmishai.triggerscript"', ia)
+        script = ia.split("Match à mort")[0]
+        self.assertIn('target="data/triggerscripts/skirmishai_raw_.triggerscript"', script)
+        self.assertEqual(script.count('DBID="60"'), 2)  # TechActivate de corp_ia_unsc et corp_ia_cov
+        for cle, esc in conception["escouades"].items():
+            with self.subTest(cle):
+                forme = esc.get("ia", 1 if esc.get("pop") else 2) > 0
+                self.assertEqual(f"<c>{esc['nom_interne']}</c>" in ia, forme)
+                if forme:  # commande cachée du bâtiment de base, désactivée pour tous puis rendue à l'IA
+                    self.assertIn(f'amount="0" subtype="CommandEnable" commandType="TrainSquad" CommandData="{esc["nom_interne"]}"', batiments)
+                    self.assertIn(f'amount="1" subtype="CommandEnable" commandType="TrainSquad" CommandData="{esc["nom_interne"]}"', batiments)
+        # l'IA vérifie sa faction (sinon une IA UNSC formait des Brutes au QG) et recherche les améliorations
+        self.assertIn("CompareCiv", script)
+        self.assertIn('commandType="Research"', batiments)
 
+    def test_cercles_de_selection(self):
+        racine = Path(__file__).resolve().parents[1] / "modules/forces-speciales"
+        conception = json.loads((racine / "conception.json").read_text("utf-8"))
+        icones = (racine / "patches/15-icones.xml").read_text("utf-8")
+        for cle, esc in conception["escouades"].items():
+            with self.subTest(cle):
+                self.assertIn(f'owner="{esc["nom_interne"]}"', icones.split("hud_decal.xml")[1])
 
-class SansIA(unittest.TestCase):
-    def test_aucun_module_ne_touche_a_l_ia(self):
-        # Retiré à la demande de l'utilisateur (v0.26.0) : ni script de l'IA, ni listes de production, ni
-        # réglages de difficulté. Une IA ne doit former que les troupes du jeu de sa faction.
-        racine = Path(__file__).resolve().parents[1] / "modules"
-        for f in racine.glob("*/patches/*.xml"):
-            texte = f.read_text("utf-8").lower()
-            with self.subTest(f.name):
-                for cible in ("skirmishai", "trainlists.ai", "aidifficultysettings", "corp_ia_"):
-                    self.assertNotIn(cible, texte)
 
 
 class Declencheurs(unittest.TestCase):
@@ -409,3 +422,21 @@ class Declencheurs(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+
+class ScriptIA(unittest.TestCase):
+    def test_aucun_identifiant_en_double_dans_le_script_construit(self):
+        # Plusieurs modules ajoutent des variables, déclencheurs, conditions et effets au script de l'IA, chacun
+        # dans sa plage (marges de Bloc) : un recouvrement ferait pointer un déclencheur vers la variable d'un autre.
+        racine = Path(__file__).resolve().parents[1]
+        construit = racine / "build/_t/data/triggerscripts/skirmishai_raw_.triggerscript"
+        jeu = racine / "_vanilla/data/triggerscripts/skirmishai_raw_.triggerscript"
+        if not (construit.exists() and jeu.exists()):
+            self.skipTest("build/_t absent")
+        r, v = ET.parse(construit).getroot(), ET.parse(jeu).getroot()
+        for section in ("TriggerVars", "Triggers"):
+            ids = [x.get("ID") for x in r.find(section)]
+            self.assertEqual(len(ids), len(set(ids)), section)
+        for balise in ("Condition", "Effect"):  # le jeu a déjà des doublons : seuls les ajouts sont vérifiés
+            maxi = max(int(x.get("ID")) for x in v.iter(balise))
+            ids = [x.get("ID") for x in r.iter(balise) if int(x.get("ID")) > maxi]
+            self.assertEqual(len(ids), len(set(ids)), balise)
