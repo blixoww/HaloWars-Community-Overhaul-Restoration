@@ -66,5 +66,43 @@
    "nom": ["GÉNÉRATEUR BLINDÉ", "ARMORED SHIELD GENERATOR"],
    "desc": ["Protège la base. Le générateur possède deux fois plus de points de vie que le modèle standard.", "Protects the base. The generator has twice the health of the standard model."]
   }
+ },
+ "specialisations": {
+  "soin": {
+   "intensif": {
+    "nom": ["SOINS INTENSIFS", "INTENSIVE CARE"],
+    "desc": ["Augmente de 50 % la vitesse de soin de cette station.", "Increases this station's healing rate by 50%."],
+    "cout": 200, "temps": 25, "icone": "unsc_tech_engineers", "tactique": {"Action/WorkRate": 150}
+   },
+   "etendu": {
+    "nom": ["SOINS ÉTENDUS", "EXTENDED CARE"],
+    "desc": ["Étend le rayon de soin de cette station de 30 à 45.", "Extends this station's healing radius from 30 to 45."],
+    "cout": 200, "temps": 25, "icone": "unsc_tech_reinforcements", "tactique": {"Action/WorkRange": 45}
+   }
+  },
+  "megatourelle": {
+   "portee": {
+    "nom": ["LONGUE PORTÉE", "LONG RANGE"],
+    "desc": ["Étend la portée et la vision de cette Mégatourelle de 95 à 120.", "Extends this Mega Turret's range and sight from 95 to 120."],
+    "cout": 350, "temps": 35, "icone": "cov_locust_upgrade1", "objet": {"LOS": 120}, "tactique": {"Weapon/MaxRange": 120}
+   },
+   "zone": {
+    "nom": ["IMPACT ÉTENDU", "WIDE IMPACT"],
+    "desc": ["Étend le rayon d’impact de cette Mégatourelle de 8 à 12.", "Extends this Mega Turret's impact radius from 8 to 12."],
+    "cout": 350, "temps": 35, "icone": "cov_wraith_upgrade1", "tactique": {"Weapon/AOERadius": 12}
+   }
+  },
+  "bouclier": {
+   "bastion": {
+    "nom": ["BASTION", "BASTION"],
+    "desc": ["Porte les PV du générateur à 15 000. La capacité du bouclier reste identique.", "Raises generator health to 15,000. Shield capacity stays the same."],
+    "cout": 250, "temps": 30, "icone": "cov_shield_Upgrade1", "objet": {"Hitpoints": 15000}
+   },
+   "veille": {
+    "nom": ["POSTE DE VEILLE", "WATCH POST"],
+    "desc": ["Étend la vision de ce générateur de 55 à 100.", "Extends this generator's sight from 55 to 100."],
+    "cout": 150, "temps": 20, "icone": "cov_base_upgrade1", "objet": {"LOS": 100}
+   }
+  }
  }
 }

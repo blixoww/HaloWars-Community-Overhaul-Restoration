@@ -6,16 +6,29 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle : 0.30.0** — édition unique « Remaniée » : modules `forces-speciales` 0.12.0, `batiments` 0.3.0, `conditions-victoire` 0.6.1, `regles-partie` 0.2.0, partie native `version.dll` (couleurs).
+**Version actuelle : 0.31.0** — édition unique « Remaniée » : modules `forces-speciales` 0.12.0, `batiments` 0.4.0, `conditions-victoire` 0.6.1, `regles-partie` 0.2.0, partie native `version.dll` (couleurs).
 
 ---
 
-## Point de reprise du 16/12/2026 — v0.30.0
+## Point de reprise du 16/12/2026 — v0.31.0
+
+**R-13 🧪** — Chaque bâtiment ajouté sur un emplacement ordinaire propose deux recherches exclusives en cases 1 et 2. La recherche transforme uniquement l’exemplaire sélectionné (`UniqueProtoUnitInstance` et `TransformUnit`). La variante conserve la démolition en case 4. Le choix reste acquis jusqu’à démolition ou destruction. Valeurs provisoires, sans automatisation pour l’IA.
+
+| Bâtiment | Case 1 | Case 2 |
+|---|---|---|
+| Station de soin | Soins intensifs, débit de 100 à 150 (200, 25 s) | Soins étendus, rayon de 30 à 45 (200, 25 s) |
+| Mégatourelle | Longue portée, vision et portée de 95 à 120 (350, 35 s) | Impact étendu, rayon de 8 à 12 (350, 35 s) |
+| Générateur blindé | Bastion, de 10 000 à 15 000 PV pour le bâtiment seul (250, 30 s) | Poste de veille, vision de 55 à 100 (150, 20 s) |
+
+- L’option `specialisations` du module Bâtiments affiche les recherches par défaut. Les variantes partagent le modèle du bâtiment de départ. Leurs noms, descriptions et icônes de recherche distinguent les choix.
+- **Vérifié** — 33 tests réussis, aucune nouvelle référence cassée. Les quatre modules et la DLL sont dans l’installateur. Les quatre tourelles, les trois bâtiments et les six recherches figurent dans la compilation et l’export manuel. Installation directe de la 0.31.0 possible. Vérifier les réglages repris de la dernière installation.
+- **Suite** — Étude des murs d’énergie et de la pose libre (E-03). Essais T-21 à T-27 groupés en fin de série. Aucun essai en jeu réalisé pour ce lot.
+
+### Lot précédent — v0.30.0
 
 - **G-04 / R-13, lot 3 🧪** — Générateur blindé Covenant en case 4 des emplacements ordinaires. Valeurs provisoires de 450 ravitaillements, niveau 2, 45 s et 10 000 PV. Activation et coût indépendants. Modèle et icône du générateur standard (case 3, 5 000 PV). Pas d’ajout à la liste de construction de l’IA.
 - La variante garde le bouclier de base existant. Seul le générateur est blindé. Sa tactique distincte fixe `DeflectTimeout` à 20 au lieu de 30. L’effet exact du délai et le cumul restent à mesurer (T-24).
 - **Vérifié** — 32 tests réussis, dont les huit combinaisons d’activation des trois bâtiments. Le générateur et le bouclier d’origine sont inchangés. Validation sans nouvelle référence cassée. Les huit cases Covenant sont distinctes dans la compilation et l’export manuel. Installateur local généré.
-- **Suite** — Améliorations de bâtiments (R-13), puis étude des murs et de la pose libre (E-03). Essais en jeu T-21 à T-24 groupés en fin de série.
 
 ### Lot précédent — v0.29.0
 
@@ -107,7 +120,7 @@ Troupes et véhicules : **liste close** (voir décisions). Liste complète et co
 | R-05 | Capacités exclusives à la campagne | §5.3 | ⬜ | Après l'inventaire des capacités (F-06) |
 | R-10 | Bâtiments-catégories (emplacements 0 et 4 du menu de construction) | §6.1 | ⬜ | Accès directs en case 0 des deux factions et en case 4 Covenant. Sous-menus à étudier si les cases disponibles ne suffisent plus. |
 | R-12 | Objets et éléments interactifs de la campagne | §5.2 | ⬜ | |
-| R-13 | Variantes de bâtiments et d'améliorations | §5.2 | 🔧 | Générateur blindé (T-24). Améliorations à développer. |
+| R-13 | Variantes de bâtiments et d'améliorations | §5.2 | 🧪 | Générateur blindé et six spécialisations locales (T-24 à T-27). |
 | R-14 | Mécaniques abandonnées ou inutilisées présentes dans les fichiers | §5.3 | ❓ | |
 | R-15 | Fonctionnalités des démos E3 2007 et 2008 | §5.3, §10 | ❓ | Annexe A (hors unités) |
 | R-16 | Module « Mercenaires » (rebelles recrutables) | §5.1, §6.2 | ⛔ | Nouvelles troupes : hors périmètre |
@@ -120,7 +133,7 @@ Troupes et véhicules : **liste close** (voir décisions). Liste complète et co
 | G-01 | Réglages de ressources, vitesses, population, coûts | §4.2 | ⛔ | Retiré à la demande de l'utilisateur (v0.26.0) |
 | G-02 | Couleur de l'armée du joueur et de chaque IA | §4.1 | 🧪 | Ligne « Couleur : … » du menu de chaque emplacement du salon (DLL native, `docs/natif.md`) ; couleurs de la faction seulement, jamais deux fois la même, bordeaux réservé aux rebelles. T-10 |
 | G-03 | Nouvelles unités, variantes et spécialisations | §6.3 | ⛔ | Liste de troupes close |
-| G-04 | Nouveaux bâtiments, spécialisations, défenses de base | §6.1 | 🔧 | Tourelles (lot 1), station de soin et Mégatourelle (lot 2, T-22 et T-23), générateur blindé (lot 3, T-24). Suite dans le point de reprise. |
+| G-04 | Nouveaux bâtiments, spécialisations, défenses de base | §6.1 | 🔧 | Tourelles (lot 1), station de soin et Mégatourelle (lot 2, T-22 et T-23), générateur blindé (lot 3, T-24), spécialisations (R-13). Suite dans le point de reprise. |
 | G-05 | Économie : nouvelles ressources, entretien, revenus | §6.2 | ⛔ | Pas de modification de l'économie (décision du 16/12/2026) |
 | G-06 | Équilibrage : statistiques, coûts, rapports de force | §6.4 | ⬜ | Des troupes du mod, d'après les tests en jeu (avec R-09) ; pas de réglage global de combat |
 | G-07 | Assouplir les restrictions de construction | §6.1 | ❓ | Voir E-03 |
@@ -226,7 +239,7 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
-| Q-01 | Tests automatiques et liste de tests en jeu | 🔧 | 32 tests automatiques (`tests/`) ; tests en jeu ci-dessous |
+| Q-01 | Tests automatiques et liste de tests en jeu | 🔧 | 33 tests automatiques (`tests/`) ; tests en jeu ci-dessous |
 | Q-02 | Compatibilité multijoueur | ❓ | |
 | Q-03 | Identité visuelle et page de présentation | ⬜ | |
 | Q-04 | Versions publiques | ⬜ | |
@@ -263,6 +276,9 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 | T-22 | Station UNSC en case 0 au niveau 2. Vérifier coût, icône, modèle, sélection, soin des alliés blessés à proximité, absence de soin ennemi, démolition et réutilisation de la case. | R-04 | Prêt à tester |
 | T-23 | Mégatourelle Covenant en case 0 au niveau 3. Vérifier coût, modèle, tirs automatiques répétés sur cibles terrestres, exclusion des aéronefs, absence de dégâts alliés, interaction avec le bouclier et démolition. | R-04 | Prêt à tester |
 | T-24 | Comparer le générateur standard (case 3) et le blindé (case 4, niveau 2) sur deux bases identiques. Vérifier les PV, mesurer le retour du bouclier après rupture, puis tester les deux ensemble et démolir le blindé. Vérifier que le standard continue de fonctionner. | R-13 | Prêt à tester |
+| T-25 | Construire deux stations. Lancer Soins intensifs sur une seule, vérifier coût, temps, PV, maintien du second menu et disparition des deux recherches sur la première. Tester Soins étendus sur la seconde et comparer débit et rayon. | R-13 | Prêt à tester |
+| T-26 | Comparer les deux Mégatourelles spécialisées sur des ennemis groupés puis lointains. Vérifier l’exclusivité même en essayant de mettre les deux recherches en file. Démolir et reconstruire pour retrouver les choix. | R-13 | Prêt à tester |
+| T-27 | Comparer Bastion et Poste de veille (PV, brouillard de guerre, maintien du bouclier pendant la transformation). Tester aussi le réglage de désactivation des recherches et la conservation de la démolition. | R-13 | Prêt à tester |
 
 ---
 

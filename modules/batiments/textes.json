@@ -54,5 +54,77 @@
  "62014": {
   "fr": "Protège la base. Le générateur possède deux fois plus de points de vie que le modèle standard.",
   "en": "Protects the base. The generator has twice the health of the standard model."
+ },
+ "62101": {
+  "fr": "SOINS INTENSIFS",
+  "en": "INTENSIVE CARE"
+ },
+ "62102": {
+  "fr": "Augmente de 50 % la vitesse de soin de cette station.",
+  "en": "Increases this station's healing rate by 50%."
+ },
+ "62103": {
+  "fr": "STATION DE SOIN — SOINS INTENSIFS",
+  "en": "HEALING STATION — INTENSIVE CARE"
+ },
+ "62104": {
+  "fr": "SOINS ÉTENDUS",
+  "en": "EXTENDED CARE"
+ },
+ "62105": {
+  "fr": "Étend le rayon de soin de cette station de 30 à 45.",
+  "en": "Extends this station's healing radius from 30 to 45."
+ },
+ "62106": {
+  "fr": "STATION DE SOIN — SOINS ÉTENDUS",
+  "en": "HEALING STATION — EXTENDED CARE"
+ },
+ "62107": {
+  "fr": "LONGUE PORTÉE",
+  "en": "LONG RANGE"
+ },
+ "62108": {
+  "fr": "Étend la portée et la vision de cette Mégatourelle de 95 à 120.",
+  "en": "Extends this Mega Turret's range and sight from 95 to 120."
+ },
+ "62109": {
+  "fr": "MÉGATOURELLE — LONGUE PORTÉE",
+  "en": "MEGA TURRET — LONG RANGE"
+ },
+ "62110": {
+  "fr": "IMPACT ÉTENDU",
+  "en": "WIDE IMPACT"
+ },
+ "62111": {
+  "fr": "Étend le rayon d’impact de cette Mégatourelle de 8 à 12.",
+  "en": "Extends this Mega Turret's impact radius from 8 to 12."
+ },
+ "62112": {
+  "fr": "MÉGATOURELLE — IMPACT ÉTENDU",
+  "en": "MEGA TURRET — WIDE IMPACT"
+ },
+ "62113": {
+  "fr": "BASTION",
+  "en": "BASTION"
+ },
+ "62114": {
+  "fr": "Porte les PV du générateur à 15 000. La capacité du bouclier reste identique.",
+  "en": "Raises generator health to 15,000. Shield capacity stays the same."
+ },
+ "62115": {
+  "fr": "GÉNÉRATEUR BLINDÉ — BASTION",
+  "en": "ARMORED SHIELD GENERATOR — BASTION"
+ },
+ "62116": {
+  "fr": "POSTE DE VEILLE",
+  "en": "WATCH POST"
+ },
+ "62117": {
+  "fr": "Étend la vision de ce générateur de 55 à 100.",
+  "en": "Extends this generator's sight from 55 to 100."
+ },
+ "62118": {
+  "fr": "GÉNÉRATEUR BLINDÉ — POSTE DE VEILLE",
+  "en": "ARMORED SHIELD GENERATOR — WATCH POST"
  }
 }

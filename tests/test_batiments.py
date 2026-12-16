@@ -15,11 +15,11 @@ VANILLA = ROOT / "_vanilla"
 
 @unittest.skipUnless((VANILLA / "data/objects.xml").exists(), "extraction du jeu requise")
 class Batiments(unittest.TestCase):
-    def verifier(self, soin, mega, bouclier):
+    def verifier(self, soin, mega, bouclier, specialisations=True):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "mod"
             options = {"activer_soin": soin, "activer_megatourelle": mega, "cout_soin": 421,
-                       "activer_bouclier": bouclier, "cout_bouclier": 456}
+                       "activer_bouclier": bouclier, "cout_bouclier": 456, "specialisations": specialisations}
             build(["batiments"], out, VANILLA, {"batiments": options}, log=lambda *a: None, out_guard=Path(tmp))
             objets = ET.parse(out / "data/objects.xml")
             origine = ET.parse(VANILLA / "data/objects.xml")
@@ -43,10 +43,43 @@ class Batiments(unittest.TestCase):
                 hud = ET.parse(out / f"art/ui/flash/hud/hud_menu/hud_menu_{faction}.xml")
                 self.assertEqual(len(hud.findall(f"Icon[@owner='{nom}'][@type='buildingicon']")), int(actif))
                 if not actif:
+                    self.assertFalse(any(t.get("name", "").startswith(f"corp_spec_{cle}_") for t in techs.findall("Tech")))
                     continue
                 self.assertEqual(obj.findtext("Socket"), "BuildingSocket")
                 self.assertEqual(obj.findtext("Tactics"), tac.name)
-                self.assertEqual([c.get("Type") for c in obj.findall("Command")], ["Kill"])
+                commandes = [(c.get("Type"), c.get("Position")) for c in obj.findall("Command")]
+                attendu = [("Kill", "4")]
+                if specialisations:
+                    attendu += [("Research", "1"), ("Research", "2")]
+                self.assertEqual(commandes, attendu)
+                for cmd in obj.findall("Command[@Type='Research']"):
+                    tech = techs.find(f"Tech[@name='{cmd.text}']")
+                    self.assertEqual(tech.findtext("Flag"), "UniqueProtoUnitInstance")
+                    self.assertEqual(len(techs.findall(f"Tech[DBID='{tech.findtext('DBID')}']")), 1)
+                    self.assertIsNotNone(hud.find(f"Icon[@owner='{cmd.text}'][@type='techicon']"))
+                    cible = tech.findtext("Effects/Effect[@type='TransformUnit']")
+                    self.assertTrue(cible.startswith(f"corp_bldg_{cle}_"))
+                    variante = objets.find(f"Object[@name='{cible}']")
+                    self.assertEqual(len(objets.findall(f"Object[@dbid='{variante.get('dbid')}']")), 1)
+                    self.assertEqual([(c.get("Type"), c.get("Position")) for c in variante.findall("Command")],
+                                     [("Kill", "4")])
+                    self.assertEqual(variante.findtext("Socket"), "BuildingSocket")
+                    self.assertEqual(variante.findtext("Cost"), obj.findtext("Cost"))
+                    effet = ET.parse(out / "data/tactics" / variante.findtext("Tactics"))
+                    branche = cible.split("_")[-1]
+                    if cle == "soin":
+                        self.assertEqual((effet.findtext("Action/WorkRate"), effet.findtext("Action/WorkRange")),
+                                         {"intensif": ("150", "30"), "etendu": ("100", "45")}[branche])
+                        self.assertIsNone(effet.find("Action/AllowReinforce"))
+                    elif cle == "megatourelle":
+                        self.assertEqual((effet.findtext("Weapon/MaxRange"), effet.findtext("Weapon/AOERadius")),
+                                         {"portee": ("120", "8"), "zone": ("95", "12")}[branche])
+                        self.assertEqual(variante.findtext("LOS"), effet.findtext("Weapon/MaxRange"))
+                        self.assertIsNone(effet.find("Weapon/AllowFriendlyFire"))
+                    else:
+                        self.assertEqual((variante.findtext("Hitpoints"), variante.findtext("LOS")),
+                                         {"bastion": ("15000", "55"), "veille": ("10000", "100")}[branche])
+                        self.assertEqual(effet.findtext("Action/DeflectTimeout"), "20")
                 self.assertEqual(len(objets.findall(f"Object[@dbid='{obj.get('dbid')}']")), 1)
                 action = ET.parse(tac)
                 if cle == "soin":
@@ -74,6 +107,9 @@ class Batiments(unittest.TestCase):
 
     def test_bases(self):
         self.verifier(True, True, True)
+
+    def test_sans_specialisations(self):
+        self.verifier(True, True, True, specialisations=False)
 
     def test_options_independantes(self):
         for options in product((False, True), repeat=3):

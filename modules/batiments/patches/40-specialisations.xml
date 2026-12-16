@@ -1,0 +1,190 @@
+<!-- Généré par tools/gen_batiments.py depuis conception.json : ne pas modifier à la main -->
+<Patches>
+  <Patch target="data/objects.xml" si="activer_soin">
+    <Copy path="Object[@name='corp_bldg_soin_01']" set-name="corp_bldg_soin_intensif" set-dbid="10201" />
+    <Set path="Object[@name='corp_bldg_soin_intensif']/DisplayNameID">62103</Set>
+    <Set path="Object[@name='corp_bldg_soin_intensif']/RolloverTextID">62102</Set>
+    <Set path="Object[@name='corp_bldg_soin_intensif']/Tactics">corp_bldg_soin_intensif.tactics</Set>
+    <Copy path="Object[@name='corp_bldg_soin_01']" set-name="corp_bldg_soin_etendu" set-dbid="10202" />
+    <Set path="Object[@name='corp_bldg_soin_etendu']/DisplayNameID">62106</Set>
+    <Set path="Object[@name='corp_bldg_soin_etendu']/RolloverTextID">62105</Set>
+    <Set path="Object[@name='corp_bldg_soin_etendu']/Tactics">corp_bldg_soin_etendu.tactics</Set>
+    <Add parent="Object[@name='corp_bldg_soin_01']" si="specialisations">
+      <Command Type="Research" Position="1">corp_spec_soin_intensif</Command>
+      <Command Type="Research" Position="2">corp_spec_soin_etendu</Command>
+    </Add>
+  </Patch>
+  <Patch target="data/techs.xml" si="activer_soin">
+    <Add parent=".">
+      <Tech name="corp_spec_soin_intensif" type="Normal">
+        <DBID>3101</DBID>
+        <DisplayNameID>62101</DisplayNameID>
+        <RolloverTextID>62102</RolloverTextID>
+        <Cost resourcetype="Supplies">200</Cost>
+        <ResearchPoints>25</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects>
+          <Effect type="TransformUnit">corp_bldg_soin_intensif</Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_spec_soin_etendu" type="Normal">
+        <DBID>3102</DBID>
+        <DisplayNameID>62104</DisplayNameID>
+        <RolloverTextID>62105</RolloverTextID>
+        <Cost resourcetype="Supplies">200</Cost>
+        <ResearchPoints>25</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects>
+          <Effect type="TransformUnit">corp_bldg_soin_etendu</Effect>
+        </Effects>
+      </Tech>
+    </Add>
+    <Add parent="Tech[@name='unsc_basic']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute">
+        <Target type="ProtoUnit">corp_bldg_soin_intensif</Target>
+      </Effect>
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute">
+        <Target type="ProtoUnit">corp_bldg_soin_etendu</Target>
+      </Effect>
+    </Add>
+  </Patch>
+  <Patch target="art/ui/flash/hud/hud_menu/hud_menu_unsc.xml" si="activer_soin">
+    <Add parent=".">
+      <Icon type="techicon" name="corp_spec_soin_intensif" texture="art\ui\flash\shared\textures\unsc\icons\tech\unsc_tech_engineers" owner="corp_spec_soin_intensif">-1</Icon>
+      <Icon type="techicon" name="corp_spec_soin_etendu" texture="art\ui\flash\shared\textures\unsc\icons\tech\unsc_tech_reinforcements" owner="corp_spec_soin_etendu">-1</Icon>
+    </Add>
+  </Patch>
+  <Patch target="data/tactics/corp_bldg_soin_intensif.tactics" source="data/tactics/corp_bldg_soin_01.tactics" si="activer_soin">
+    <Set path="Action/WorkRate">150</Set>
+  </Patch>
+  <Patch target="data/tactics/corp_bldg_soin_etendu.tactics" source="data/tactics/corp_bldg_soin_01.tactics" si="activer_soin">
+    <Set path="Action/WorkRange">45</Set>
+  </Patch>
+  <Patch target="data/objects.xml" si="activer_megatourelle">
+    <Copy path="Object[@name='corp_bldg_megatourelle_01']" set-name="corp_bldg_megatourelle_portee" set-dbid="10203" />
+    <Set path="Object[@name='corp_bldg_megatourelle_portee']/DisplayNameID">62109</Set>
+    <Set path="Object[@name='corp_bldg_megatourelle_portee']/RolloverTextID">62108</Set>
+    <Set path="Object[@name='corp_bldg_megatourelle_portee']/LOS">120</Set>
+    <Set path="Object[@name='corp_bldg_megatourelle_portee']/Tactics">corp_bldg_megatourelle_portee.tactics</Set>
+    <Copy path="Object[@name='corp_bldg_megatourelle_01']" set-name="corp_bldg_megatourelle_zone" set-dbid="10204" />
+    <Set path="Object[@name='corp_bldg_megatourelle_zone']/DisplayNameID">62112</Set>
+    <Set path="Object[@name='corp_bldg_megatourelle_zone']/RolloverTextID">62111</Set>
+    <Set path="Object[@name='corp_bldg_megatourelle_zone']/Tactics">corp_bldg_megatourelle_zone.tactics</Set>
+    <Add parent="Object[@name='corp_bldg_megatourelle_01']" si="specialisations">
+      <Command Type="Research" Position="1">corp_spec_megatourelle_portee</Command>
+      <Command Type="Research" Position="2">corp_spec_megatourelle_zone</Command>
+    </Add>
+  </Patch>
+  <Patch target="data/techs.xml" si="activer_megatourelle">
+    <Add parent=".">
+      <Tech name="corp_spec_megatourelle_portee" type="Normal">
+        <DBID>3103</DBID>
+        <DisplayNameID>62107</DisplayNameID>
+        <RolloverTextID>62108</RolloverTextID>
+        <Cost resourcetype="Supplies">350</Cost>
+        <ResearchPoints>35</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects>
+          <Effect type="TransformUnit">corp_bldg_megatourelle_portee</Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_spec_megatourelle_zone" type="Normal">
+        <DBID>3104</DBID>
+        <DisplayNameID>62110</DisplayNameID>
+        <RolloverTextID>62111</RolloverTextID>
+        <Cost resourcetype="Supplies">350</Cost>
+        <ResearchPoints>35</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects>
+          <Effect type="TransformUnit">corp_bldg_megatourelle_zone</Effect>
+        </Effects>
+      </Tech>
+    </Add>
+    <Add parent="Tech[@name='cov_basic']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute">
+        <Target type="ProtoUnit">corp_bldg_megatourelle_portee</Target>
+      </Effect>
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute">
+        <Target type="ProtoUnit">corp_bldg_megatourelle_zone</Target>
+      </Effect>
+    </Add>
+  </Patch>
+  <Patch target="art/ui/flash/hud/hud_menu/hud_menu_cov.xml" si="activer_megatourelle">
+    <Add parent=".">
+      <Icon type="techicon" name="corp_spec_megatourelle_portee" texture="art\ui\flash\shared\textures\covenant\icons\tech\cov_locust_upgrade1" owner="corp_spec_megatourelle_portee">-1</Icon>
+      <Icon type="techicon" name="corp_spec_megatourelle_zone" texture="art\ui\flash\shared\textures\covenant\icons\tech\cov_wraith_upgrade1" owner="corp_spec_megatourelle_zone">-1</Icon>
+    </Add>
+  </Patch>
+  <Patch target="data/tactics/corp_bldg_megatourelle_portee.tactics" source="data/tactics/corp_bldg_megatourelle_01.tactics" si="activer_megatourelle">
+    <Set path="Weapon/MaxRange">120</Set>
+  </Patch>
+  <Patch target="data/tactics/corp_bldg_megatourelle_zone.tactics" source="data/tactics/corp_bldg_megatourelle_01.tactics" si="activer_megatourelle">
+    <Set path="Weapon/AOERadius">12</Set>
+  </Patch>
+  <Patch target="data/objects.xml" si="activer_bouclier">
+    <Copy path="Object[@name='corp_bldg_bouclier_01']" set-name="corp_bldg_bouclier_bastion" set-dbid="10205" />
+    <Set path="Object[@name='corp_bldg_bouclier_bastion']/DisplayNameID">62115</Set>
+    <Set path="Object[@name='corp_bldg_bouclier_bastion']/RolloverTextID">62114</Set>
+    <Set path="Object[@name='corp_bldg_bouclier_bastion']/Hitpoints">15000</Set>
+    <Copy path="Object[@name='corp_bldg_bouclier_01']" set-name="corp_bldg_bouclier_veille" set-dbid="10206" />
+    <Set path="Object[@name='corp_bldg_bouclier_veille']/DisplayNameID">62118</Set>
+    <Set path="Object[@name='corp_bldg_bouclier_veille']/RolloverTextID">62117</Set>
+    <Set path="Object[@name='corp_bldg_bouclier_veille']/LOS">100</Set>
+    <Add parent="Object[@name='corp_bldg_bouclier_01']" si="specialisations">
+      <Command Type="Research" Position="1">corp_spec_bouclier_bastion</Command>
+      <Command Type="Research" Position="2">corp_spec_bouclier_veille</Command>
+    </Add>
+  </Patch>
+  <Patch target="data/techs.xml" si="activer_bouclier">
+    <Add parent=".">
+      <Tech name="corp_spec_bouclier_bastion" type="Normal">
+        <DBID>3105</DBID>
+        <DisplayNameID>62113</DisplayNameID>
+        <RolloverTextID>62114</RolloverTextID>
+        <Cost resourcetype="Supplies">250</Cost>
+        <ResearchPoints>30</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects>
+          <Effect type="TransformUnit">corp_bldg_bouclier_bastion</Effect>
+        </Effects>
+      </Tech>
+      <Tech name="corp_spec_bouclier_veille" type="Normal">
+        <DBID>3106</DBID>
+        <DisplayNameID>62116</DisplayNameID>
+        <RolloverTextID>62117</RolloverTextID>
+        <Cost resourcetype="Supplies">150</Cost>
+        <ResearchPoints>20</ResearchPoints>
+        <Status>OBTAINABLE</Status>
+        <Icon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\placeholder</Icon>
+        <Flag>UniqueProtoUnitInstance</Flag>
+        <Effects>
+          <Effect type="TransformUnit">corp_bldg_bouclier_veille</Effect>
+        </Effects>
+      </Tech>
+    </Add>
+    <Add parent="Tech[@name='cov_basic']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute">
+        <Target type="ProtoUnit">corp_bldg_bouclier_bastion</Target>
+      </Effect>
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute">
+        <Target type="ProtoUnit">corp_bldg_bouclier_veille</Target>
+      </Effect>
+    </Add>
+  </Patch>
+  <Patch target="art/ui/flash/hud/hud_menu/hud_menu_cov.xml" si="activer_bouclier">
+    <Add parent=".">
+      <Icon type="techicon" name="corp_spec_bouclier_bastion" texture="art\ui\flash\shared\textures\covenant\icons\tech\cov_shield_Upgrade1" owner="corp_spec_bouclier_bastion">-1</Icon>
+      <Icon type="techicon" name="corp_spec_bouclier_veille" texture="art\ui\flash\shared\textures\covenant\icons\tech\cov_base_upgrade1" owner="corp_spec_bouclier_veille">-1</Icon>
+    </Add>
+  </Patch>
+</Patches>
