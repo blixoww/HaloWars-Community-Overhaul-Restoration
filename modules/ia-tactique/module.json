@@ -1,8 +1,8 @@
 {
   "id": "ia-tactique",
-  "nom": "IA tactique (contre-unités, cibles prioritaires)",
-  "description": "Cahier des charges §3.1 et §3.2 (PLAN A-02). L'IA d'escarmouche a un système de contre-unités : elle analyse l'armée adverse (infanterie, véhicules, blindés légers, aérien, lourd, bâtiments) et forme ce qui la contre. Il était bridé : actif seulement après 5 minutes, réévalué toutes les 150 s en Facile et Normal, et faussé par une erreur d'origine (le besoin en anti-blindés légers était calculé avec la catégorie « lourd »). Le module corrige l'erreur, l'active plus tôt, le rend plus réactif et prolonge ses courbes aux niveaux Cauchemar du salon. Il ajoute aussi des cibles prioritaires : l'IA concentre ses tirs sur les héros ennemis (Spartans, Arbiter, Chef Brute, Prophète), puis sur le Scarab et le Vautour.",
-  "version": "0.3.0",
+  "nom": "IA tactique (contre-unités, cibles prioritaires, attaques groupées)",
+  "description": "Cahier des charges §3.1 et §3.2 (PLAN A-02). L'IA d'escarmouche a un système de contre-unités : elle analyse l'armée adverse (infanterie, véhicules, blindés légers, aérien, lourd, bâtiments) et forme ce qui la contre. Il était bridé : actif seulement après 5 minutes, réévalué toutes les 150 s en Facile et Normal, et faussé par une erreur d'origine (le besoin en anti-blindés légers était calculé avec la catégorie « lourd »). Le module corrige l'erreur, l'active plus tôt, le rend plus réactif et prolonge ses courbes aux niveaux Cauchemar du salon. Il ajoute aussi des cibles prioritaires : l'IA concentre ses tirs sur les héros ennemis (Spartans, Arbiter, Chef Brute, Prophète), puis sur le Scarab et le Vautour. Ses attaques sont groupées (elle rassemble la plupart de ses troupes avant d'attaquer au lieu d'envoyer la moitié en avance), ses défenseurs partent sans attendre, elle attaque plus souvent et riposte juste après avoir repoussé un assaut.",
+  "version": "0.4.0",
   "ordre": 94,
   "dependances": [],
   "incompatibilites": [],
@@ -61,6 +61,51 @@
       "min": 1.0,
       "max": 10,
       "description": "Priorité du Scarab et du Vautour ennemis (multiplicateur de valeur de cible)"
+    },
+    "attaques_groupees": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Attaques groupées : l'IA rassemble ses troupes avant d'attaquer (jeu d'origine : la moitié suffit)"
+    },
+    "ralliement_attaque": {
+      "type": "float",
+      "defaut": 0.8,
+      "min": 0.3,
+      "max": 1.0,
+      "description": "Part des troupes rassemblées au point de ralliement avant l'attaque (jeu d'origine : 0,5)"
+    },
+    "ralliement_assaut": {
+      "type": "float",
+      "defaut": 0.7,
+      "min": 0.3,
+      "max": 1.0,
+      "description": "Part des troupes rassemblées avant l'assaut de la cible (jeu d'origine : 0,5)"
+    },
+    "ralliement_defense": {
+      "type": "float",
+      "defaut": 0.25,
+      "min": 0.1,
+      "max": 1.0,
+      "description": "Défense : part des défenseurs rassemblés avant d'intercepter (plus bas = réaction plus rapide ; jeu d'origine : 0,5)"
+    },
+    "decroissance_seuil": {
+      "type": "float",
+      "defaut": 0.0045,
+      "min": 0.001,
+      "max": 0.02,
+      "description": "Fréquence des attaques : baisse par seconde du seuil de lancement d'une mission (plus haut = attaques plus fréquentes ; jeu d'origine : 0,003, soit jusqu'à près de 3 min d'attente)"
+    },
+    "riposte": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Riposte : après avoir lancé une défense, l'IA est prête à contre-attaquer aussitôt au lieu d'attendre"
+    },
+    "seuil_riposte": {
+      "type": "float",
+      "defaut": 0.15,
+      "min": 0.01,
+      "max": 0.5,
+      "description": "Riposte : seuil de lancement après une défense (plus bas = contre-attaque plus rapide ; normal : 0,5)"
     }
   }
 }

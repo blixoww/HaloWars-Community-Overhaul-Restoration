@@ -410,3 +410,29 @@ class Declencheurs(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IATactique(unittest.TestCase):
+    def test_variables_des_attaques_dans_le_script_du_jeu(self):
+        # 30-attaques.xml modifie des variables par identifiant : elles doivent rester celles du jeu (valeur et
+        # déclencheur), sinon le patch changerait autre chose sans erreur.
+        racine = Path(__file__).resolve().parents[1]
+        script = racine / "_vanilla/data/triggerscripts/skirmishai_raw_.triggerscript"
+        if not script.exists():
+            self.skipTest("_vanilla absent")
+        r = ET.parse(script).getroot()
+        valeurs = {v.get("ID"): v.text for v in r.find("TriggerVars")}
+        triggers = {t.get("ID"): t for t in r.find("Triggers")}
+        attendu = {"17336": ("2192", "AIWrapperModifyParms", "4", "0.5"),
+                   "17355": ("2197", "AIWrapperModifyParms", "4", "0.5"),
+                   "17317": ("2193", "AIWrapperModifyParms", "4", "0.5"),
+                   "1376": ("32", "CopyFloat", "1", "0.003")}
+        for var, (trig, effet, sig, val) in attendu.items():
+            self.assertEqual(valeurs[var], val, var)
+            entrees = [(e.get("Type"), i.get("SigID")) for e in triggers[trig].iter("Effect")
+                       for i in e.findall("Input") if i.text == var]
+            self.assertIn((effet, sig), entrees, var)
+        # riposte : le 1378 teste la mission lancée (variable 293) contre le type Défense ; 1371 = MinimumToLaunch
+        self.assertEqual(valeurs["10973"], "Defend")
+        self.assertIn("1371", [o.text for o in triggers["2190"].iter("Output")])
+        self.assertNotIn("27608", valeurs)
