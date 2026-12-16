@@ -1,0 +1,66 @@
+{
+  "id": "remaster",
+  "nom": "Remaster visuel — éclairage et effets",
+  "version": "0.1.0",
+  "ordre": 150,
+  "description": "Six ambiances en escarmouche. Les effets communs s’appliquent aussi en campagne. Pour alléger le rendu, désactivez les particules prolongées et le balisage.",
+  "editions": [
+    "remaniee"
+  ],
+  "dependances": [],
+  "incompatibilites": [],
+  "reglages": {
+    "intensite": {
+      "type": "int",
+      "min": 0,
+      "max": 100,
+      "defaut": 100,
+      "description": "Intensité visuelle (0 désactive tout, 100 recommandé)"
+    },
+    "ambiance": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Lumière, relief du terrain et couleurs des 18 cartes d’escarmouche"
+    },
+    "balisage": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Éclairage bicolore des zones de départ en escarmouche"
+    },
+    "chantiers": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Bases, balises et effets de construction"
+    },
+    "moteurs": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Réacteurs, phares existants, poussière et projections"
+    },
+    "energie": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Plasma, boucliers et faisceaux Covenant"
+    },
+    "impacts": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Impacts, explosions et pouvoirs de commandement"
+    },
+    "incendies": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Incendies, fumées et débris"
+    },
+    "degats": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Fumée d’alerte sur sept véhicules endommagés"
+    },
+    "persistants": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Particules prolongées et étincelles plus dispersées (plus exigeant)"
+    }
+  }
+}

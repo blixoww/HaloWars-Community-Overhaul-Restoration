@@ -6,13 +6,24 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle : 0.31.0** — édition unique « Remaniée » : modules `forces-speciales` 0.12.0, `batiments` 0.4.0, `conditions-victoire` 0.6.1, `regles-partie` 0.2.0, partie native `version.dll` (couleurs).
+**Version actuelle : 0.32.0** — édition unique « Remaniée » : modules `forces-speciales` 0.12.0, `batiments` 0.4.0, `conditions-victoire` 0.6.1, `regles-partie` 0.2.0, `remaster` 0.1.0, partie native `version.dll` (couleurs).
 
 ---
 
-## Point de reprise du 16/12/2026 — préparation audiovisuelle
+## Point de reprise — v0.32.0, première passe du remaster 🧪
 
-L’installateur reste en **0.31.0**. Cette étape ajoute un outil de diagnostic et précise le périmètre. Aucun changement de rendu ou de musique dans le jeu.
+**Édition Remaniée** — Le module `remaster` est inclus par défaut. En cas de sélection personnalisée antérieure, vérifier la case « Remaster visuel — éclairage et effets ». Aucun changement de statistiques, de scripts de partie ou de son dans ce lot. Les réglages de cartes ne concernent que l’escarmouche. Les particules et dégâts partagés sont aussi visibles en campagne si le moteur charge les fichiers modifiés.
+
+- **V-02** — 18 fichiers GLS adaptés en six ambiances. Ambre (Blood Gulch, Beasley's Plateau, Labyrinth), givre (Frozen Valley, Glacial Ravine, Terminal Moraine, Tundra), aurore (Fort Deen, Pirth Outskirts, Beacon Hill), canopée (Baron, Crevice, Release, Exile), crépuscule (Red River, The Docks), acier (Repository, Chasms). Teintes, relief, inclinaison solaire, éclairages locaux, brume et flou de profondeur ajustés. Deux sources fixes ambre et bleue orientées selon chaque position de départ, sans ombre supplémentaire. Les points ne suivent pas le QG. Contrôler leur placement. LGT binaires inchangés.
+- **V-01, V-09, V-10** — 425 effets d’origine ajustés selon le rôle des émetteurs. Impacts et pouvoirs (183), bases et construction (87), véhicules (56), incendies (53), énergie (46). Dans 30 effets, un second anneau atténué apparaît après 0,16 s. Huit effets de balises reçoivent un halo. Ni cadence ni plafond des émetteurs existants ne sont augmentés. Les durées prolongées et les couches supplémentaires peuvent augmenter la charge graphique.
+- **V-04** — Variante de fumée légère reconstruite localement, fixée au point de l’incendie du stade suivant. Sept modèles concernés (Warthog, Gremlin, Rhino, Ghost, Wraith, Banshee, Vampire). Seuils et disparition après réparation à vérifier.
+- **Réglages** — Intensité de 0 à 100. À 0, aucun fichier du module. Pour alléger, essayer 55, désactiver le balisage et les particules prolongées. Chaque famille est désactivable. Les ressources sont produites chez le joueur par `tools/hwtools/remaster.py`. Aucun fichier graphique du jeu dans le dépôt.
+- **Contrôles** — 42 tests réussis, aucune nouvelle référence cassée selon le validateur. Reconstruction depuis les archives Steam identique sur les 900 fichiers. Par rapport aux quatre modules précédents, 451 fichiers graphiques ajoutés et 449 fichiers inchangés. Présence du module et de son code vérifiée dans l’installateur. Profil allégé compilé. Aucun test de rendu ou de performance en jeu à ce stade.
+- **Suite** — T-21 à T-31 en fin de série. Vérifier la priorité des fichiers libres sur les ressources compilées et les éclairages précalculés avant d’étendre le rendu. Poursuivre S-01/S-02, E-03, les textures et les décors animés. Pas de ray tracing.
+
+### Préparation audiovisuelle en v0.31.0
+
+Cette étape ajoute un outil de diagnostic et précise le périmètre. Aucun changement de rendu ou de musique dans le jeu.
 
 - **S-01 / S-02 en cours** — `.venv\Scripts\python.exe tools/audio_inventory.py --search skyline` lit les index locaux sans extraire de média. Résultats et limites en annexe C.
 - **Suite audio** — Identifier les événements musicaux de Halo Wars, relier les segments musicaux d’ODST aux scènes et valider à l’écoute un premier extrait. Tester une transition réversible, puis mesurer les coupures, les répétitions et le volume par rapport aux dialogues.
@@ -189,16 +200,16 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 
 | ID | Tâche | Cahier | Statut |
 |---|---|---|---|
-| V-01 | Explosions, impacts, fumée, poussière, débris, effets énergétiques (`.pfx`) | §2.2 | ⬜ |
-| V-02 | Éclairages et ombres (`.lgt`, réglages de rendu) | §2.2, §2.3 | ⬜ |
+| V-01 | Explosions, impacts, fumée, poussière, débris, effets énergétiques (`.pfx`) | §2.2 | 🔧 |
+| V-02 | Éclairages et ombres (`.lgt`, réglages de rendu) | §2.2, §2.3 | 🔧 |
 | V-03 | Pipeline de modèles 3D (UGX et UAX ↔ Blender) | §5 | ❓ |
-| V-04 | Dégâts visibles et destruction évolutive | §2.2 | ❓ |
+| V-04 | Dégâts visibles et destruction évolutive | §2.2 | 🔧 |
 | V-05 | Animations plus variées, réactions aux impacts | §2.4 | ❓ |
 | V-06 | Post-traitement optionnel (ReShade) | §2.2 | ⬜ |
 | V-07 | Environnements plus naturels, végétation plus dense | §2.3 | ❓ |
 | V-08 | Textures améliorées | §2.2 | ❓ |
-| V-09 | Effets des armes : plasma, projectiles, explosions Covenant | §2.2 | ⬜ |
-| V-10 | Effets des capacités spéciales et des pouvoirs des commandants | §2.2 | ⬜ |
+| V-09 | Effets des armes : plasma, projectiles, explosions Covenant | §2.2 | 🔧 |
+| V-10 | Effets des capacités spéciales et des pouvoirs des commandants | §2.2 | 🔧 |
 | V-11 | Interactions avec l'environnement | §2.3 | ❓ |
 | V-12 | Sentiment de bataille à grande échelle | §2.3, §2.4 | ⬜ |
 | V-13 | Destructions et événements environnementaux | §2.3 | ❓ |
@@ -248,7 +259,7 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
-| Q-01 | Tests automatiques et liste de tests en jeu | 🔧 | 36 tests automatiques (`tests/`) ; tests en jeu ci-dessous |
+| Q-01 | Tests automatiques et liste de tests en jeu | 🔧 | 42 tests automatiques (`tests/`) ; tests en jeu ci-dessous |
 | Q-02 | Compatibilité multijoueur | ❓ | |
 | Q-03 | Identité visuelle et page de présentation | ⬜ | |
 | Q-04 | Versions publiques | ⬜ | |
@@ -288,6 +299,10 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 | T-25 | Construire deux stations. Lancer Soins intensifs sur une seule, vérifier coût, temps, PV, maintien du second menu et disparition des deux recherches sur la première. Tester Soins étendus sur la seconde et comparer débit et rayon. | R-13 | Prêt à tester |
 | T-26 | Comparer les deux Mégatourelles spécialisées sur des ennemis groupés puis lointains. Vérifier l’exclusivité même en essayant de mettre les deux recherches en file. Démolir et reconstruire pour retrouver les choix. | R-13 | Prêt à tester |
 | T-27 | Comparer Bastion et Poste de veille (PV, brouillard de guerre, maintien du bouclier pendant la transformation). Tester aussi le réglage de désactivation des recherches et la conservation de la démolition. | R-13 | Prêt à tester |
+| T-28 | Comparer Blood Gulch, Frozen Valley et Exile à caméra identique, module actif puis désactivé. Examiner les ombres, les couleurs des joueurs, le relief et le balisage des départs. | V-02 | Prêt à tester |
+| T-29 | Observer la construction des deux factions, les balises, la poussière des Warthogs, le plasma, les impacts lourds et le faisceau du Scarab. Vérifier que les cercles restent visibles. | V-01, V-09, V-10 | Prêt à tester |
+| T-30 | Endommager puis réparer un Warthog et un Ghost. Vérifier la fumée avant les flammes et sa disparition après réparation, destruction et changement de partie. | V-04 | Prêt à tester |
+| T-31 | Comparer grande bataille en 3v3 avec les réglages par défaut, allégés puis désactivés. Relever fluidité, scintillement et stabilité. Vérifier aussi les effets partagés en campagne. | V-16 | Prêt à tester |
 
 ---
 

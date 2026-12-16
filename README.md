@@ -1,5 +1,14 @@
 # HALO WARS — Community Overhaul & Restoration Project
 
+## Remaster visuel — 0.32.0
+
+Dans l’installateur, choisir **Remaniée** et vérifier la case **Remaster visuel — éclairage et effets** avant d’installer ou de mettre à jour. Les anciennes sélections personnalisées peuvent conserver le module décoché. L’installation est cumulative. Aucune installation de MCC requise.
+
+Pour découvrir le rendu, comparer Blood Gulch et Frozen Valley. Observer l’éclairage au départ, les balises du QG, la construction, la poussière des véhicules et les effets de combat. Les réglages de lumière sont propres à l’escarmouche. Les effets communs concernent aussi la campagne. Rendu et performances à confirmer en jeu.
+
+Dans **Réglages…**, commencer à 100. Pour un rendu plus léger, choisir 55 et décocher les particules prolongées et le balisage. Réinstaller après chaque changement. Pour rétablir les graphismes d’origine tout en conservant les autres modules, décocher le remaster et mettre à jour.
+
+
 Mod pour Halo Wars: Definitive Edition. Cahier des charges : [projet mod Halo Wars.md](projet%20mod%20Halo%20Wars.md).
 Avancement et feuille de route : **[PLAN.md](PLAN.md)**. Formats rétro-ingénierés : [docs/formats.md](docs/formats.md). Troupes : [docs/integration-troupes.md](docs/integration-troupes.md).
 

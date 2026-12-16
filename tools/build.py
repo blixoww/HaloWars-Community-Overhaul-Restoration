@@ -113,6 +113,19 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
                 work[_key(rel)] = (rel, source.read(rel))
                 origin[_key(rel)] = mod.id
                 touched += 1
+        if mod.id == "remaster":
+            from hwtools.remaster import appliquer
+
+            def enregistrer_visuel(rel, tree):
+                nonlocal touched
+                work[_key(rel)] = (rel, tree)
+                origin[_key(rel)] = mod.id
+                touched += 1
+
+            try:
+                appliquer(source, settings, source.particles(), get_tree, enregistrer_visuel)
+            except (ValueError, ET.ParseError, OSError) as exc:
+                raise BuildError(f"Remaster visuel : {exc}") from exc
         for pf in mod.patches:
             try:
                 for target, ops in parse_patch_file(pf.read_text("utf-8"), settings):

@@ -25,6 +25,10 @@ class DirSource:
         self.root = Path(root)
         self.name = self.root.name
 
+    def particles(self):
+        return sorted(p.relative_to(self.root).as_posix().lower()
+                      for p in (self.root / "art/effects").rglob("*.pfx") if p.is_file())
+
     def exists(self, rel: str) -> bool:
         return (self.root / rel).is_file()
 
@@ -57,6 +61,9 @@ class EraSource:
         arc, e, xmb = self._index[rel.replace("\\", "/").lower()]
         data = arc.read(e)
         return xmb_to_xml(data) if xmb else data
+
+    def particles(self):
+        return sorted(p for p in self._index if p.startswith("art/effects/") and p.endswith(".pfx"))
 
     def close(self) -> None:
         for a in self._archives:

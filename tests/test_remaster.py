@@ -1,0 +1,93 @@
+"""Vérifications du remaster, y compris les ressources partagées avec la campagne."""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from build import build
+from hwtools.remaster import CARTES, PALETTES, eclairage, famille, FUMEE
+
+VANILLA = ROOT / "_vanilla"
+
+
+class Reglages(unittest.TestCase):
+    def test_palettes(self):
+        noms = [nom for cartes in CARTES.values() for nom in cartes]
+        self.assertEqual(len(set(noms)), 18)
+        self.assertEqual(len(noms), 18)
+        for palette in PALETTES:
+            root = ET.fromstring("<lightSet><sunUnitColor>253,7,0</sunUnitColor>"
+                                 "<sunInclination>70</sunInclination><sunRotation>37</sunRotation></lightSet>")
+            eclairage(root, palette, 1)
+            self.assertTrue(all(0 <= int(c) <= 255 for c in root.findtext("sunUnitColor").split(",")))
+            self.assertEqual(root.findtext("sunRotation"), "37")
+            self.assertGreaterEqual(float(root.findtext("sunInclination")), 57)
+
+    def test_exclusions(self):
+        for p in ("art/ui/test.pfx", "art/effects/impacts/target.pfx", "art/effects/impacts/placement.pfx",
+                  "art/effects/vehicle_fx/unsc/cinematic_dust.pfx", "data/objects.xml"):
+            self.assertIsNone(famille(p))
+        self.assertEqual(famille("art/effects/projectiles/plasma/test.pfx"), "energie")
+
+
+@unittest.skipUnless((VANILLA / "_index.json").exists(), "extraction du jeu requise")
+class Rendu(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(temp.cleanup)
+        cls.folder = Path(temp.name)
+        cls.out = cls.folder / "on"
+        build(["remaster"], cls.out, VANILLA, {}, log=lambda *_: None)
+
+    def test_neutre(self):
+        for options in ({"intensite": 0}, dict.fromkeys(
+                "ambiance balisage chantiers moteurs energie impacts incendies degats".split(), False)):
+            res = build(["remaster"], self.folder / "off", VANILLA, {"remaster": options},
+                        log=lambda *_: None, out_guard=self.folder)
+            self.assertEqual(res["fichiers"], {})
+
+    def test_cartes(self):
+        cartes = list(self.out.rglob("*.gls"))
+        self.assertEqual(len(cartes), 18)
+        for p in cartes:
+            src = VANILLA / p.relative_to(self.out)
+            scene = ET.parse(src.with_suffix(".scn"))
+            old, new = ET.parse(src), ET.parse(p)
+            self.assertNotEqual(old.findtext("sunUnitColor"), new.findtext("sunUnitColor"))
+            self.assertEqual(old.findtext("sunRotation"), new.findtext("sunRotation"))
+            lights = [x for x in new.findall("Light") if x.findtext("Name").startswith("CORP_")]
+            self.assertEqual(len(lights), 2 * len(scene.findall("Positions/Position")))
+            self.assertTrue(all(x.findtext("Shadows") == "false" for x in lights))
+
+    def test_limites(self):
+        self.assertTrue(all(p.suffix in (".pfx", ".gls", ".dmg") for p in self.out.rglob("*") if p.is_file()))
+        extras = set()
+        for p in (self.out / "art/effects").rglob("*.pfx"):
+            src = VANILLA / p.relative_to(self.out)
+            if p.relative_to(self.out / "art").as_posix() == FUMEE + ".pfx":
+                continue  # Nouvelle ressource vérifiée dans test_degats
+            a, b = ET.parse(src).getroot(), ET.parse(p).getroot()
+            self.assertIn(len(b) - len(a), (0, 1))
+            for x, y in zip(a, b):
+                for tag in ("MaxParticles", "EmissionRate", "Loop"):
+                    self.assertEqual(x.findtext("EmitterData/" + tag), y.findtext("EmitterData/" + tag))
+            if len(b) > len(a):
+                extras.add(b[-1].get("Name"))
+                self.assertLessEqual(int(b[-1].findtext("EmitterData/MaxParticles")), 2)
+        self.assertEqual(extras, {"CORP_Echo", "CORP_Halo"})
+
+    def test_degats(self):
+        fichiers = list(self.out.rglob("*.dmg"))
+        self.assertEqual(len(fichiers), 7)
+        for p in fichiers:
+            events = ET.parse(p).findall("percentagebased/event")
+            action = events[1].find("action")
+            self.assertEqual(action.text, events[2].find("action[@type='attachparticle']").text)
+            self.assertEqual(action.get("effect").replace("\\", "/"), FUMEE)
+        smoke = ET.parse(self.out / ("art/" + FUMEE + ".pfx")).getroot()
+        self.assertEqual([x.get("Name") for x in smoke], ["smoke"])
+        self.assertEqual(smoke.findtext("ParticleEmitter/EmitterData/MaxParticles"), "10")
