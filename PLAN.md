@@ -6,16 +6,22 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle : 0.29.0** — édition unique « Remaniée » : modules `forces-speciales` 0.12.0, `batiments` 0.2.0, `conditions-victoire` 0.6.1, `regles-partie` 0.2.0, partie native `version.dll` (couleurs).
+**Version actuelle : 0.30.0** — édition unique « Remaniée » : modules `forces-speciales` 0.12.0, `batiments` 0.3.0, `conditions-victoire` 0.6.1, `regles-partie` 0.2.0, partie native `version.dll` (couleurs).
 
 ---
 
-## Point de reprise du 16/12/2026 — v0.29.0
+## Point de reprise du 16/12/2026 — v0.30.0
+
+- **G-04 / R-13, lot 3 🧪** — Générateur blindé Covenant en case 4 des emplacements ordinaires. Valeurs provisoires de 450 ravitaillements, niveau 2, 45 s et 10 000 PV. Activation et coût indépendants. Modèle et icône du générateur standard (case 3, 5 000 PV). Pas d’ajout à la liste de construction de l’IA.
+- La variante garde le bouclier de base existant. Seul le générateur est blindé. Sa tactique distincte fixe `DeflectTimeout` à 20 au lieu de 30. L’effet exact du délai et le cumul restent à mesurer (T-24).
+- **Vérifié** — 32 tests réussis, dont les huit combinaisons d’activation des trois bâtiments. Le générateur et le bouclier d’origine sont inchangés. Validation sans nouvelle référence cassée. Les huit cases Covenant sont distinctes dans la compilation et l’export manuel. Installateur local généré.
+- **Suite** — Améliorations de bâtiments (R-13), puis étude des murs et de la pose libre (E-03). Essais en jeu T-21 à T-24 groupés en fin de série.
+
+### Lot précédent — v0.29.0
 
 - **R-04 / G-04, lot 2 🧪** — Case 0 des emplacements de bâtiment ordinaires. Station de soin UNSC (350, niveau 2, 35 s) et Mégatourelle Covenant (800, niveau 3, 60 s). Coûts provisoires et activation indépendante dans l’installeur. Les mini-bases et les listes de construction de l’IA restent inchangées pour ce lot.
 - La station reprend le soin de zone de l’aiguille Forerunner, sans renfort. La Mégatourelle utilise une attaque automatique au sol avec le projectile du Wraith. Le pouvoir manuel de campagne `CovUnitMegaTurret` n’a pas de définition dans `data/powers.xml`. Les tactiques du mod sont isolées dans des fichiers distincts.
 - **Vérifié** — 32 tests réussis, dont les quatre combinaisons d’activation. Aucune nouvelle référence cassée selon le validateur. Objets sources et générateur de bouclier d’origine inchangés dans l’édition compilée. Installateur et export manuel générés localement. Aucune validation en partie à ce stade.
-- **Suite** — T-21 à T-23, puis étudier une variante de bouclier distincte du générateur Covenant déjà en case 3. Case 4 disponible pour R-10. Poursuivre avec les améliorations de bâtiments (R-13), puis étudier les murs et la pose libre (E-03).
 
 ## Décisions de l'utilisateur (périmètre arrêté)
 
@@ -99,9 +105,9 @@ Troupes et véhicules : **liste close** (voir décisions). Liste complète et co
 | R-21 | Troupes reprises du mod All The Units | §5.1 | 🧪 | `tools/import_atu.py` reprend objets, escouades, tactiques, modèles, animations, effets et textures absents du jeu (sans jamais remplacer un fichier du jeu). Icônes personnalisées (`hud_menu`), **cercles de sélection au sol** repris de l'unité d'origine (`hud_decal`, v0.27.0). Tests automatiques : sortie du bâtiment, sélection, tir, modèles et pièces attachées. T-12, T-20 |
 | R-04 | Bâtiments de campagne, structures constructibles | §5.2 | 🔧 | **Lot 1, tourelles (v0.28.0, module `batiments`, `tools/gen_batiments.py`)** : choix sur les emplacements de tourelles de la base (cases 1-3 de leur menu, la tourelle du jeu reste en 0). UNSC : Mitrailleuse lourde (anti-infanterie, 250), Canon lourd (anti-véhicule, 300), Tourelle rebelle (légère, 125, 15 s) ; Covenant : Tourelle Spectre (plasma, 200). Copies de la tourelle du jeu de la faction (emplacement, obstruction, barre de vie, améliorations « tourelles » de la base) avec le modèle, les armes et les points d'arme de la tourelle source ; campagne intacte. L'IA les construit (une de chaque après sa tourelle standard, listes de construction). T-21. **Ordre retenu par l'utilisateur (16/12/2026)** : tourelles, puis bâtiments de base (cases 0 et 4 du menu de construction : Mégatourelle Covenant, station de soin, bouclier…), puis améliorations (R-13), puis murs d'énergie / pose libre (E-03) |
 | R-05 | Capacités exclusives à la campagne | §5.3 | ⬜ | Après l'inventaire des capacités (F-06) |
-| R-10 | Bâtiments-catégories (emplacements 0 et 4 du menu de construction) | §6.1 | ⬜ | Deux accès directs en case 0 (lot 2). Sous-menus à étudier si les cases disponibles ne suffisent plus. |
+| R-10 | Bâtiments-catégories (emplacements 0 et 4 du menu de construction) | §6.1 | ⬜ | Accès directs en case 0 des deux factions et en case 4 Covenant. Sous-menus à étudier si les cases disponibles ne suffisent plus. |
 | R-12 | Objets et éléments interactifs de la campagne | §5.2 | ⬜ | |
-| R-13 | Variantes de bâtiments et d'améliorations | §5.2 | ⬜ | Bâtiments uniquement (pas de nouvelles troupes) |
+| R-13 | Variantes de bâtiments et d'améliorations | §5.2 | 🔧 | Générateur blindé (T-24). Améliorations à développer. |
 | R-14 | Mécaniques abandonnées ou inutilisées présentes dans les fichiers | §5.3 | ❓ | |
 | R-15 | Fonctionnalités des démos E3 2007 et 2008 | §5.3, §10 | ❓ | Annexe A (hors unités) |
 | R-16 | Module « Mercenaires » (rebelles recrutables) | §5.1, §6.2 | ⛔ | Nouvelles troupes : hors périmètre |
@@ -114,7 +120,7 @@ Troupes et véhicules : **liste close** (voir décisions). Liste complète et co
 | G-01 | Réglages de ressources, vitesses, population, coûts | §4.2 | ⛔ | Retiré à la demande de l'utilisateur (v0.26.0) |
 | G-02 | Couleur de l'armée du joueur et de chaque IA | §4.1 | 🧪 | Ligne « Couleur : … » du menu de chaque emplacement du salon (DLL native, `docs/natif.md`) ; couleurs de la faction seulement, jamais deux fois la même, bordeaux réservé aux rebelles. T-10 |
 | G-03 | Nouvelles unités, variantes et spécialisations | §6.3 | ⛔ | Liste de troupes close |
-| G-04 | Nouveaux bâtiments, spécialisations, défenses de base | §6.1 | 🔧 | Tourelles (lot 1), station de soin et Mégatourelle (lot 2, T-22 et T-23). Suite dans le point de reprise. |
+| G-04 | Nouveaux bâtiments, spécialisations, défenses de base | §6.1 | 🔧 | Tourelles (lot 1), station de soin et Mégatourelle (lot 2, T-22 et T-23), générateur blindé (lot 3, T-24). Suite dans le point de reprise. |
 | G-05 | Économie : nouvelles ressources, entretien, revenus | §6.2 | ⛔ | Pas de modification de l'économie (décision du 16/12/2026) |
 | G-06 | Équilibrage : statistiques, coûts, rapports de force | §6.4 | ⬜ | Des troupes du mod, d'après les tests en jeu (avec R-09) ; pas de réglage global de combat |
 | G-07 | Assouplir les restrictions de construction | §6.1 | ❓ | Voir E-03 |
@@ -256,6 +262,7 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 | T-21 | Tourelles : sur un emplacement de tourelle, cases 1-3 (UNSC) ou 1 (Covenant) ; construction, modèle visible, tir (mitrailleuse contre l'infanterie, canon contre les véhicules), améliorations de tourelle de la base appliquées ; une IA en construit | R-04 | Prêt à tester |
 | T-22 | Station UNSC en case 0 au niveau 2. Vérifier coût, icône, modèle, sélection, soin des alliés blessés à proximité, absence de soin ennemi, démolition et réutilisation de la case. | R-04 | Prêt à tester |
 | T-23 | Mégatourelle Covenant en case 0 au niveau 3. Vérifier coût, modèle, tirs automatiques répétés sur cibles terrestres, exclusion des aéronefs, absence de dégâts alliés, interaction avec le bouclier et démolition. | R-04 | Prêt à tester |
+| T-24 | Comparer le générateur standard (case 3) et le blindé (case 4, niveau 2) sur deux bases identiques. Vérifier les PV, mesurer le retour du bouclier après rupture, puis tester les deux ensemble et démolir le blindé. Vérifier que le standard continue de fonctionner. | R-13 | Prêt à tester |
 
 ---
 

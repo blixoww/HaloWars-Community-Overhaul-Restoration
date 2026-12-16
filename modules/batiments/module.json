@@ -1,8 +1,8 @@
 {
   "id": "batiments",
   "nom": "Bâtiments et défenses",
-  "description": "Défenses sur les emplacements de tourelle et bâtiments de base en case 0 (station de soin UNSC et Mégatourelle Covenant). Chaque option peut être désactivée séparément.",
-  "version": "0.2.0",
+  "description": "Défenses sur les emplacements de tourelle et bâtiments de base (station de soin UNSC ou Mégatourelle Covenant en case 0, générateur blindé Covenant en case 4). Chaque option peut être désactivée séparément.",
+  "version": "0.3.0",
   "ordre": 85,
   "dependances": [],
   "incompatibilites": [],
@@ -81,6 +81,18 @@
       "min": 0,
       "max": 5000,
       "description": "Mégatourelle : coût (ravitaillement)"
+    },
+    "activer_bouclier": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Générateur blindé constructible"
+    },
+    "cout_bouclier": {
+      "type": "int",
+      "defaut": 450,
+      "min": 0,
+      "max": 5000,
+      "description": "Générateur blindé : coût (ravitaillement)"
     }
   }
 }

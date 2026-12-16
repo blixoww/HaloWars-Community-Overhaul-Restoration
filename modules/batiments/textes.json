@@ -46,5 +46,13 @@
  "62012": {
   "fr": "Bombarde automatiquement les ennemis au sol. Ne vise pas les aéronefs.",
   "en": "Automatically bombards ground enemies. Cannot target aircraft."
+ },
+ "62013": {
+  "fr": "GÉNÉRATEUR BLINDÉ",
+  "en": "ARMORED SHIELD GENERATOR"
+ },
+ "62014": {
+  "fr": "Protège la base. Le générateur possède deux fois plus de points de vie que le modèle standard.",
+  "en": "Protects the base. The generator has twice the health of the standard model."
  }
 }

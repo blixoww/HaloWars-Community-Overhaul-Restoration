@@ -59,6 +59,12 @@
    "position": 0, "cout": 800, "niveau": 3, "temps": 60, "pv": 15000,
    "nom": ["MÉGATOURELLE", "MEGA TURRET"],
    "desc": ["Bombarde automatiquement les ennemis au sol. Ne vise pas les aéronefs.", "Automatically bombards ground enemies. Cannot target aircraft."]
+  },
+  "bouclier": {
+   "faction": "cov", "source": "cov_bldg_shieldGen_01", "base": "cov_bldg_shieldGen_01",
+   "position": 4, "cout": 450, "niveau": 2, "temps": 45, "pv": 10000,
+   "nom": ["GÉNÉRATEUR BLINDÉ", "ARMORED SHIELD GENERATOR"],
+   "desc": ["Protège la base. Le générateur possède deux fois plus de points de vie que le modèle standard.", "Protects the base. The generator has twice the health of the standard model."]
   }
  }
 }

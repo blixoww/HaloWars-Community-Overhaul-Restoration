@@ -168,6 +168,7 @@ def main() -> int:
         HEADER + "<Patches>" + patch("data/objects.xml", obj + socket) + patch("data/techs.xml", techs)
         + "".join(ajout(c, l) for c, l in {**hud, **decal}.items() if l) + "".join(ia_ops) + "\n</Patches>\n", "utf-8")
     bases = []
+    cases = set()
     for cle, t in spec["bases"].items():
         faction = t["faction"]
         src = objets[t["source"].lower()]
@@ -176,8 +177,9 @@ def main() -> int:
         chemin = "Object" + q(nom)
         emplacement = f"{faction}_bldg_socket_01"
         pos = t["position"]
-        if objets[emplacement].find(f"Command[@Position='{pos}']") is not None:
+        if (emplacement, pos) in cases or objets[emplacement].find(f"Command[@Position='{pos}']") is not None:
             raise ValueError(f"{emplacement} : case {pos} déjà occupée")
+        cases.add((emplacement, pos))
         # La station hérite du comportement de construction UNSC, jamais du statut neutre de l'aiguille.
         retirer = ["Command", "RoleTextID", "PrereqTextID", "Cost", "Tactics"]
         if cle == "soin":
@@ -187,7 +189,7 @@ def main() -> int:
         if cle == "soin":
             ops.append(f'    <Add parent="{chemin}"><Visual>{src.findtext("Visual")}</Visual>'
                        f'<PickRadius>{src.findtext("PickRadius")}</PickRadius><PickOffset>{src.findtext("PickOffset")}</PickOffset></Add>')
-        else:
+        elif cle == "megatourelle":
             ops.append(f'    <Set path="{chemin}/LOS">95</Set>')
             ops.append(f'    <Add parent="{chemin}"><ShieldType>cov_bldg_shieldMed_01</ShieldType></Add>')
         menu = f"art/ui/flash/hud/hud_menu/hud_menu_{faction}.xml"

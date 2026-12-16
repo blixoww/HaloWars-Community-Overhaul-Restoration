@@ -31,4 +31,8 @@
       </TargetRule>
     </Replace>
   </Patch>
+  <!-- Même bouclier de base que le générateur standard. Seul le délai de cette variante change. -->
+  <Patch target="data/tactics/corp_bldg_bouclier_01.tactics" source="data/tactics/cov_bldg_shieldGen_01.tactics" si="activer_bouclier">
+    <Set path="Action/DeflectTimeout">20</Set>
+  </Patch>
 </Patches>
