@@ -6,9 +6,16 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle : 0.28.0** — édition unique « Remaniée » : modules `forces-speciales` 0.12.0, `batiments` 0.1.0, `conditions-victoire` 0.6.1, `regles-partie` 0.2.0, partie native `version.dll` (couleurs).
+**Version actuelle : 0.29.0** — édition unique « Remaniée » : modules `forces-speciales` 0.12.0, `batiments` 0.2.0, `conditions-victoire` 0.6.1, `regles-partie` 0.2.0, partie native `version.dll` (couleurs).
 
 ---
+
+## Point de reprise du 16/12/2026 — v0.29.0
+
+- **R-04 / G-04, lot 2 🧪** — Case 0 des emplacements de bâtiment ordinaires. Station de soin UNSC (350, niveau 2, 35 s) et Mégatourelle Covenant (800, niveau 3, 60 s). Coûts provisoires et activation indépendante dans l’installeur. Les mini-bases et les listes de construction de l’IA restent inchangées pour ce lot.
+- La station reprend le soin de zone de l’aiguille Forerunner, sans renfort. La Mégatourelle utilise une attaque automatique au sol avec le projectile du Wraith. Le pouvoir manuel de campagne `CovUnitMegaTurret` n’a pas de définition dans `data/powers.xml`. Les tactiques du mod sont isolées dans des fichiers distincts.
+- **Vérifié** — 32 tests réussis, dont les quatre combinaisons d’activation. Aucune nouvelle référence cassée selon le validateur. Objets sources et générateur de bouclier d’origine inchangés dans l’édition compilée. Installateur et export manuel générés localement. Aucune validation en partie à ce stade.
+- **Suite** — T-21 à T-23, puis étudier une variante de bouclier distincte du générateur Covenant déjà en case 3. Case 4 disponible pour R-10. Poursuivre avec les améliorations de bâtiments (R-13), puis étudier les murs et la pose libre (E-03).
 
 ## Décisions de l'utilisateur (périmètre arrêté)
 
@@ -92,7 +99,7 @@ Troupes et véhicules : **liste close** (voir décisions). Liste complète et co
 | R-21 | Troupes reprises du mod All The Units | §5.1 | 🧪 | `tools/import_atu.py` reprend objets, escouades, tactiques, modèles, animations, effets et textures absents du jeu (sans jamais remplacer un fichier du jeu). Icônes personnalisées (`hud_menu`), **cercles de sélection au sol** repris de l'unité d'origine (`hud_decal`, v0.27.0). Tests automatiques : sortie du bâtiment, sélection, tir, modèles et pièces attachées. T-12, T-20 |
 | R-04 | Bâtiments de campagne, structures constructibles | §5.2 | 🔧 | **Lot 1, tourelles (v0.28.0, module `batiments`, `tools/gen_batiments.py`)** : choix sur les emplacements de tourelles de la base (cases 1-3 de leur menu, la tourelle du jeu reste en 0). UNSC : Mitrailleuse lourde (anti-infanterie, 250), Canon lourd (anti-véhicule, 300), Tourelle rebelle (légère, 125, 15 s) ; Covenant : Tourelle Spectre (plasma, 200). Copies de la tourelle du jeu de la faction (emplacement, obstruction, barre de vie, améliorations « tourelles » de la base) avec le modèle, les armes et les points d'arme de la tourelle source ; campagne intacte. L'IA les construit (une de chaque après sa tourelle standard, listes de construction). T-21. **Ordre retenu par l'utilisateur (16/12/2026)** : tourelles, puis bâtiments de base (cases 0 et 4 du menu de construction : Mégatourelle Covenant, station de soin, bouclier…), puis améliorations (R-13), puis murs d'énergie / pose libre (E-03) |
 | R-05 | Capacités exclusives à la campagne | §5.3 | ⬜ | Après l'inventaire des capacités (F-06) |
-| R-10 | Bâtiments-catégories (emplacements 0 et 4 du menu de construction) | §6.1 | ⬜ | Seulement pour de nouveaux bâtiments (G-04) |
+| R-10 | Bâtiments-catégories (emplacements 0 et 4 du menu de construction) | §6.1 | ⬜ | Deux accès directs en case 0 (lot 2). Sous-menus à étudier si les cases disponibles ne suffisent plus. |
 | R-12 | Objets et éléments interactifs de la campagne | §5.2 | ⬜ | |
 | R-13 | Variantes de bâtiments et d'améliorations | §5.2 | ⬜ | Bâtiments uniquement (pas de nouvelles troupes) |
 | R-14 | Mécaniques abandonnées ou inutilisées présentes dans les fichiers | §5.3 | ❓ | |
@@ -107,7 +114,7 @@ Troupes et véhicules : **liste close** (voir décisions). Liste complète et co
 | G-01 | Réglages de ressources, vitesses, population, coûts | §4.2 | ⛔ | Retiré à la demande de l'utilisateur (v0.26.0) |
 | G-02 | Couleur de l'armée du joueur et de chaque IA | §4.1 | 🧪 | Ligne « Couleur : … » du menu de chaque emplacement du salon (DLL native, `docs/natif.md`) ; couleurs de la faction seulement, jamais deux fois la même, bordeaux réservé aux rebelles. T-10 |
 | G-03 | Nouvelles unités, variantes et spécialisations | §6.3 | ⛔ | Liste de troupes close |
-| G-04 | Nouveaux bâtiments, spécialisations, défenses de base | §6.1 | 🔧 | Défenses : tourelles (R-04, lot 1). Suite : bâtiments de base (R-10), améliorations (R-13) |
+| G-04 | Nouveaux bâtiments, spécialisations, défenses de base | §6.1 | 🔧 | Tourelles (lot 1), station de soin et Mégatourelle (lot 2, T-22 et T-23). Suite dans le point de reprise. |
 | G-05 | Économie : nouvelles ressources, entretien, revenus | §6.2 | ⛔ | Pas de modification de l'économie (décision du 16/12/2026) |
 | G-06 | Équilibrage : statistiques, coûts, rapports de force | §6.4 | ⬜ | Des troupes du mod, d'après les tests en jeu (avec R-09) ; pas de réglage global de combat |
 | G-07 | Assouplir les restrictions de construction | §6.1 | ❓ | Voir E-03 |
@@ -213,7 +220,7 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
-| Q-01 | Tests automatiques et liste de tests en jeu | 🔧 | 29 tests unitaires (`tests/`) ; tests en jeu ci-dessous |
+| Q-01 | Tests automatiques et liste de tests en jeu | 🔧 | 32 tests automatiques (`tests/`) ; tests en jeu ci-dessous |
 | Q-02 | Compatibilité multijoueur | ❓ | |
 | Q-03 | Identité visuelle et page de présentation | ⬜ | |
 | Q-04 | Versions publiques | ⬜ | |
@@ -247,6 +254,8 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 | T-19 | Menu Soutien du QG (3 niveaux, deux factions) : ouverture, retour au bon niveau ; une amélioration de la base en cours ne régresse pas | R-18 | Prêt à tester |
 | T-20 | Cercles de sélection : même cercle au sol que la troupe du jeu équivalente | R-21 | Prêt à tester |
 | T-21 | Tourelles : sur un emplacement de tourelle, cases 1-3 (UNSC) ou 1 (Covenant) ; construction, modèle visible, tir (mitrailleuse contre l'infanterie, canon contre les véhicules), améliorations de tourelle de la base appliquées ; une IA en construit | R-04 | Prêt à tester |
+| T-22 | Station UNSC en case 0 au niveau 2. Vérifier coût, icône, modèle, sélection, soin des alliés blessés à proximité, absence de soin ennemi, démolition et réutilisation de la case. | R-04 | Prêt à tester |
+| T-23 | Mégatourelle Covenant en case 0 au niveau 3. Vérifier coût, modèle, tirs automatiques répétés sur cibles terrestres, exclusion des aéronefs, absence de dégâts alliés, interaction avec le bouclier et démolition. | R-04 | Prêt à tester |
 
 ---
 

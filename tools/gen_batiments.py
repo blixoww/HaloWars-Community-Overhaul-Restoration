@@ -10,6 +10,7 @@ La source n'est pas modifiée : la campagne reste intacte.
 Écrit, dans modules/batiments/ :
   patches/10-tourelles.xml  objets, menu des emplacements de tourelles, activation et améliorations (techs),
                             icônes et cercles de sélection, listes de construction de l'IA ;
+  patches/20-bases.xml  bâtiments de base et accès par faction (tactiques dans 30-tactiques.xml) ;
   textes.json, module.json (réglages activer_<tourelle>, cout_<tourelle>), copies.txt.
 """
 from __future__ import annotations
@@ -61,12 +62,8 @@ def main() -> int:
     textes, reglages, modeles = {}, {}, []
     obj, socket, techs, hud, decal, ia = [], [], [], {}, {}, {}
 
-    for cle, t in spec["tourelles"].items():
-        fac = FACTIONS[t["faction"]]
-        src = objets[t["source"].lower()]
-        base = objets[fac["tourelle"].lower()]
-        nom = f"corp_bldg_{cle}_01"
-        si = f'si="activer_{cle}"'
+    def enregistrer(cle, t, src):
+        nonlocal txt
         n_id, d_id = txt, txt + 1
         txt += 2
         textes[str(n_id)] = {"fr": t["nom"][0], "en": t["nom"][1]}
@@ -75,6 +72,15 @@ def main() -> int:
         reglages[f"cout_{cle}"] = {"type": "int", "defaut": t["cout"], "min": 0, "max": 5000,
                                    "description": f"{t['nom'][0].capitalize()} : coût (ravitaillement)"}
         modeles.append((cle, src.findtext("Visual"), src.findtext("Tactics")))
+        return n_id, d_id
+
+    for cle, t in spec["tourelles"].items():
+        fac = FACTIONS[t["faction"]]
+        src = objets[t["source"].lower()]
+        base = objets[fac["tourelle"].lower()]
+        nom = f"corp_bldg_{cle}_01"
+        si = f'si="activer_{cle}"'
+        n_id, d_id = enregistrer(cle, t, src)
 
         retirer = [f'    <Remove path="Object{q(nom)}/{tag}" all="true" optional="true" />'
                    for tag in DE_LA_SOURCE + REMPLACES]
@@ -161,12 +167,68 @@ def main() -> int:
     (MOD / "patches" / "10-tourelles.xml").write_text(
         HEADER + "<Patches>" + patch("data/objects.xml", obj + socket) + patch("data/techs.xml", techs)
         + "".join(ajout(c, l) for c, l in {**hud, **decal}.items() if l) + "".join(ia_ops) + "\n</Patches>\n", "utf-8")
+    bases = []
+    for cle, t in spec["bases"].items():
+        faction = t["faction"]
+        src = objets[t["source"].lower()]
+        n_id, d_id = enregistrer(cle, t, src)
+        nom = f"corp_bldg_{cle}_01"
+        chemin = "Object" + q(nom)
+        emplacement = f"{faction}_bldg_socket_01"
+        pos = t["position"]
+        if objets[emplacement].find(f"Command[@Position='{pos}']") is not None:
+            raise ValueError(f"{emplacement} : case {pos} déjà occupée")
+        # La station hérite du comportement de construction UNSC, jamais du statut neutre de l'aiguille.
+        retirer = ["Command", "RoleTextID", "PrereqTextID", "Cost", "Tactics"]
+        if cle == "soin":
+            retirer += ["RallyPoint", "AutoParkingLot", "BuildOffset", "BuildRotation", "PhysicsInfo",
+                        "Visual", "PickRadius", "PickOffset", "Flag[.='ForceAnimRate']"]
+        ops = [f'    <Remove path="{chemin}/{tag}" all="true" optional="true" />' for tag in retirer]
+        if cle == "soin":
+            ops.append(f'    <Add parent="{chemin}"><Visual>{src.findtext("Visual")}</Visual>'
+                       f'<PickRadius>{src.findtext("PickRadius")}</PickRadius><PickOffset>{src.findtext("PickOffset")}</PickOffset></Add>')
+        else:
+            ops.append(f'    <Set path="{chemin}/LOS">95</Set>')
+            ops.append(f'    <Add parent="{chemin}"><ShieldType>cov_bldg_shieldMed_01</ShieldType></Add>')
+        menu = f"art/ui/flash/hud/hud_menu/hud_menu_{faction}.xml"
+        icone = next(x for x in icones(vanilla, menu, t["source"])
+                     if 'type="buildingicon"' in x or 'type="uniticon"' in x)
+        icone = re.sub(r'owner="[^"]*"', f'owner="{nom}"', icone).replace('type="uniticon"', 'type="buildingicon"')
+        bases.append(f"""
+  <Patch target="data/objects.xml" si="activer_{cle}">
+    <Copy path="Object{q(t['base'])}" set-name="{nom}" set-dbid="{dbid}" />
+{chr(10).join(ops)}
+    <Set path="{chemin}/DisplayNameID">{n_id}</Set>
+    <Set path="{chemin}/RolloverTextID">{d_id}</Set>
+    <Set path="{chemin}/Hitpoints">{t['pv']}</Set>
+    <Set path="{chemin}/BuildPoints">{t['temps']}</Set>
+    <Add parent="{chemin}">
+      <Cost ResourceType="Supplies">{{{{cout_{cle}}}}}</Cost>
+      <Cost ResourceType="Power">{t['niveau']}</Cost>
+      <Tactics>{nom}.tactics</Tactics>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object{q(emplacement)}">
+      <Command Type="BuildOther" Position="{pos}" AutoClose="true">{nom}</Command>
+    </Add>
+  </Patch>
+  <Patch target="data/techs.xml" si="activer_{cle}">
+    <Add parent="Tech{q(FACTIONS[faction]['base'])}/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoUnit">{nom}</Target></Effect>
+    </Add>
+  </Patch>
+  <Patch target="{menu}" si="activer_{cle}">
+    <Add parent=".">{icone}</Add>
+  </Patch>""")
+        dbid += 1
+    (MOD / "patches" / "20-bases.xml").write_text(
+        HEADER + "<Patches>" + "".join(bases) + "\n</Patches>\n", "utf-8")
     (MOD / "textes.json").write_text(json.dumps(textes, indent=1, ensure_ascii=False) + "\n", "utf-8")
     mj = json.loads((MOD / "module.json").read_text("utf-8"))
     mj["reglages"] = reglages
     (MOD / "module.json").write_text(json.dumps(mj, indent=2, ensure_ascii=False) + "\n", "utf-8")
     ecrire_copies(vanilla, objets, modeles)
-    print(f"{len(spec['tourelles'])} tourelles -> {MOD}")
+    print(f"{len(spec['tourelles'])} tourelles, {len(bases)} bâtiments de base -> {MOD}")
     return 0
 
 

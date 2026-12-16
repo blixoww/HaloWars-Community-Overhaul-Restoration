@@ -1,0 +1,73 @@
+<!-- Généré par tools/gen_batiments.py depuis conception.json : ne pas modifier à la main -->
+<Patches>
+  <Patch target="data/objects.xml" si="activer_soin">
+    <Copy path="Object[@name='unsc_bldg_fieldArmory_01']" set-name="corp_bldg_soin_01" set-dbid="10105" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/Command" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/RoleTextID" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/PrereqTextID" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/Cost" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/Tactics" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/RallyPoint" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/AutoParkingLot" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/BuildOffset" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/BuildRotation" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/PhysicsInfo" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/Visual" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/PickRadius" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/PickOffset" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_soin_01']/Flag[.='ForceAnimRate']" all="true" optional="true" />
+    <Add parent="Object[@name='corp_bldg_soin_01']"><Visual>hook\buff\healing_01\healing_01.vis</Visual><PickRadius>12.8</PickRadius><PickOffset>9.5</PickOffset></Add>
+    <Set path="Object[@name='corp_bldg_soin_01']/DisplayNameID">62009</Set>
+    <Set path="Object[@name='corp_bldg_soin_01']/RolloverTextID">62010</Set>
+    <Set path="Object[@name='corp_bldg_soin_01']/Hitpoints">10000</Set>
+    <Set path="Object[@name='corp_bldg_soin_01']/BuildPoints">35</Set>
+    <Add parent="Object[@name='corp_bldg_soin_01']">
+      <Cost ResourceType="Supplies">{{cout_soin}}</Cost>
+      <Cost ResourceType="Power">2</Cost>
+      <Tactics>corp_bldg_soin_01.tactics</Tactics>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='unsc_bldg_socket_01']">
+      <Command Type="BuildOther" Position="0" AutoClose="true">corp_bldg_soin_01</Command>
+    </Add>
+  </Patch>
+  <Patch target="data/techs.xml" si="activer_soin">
+    <Add parent="Tech[@name='unsc_basic']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoUnit">corp_bldg_soin_01</Target></Effect>
+    </Add>
+  </Patch>
+  <Patch target="art/ui/flash/hud/hud_menu/hud_menu_unsc.xml" si="activer_soin">
+    <Add parent="."><Icon type="buildingicon" name="hook_buff_healing_01" texture="art\ui\flash\shared\textures\forerunner\icons\bldg\for_health_hook" owner="corp_bldg_soin_01">-1</Icon></Add>
+  </Patch>
+  <Patch target="data/objects.xml" si="activer_megatourelle">
+    <Copy path="Object[@name='cov_bldg_megaTurret_01']" set-name="corp_bldg_megatourelle_01" set-dbid="10106" />
+    <Remove path="Object[@name='corp_bldg_megatourelle_01']/Command" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_megatourelle_01']/RoleTextID" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_megatourelle_01']/PrereqTextID" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_megatourelle_01']/Cost" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_megatourelle_01']/Tactics" all="true" optional="true" />
+    <Set path="Object[@name='corp_bldg_megatourelle_01']/LOS">95</Set>
+    <Add parent="Object[@name='corp_bldg_megatourelle_01']"><ShieldType>cov_bldg_shieldMed_01</ShieldType></Add>
+    <Set path="Object[@name='corp_bldg_megatourelle_01']/DisplayNameID">62011</Set>
+    <Set path="Object[@name='corp_bldg_megatourelle_01']/RolloverTextID">62012</Set>
+    <Set path="Object[@name='corp_bldg_megatourelle_01']/Hitpoints">15000</Set>
+    <Set path="Object[@name='corp_bldg_megatourelle_01']/BuildPoints">60</Set>
+    <Add parent="Object[@name='corp_bldg_megatourelle_01']">
+      <Cost ResourceType="Supplies">{{cout_megatourelle}}</Cost>
+      <Cost ResourceType="Power">3</Cost>
+      <Tactics>corp_bldg_megatourelle_01.tactics</Tactics>
+      <Command Type="Kill" Position="4" />
+    </Add>
+    <Add parent="Object[@name='cov_bldg_socket_01']">
+      <Command Type="BuildOther" Position="0" AutoClose="true">corp_bldg_megatourelle_01</Command>
+    </Add>
+  </Patch>
+  <Patch target="data/techs.xml" si="activer_megatourelle">
+    <Add parent="Tech[@name='cov_basic']/Effects">
+      <Effect type="Data" amount="1" subtype="Enable" relativity="Absolute"><Target type="ProtoUnit">corp_bldg_megatourelle_01</Target></Effect>
+    </Add>
+  </Patch>
+  <Patch target="art/ui/flash/hud/hud_menu/hud_menu_cov.xml" si="activer_megatourelle">
+    <Add parent="."><Icon type="buildingicon" name="covmegaturret" texture="art\ui\flash\shared\textures\covenant\icons\bldg\cov_bldg_megaTurret_01" owner="corp_bldg_megatourelle_01">-1</Icon></Add>
+  </Patch>
+</Patches>

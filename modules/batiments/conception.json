@@ -46,5 +46,19 @@
    "nom": ["TOURELLE SPECTRE", "SHADE TURRET"],
    "desc": ["Tourelle à plasma de la campagne : tir rapide efficace contre l'infanterie, moins solide que la tourelle standard.", "Campaign plasma turret: rapid fire effective against infantry, less sturdy than the standard turret."]
   }
+ },
+ "bases": {
+  "soin": {
+   "faction": "unsc", "source": "hook_buff_healing_01", "base": "unsc_bldg_fieldArmory_01",
+   "position": 0, "cout": 350, "niveau": 2, "temps": 35, "pv": 10000,
+   "nom": ["STATION DE SOIN", "HEALING STATION"],
+   "desc": ["Soigne les unités alliées proches grâce à une aiguille Forerunner.", "Uses a Forerunner spire to heal nearby allied units."]
+  },
+  "megatourelle": {
+   "faction": "cov", "source": "cov_bldg_megaTurret_01", "base": "cov_bldg_megaTurret_01",
+   "position": 0, "cout": 800, "niveau": 3, "temps": 60, "pv": 15000,
+   "nom": ["MÉGATOURELLE", "MEGA TURRET"],
+   "desc": ["Bombarde automatiquement les ennemis au sol. Ne vise pas les aéronefs.", "Automatically bombards ground enemies. Cannot target aircraft."]
+  }
  }
 }

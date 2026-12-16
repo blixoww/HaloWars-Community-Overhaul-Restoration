@@ -1,0 +1,34 @@
+<Patches>
+  <!-- Les deux tactiques sont dérivées localement. Les objets des cartes gardent leurs actions. -->
+  <Patch target="data/tactics/corp_bldg_soin_01.tactics" source="data/tactics/hook_buff_healing_01.tactics" si="activer_soin">
+    <Set path="Action/WorkRate">100</Set>
+    <Remove path="Action/AllowReinforce" />
+  </Patch>
+  <!-- Remplace le pouvoir manuel de campagne par une attaque automatique au sol.
+       Le projectile de campagne possède sa propre action de dégâts. Utiliser celui du Wraith. -->
+  <Patch target="data/tactics/corp_bldg_megatourelle_01.tactics" source="data/tactics/cov_bldg_megaTurret_01.tactics" si="activer_megatourelle">
+    <Remove path="Weapon/AllowFriendlyFire" all="true" />
+    <Remove path="Weapon/UseDPSasDPA" />
+    <Set path="Weapon/Projectile">fx_proj_plasmaMortar_01</Set>
+    <Set path="Weapon/WeaponType">Explosive</Set>
+    <Set path="Weapon/AttackRate">4</Set>
+    <Set path="Weapon/DamagePerSecond">300</Set>
+    <Set path="Weapon/MaxRange">95</Set>
+    <Set path="Weapon/Accuracy">0.8</Set>
+    <Set path="Weapon/MaxDeviation">5</Set>
+    <Set path="Weapon/AOERadius">8</Set>
+    <Set path="Weapon/AOEPrimaryTargetFactor">1</Set>
+    <Remove path="Weapon/ThrowUnits" />
+    <Remove path="Action/DontAutoRestart" />
+    <Remove path="Action/DontLoopAttackAnim" />
+    <Replace path="Tactic/TargetRule">
+      <TargetRule>
+        <Relation>Enemy</Relation>
+        <TargetType>Infantry</TargetType>
+        <TargetType>GroundVehicle</TargetType>
+        <TargetType>Building</TargetType>
+        <Action>megaTurretAttackAction</Action>
+      </TargetRule>
+    </Replace>
+  </Patch>
+</Patches>

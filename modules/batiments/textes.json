@@ -30,5 +30,21 @@
  "62008": {
   "fr": "Tourelle à plasma de la campagne : tir rapide efficace contre l'infanterie, moins solide que la tourelle standard.",
   "en": "Campaign plasma turret: rapid fire effective against infantry, less sturdy than the standard turret."
+ },
+ "62009": {
+  "fr": "STATION DE SOIN",
+  "en": "HEALING STATION"
+ },
+ "62010": {
+  "fr": "Soigne les unités alliées proches grâce à une aiguille Forerunner.",
+  "en": "Uses a Forerunner spire to heal nearby allied units."
+ },
+ "62011": {
+  "fr": "MÉGATOURELLE",
+  "en": "MEGA TURRET"
+ },
+ "62012": {
+  "fr": "Bombarde automatiquement les ennemis au sol. Ne vise pas les aéronefs.",
+  "en": "Automatically bombards ground enemies. Cannot target aircraft."
  }
 }
