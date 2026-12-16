@@ -1,0 +1,34 @@
+{
+  "id": "textures-hd",
+  "nom": "Textures HD",
+  "version": "0.1.0",
+  "ordre": 160,
+  "description": "Double la définition de textures opaques au zoom rapproché. Les niveaux de détail originaux restent disponibles à distance.",
+  "editions": [
+    "remaniee"
+  ],
+  "dependances": [],
+  "incompatibilites": [],
+  "reglages": {
+    "batiments": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Bâtiments"
+    },
+    "vehicules": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Véhicules et aéronefs"
+    },
+    "infanterie": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Infanterie"
+    },
+    "deux_k": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Autoriser les textures de 2 048 pixels (sinon 1 024)"
+    }
+  }
+}

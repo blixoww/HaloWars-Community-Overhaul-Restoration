@@ -4070,8 +4070,7 @@
       "escouade": "marines_pompe"
      }
     ]
-   },
-   "type_ia": "MainBaseBuilding"
+   }
   },
   {
    "cle": "cov_qg",
@@ -4111,8 +4110,7 @@
       "escouade": "brutes_reacteurs"
      }
     ]
-   },
-   "type_ia": "MainBaseBuilding"
+   }
   }
  ],
  "naissances": {

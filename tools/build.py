@@ -113,8 +113,7 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
                 work[_key(rel)] = (rel, source.read(rel))
                 origin[_key(rel)] = mod.id
                 touched += 1
-        if mod.id == "remaster":
-            from hwtools.remaster import appliquer
+        if mod.id in ("remaster", "textures-hd", "bases-vivantes"):
 
             def enregistrer_visuel(rel, tree):
                 nonlocal touched
@@ -123,7 +122,15 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
                 touched += 1
 
             try:
-                appliquer(source, settings, source.particles(), get_tree, enregistrer_visuel)
+                if mod.id == "remaster":
+                    from hwtools import remaster
+                    remaster.appliquer(source, settings, source.particles(), get_tree, enregistrer_visuel)
+                elif mod.id == "textures-hd":
+                    from hwtools import hd
+                    hd.appliquer(source, settings, enregistrer_visuel, log)
+                else:
+                    from hwtools import vie
+                    vie.appliquer(source, settings, get_tree, enregistrer_visuel)
             except (ValueError, ET.ParseError, OSError) as exc:
                 raise BuildError(f"Remaster visuel : {exc}") from exc
         for pf in mod.patches:

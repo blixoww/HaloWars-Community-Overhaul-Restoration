@@ -6,11 +6,29 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle : 0.32.0** — édition unique « Remaniée » : modules `forces-speciales` 0.12.0, `batiments` 0.4.0, `conditions-victoire` 0.6.1, `regles-partie` 0.2.0, `remaster` 0.1.0, partie native `version.dll` (couleurs).
+**Version actuelle — 0.33.0** · Remaniée · forces-speciales 0.13.0 · batiments 0.5.0 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster, textures-hd et bases-vivantes 0.1.0 · version.dll (couleurs).
 
 ---
 
-## Point de reprise — v0.32.0, première passe du remaster 🧪
+## Point de reprise — v0.33.0 🧪
+
+**Remaniée est cumulative.** Les sélections personnalisées sont conservées. Vérifier les cases Forces spéciales, Bâtiments, Remaster visuel, Textures HD et Bases vivantes. Démarrer une nouvelle escarmouche après mise à jour.
+
+- **Production des QG** — Les deux technologies de commandes cachées étaient activées ensemble. Chaque IA déverrouille désormais celle de son chef. La formation directe et les recherches ciblent le modèle exact du bâtiment possédé à chaque niveau, en plus du contrôle de civilisation. Les listes et menus compilés séparent les factions. Le cas du Warthog signalé en partie reste à reproduire après correction.
+- **R-04 et G-04** — Les modèles 3D référencés par les deux visuels de la mission 11 manquent dans les archives locales. Les quatre variantes reprennent le chantier et la silhouette de la tourelle de leur faction, avec leurs tactiques propres. La station de soin et ses deux spécialisations reprennent le socle, le décalage et la rotation de l’armurerie. Le symbole médical provient de l’effet de réparation et apparaît sur le modèle achevé.
+- **V-08** — Sur cette extraction, 100 textures opaques DXT1 sur 126 candidates reçoivent un niveau rapproché doublé par interpolation Lanczos et accentuation légère. Les niveaux originaux sont conservés octet pour octet. Surcoût disque de 87,8 Mio pour les nouveaux niveaux. Plafond réglable à 1 024 ou 2 048 pixels. Il reste à évaluer le gain au zoom maximal et la consommation vidéo.
+- **Bases vivantes** — 22 visuels de bâtiments finis et cinq effets. Vapeur, balises et étincelles côté UNSC, flux et prismes côté Covenant. Les effets suivent les points du modèle. La densité et chaque faction se règlent séparément. Personnel animé et refonte de la disposition des socles restent à étudier.
+- **S-02** — Bouton « Musiques MCC… » de l’installateur. Lecture locale indépendante avec fondus, pause, volume et enchaînement. 15 flux décodés sur cette copie Steam de Halo 3, ODST et Reach, environ 48 min 32 s. Les noms courts peuvent désigner des extraits. Aucun fichier musical distribué. Halo 2, Halo 4, identification de Skyline et musique adaptative restent ouverts.
+
+**Vérifications locales** — 47 tests réussis, aucune nouvelle référence cassée selon le validateur (15 déjà absentes du jeu de base). Les 1 001 fichiers compilés depuis les sources extraites sont identiques à ceux produits depuis les archives Steam et par l’export du .exe. Diagnostic silencieux réussi sur les 15 pistes. Les essais ne couvrent ni la sortie sonore ni le moteur en partie.
+
+**Contrôle en jeu à faire**
+
+1. Jouer contre une IA de l’autre faction puis inverser les rôles. Vérifier le menu normal, les deux pages de Forces spéciales et les unités produites aux trois niveaux. Attendre la première production IA, réglée par défaut à cinq minutes. Contrôler notamment le Warthog standard et le transport.
+2. Construire, sélectionner et recycler les quatre variantes. Observer leur sortie et leur animation. Vérifier la station du début du chantier à la fin, les deux spécialisations et le soin d’une unité alliée.
+3. Comparer les deux factions en vue rapprochée et en bataille chargée. En cas de ralentissement, désactiver la seconde animation puis réduire le plafond HD. Vérifier la lecture MCC, la pause et le changement de piste avec le jeu ouvert.
+
+## Historique — v0.32.0, première passe du remaster 🧪
 
 **Édition Remaniée** — Le module `remaster` est inclus par défaut. En cas de sélection personnalisée antérieure, vérifier la case « Remaster visuel — éclairage et effets ». Aucun changement de statistiques, de scripts de partie ou de son dans ce lot. Les réglages de cartes ne concernent que l’escarmouche. Les particules et dégâts partagés sont aussi visibles en campagne si le moteur charge les fichiers modifiés.
 
@@ -190,7 +208,7 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
 | S-01 | Lire et reconstruire les banques Wwise (`.pck` / `.bnk`) | 🔧 | Lecture et vérification de l’index AKPK de Halo Wars DE. Décodage, événements et reconstruction à étudier. |
-| S-02 | Musiques de Halo 2, 3, ODST, Reach et 4, extraites de MCC chez le joueur | 🔧 | Inventaire local des cinq jeux. « Skyline » (ODST) à identifier et à tester en combat. |
+| S-02 | Musiques locales de MCC | 🔧 | Lecteur 0.33.0 pour Halo 3, ODST et Reach. Halo 2, Halo 4 et Skyline à poursuivre. |
 | S-03 | Musique selon l'intensité, transitions préparation / engagement / combat majeur | ⬜ | |
 | S-04 | Enrichir les sons des armes, véhicules, unités, explosions et bâtiments | ⬜ | |
 | S-05 | Plus de variations sonores | ⬜ | |
@@ -207,7 +225,7 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 | V-05 | Animations plus variées, réactions aux impacts | §2.4 | ❓ |
 | V-06 | Post-traitement optionnel (ReShade) | §2.2 | ⬜ |
 | V-07 | Environnements plus naturels, végétation plus dense | §2.3 | ❓ |
-| V-08 | Textures améliorées | §2.2 | ❓ |
+| V-08 | Textures améliorées | §2.2 | 🧪 |
 | V-09 | Effets des armes : plasma, projectiles, explosions Covenant | §2.2 | 🔧 |
 | V-10 | Effets des capacités spéciales et des pouvoirs des commandants | §2.2 | 🔧 |
 | V-11 | Interactions avec l'environnement | §2.3 | ❓ |

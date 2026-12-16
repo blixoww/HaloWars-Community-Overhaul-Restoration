@@ -1,12 +1,22 @@
 # HALO WARS — Community Overhaul & Restoration Project
 
-## Remaster visuel — 0.32.0
+## Version cumulative 0.33.0
+
+Dans **Remaniée**, vérifier les cases **Forces spéciales**, **Bâtiments**, **Remaster visuel**, **Textures HD** et **Bases vivantes**. Cliquer sur **Installer / mettre à jour** puis démarrer une nouvelle partie. Les anciennes sélections personnalisées sont conservées.
+
+Les QG de l’IA ciblent chaque niveau de leur faction. Les tourelles spéciales utilisent le châssis constructible de leur camp. La station de soin reprend le chantier de l’armurerie. Le rendu et le comportement en partie restent à vérifier.
+
+**Textures HD** ajoute un niveau de détail calculé sur place pour le zoom rapproché. **Bases vivantes** anime les structures terminées. Pour alléger le rendu, limiter les textures à 1 024 pixels et décocher le deuxième point animé. Réinstaller après modification.
+
+**Musiques MCC…** ouvre un lecteur indépendant. Choisir une piste et cliquer sur **Lire**. Garder la fenêtre ouverte et baisser la musique du jeu. Le lecteur recherche Halo 3, ODST et Reach dans MCC sur Steam. On peut aussi choisir le dossier racine de MCC. Les morceaux disponibles dépendent des jeux installés. Le diagnostic silencieux se lance avec `--diagnostic-mcc --journal musique.txt`.
+
+## Éclairage et effets
 
 Dans l’installateur, choisir **Remaniée** et vérifier la case **Remaster visuel — éclairage et effets** avant d’installer ou de mettre à jour. Les anciennes sélections personnalisées peuvent conserver le module décoché. L’installation est cumulative. Aucune installation de MCC requise.
 
 Pour découvrir le rendu, comparer Blood Gulch et Frozen Valley. Observer l’éclairage au départ, les balises du QG, la construction, la poussière des véhicules et les effets de combat. Les réglages de lumière sont propres à l’escarmouche. Les effets communs concernent aussi la campagne. Rendu et performances à confirmer en jeu.
 
-Dans **Réglages…**, commencer à 100. Pour un rendu plus léger, choisir 55 et décocher les particules prolongées et le balisage. Réinstaller après chaque changement. Pour rétablir les graphismes d’origine tout en conservant les autres modules, décocher le remaster et mettre à jour.
+Dans **Réglages…**, commencer à 100. Pour un rendu plus léger, choisir 55 et décocher les particules prolongées et le balisage. Réinstaller après chaque changement. Pour rétablir les graphismes d’origine tout en conservant les autres modules, décocher les trois modules visuels et mettre à jour.
 
 
 Mod pour Halo Wars: Definitive Edition. Cahier des charges : [projet mod Halo Wars.md](projet%20mod%20Halo%20Wars.md).
@@ -56,7 +66,7 @@ Double-cliquer sur **`construire.bat`** : tests unitaires, compilation et valida
 
 ```powershell
 # Environnement (une fois)
-python -m venv .venv; .venv\Scripts\python -m pip install numpy pyinstaller pefile capstone
+python -m venv .venv; .venv\Scripts\python -m pip install numpy pyinstaller pefile capstone Pillow==13.0.0 pyvgmstream==0.1.1 sounddevice==0.5.6
 
 # Extraire le jeu d'origine
 .venv\Scripts\python tools\extract.py "G:\SteamLibrary\steamapps\common\HaloWarsDE" _vanilla

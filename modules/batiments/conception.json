@@ -1,5 +1,5 @@
 {
- "_doc": "Bâtiments ajoutés (PLAN R-04, G-04). Tourelles : copie de la tourelle du jeu de la faction (emplacement de tourelle, menu, améliorations de la base), avec le modèle, les armes (tactiques), les points d'arme, la taille et la portée de vue de la tourelle « source ». « position » = case du menu de l'emplacement de tourelle (0 = tourelle du jeu). Généré par tools/gen_batiments.py.",
+ "_doc": "Châssis de construction de la faction, comportement de la source. Les cases 0 des emplacements de tourelle restent inchangées. Généré par tools/gen_batiments.py.",
  "identifiants": {
   "_doc": "Plages réservées au module (voir PLAN M-09)",
   "objets_dbid": 10101,
@@ -52,7 +52,7 @@
    "faction": "unsc", "source": "hook_buff_healing_01", "base": "unsc_bldg_fieldArmory_01",
    "position": 0, "cout": 350, "niveau": 2, "temps": 35, "pv": 10000,
    "nom": ["STATION DE SOIN", "HEALING STATION"],
-   "desc": ["Soigne les unités alliées proches grâce à une aiguille Forerunner.", "Uses a Forerunner spire to heal nearby allied units."]
+   "desc": ["Soigne les unités alliées proches grâce à la technologie Forerunner.", "Uses Forerunner technology to heal nearby allied units."]
   },
   "megatourelle": {
    "faction": "cov", "source": "cov_bldg_megaTurret_01", "base": "cov_bldg_megaTurret_01",

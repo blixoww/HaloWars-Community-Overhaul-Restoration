@@ -2,10 +2,9 @@
 
 Usage : python tools/gen_batiments.py [_vanilla]
 
-Tourelles : chaque tourelle ajoutée est une copie `corp_` de la tourelle du jeu de sa faction (emplacement de
-tourelle, menu, barre de vie, améliorations de la base), dont on remplace le modèle, les tactiques (armes),
-les points d'arme, la taille et la portée de vue par ceux de la tourelle « source » (campagne, rebelles).
-La source n'est pas modifiée : la campagne reste intacte.
+Les tourelles conservent les châssis constructibles natifs (physique, animations, sélection).
+Les rôles de campagne sont appliqués par les tactiques. Les modèles de la mission 11 sont absents.
+La station est un dérivé de l'armurerie qui conserve les phases de construction et les transformations.
 
 Écrit, dans modules/batiments/ :
   patches/10-tourelles.xml  objets, menu des emplacements de tourelles, activation et améliorations (techs),
@@ -34,14 +33,8 @@ FACTIONS = {
     "cov": {"tourelle": "cov_bldg_turret_01", "emplacement": "cov_bldg_turretSocket_01", "base": "cov_basic",
             "ameliorations": ("cov_turret_upgrade1", "cov_turret_upgrade2"), "liste": "data/aidata/covbuildlists.ai"},
 }
-# Repris de la source (modèle, armes, sélection) ; le reste vient de la tourelle du jeu, dont l'obstruction
-# (taille prévue pour l'emplacement de tourelle)
-DE_LA_SOURCE = ("Visual", "Tactics", "Hardpoint", "PhysicsInfo", "PortraitIcon", "LOS", "TrueLOSHeight", "AttackGradeDPS",
-                "PickRadius", "PickOffset",
-                "SelectedRadiusX", "SelectedRadiusZ")
-REMPLACES = ("DisplayNameID", "RolloverTextID", "RoleTextID", "Hitpoints", "Cost", "BuildPoints", "Command")
-# Drapeaux liés au modèle de la tourelle du jeu (états endommagés, animation) : gardés seulement si la source les a
-DRAPEAUX_MODELE = ("DamagedDeathReplacement", "ForceAnimRate")
+REMPLACES = ("DisplayNameID", "RolloverTextID", "RoleTextID", "Hitpoints", "Cost", "BuildPoints",
+             "Command", "Tactics", "LOS", "AttackGradeDPS")
 
 
 def q(name: str) -> str:
@@ -140,7 +133,8 @@ def main() -> int:
         reglages[f"activer_{cle}"] = {"type": "bool", "defaut": True, "description": f"{t['nom'][0].capitalize()} constructible"}
         reglages[f"cout_{cle}"] = {"type": "int", "defaut": t["cout"], "min": 0, "max": 5000,
                                    "description": f"{t['nom'][0].capitalize()} : coût (ravitaillement)"}
-        modeles.append((cle, src.findtext("Visual"), src.findtext("Tactics")))
+        modele = objets[t["base"].lower()] if "base" in t else objets[FACTIONS[t["faction"]]["tourelle"].lower()]
+        modeles.append((cle, modele.findtext("Visual"), src.findtext("Tactics")))
         return n_id, d_id
 
     for cle, t in spec["tourelles"].items():
@@ -152,13 +146,15 @@ def main() -> int:
         n_id, d_id = enregistrer(cle, t, src)
 
         retirer = [f'    <Remove path="Object{q(nom)}/{tag}" all="true" optional="true" />'
-                   for tag in DE_LA_SOURCE + REMPLACES]
-        drapeaux_src = {(f.text or "").strip() for f in src.findall("Flag")}
-        retirer += [f'    <Remove path="Object{q(nom)}/Flag[.=\'{f}\']" optional="true" />'
-                    for f in DRAPEAUX_MODELE if f not in drapeaux_src]
-        repris = [ET.tostring(e, "unicode").strip() for e in src if e.tag in DE_LA_SOURCE]
+                   for tag in REMPLACES]
+        tactique = "corp_bldg_canon_01.tactics" if cle == "canon" else src.findtext("Tactics")
+        repris = [f"<Tactics>{tactique}</Tactics>"]
+        for tag in ("LOS", "AttackGradeDPS"):
+            value = src.findtext(tag) or base.findtext(tag)
+            if value:
+                repris.append(f"<{tag}>{value}</{tag}>")
         obj.append(f"""
-    <!-- {cle} : {fac['tourelle']} avec le modèle et les armes de {t['source']} -->
+    <!-- {cle} : {fac['tourelle']} avec la tactique de {t['source']} -->
     <Copy path="Object{q(fac['tourelle'])}" set-name="{nom}" set-dbid="{dbid}" />
 {chr(10).join(retirer)}
     <Add parent="Object{q(nom)}">
@@ -249,15 +245,13 @@ def main() -> int:
         if (emplacement, pos) in cases or objets[emplacement].find(f"Command[@Position='{pos}']") is not None:
             raise ValueError(f"{emplacement} : case {pos} déjà occupée")
         cases.add((emplacement, pos))
-        # La station hérite du comportement de construction UNSC, jamais du statut neutre de l'aiguille.
+        # Garder l'assise, le décalage, le volume de sélection et les drapeaux du bâtiment natif.
         retirer = ["Command", "RoleTextID", "PrereqTextID", "Cost", "Tactics"]
         if cle == "soin":
-            retirer += ["RallyPoint", "AutoParkingLot", "BuildOffset", "BuildRotation", "PhysicsInfo",
-                        "Visual", "PickRadius", "PickOffset", "Flag[.='ForceAnimRate']"]
+            retirer += ["RallyPoint", "AutoParkingLot"]
         ops = [f'    <Remove path="{chemin}/{tag}" all="true" optional="true" />' for tag in retirer]
         if cle == "soin":
-            ops.append(f'    <Add parent="{chemin}"><Visual>{src.findtext("Visual")}</Visual>'
-                       f'<PickRadius>{src.findtext("PickRadius")}</PickRadius><PickOffset>{src.findtext("PickOffset")}</PickOffset></Add>')
+            ops.append(f'    <Set path="{chemin}/Visual">corp\\soin\\station.vis</Set>')
         elif cle == "megatourelle":
             ops.append(f'    <Set path="{chemin}/LOS">95</Set>')
             ops.append(f'    <Add parent="{chemin}"><ShieldType>cov_bldg_shieldMed_01</ShieldType></Add>')

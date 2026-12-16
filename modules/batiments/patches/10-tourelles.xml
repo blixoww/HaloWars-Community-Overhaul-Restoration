@@ -1,20 +1,8 @@
 <!-- Généré par tools/gen_batiments.py depuis conception.json : ne pas modifier à la main -->
 <Patches>
   <Patch target="data/objects.xml">
-    <!-- mitrailleuse : unsc_bldg_turret_01 avec le modèle et les armes de cpgn_scn11_mgunturret_01 -->
+    <!-- mitrailleuse : unsc_bldg_turret_01 avec la tactique de cpgn_scn11_mgunturret_01 -->
     <Copy path="Object[@name='unsc_bldg_turret_01']" set-name="corp_bldg_mitrailleuse_01" set-dbid="10101" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/Visual" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/Tactics" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/Hardpoint" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/PhysicsInfo" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/PortraitIcon" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/LOS" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/TrueLOSHeight" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/AttackGradeDPS" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/PickRadius" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/PickOffset" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/SelectedRadiusX" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/SelectedRadiusZ" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/DisplayNameID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/RolloverTextID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/RoleTextID" all="true" optional="true" />
@@ -22,19 +10,13 @@
     <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/Cost" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/BuildPoints" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/Command" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/Flag[.='DamagedDeathReplacement']" optional="true" />
-    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/Flag[.='ForceAnimRate']" optional="true" />
+    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/Tactics" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/LOS" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/AttackGradeDPS" all="true" optional="true" />
     <Add parent="Object[@name='corp_bldg_mitrailleuse_01']">
-      <Visual>campaign\scn11\mgunturret_01\mgunturret_01.vis</Visual>
-      <PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\bldg_turret</PortraitIcon>
-      <Hardpoint name="Turret" autocenter="true" yawrate="180" combined="true" pitchMinAngle="-15" pitchMaxAngle="90" yawattachment="turret" />
-      <AttackGradeDPS>150</AttackGradeDPS>
-      <LOS>80</LOS>
       <Tactics>cpgn_scn11_mgunturret_01.tactics</Tactics>
-      <PickRadius>6.3</PickRadius>
-      <PickOffset>0.5</PickOffset>
-      <SelectedRadiusX>5.9</SelectedRadiusX>
-      <SelectedRadiusZ>5.6</SelectedRadiusZ>
+      <LOS>80</LOS>
+      <AttackGradeDPS>150</AttackGradeDPS>
       <DisplayNameID>62001</DisplayNameID>
       <RolloverTextID>62002</RolloverTextID>
       <Hitpoints>6000</Hitpoints>
@@ -42,20 +24,8 @@
       <Cost ResourceType="Supplies">{{cout_mitrailleuse}}</Cost>
       <Command Type="Kill" Position="4" />
     </Add>
-    <!-- canon : unsc_bldg_turret_01 avec le modèle et les armes de cpgn_scn11_cannonturret_01 -->
+    <!-- canon : unsc_bldg_turret_01 avec la tactique de cpgn_scn11_cannonturret_01 -->
     <Copy path="Object[@name='unsc_bldg_turret_01']" set-name="corp_bldg_canon_01" set-dbid="10102" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/Visual" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/Tactics" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/Hardpoint" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/PhysicsInfo" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/PortraitIcon" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/LOS" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/TrueLOSHeight" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/AttackGradeDPS" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/PickRadius" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/PickOffset" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/SelectedRadiusX" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/SelectedRadiusZ" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_canon_01']/DisplayNameID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_canon_01']/RolloverTextID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_canon_01']/RoleTextID" all="true" optional="true" />
@@ -63,19 +33,13 @@
     <Remove path="Object[@name='corp_bldg_canon_01']/Cost" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_canon_01']/BuildPoints" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_canon_01']/Command" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/Flag[.='DamagedDeathReplacement']" optional="true" />
-    <Remove path="Object[@name='corp_bldg_canon_01']/Flag[.='ForceAnimRate']" optional="true" />
+    <Remove path="Object[@name='corp_bldg_canon_01']/Tactics" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_canon_01']/LOS" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_canon_01']/AttackGradeDPS" all="true" optional="true" />
     <Add parent="Object[@name='corp_bldg_canon_01']">
-      <Visual>campaign\scn11\cannonturret_01\cannonturret_01.vis</Visual>
-      <PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\bldg_turret_cannon</PortraitIcon>
-      <Hardpoint name="Turret" autocenter="true" yawrate="180" combined="true" pitchMinAngle="-15" pitchMaxAngle="90" yawattachment="turret" />
-      <AttackGradeDPS>262</AttackGradeDPS>
+      <Tactics>corp_bldg_canon_01.tactics</Tactics>
       <LOS>80</LOS>
-      <Tactics>cpgn_scn11_cannonturret_01.tactics</Tactics>
-      <PickRadius>6.4</PickRadius>
-      <PickOffset>0.9</PickOffset>
-      <SelectedRadiusX>5.9</SelectedRadiusX>
-      <SelectedRadiusZ>5.6</SelectedRadiusZ>
+      <AttackGradeDPS>262</AttackGradeDPS>
       <DisplayNameID>62003</DisplayNameID>
       <RolloverTextID>62004</RolloverTextID>
       <Hitpoints>6000</Hitpoints>
@@ -83,20 +47,8 @@
       <Cost ResourceType="Supplies">{{cout_canon}}</Cost>
       <Command Type="Kill" Position="4" />
     </Add>
-    <!-- rebelle : unsc_bldg_turret_01 avec le modèle et les armes de creep_rebel_turret_01 -->
+    <!-- rebelle : unsc_bldg_turret_01 avec la tactique de creep_rebel_turret_01 -->
     <Copy path="Object[@name='unsc_bldg_turret_01']" set-name="corp_bldg_rebelle_01" set-dbid="10103" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/Visual" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/Tactics" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/Hardpoint" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/PhysicsInfo" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/PortraitIcon" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/LOS" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/TrueLOSHeight" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/AttackGradeDPS" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/PickRadius" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/PickOffset" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/SelectedRadiusX" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/SelectedRadiusZ" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_rebelle_01']/DisplayNameID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_rebelle_01']/RolloverTextID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_rebelle_01']/RoleTextID" all="true" optional="true" />
@@ -104,20 +56,13 @@
     <Remove path="Object[@name='corp_bldg_rebelle_01']/Cost" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_rebelle_01']/BuildPoints" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_rebelle_01']/Command" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_rebelle_01']/Flag[.='ForceAnimRate']" optional="true" />
+    <Remove path="Object[@name='corp_bldg_rebelle_01']/Tactics" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_rebelle_01']/LOS" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_rebelle_01']/AttackGradeDPS" all="true" optional="true" />
     <Add parent="Object[@name='corp_bldg_rebelle_01']">
-      <Visual>creep\rebel\creepTurret_01\creepturret_01.vis</Visual>
-      <PhysicsInfo>unsc_bldg_turret_01</PhysicsInfo>
-      <PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_unsc\bldg_turret_cannon</PortraitIcon>
-      <Hardpoint name="Turret" autocenter="true" yawrate="360" pitchrate="180" pitchMinAngle="-30" pitchMaxAngle="90" yawattachment="turret" pitchattachment="gun" />
-      <AttackGradeDPS>225</AttackGradeDPS>
-      <LOS>80</LOS>
       <Tactics>creep_rebel_turret_01.tactics</Tactics>
-      <PickRadius>4.5</PickRadius>
-      <PickOffset>4.5</PickOffset>
-      <SelectedRadiusX>5.9</SelectedRadiusX>
-      <SelectedRadiusZ>5.6</SelectedRadiusZ>
-      <TrueLOSHeight>10</TrueLOSHeight>
+      <LOS>80</LOS>
+      <AttackGradeDPS>225</AttackGradeDPS>
       <DisplayNameID>62005</DisplayNameID>
       <RolloverTextID>62006</RolloverTextID>
       <Hitpoints>3000</Hitpoints>
@@ -125,20 +70,8 @@
       <Cost ResourceType="Supplies">{{cout_rebelle}}</Cost>
       <Command Type="Kill" Position="4" />
     </Add>
-    <!-- spectre : cov_bldg_turret_01 avec le modèle et les armes de cov_bldg_shadeTurret_01 -->
+    <!-- spectre : cov_bldg_turret_01 avec la tactique de cov_bldg_shadeTurret_01 -->
     <Copy path="Object[@name='cov_bldg_turret_01']" set-name="corp_bldg_spectre_01" set-dbid="10104" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/Visual" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/Tactics" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/Hardpoint" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/PhysicsInfo" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/PortraitIcon" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/LOS" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/TrueLOSHeight" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/AttackGradeDPS" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/PickRadius" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/PickOffset" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/SelectedRadiusX" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/SelectedRadiusZ" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_spectre_01']/DisplayNameID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_spectre_01']/RolloverTextID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_spectre_01']/RoleTextID" all="true" optional="true" />
@@ -146,18 +79,13 @@
     <Remove path="Object[@name='corp_bldg_spectre_01']/Cost" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_spectre_01']/BuildPoints" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_spectre_01']/Command" all="true" optional="true" />
-    <Remove path="Object[@name='corp_bldg_spectre_01']/Flag[.='DamagedDeathReplacement']" optional="true" />
+    <Remove path="Object[@name='corp_bldg_spectre_01']/Tactics" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_spectre_01']/LOS" all="true" optional="true" />
+    <Remove path="Object[@name='corp_bldg_spectre_01']/AttackGradeDPS" all="true" optional="true" />
     <Add parent="Object[@name='corp_bldg_spectre_01']">
-      <Visual>covenant\building\shadeturret_01\shadeturret_01.vis</Visual>
-      <PhysicsInfo>cov_bldg_shadeturret_01</PhysicsInfo>
-      <PortraitIcon>ui\flash\HUD\hud_menu\hud_menu_icons\final_cov\inf_shade_turret</PortraitIcon>
-      <LOS>55</LOS>
-      <Hardpoint name="Turret" autocenter="true" yawrate="180" pitchrate="180" pitchMinAngle="-15" pitchMaxAngle="45" yawattachment="turret" />
       <Tactics>cov_bldg_shadeturret_01.tactics</Tactics>
-      <PickRadius>3.3</PickRadius>
-      <PickOffset>3</PickOffset>
-      <SelectedRadiusX>4</SelectedRadiusX>
-      <SelectedRadiusZ>4</SelectedRadiusZ>
+      <LOS>55</LOS>
+      <AttackGradeDPS>187</AttackGradeDPS>
       <DisplayNameID>62007</DisplayNameID>
       <RolloverTextID>62008</RolloverTextID>
       <Hitpoints>4500</Hitpoints>

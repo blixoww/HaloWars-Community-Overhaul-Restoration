@@ -53,29 +53,23 @@ LAISSE_MIN = 15
 
 
 def script_ia(vanilla: Path, factions: list[str]) -> str:
-    """Ajoute au déclencheur de démarrage (ID 20, « Start ») du script de l'IA une activation de corp_ia_<faction>."""
-    root = ET.parse(vanilla / SCRIPT_IA).getroot()
-    moi = mon_joueur(root)
-    t20 = root.find("Triggers/Trigger[@ID='20']")
-    if t20 is None or t20.get("Name") != "Start" or t20.get("Active") != "true":
-        raise SystemExit("script de l'IA : déclencheur 20 « Start » introuvable")
-    effet = 1 + max(int(e.get("ID")) for e in root.iter("Effect"))
-    var = 1 + max(int(v.get("ID")) for v in root.find("TriggerVars"))
-    vs, es = [], []
-    for k, f in enumerate(factions):
-        vs.append(f'<TriggerVar ID="{var + k}" Type="Tech" Name="" IsNull="false">corp_ia_{f}</TriggerVar>')
-        es.append(f'<Effect ID="{effet + k}" Type="" DBID="{DBID_TECH_ACTIVATE}" Version="1" CommentOut="false">'
-                  f'<Input Name="" SigID="1" Optional="false">{moi}</Input>'
-                  f'<Input Name="" SigID="2" Optional="false">{var + k}</Input></Effect>')
+    """Réserver les commandes cachées de formation et de recherche au camp du chef de l'IA."""
+    from hwtools.triggers import Bloc, signatures
+    script = vanilla / SCRIPT_IA
+    b = Bloc(script, signatures(script.parent))
+    moi = mon_joueur(ET.parse(script).getroot())
+    chefs = ET.parse(vanilla / "data/leaders.xml").findall("Leader")
+    for f in factions:
+        civ = {"cov": "Covenant", "unsc": "UNSC"}[f]
+        choix = [b.c("PlayerUsingLeader", Player=moi, Leader=b.v("Leader", l.get("Name")))
+                 for l in chefs if l.findtext("Civ") == civ and l.get("LeaderPickerOrder") and l.get("Random") != "true"]
+        if not choix:
+            raise SystemExit(f"Aucun chef pour {civ}")
+        b.trigger(b.id_trigger(), f"CORP IA : commandes {civ}", choix,
+                  [b.e("TechActivate", Player=moi, Tech=b.v("Tech", "corp_ia_" + f))], actif=True, ou=True)
     return f"""
   <Patch target="{SCRIPT_IA}">
-    <Add parent="TriggerVars">
-      {(chr(10) + '      ').join(vs)}
-    </Add>
-    <Add parent="Triggers/Trigger[@ID='20']/TriggerEffectsOnTrue" position="first">
-      {(chr(10) + '      ').join(es)}
-    </Add>
-  </Patch>"""
+{b.operations()}  </Patch>"""
 
 
 # Actions et règles de cible du Grognard du jeu (cov_inf_grunt_01.tactics) pour les transits
@@ -161,8 +155,8 @@ def production_ia(vanilla: Path, troupes: list, leaders: dict) -> str:
     b = Bloc(vanilla / SCRIPT_IA, signatures(ts), marge=400)
     vus, liste = set(), []
     for t in troupes:
-        if t[1] not in vus:
-            vus.add(t[1])
+        if t[1:3] not in vus:
+            vus.add(t[1:3])
             liste.append(t)
     recherches = [(cle, u, sq, bat, fac) for cle, sq, bat, _, _, fac, ups in liste for u in ups]
     nom_leader = {(l.findtext("Tech") or "").lower(): n for n, l in leaders.items()}
@@ -744,9 +738,10 @@ def main() -> int:
                               f'CommandData="{u}" relativity="Absolute"><Target type="ProtoUnit">{name}</Target></Effect>')
                         var_ops[basic].append(cr.format(a=0))
                         ia_effets[faction].append(cr.format(a=1))
-                    if premier:  # QG : n'importe lequel de ses niveaux (type d'objet commun)
+                    if premier:
                         ia_lignes.setdefault(faction, []).append((en["escouade"], sq, vise))
-                        ia_prod.append((en["escouade"], sq, b.get("type_ia", name), vise, en.get("leader"), faction, ups))
+                    # Un QG précis par niveau, jamais le type commun aux deux camps.
+                    ia_prod.append((en["escouade"], sq, name, vise, en.get("leader"), faction, ups))
                 for u in ups:
                     if u not in dm_techs.setdefault(faction, []):
                         dm_techs[faction].append(u)

@@ -1,6 +1,7 @@
 <Patches>
-  <!-- Les deux tactiques sont dérivées localement. Les objets des cartes gardent leurs actions. -->
+  <!-- Les tactiques sont dérivées localement. Les objets des cartes gardent leurs actions. -->
   <Patch target="data/tactics/corp_bldg_soin_01.tactics" source="data/tactics/hook_buff_healing_01.tactics" si="activer_soin">
+    <Set path="Action/Anim">Idle</Set>
     <Set path="Action/WorkRate">100</Set>
     <Remove path="Action/AllowReinforce" />
   </Patch>
@@ -34,5 +35,9 @@
   <!-- Même bouclier de base que le générateur standard. Seul le délai de cette variante change. -->
   <Patch target="data/tactics/corp_bldg_bouclier_01.tactics" source="data/tactics/cov_bldg_shieldGen_01.tactics" si="activer_bouclier">
     <Set path="Action/DeflectTimeout">20</Set>
+  </Patch>
+  <!-- Le châssis standard n'a pas d'animation CannonAttack. -->
+  <Patch target="data/tactics/corp_bldg_canon_01.tactics" source="data/tactics/cpgn_scn11_cannonturret_01.tactics">
+    <Set path="Action/Anim">MachinegunAttack</Set>
   </Patch>
 </Patches>

@@ -1,41 +1,5 @@
 # Généré par tools/gen_batiments.py : fichiers du jeu recopiés tels quels par l'installeur
 # (absents des archives chargées en escarmouche)
-# spectre
-art/covenant/building/shadeturret_01/attack_01.uax
-art/covenant/building/shadeturret_01/death_01.uax
-art/covenant/building/shadeturret_01/death_02.uax
-art/covenant/building/shadeturret_01/idle_01.uax
-art/covenant/building/shadeturret_01/shadeturret_01.dmg
-art/covenant/building/shadeturret_01/shadeturret_02_df.ddx
-art/covenant/building/shadeturret_01/shadeturret_02_nm.ddx
-art/covenant/building/shadeturret_01/shadeturret_02_rm.ddx
-art/covenant/building/shadeturret_01/shadeturret_02_sp.ddx
-art/covenant/building/shadeturret_01/shadeturret_02_xf.ddx
-art/covenant/building/shadeturret_01/shadeturret_base_01.ugx
-art/covenant/building/shadeturret_01/shadeturret_turret_01.ugx
-art/covenant/infantry/grunt_01/grunt_01_nm.ddx
-art/covenant/infantry/grunt_01/grunt_01_sp.ddx
-art/effects/uv/cells_03_df.ddx
-art/effects/uv/cells_03_em.ddx
-art/effects/uv/raydot_01_op.ddx
-# soin
-art/hook/buff/healing_01/healing_01.ugx
-art/hook/buff/healing_01/healing_01_df.ddx
-art/hook/buff/healing_01/healing_01_em.ddx
-art/hook/buff/healing_01/healing_01_nm.ddx
-art/hook/buff/healing_01/healing_01_sp.ddx
-art/hook/buff/healing_01/healing_decal_01_df.ddx
-art/hook/buff/healing_01/healing_decal_01_em.ddx
-art/hook/buff/healing_01/healing_decal_01_nm.ddx
-art/hook/buff/healing_01/healing_decal_01_sp.ddx
-art/hook/buff/healing_01/idle_01.uax
-art/hook/buff/healing_01/ramp_01_df.ddx
-art/hook/buff/healing_01/ramp_01_em.ddx
-art/hook/buff/healing_01/strips_01_df.ddx
-art/hook/buff/healing_01/strips_01_em.ddx
-art/hook/buff/healing_01/strips_01_nm.ddx
-art/hook/buff/healing_01/strips_01_op.ddx
-art/hook/buff/healing_01/strips_01_sp.ddx
 # megatourelle
 art/covenant/building/megaturret_01/attack_01.uax
 art/covenant/building/megaturret_01/death_01.uax

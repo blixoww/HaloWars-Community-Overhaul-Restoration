@@ -1,0 +1,109 @@
+﻿"""Régressions 0.33 sur données compilées et petits échantillons synthétiques."""
+import struct
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from threading import Event
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from build import build
+from hwtools.hd import doubler
+from hwtools.musique import blocs
+
+V = ROOT / "_vanilla"
+
+
+class Media(unittest.TestCase):
+    def test_dds(self):
+        data = bytearray(128 + 8192 + 2048)
+        struct.pack_into("<4s7I", data, 0, b"DDS ", 124, 0xA1007, 128, 128, 8192, 0, 2)
+        struct.pack_into("<II4s", data, 76, 32, 4, b"DXT1")
+        hd = doubler(bytes(data))
+        self.assertEqual(struct.unpack_from("<5I", hd, 12), (256, 256, 32768, 0, 3))
+        self.assertEqual(hd[128 + 32768:], data[128:])
+        self.assertIsNone(doubler(data, 128))
+        self.assertIsNone(doubler(data[:-1]))
+        data[132:136] = b"\xff" * 4
+        self.assertIsNone(doubler(data))
+
+    def test_lecture(self):
+        class Flux:
+            channels, sample_rate, duration_seconds = 2, 8000, 4
+
+            def read_pcm16(self, n):
+                return struct.pack("<hh", 12000, -12000) * n
+
+        stop = Event()
+        lecteur = blocs(Flux(), lambda: .5, stop, Event(), lambda *args: None)
+        premier = next(lecteur)
+        self.assertEqual(premier[:4], bytes(4))
+        self.assertEqual(struct.unpack_from("<hh", premier, 4000), (375, -375))
+        stop.set()
+        self.assertFalse(list(lecteur))
+
+
+@unittest.skipUnless((V / "data/objects.xml").exists(), "extraction locale requise")
+class Integration(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.out = Path(tmp.name) / "test"
+        build(["forces-speciales", "batiments", "bases-vivantes"], cls.out, V, {},
+              log=lambda *a: None, out_guard=Path(tmp.name))
+        cls.obj = {x.get("name").lower(): x for x in ET.parse(cls.out / "data/objects.xml").findall("Object")}
+
+    def test_qg(self):
+        squads = {x.get("name").lower(): x for x in ET.parse(self.out / "data/squads.xml").findall("Squad")}
+        for base, camp in (("unsc_bldg_command", "unsc"), ("cov_bldg_builder", "covenant")):
+            for n in range(1, 4):
+                for page in ("", "_fs", "_fa"):
+                    nom = f"{base}_0{n}{page}"
+                    cmds = self.obj[nom].findall("Command[@Type='TrainSquad']")
+                    if page != "_fa":
+                        self.assertTrue(cmds)
+                    for cmd in cmds:
+                        units = squads[cmd.text.lower()].findall("Units/Unit")
+                        self.assertTrue(units)
+                        for unit in units:
+                            vis = self.obj[unit.text.lower()].findtext("Visual")
+                            self.assertEqual(vis.lower().split("\\")[0], camp, (nom, cmd.text, vis))
+
+    def test_ia(self):
+        ia = ET.parse(self.out / "data/triggerscripts/skirmishai_raw_.triggerscript")
+        var = {v.get("ID"): v.text for v in ia.findall("TriggerVars/TriggerVar")}
+        vus = set()
+        for civ, camp, chefs in [("UNSC", "unsc", {"Cutter", "Forge", "Anders"}),
+                                 ("Covenant", "cov", {"Arbiter", "Brute Chieftain", "Prophet of Mercy"})]:
+            tri = ia.find(f"Triggers/Trigger[@Name='CORP IA : commandes {civ}']")
+            self.assertEqual({var[i.text] for i in tri.findall("TriggerConditions/Or/Condition/Input[@Name='Leader']")}, chefs)
+            self.assertEqual([var[i.text] for i in tri.findall(".//Effect/Input[@Name='Tech']")], ["corp_ia_" + camp])
+        for tri in ia.findall("Triggers/Trigger"):
+            if not tri.get("Name").startswith("CORP IA") or tri.find(".//Effect[@Type='BuildingCommand']") is None:
+                continue
+            bat = var[tri.findtext(".//Condition/Input[@Name='FilterObjectType']")]
+            civ = var[tri.findtext(".//Condition/Input[@Name='SecondCiv']")]
+            self.assertTrue(bat.startswith({"UNSC": "unsc_", "Covenant": "cov_"}[civ]), bat)
+            vus.add(bat)
+        for base in ("unsc_bldg_command", "cov_bldg_builder"):
+            self.assertTrue({f"{base}_0{i}" for i in range(1, 4)} <= vus)
+
+    def test_construction(self):
+        for nom in ("mitrailleuse", "canon", "rebelle", "spectre", "soin"):
+            obj = self.obj[f"corp_bldg_{nom}_01"]
+            path = "art/" + obj.findtext("Visual").replace("\\", "/")
+            vis = ET.parse((self.out if nom == "soin" else V) / path)
+            etapes = vis.findall("logic[@type='BuildingCompletion']/logicdata")
+            self.assertTrue({"p0", "p100"} <= {e.get("value") for e in etapes})
+            fichiers = vis.findall(".//asset[@type='Model']/file")
+            self.assertTrue(fichiers)
+            for fichier in fichiers:
+                self.assertTrue((V / "art" / (fichier.text + ".ugx")).exists(), fichier.text)
+        self.assertEqual(obj.findtext("BuildRotation"), "180")
+        self.assertEqual(obj.findtext("BuildOffset"), "-10,0,0")
+        fx = ET.parse(self.out / "art/effects/corp/soin.pfx")
+        self.assertEqual([x.get("Name") for x in fx.findall("ParticleEmitter")], ["plus"])
+        self.assertEqual(len(list((self.out / "art/effects/corp").glob("base_*.pfx"))), 5)

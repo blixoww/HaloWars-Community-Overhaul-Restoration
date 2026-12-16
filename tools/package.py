@@ -55,6 +55,10 @@ def main() -> int:
         PY, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed",
         "--name", name, "--distpath", str(ROOT / "dist"), "--workpath", str(work), "--specpath", str(work),
         "--paths", str(ROOT / "tools"), "--hidden-import", "build",
+        "--hidden-import", "PIL.DdsImagePlugin", "--hidden-import", "_cffi_backend",
+        "--collect-all", "pyvgmstream", "--collect-binaries", "_sounddevice_data",
+        *[arg for dep in ("pyvgmstream", "sounddevice", "numpy", "Pillow", "cffi")
+          for arg in ("--copy-metadata", dep)],
         "--add-data", f"{ROOT / 'modules'}{sep}modules",
         "--add-data", f"{ROOT / 'editions'}{sep}editions",
         "--add-data", f"{ROOT / 'VERSION'}{sep}.",

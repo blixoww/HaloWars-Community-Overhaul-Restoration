@@ -112,7 +112,9 @@ class App(tk.Tk):
         ttk.Button(fc, text="Enregistrer…", command=self.save_config).pack(side="left", padx=4)
         ttk.Button(fc, text="Charger…", command=self.load_config).pack(side="left")
 
-        self.log = tk.Text(self, height=10, state="disabled", wrap="word", font=("Consolas", 9))
+        self.lecteur = None
+        ttk.Button(fc, text="Musiques MCC…", command=self.musique).pack(side="right")
+        self.log = tk.Text(self, height=7, state="disabled", wrap="word", font=("Consolas", 9))
         self.log.pack(fill="both", expand=True, **pad)
 
         self.edition_changed()
@@ -121,6 +123,13 @@ class App(tk.Tk):
         self.after(100, self.pump)
 
     # --- configurations (§4.1) ---
+    def musique(self):
+        from hwtools.jukebox import Lecteur
+        if self.lecteur is None or not self.lecteur.winfo_exists():
+            self.lecteur = Lecteur(self)
+        self.lecteur.deiconify()
+        self.lecteur.lift()
+
     def current_config(self) -> dict:
         chosen = [m for m, v in self.mod_vars.items() if v.get()]
         return {"edition": self.edition.get(), "modules": chosen,
@@ -356,6 +365,9 @@ def cli(args: list[str]) -> int:
     if not args:
         args = ["--etat"]
     try:
+        if args[0] == "--diagnostic-mcc":
+            from hwtools.musique import verifier
+            return verifier(log)
         if args[0] == "--installer":
             game = inst.find_game()
             if not game:

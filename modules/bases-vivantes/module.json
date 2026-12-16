@@ -1,0 +1,29 @@
+{
+  "id": "bases-vivantes",
+  "nom": "Bases vivantes",
+  "version": "0.1.0",
+  "ordre": 170,
+  "description": "Animations sur les structures terminées, y compris en campagne.",
+  "editions": [
+    "remaniee"
+  ],
+  "dependances": [],
+  "incompatibilites": [],
+  "reglages": {
+    "unsc": {
+      "type": "bool",
+      "defaut": true,
+      "description": "UNSC • vapeur, soudure et balises"
+    },
+    "covenant": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Covenant • flux et prismes"
+    },
+    "dense": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Deux points animés lorsque le bâtiment le permet"
+    }
+  }
+}
