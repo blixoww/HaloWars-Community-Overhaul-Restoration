@@ -1,7 +1,12 @@
 <Patches>
-  <!-- L'armurerie du joueur fournit le chantier, la sortie du sol et le socle.
+  <!-- Plateforme médicale avec revêtement propre pendant le chantier et après livraison.
        Le balisage médical est limité au modèle terminé, y compris après spécialisation. -->
-  <Patch target="art/corp/soin/station.vis" source="art/unsc/building/fieldarmory_01/fieldarmory_01.vis" si="activer_soin">
+  <Patch target="art/corp/soin/station.vis" source="art/unsc/building/supplypad_01/supplypad_01.vis" si="activer_soin">
+    <Set path="model[@name='Default']/component/asset/file">corp\soin\station</Set>
+    <Set path="model[@name='Con_Building']/component/asset/file">corp\soin\station</Set>
+    <Set path="model[@name='Con_Building2']/component/asset/file">corp\soin\station</Set>
+    <Remove path="model[@name='Default']/anim[@type='Idle']/attach[@name='Albatross']" />
+    <Remove path="model[@name='Albatross']" />
     <Add parent="model[@name='Default']/component" position="1">
       <attach type="ParticleFile" name="effects\corp\soin" tobone="GrannyRootBone" syncanims="false" disregardorient="false" />
     </Add>

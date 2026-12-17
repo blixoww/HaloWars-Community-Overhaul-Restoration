@@ -21,6 +21,7 @@ class Batiments(unittest.TestCase):
             options = {"activer_soin": soin, "activer_megatourelle": mega, "cout_soin": 421,
                        "activer_bouclier": bouclier, "cout_bouclier": 456, "specialisations": specialisations}
             build(["batiments"], out, VANILLA, {"batiments": options}, log=lambda *a: None, out_guard=Path(tmp))
+            self.assertEqual((out / "art/corp/soin/station.ugx").exists(), soin)
             objets = ET.parse(out / "data/objects.xml")
             origine = ET.parse(VANILLA / "data/objects.xml")
             techs = ET.parse(out / "data/techs.xml")

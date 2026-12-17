@@ -91,6 +91,45 @@ class Integration(unittest.TestCase):
         for base in ("unsc_bldg_command", "cov_bldg_builder"):
             self.assertTrue({f"{base}_0{i}" for i in range(1, 4)} <= vus)
 
+    def test_plateforme_medicale(self):
+        import binascii
+        import struct
+        import zlib
+        from hwtools import infirmerie as med
+
+        for etat in ("01", "intensif", "etendu"):
+            obj = self.obj["corp_bldg_soin_" + etat]
+            self.assertEqual(obj.findtext("Visual"), r"corp\soin\station.vis")
+            self.assertIsNone(obj.find("Rate"))
+            self.assertIsNone(obj.find("AutoParkingLot"))
+            self.assertIsNone(obj.find("Sound[@Type='Create']"))
+            self.assertFalse(any("Supply" in t.text for t in obj.findall("ObjectType")))
+        vis = ET.parse(self.out / "art/corp/soin/station.vis")
+        self.assertIsNone(vis.find(".//attach[@name='Albatross']"))
+        for phase in ("Default", "Con_Building", "Con_Building2"):
+            self.assertEqual(vis.findtext(f"model[@name='{phase}']/component/asset/file"), r"corp\soin\station")
+        data = (self.out / med.MODELE).read_bytes()
+        original = (V / med.BASE / "supplypad_damaged_01.ugx").read_bytes()
+        self.assertEqual(len(data), len(original))
+        self.assertFalse((self.out / med.BASE / "supplypad_damaged_01.ugx").exists())
+        for i in range(32, 32+24*int.from_bytes(data[16:18], "big"), 24):
+            kind, offset, size, check = struct.unpack_from(">QIII", data, i)
+            part = data[offset:offset+size]
+            self.assertEqual(zlib.adler32(part), check)
+            if kind != 0x704:
+                self.assertEqual(part, original[offset:offset+size])
+            else:
+                self.assertEqual(zlib.crc32(part[28:]), int.from_bytes(part[4:8], "little"))
+                self.assertEqual(binascii.crc_hqx(part[:2]+b"\0"+part[3:28], 65535) & 255, part[2] ^ 255)
+        for cle, (avant, apres) in med.MATERIAUX.items():
+            self.assertNotIn(avant.encode(), data)
+            self.assertIn(apres.encode(), data)
+            dds = (self.out / med.chemins(cle)).read_bytes()
+            self.assertEqual(dds[84:88], b"DXT1")
+            self.assertEqual(struct.unpack_from("<5I", dds, 12), (2048,2048,2097152,1,10))
+            self.assertEqual(len(dds), 128 + sum(2097152 >> (2*i) for i in range(10)))
+            self.assertFalse((self.out / med.chemins(cle, 0)).exists())
+
     def test_construction(self):
         for nom in ("mitrailleuse", "canon", "rebelle", "spectre", "soin"):
             obj = self.obj[f"corp_bldg_{nom}_01"]
@@ -101,7 +140,8 @@ class Integration(unittest.TestCase):
             fichiers = vis.findall(".//asset[@type='Model']/file")
             self.assertTrue(fichiers)
             for fichier in fichiers:
-                self.assertTrue((V / "art" / (fichier.text + ".ugx")).exists(), fichier.text)
+                self.assertTrue(any((r / "art" / (fichier.text + ".ugx")).exists()
+                                    for r in (V, self.out)), fichier.text)
         self.assertEqual(obj.findtext("BuildRotation"), "180")
         self.assertEqual(obj.findtext("BuildOffset"), "-10,0,0")
         fx = ET.parse(self.out / "art/effects/corp/soin.pfx")

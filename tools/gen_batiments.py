@@ -4,7 +4,7 @@ Usage : python tools/gen_batiments.py [_vanilla]
 
 Les tourelles conservent les châssis constructibles natifs (physique, animations, sélection).
 Les rôles de campagne sont appliqués par les tactiques. Les modèles de la mission 11 sont absents.
-La station est un dérivé de l'armurerie qui conserve les phases de construction et les transformations.
+La station reprend le chantier de la plateforme sans ses fonctions de ravitaillement.
 
 Écrit, dans modules/batiments/ :
   patches/10-tourelles.xml  objets, menu des emplacements de tourelles, activation et améliorations (techs),
@@ -248,10 +248,12 @@ def main() -> int:
         # Garder l'assise, le décalage, le volume de sélection et les drapeaux du bâtiment natif.
         retirer = ["Command", "RoleTextID", "PrereqTextID", "Cost", "Tactics"]
         if cle == "soin":
-            retirer += ["RallyPoint", "AutoParkingLot"]
+            retirer += ["RallyPoint", "AutoParkingLot", "Rate", "UIVisual", "Sound[@Type='Create']",
+                        "ObjectType[.='_UnscSupplyPad']", "ObjectType[.='_SupplyGeneratorBuilding']"]
         ops = [f'    <Remove path="{chemin}/{tag}" all="true" optional="true" />' for tag in retirer]
         if cle == "soin":
             ops.append(f'    <Set path="{chemin}/Visual">corp\\soin\\station.vis</Set>')
+            ops.append(fr'    <Set path="{chemin}/PortraitIcon">ui\flash\shared\textures\forerunner\icons\bldg\for_health_hook</Set>')
         elif cle == "megatourelle":
             ops.append(f'    <Set path="{chemin}/LOS">95</Set>')
             ops.append(f'    <Add parent="{chemin}"><ShieldType>cov_bldg_shieldMed_01</ShieldType></Add>')

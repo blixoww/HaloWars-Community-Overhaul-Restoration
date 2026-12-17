@@ -6,11 +6,21 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle — 0.33.0** · Remaniée · forces-speciales 0.13.0 · batiments 0.5.0 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster, textures-hd et bases-vivantes 0.1.0 · version.dll (couleurs).
+**Version actuelle — 0.34.0** · Remaniée · forces-speciales 0.13.0 · batiments 0.6.0 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster, textures-hd et bases-vivantes 0.1.0 · version.dll (couleurs).
 
 ---
 
-## Point de reprise — v0.33.0 🧪
+## Point de reprise — v0.34.0 🧪
+
+**Station médicale UNSC — R-04, R-13, R-15 et V-08**. La 0.33.0 utilisait encore la silhouette de l’armurerie. Le principe du pad de réparation des démos (annexe A) inspire cette adaptation. Le modèle référencé par repairpad_01.vis est absent de la copie locale. Le module Bâtiments utilise donc la plateforme logistique basse, avec son bras, son chantier et ses pièces destructibles. Le survol de livraison, le revenu, les catégories de ravitaillement et l’annonce de construction logistique ont été retirés. Coûts, rayon, soins et spécialisations restent inchangés.
+
+**Matériaux**. Lors de la compilation, tools/hwtools/infirmerie.py crée une variante UGX locale et trois textures originales 2K (peinture, reflets, dalle). Les normales et couleurs de joueur restent celles du modèle. La station et ses spécialisations utilisent les mêmes marquages. Aucune réécriture des matériaux de la plateforme standard. Le module Textures HD est indépendant.
+
+**Vérifications**. 48 tests réussis, édition cumulative de 1 005 fichiers, aucune nouvelle référence cassée. Export du module seul depuis le .exe vérifié. Les cinq fichiers du dossier art/corp/soin sont identiques à ceux de l’édition complète. Aperçu 3D hors moteur, avec matériaux secondaires simplifiés et pose statique. Des marquages peuvent se répéter aux bords des dalles.
+
+**À tester en partie**. Construire côte à côte armurerie, station et plateforme de ravitaillement. Vérifier la montée depuis le socle, le chargement du modèle, la croix vue du dessus, les couleurs des joueurs, les mouvements du bras sans livraison, le revenu inchangé et le soin après chaque spécialisation. Examiner les dégâts, la démolition et la reconstruction.
+
+## Historique — v0.33.0 🧪
 
 **Remaniée est cumulative.** Les sélections personnalisées sont conservées. Vérifier les cases Forces spéciales, Bâtiments, Remaster visuel, Textures HD et Bases vivantes. Démarrer une nouvelle escarmouche après mise à jour.
 

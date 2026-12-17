@@ -1,10 +1,10 @@
 # HALO WARS — Community Overhaul & Restoration Project
 
-## Version cumulative 0.33.0
+## Version cumulative 0.34.0
 
 Dans **Remaniée**, vérifier les cases **Forces spéciales**, **Bâtiments**, **Remaster visuel**, **Textures HD** et **Bases vivantes**. Cliquer sur **Installer / mettre à jour** puis démarrer une nouvelle partie. Les anciennes sélections personnalisées sont conservées.
 
-Les QG de l’IA ciblent chaque niveau de leur faction. Les tourelles spéciales utilisent le châssis constructible de leur camp. La station de soin reprend le chantier de l’armurerie. Le rendu et le comportement en partie restent à vérifier.
+Les QG de l’IA ciblent chaque niveau de leur faction. Les tourelles spéciales utilisent le châssis constructible de leur camp. Le module **Bâtiments et défenses** inclut une station de soin sur plateforme basse avec ses propres textures médicales 2K. Ces textures sont générées même si le module Textures HD est décoché. Le rendu et le comportement en partie restent à vérifier.
 
 **Textures HD** ajoute un niveau de détail calculé sur place pour le zoom rapproché. **Bases vivantes** anime les structures terminées. Pour alléger le rendu, limiter les textures à 1 024 pixels et décocher le deuxième point animé. Réinstaller après modification.
 
