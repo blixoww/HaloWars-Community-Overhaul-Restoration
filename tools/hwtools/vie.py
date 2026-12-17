@@ -47,7 +47,51 @@ def effet(source, cle):
     return tree
 
 
-def appliquer(source, options, lire, ecrire):
+# Accessoires graphiques sans ProtoUnit, collision, son ou ordre de jeu.
+EQUIPES = {
+    "command": ("unsc/infantry/marine_01", (("bone_endPoint01", "combat_idle_02"),
+                                           ("bone_endPoint02", "combat_crouchidle_handsignals_01"))),
+    "builder": ("covenant/air/drone_01", (("bone_spawnPoint03", "idle_01"),
+                                          ("bone_spawnPoint04", "idle_02"))),
+}
+
+
+def personnel(source, root, composant, famille, dense):
+    dossier, poses = EQUIPES[famille]
+    mesh = source.read("art/"+composant.findtext("asset/file").replace("\\","/")+".ugx")
+    modele = dossier+"/"+dossier.split("/")[-1]
+    if not source.exists("art/"+modele+".ugx"):
+        return
+    for i,(bone,pose) in enumerate(poses if dense else poses[:1]):
+        fichier = dossier+"/"+pose
+        if bone.encode()+b"\0" not in mesh or not source.exists("art/"+fichier+".uax"):
+            continue
+        nom = f"CORP_Garde{i}"
+        garde = ET.Element("model",name=nom)
+        corps = ET.SubElement(garde,"component")
+        asset = ET.SubElement(corps,"asset",type="Model")
+        ET.SubElement(asset,"file").text = modele.replace("/","\\")
+        anim = ET.SubElement(garde,"anim",type="Idle",exitAction="Loop",tweenTime="0",tweenToAnimation="")
+        mouvement = ET.SubElement(anim,"asset",type="Anim")
+        ET.SubElement(mouvement,"file").text = fichier.replace("/","\\")
+        ET.SubElement(mouvement,"weight").text = "1"
+        root.insert(list(root).index(root.findall("model")[-1])+1,garde)
+        attache = ET.Element("attach",type="ModelRef",name=nom,tobone=bone,frombone="GrannyRootBone",
+                             syncanims="false",disregardorient="true")
+        composant.insert(list(composant).index(composant.find("point")),attache)
+
+
+def appliquer(source, options, lire, ecrire, present):
+    # Le drone est dans les archives de campagne. Garder la diffuse HD si elle existe.
+    if options["covenant"] and options["personnel"]:
+        dossier = "art/covenant/air/drone_01/"
+        fichiers = ["drone_01.ugx", "idle_01.uax"]
+        if options["dense"]:
+            fichiers.append("idle_02.uax")
+        fichiers.extend(f"drone_01_{canal}.ddx" for canal in ("ao","df","em","nm","op","rm","sp","xf"))
+        for nom in fichiers:
+            if not present(dossier+nom):
+                ecrire(dossier+nom,source.read(dossier+nom))
     actifs = set()
     for faction, liste in BATIMENTS.items():
         if not options[faction]:
@@ -73,6 +117,18 @@ def appliquer(source, options, lire, ecrire):
                                          tobone=point.get("bone"), syncanims="false", disregardorient="false")
                     composant.insert(index + i, attache)
                     actifs.add(cle)
+                if options["personnel"] and famille in EQUIPES:
+                    personnel(source, tree.getroot(), composant, famille, options["dense"])
+                if options["activite"]:
+                    for anim in tree.findall(f"model[@name='{modele}']/anim"):
+                        action = anim.get("type","")
+                        if action not in ("Research","Upgrade","TrainVehicles","TrainInfantry","TrainAir"):
+                            continue
+                        cle = "prisme" if faction == "covenant" else (
+                            "vapeur" if action.startswith("Train") else "soudure")
+                        ET.SubElement(anim,"attach",type="ParticleFile",name="effects\\corp\\base_"+cle,
+                                      tobone=points[-1].get("bone"),syncanims="false",disregardorient="false")
+                        actifs.add(cle)
                 ecrire(path, tree)
     for cle in sorted(actifs):
         ecrire(f"art/effects/corp/base_{cle}.pfx", effet(source, cle))

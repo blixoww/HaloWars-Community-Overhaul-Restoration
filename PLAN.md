@@ -6,11 +6,30 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle — 0.36.0** · Remaniée · forces-speciales 0.13.0 · batiments 0.7.0 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster et textures-hd 0.2.0 · bases-vivantes 0.1.0 · version.dll (couleurs).
+**Version actuelle — 0.37.0** · Remaniée · forces-speciales 0.13.0 · batiments 0.8.0 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster et textures-hd 0.2.0 · bases-vivantes 0.2.0 · version.dll (couleurs).
 
 ---
 
-## Point de reprise — v0.36.0 🧪
+## Point de reprise — v0.37.0 🧪
+
+**R-04, G-04 et V-03 • Défenses.** Les trois variantes UNSC reprenaient la même séquence de mitrailleuse malgré les tactiques de campagne distinctes. Les quatre variantes ont maintenant leur propre tête 3D, leur propre visuel de chantier, une tactique privée et un projectile distinct (DBID 10111 à 10114). La case 0, les tourelles ordinaires et la Mégatourelle restent inchangées.
+
+| Variante | Tête et tir programmé | AttackRate | Vitesse | Son emprunté au jeu |
+| --- | --- | ---: | ---: | --- |
+| Mitrailleuse lourde | Trois tubes, trois traceurs dorés | 0,32 | 145 | Tourelle UNSC |
+| Canon lourd | Tube à frein de bouche, un obus orange à effet de zone | 3 | 105 | Scorpion |
+| Rebelle | Deux tubes décalés sur un bâti asymétrique, deux tirs rouges | 0,95 | 90 | Gauss du Warthog |
+| Spectre | Deux mâchoires articulées, quatre impulsions cyan et violettes | 0,72 | 80 | Shade |
+
+Les valeurs décrivent les fichiers du jeu. Le nombre de départs correspond aux événements Attack par animation. Mesurer la cadence et les dégâts réels en partie. Les DPS déclarés, les catégories de dégâts et les priorités de cible proviennent des armes de campagne. Les tirs partent du point de lancement du squelette existant, y compris pour les tubes multiples.
+
+`tools/hwtools/arsenal.py` produit les volumes, leurs UV, les textures de couleur, de réflexion et de relief, puis la vignette du menu et du portrait. Le socle, les articulations, les mouvements UAX et la construction restent ceux de chaque faction. Les trois niveaux d’amélioration conservent la même tête et la même séquence par variante. `tools/hwtools/tourelles.py` synchronise les événements de tir, le son et l’éclair. La géométrie est générée localement à l’installation.
+
+**V-05, V-14 et V-15 • Vie des bases.** L’activité autour des bâtiments de la [démo E3 2007](https://www.halopedia.org/Halo_Wars_E3_2007_Demo#Base_building) inspire les équipes de garde. Les trois niveaux du QG UNSC accueillent un Marine debout et un autre accroupi qui fait des signes. Deux drones stationnent au QG Covenant. Ce sont des modèles animés sans unité, population ni collision supplémentaire. Le réglage de densité réduit l’équipe à un membre. Les modèles, textures et animations nécessaires aux drones sont lus dans les archives de campagne du joueur puis inclus en escarmouche. La texture HD est conservée si elle est disponible. Des effets temporaires suivent les animations existantes de sortie, recherche et amélioration sur 19 visuels de bâtiments. Les options Personnel et Activité sont indépendantes.
+
+**Vérifications.** 62 tests automatisés réussis, aucune nouvelle référence cassée. Export de contrôle de l’exécutable sur les modules Bâtiments et Bases vivantes, 120 fichiers. Les 60 fichiers comparés (visuels, matériaux, maillages, icônes, effets et tactiques) sont identiques à ceux de la compilation cumulative. Les huit visuels de tourelles et projectiles ont leurs dépendances en escarmouche, y compris avec la station de soin désactivée. Les modes sans personnel et à densité réduite ont été vérifiés sur les archives Steam des deux camps. T-21 et T-32 restent à faire en jeu, notamment pour l’échelle, les trajectoires, la visibilité en brouillard de guerre et la charge en 3 contre 3. Prochaine étape après ces essais, ajuster les positions et le rythme puis étudier les exercices devant les casernes et les mouvements de véhicules. Les équipes actuelles restent à leur poste.
+
+## Historique — v0.36.0 🧪
 
 **S-01 à S-03 • Musique en jeu.** La banque Steam `music.bnk` version 113 contient une hiérarchie HIRC qui relie `play_in_game` aux états de `data/soundinfo.xml`. Le jeu gère le passage du calme aux trois variantes de bataille. Le mod reconstruit localement les données PCM stéréo 48 kHz de 34 paires de médias, dix pour l’état standard et huit pour chacune des variantes. Les durées, points d’entrée, transitions et identifiants restent inchangés. Certaines séquences de bataille A sont référencées par un autre état de la même banque. Des missions utilisant ces mêmes médias peuvent aussi changer de musique. Les menus et les voix ne sont pas ciblés.
 
@@ -190,7 +209,7 @@ Troupes et véhicules : **liste close** (voir décisions). Liste complète et co
 | R-19 | Unités exclusives par leader | §5.1, §6.3 | 🧪 | Élites Needler (Arbiter) et Horde de Grognards (Chef Brute) ; toutes les autres troupes sont communes à la faction. T-06 |
 | R-20 | Chaînes d'amélioration (3 niveaux) des troupes ajoutées | §6.3 | 🧪 | Une unité propre par troupe : ses améliorations ne touchent qu'elle. Données au départ en match à mort. T-08 |
 | R-21 | Troupes reprises du mod All The Units | §5.1 | 🧪 | `tools/import_atu.py` reprend objets, escouades, tactiques, modèles, animations, effets et textures absents du jeu (sans jamais remplacer un fichier du jeu). Icônes personnalisées (`hud_menu`), **cercles de sélection au sol** repris de l'unité d'origine (`hud_decal`, v0.27.0). Tests automatiques : sortie du bâtiment, sélection, tir, modèles et pièces attachées. T-12, T-20 |
-| R-04 | Bâtiments de campagne, structures constructibles | §5.2 | 🔧 | **Lot 1, tourelles (v0.28.0, module `batiments`, `tools/gen_batiments.py`)** : choix sur les emplacements de tourelles de la base (cases 1-3 de leur menu, la tourelle du jeu reste en 0). UNSC : Mitrailleuse lourde (anti-infanterie, 250), Canon lourd (anti-véhicule, 300), Tourelle rebelle (légère, 125, 15 s) ; Covenant : Tourelle Spectre (plasma, 200). Copies de la tourelle du jeu de la faction (emplacement, obstruction, barre de vie, améliorations « tourelles » de la base) avec le modèle, les armes et les points d'arme de la tourelle source ; campagne intacte. L'IA les construit (une de chaque après sa tourelle standard, listes de construction). T-21. **Ordre retenu par l'utilisateur (16/12/2026)** : tourelles, puis bâtiments de base (cases 0 et 4 du menu de construction : Mégatourelle Covenant, station de soin, bouclier…), puis améliorations (R-13), puis murs d'énergie / pose libre (E-03) |
+| R-04 | Bâtiments de campagne, structures constructibles | §5.2 | 🔧 | **Lot 1, tourelles (v0.28.0, module `batiments`, `tools/gen_batiments.py`)** : choix sur les emplacements de tourelles de la base (cases 1-3 de leur menu, la tourelle du jeu reste en 0). UNSC : Mitrailleuse lourde (anti-infanterie, 250), Canon lourd (anti-véhicule, 300), Tourelle rebelle (légère, 125, 15 s) ; Covenant : Tourelle Spectre (plasma, 200). Copies de la tourelle du jeu de la faction (emplacement, obstruction, barre de vie, améliorations « tourelles » de la base) avec têtes et séquences de tir propres en 0.37.0. Les armes dérivent de celles de campagne. L'IA les construit (une de chaque après sa tourelle standard, listes de construction). T-21. **Ordre retenu par l'utilisateur (16/12/2026)** : tourelles, puis bâtiments de base (cases 0 et 4 du menu de construction : Mégatourelle Covenant, station de soin, bouclier…), puis améliorations (R-13), puis murs d'énergie / pose libre (E-03) |
 | R-05 | Capacités exclusives à la campagne | §5.3 | ⬜ | Après l'inventaire des capacités (F-06) |
 | R-10 | Bâtiments-catégories (emplacements 0 et 4 du menu de construction) | §6.1 | ⬜ | Accès directs en case 0 des deux factions et en case 4 Covenant. Sous-menus à étudier si les cases disponibles ne suffisent plus. |
 | R-12 | Objets et éléments interactifs de la campagne | §5.2 | ⬜ | |
@@ -256,9 +275,9 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 |---|---|---|---|
 | V-01 | Explosions, impacts, fumée, poussière, débris, effets énergétiques (`.pfx`) | §2.2 | 🔧 |
 | V-02 | Éclairages et ombres (`.lgt`, réglages de rendu) | §2.2, §2.3 | 🔧 |
-| V-03 | Pipeline de modèles 3D (UGX et UAX ↔ Blender) | §5 | 🔧 Premier maillage rigide généré dans un UGX existant. Blender et UAX restent ouverts. |
+| V-03 | Pipeline de modèles 3D (UGX et UAX ↔ Blender) | §5 | 🔧 Station et quatre têtes de tourelles générées dans des UGX existants, dont des pièces articulées. Blender et UAX restent ouverts. |
 | V-04 | Dégâts visibles et destruction évolutive | §2.2 | 🔧 |
-| V-05 | Animations plus variées, réactions aux impacts | §2.4 | ❓ |
+| V-05 | Animations plus variées, réactions aux impacts | §2.4 | 🔧 Gardes et activité des bâtiments en 0.37.0. Impacts à poursuivre. |
 | V-06 | Post-traitement optionnel (ReShade) | §2.2 | ⬜ |
 | V-07 | Environnements plus naturels, végétation plus dense | §2.3 | 🔧 Atmosphère en 0.36.0, végétation à poursuivre. |
 | V-08 | Textures améliorées | §2.2 | 🧪 |
@@ -267,8 +286,8 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 | V-11 | Interactions avec l'environnement | §2.3 | ❓ |
 | V-12 | Sentiment de bataille à grande échelle | §2.3, §2.4 | ⬜ |
 | V-13 | Destructions et événements environnementaux | §2.3 | ❓ |
-| V-14 | Personnalité des affrontements entre factions | §2.4 | ⬜ |
-| V-15 | Renforts mieux mis en scène | autres idées | ⬜ |
+| V-14 | Personnalité des affrontements entre factions | §2.4 | 🔧 Tirs et équipes de garde en 0.37.0. |
+| V-15 | Renforts mieux mis en scène | autres idées | 🔧 Premiers effets de sortie des QG UNSC. |
 | V-16 | Combats plus lisibles | autres idées | ⬜ |
 
 ## Phase 8 — Cartes (§7)
@@ -346,7 +365,7 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 | T-18 | IA (15-20 min, Héroïque) : troupes du mod formées après 5 min, puis améliorées | A-05 | Prêt à tester |
 | T-19 | Menu Soutien du QG (3 niveaux, deux factions) : ouverture, retour au bon niveau ; une amélioration de la base en cours ne régresse pas | R-18 | Prêt à tester |
 | T-20 | Cercles de sélection : même cercle au sol que la troupe du jeu équivalente | R-21 | Prêt à tester |
-| T-21 | Tourelles : sur un emplacement de tourelle, cases 1-3 (UNSC) ou 1 (Covenant) ; construction, modèle visible, tir (mitrailleuse contre l'infanterie, canon contre les véhicules), améliorations de tourelle de la base appliquées ; une IA en construit | R-04 | Prêt à tester |
+| T-21 | Tourelles : sur un emplacement de tourelle, cases 1-3 (UNSC) ou 1 (Covenant) ; construction, modèle visible, tir (mitrailleuse contre l'infanterie, canon contre les véhicules), améliorations de tourelle de la base appliquées ; une IA en construit. Comparer les quatre salves du tableau 0.37.0 avant et après amélioration, puis vérifier la tourelle standard | R-04 | Prêt à tester |
 | T-22 | Station UNSC en case 0 au niveau 2. Vérifier coût, icône, modèle, sélection, soin des alliés blessés à proximité, absence de soin ennemi, démolition et réutilisation de la case. | R-04 | Prêt à tester |
 | T-23 | Mégatourelle Covenant en case 0 au niveau 3. Vérifier coût, modèle, tirs automatiques répétés sur cibles terrestres, exclusion des aéronefs, absence de dégâts alliés, interaction avec le bouclier et démolition. | R-04 | Prêt à tester |
 | T-24 | Comparer le générateur standard (case 3) et le blindé (case 4, niveau 2) sur deux bases identiques. Vérifier les PV, mesurer le retour du bouclier après rupture, puis tester les deux ensemble et démolir le blindé. Vérifier que le standard continue de fonctionner. | R-13 | Prêt à tester |
@@ -357,6 +376,7 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 | T-29 | Observer la construction des deux factions, les balises, la poussière des Warthogs, le plasma, les impacts lourds et le faisceau du Scarab. Vérifier que les cercles restent visibles. | V-01, V-09, V-10 | Prêt à tester |
 | T-30 | Endommager puis réparer un Warthog et un Ghost. Vérifier la fumée avant les flammes et sa disparition après réparation, destruction et changement de partie. | V-04 | Prêt à tester |
 | T-31 | Comparer grande bataille en 3v3 avec les réglages par défaut, allégés puis désactivés. Relever fluidité, scintillement et stabilité. Vérifier aussi les effets partagés en campagne. | V-16 | Prêt à tester |
+| T-32 | Inspecter chaque niveau du QG, les sorties et les recherches des deux camps. Vérifier les gardes à pleine densité puis en mode allégé, les animations, le contact au sol, la disparition à la destruction et le retour au repos. | V-05, V-14, V-15 | Prêt à tester |
 
 ---
 

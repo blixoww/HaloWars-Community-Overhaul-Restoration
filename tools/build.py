@@ -113,8 +113,7 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
                 work[_key(rel)] = (rel, source.read(rel))
                 origin[_key(rel)] = mod.id
                 touched += 1
-        if mod.id in ("remaster", "textures-hd", "bases-vivantes") or (
-                mod.id == "batiments" and settings["activer_soin"]):
+        if mod.id in ("remaster", "textures-hd", "bases-vivantes", "batiments"):
 
             def enregistrer_visuel(rel, tree):
                 nonlocal touched
@@ -124,8 +123,10 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
 
             try:
                 if mod.id == "batiments":
-                    from hwtools import infirmerie
-                    infirmerie.appliquer(source, enregistrer_visuel)
+                    from hwtools import infirmerie, tourelles
+                    tourelles.appliquer(source, enregistrer_visuel)
+                    if settings["activer_soin"]:
+                        infirmerie.appliquer(source, enregistrer_visuel)
                 elif mod.id == "remaster":
                     from hwtools import remaster
                     remaster.appliquer(source, settings, source.particles(), get_tree, enregistrer_visuel)
@@ -134,7 +135,8 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
                     hd.appliquer(source, settings, enregistrer_visuel, log)
                 else:
                     from hwtools import vie
-                    vie.appliquer(source, settings, get_tree, enregistrer_visuel)
+                    vie.appliquer(source, settings, get_tree, enregistrer_visuel,
+                                  lambda rel: _key(rel) in work)
             except (ValueError, ET.ParseError, OSError) as exc:
                 raise BuildError(f"{mod.id} : {exc}") from exc
         for pf in mod.patches:

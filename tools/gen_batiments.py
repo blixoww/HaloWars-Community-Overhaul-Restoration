@@ -22,6 +22,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hwtools.tourelles import TIRS
 
 ROOT = Path(__file__).resolve().parent.parent
 MOD = ROOT / "modules" / "batiments"
@@ -147,7 +148,8 @@ def main() -> int:
 
         retirer = [f'    <Remove path="Object{q(nom)}/{tag}" all="true" optional="true" />'
                    for tag in REMPLACES]
-        tactique = "corp_bldg_canon_01.tactics" if cle == "canon" else src.findtext("Tactics")
+        tir = TIRS[cle]
+        tactique = f"{nom}.tactics"
         repris = [f"<Tactics>{tactique}</Tactics>"]
         for tag in ("LOS", "AttackGradeDPS"):
             value = src.findtext(tag) or base.findtext(tag)
@@ -156,6 +158,11 @@ def main() -> int:
         obj.append(f"""
     <!-- {cle} : {fac['tourelle']} avec la tactique de {t['source']} -->
     <Copy path="Object{q(fac['tourelle'])}" set-name="{nom}" set-dbid="{dbid}" />
+    <Set path="Object{q(nom)}/Visual">corp\\tourelles\\{cle}.vis</Set>
+    <Set path="Object{q(nom)}/PortraitIcon">ui\\flash\\shared\\textures\\corp\\{cle}</Set>
+    <Copy path="Object{q('fx_proj_' + tir.projectile + '_01')}" set-name="corp_proj_{cle}" set-dbid="{dbid+10}" />
+    <Set path="Object{q('corp_proj_' + cle)}/Visual">corp\\tourelles\\tir_{cle}.vis</Set>
+    <Set path="Object{q('corp_proj_' + cle)}/Velocity">{tir.vitesse}</Set>
 {chr(10).join(retirer)}
     <Add parent="Object{q(nom)}">
       {(chr(10) + '      ').join(repris)}
@@ -186,12 +193,10 @@ def main() -> int:
     <Add parent="Tech{q(am)}/Effects" {si}>
       {(chr(10) + '      ').join(lignes)}
     </Add>""")
-        # icône du menu (celle de la source si le jeu en a une, sinon celle de la tourelle du jeu)
+        # icône calculée sur la géométrie du canon
         f_hud = f"art/ui/flash/hud/hud_menu/hud_menu_{t['faction']}.xml"
-        ic = next((icones(vanilla, f"art/ui/flash/hud/hud_menu/hud_menu_{f}.xml", o) for o in (t["source"], fac["tourelle"])
-                   for f in ("unsc", "cov") if [x for x in icones(vanilla, f"art/ui/flash/hud/hud_menu/hud_menu_{f}.xml", o)
-                                                if 'type="buildingicon"' in x]), [])
-        hud.setdefault(f_hud, []).extend(re.sub(r'owner="[^"]*"', f'owner="{nom}"', x) for x in ic if 'type="buildingicon"' in x)
+        hud.setdefault(f_hud, []).append(
+            fr'<Icon type="buildingicon" name="{nom}" texture="art\ui\flash\shared\textures\corp\{cle}" owner="{nom}">-1</Icon>')
         # cercle de sélection au sol (hud_decal) : celui de la source, sinon celui de la tourelle du jeu
         for f in ("hud_decal", "hud_decal_cov"):
             chemin = f"art/ui/flash/hud/hud_decal/{f}.xml"

@@ -27,7 +27,7 @@ def crc_entete(data):
     return (binascii.crc_hqx(entete, 0xffff) ^ 0xffff) & 255
 
 
-def modele(original):
+def modele(original, materiaux=MATERIAUX):
     """Ne toucher qu'aux noms de matériaux et aux contrôles BDT et ECF."""
     out = bytearray(original)
     if (out[:4] != bytes.fromhex("daba7737") or len(out) != int.from_bytes(out[12:16], "big")
@@ -43,7 +43,7 @@ def modele(original):
             or data[2] != crc_entete(data) or data[3] != 0
             or struct.unpack_from("<II", data, 4) != (zlib.crc32(data[28:]), taille - 28)):
         raise ValueError("Table de matériaux de la plateforme incompatible")
-    for paire in MATERIAUX.values():
+    for paire in materiaux.values():
         source, cible = [(nom + "\0").encode("ascii") for nom in paire]
         if len(source) != len(cible) or data.count(source) != 1:
             raise ValueError("Texture de plateforme absente ou ambiguë")
@@ -55,15 +55,15 @@ def modele(original):
     return bytes(out)
 
 
-def texture(image, entete):
-    """DDS BC1, de 2048 à 4 pixels comme les grands atlas du jeu."""
+def texture(image, entete, dim=2048, niveaux=10):
+    """DDS BC1, de la résolution initiale à 4 pixels comme les grands atlas du jeu."""
     from PIL import Image
     if entete[:4] != b"DDS " or entete[84:88] != b"DXT1":
         raise ValueError("Format DDS de la plateforme non reconnu")
     out = bytearray(entete[:128])
-    struct.pack_into("<5I", out, 12, 2048, 2048, 2097152, 1, 10)
-    for niveau in range(10):
-        taille = 2048 >> niveau
+    struct.pack_into("<5I", out, 12, dim, dim, dim*dim//2, 1, niveaux)
+    for niveau in range(niveaux):
+        taille = dim >> niveau
         flux = io.BytesIO()
         image.resize((taille, taille), Image.Resampling.LANCZOS).save(flux, format="DDS", pixel_format="DXT1")
         bloc = flux.getvalue()[128:]

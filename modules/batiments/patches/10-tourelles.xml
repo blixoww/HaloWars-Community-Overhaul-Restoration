@@ -3,6 +3,11 @@
   <Patch target="data/objects.xml">
     <!-- mitrailleuse : unsc_bldg_turret_01 avec la tactique de cpgn_scn11_mgunturret_01 -->
     <Copy path="Object[@name='unsc_bldg_turret_01']" set-name="corp_bldg_mitrailleuse_01" set-dbid="10101" />
+    <Set path="Object[@name='corp_bldg_mitrailleuse_01']/Visual">corp\tourelles\mitrailleuse.vis</Set>
+    <Set path="Object[@name='corp_bldg_mitrailleuse_01']/PortraitIcon">ui\flash\shared\textures\corp\mitrailleuse</Set>
+    <Copy path="Object[@name='fx_proj_machineGun_01']" set-name="corp_proj_mitrailleuse" set-dbid="10111" />
+    <Set path="Object[@name='corp_proj_mitrailleuse']/Visual">corp\tourelles\tir_mitrailleuse.vis</Set>
+    <Set path="Object[@name='corp_proj_mitrailleuse']/Velocity">145</Set>
     <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/DisplayNameID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/RolloverTextID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/RoleTextID" all="true" optional="true" />
@@ -14,7 +19,7 @@
     <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/LOS" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_mitrailleuse_01']/AttackGradeDPS" all="true" optional="true" />
     <Add parent="Object[@name='corp_bldg_mitrailleuse_01']">
-      <Tactics>cpgn_scn11_mgunturret_01.tactics</Tactics>
+      <Tactics>corp_bldg_mitrailleuse_01.tactics</Tactics>
       <LOS>80</LOS>
       <AttackGradeDPS>150</AttackGradeDPS>
       <DisplayNameID>62001</DisplayNameID>
@@ -26,6 +31,11 @@
     </Add>
     <!-- canon : unsc_bldg_turret_01 avec la tactique de cpgn_scn11_cannonturret_01 -->
     <Copy path="Object[@name='unsc_bldg_turret_01']" set-name="corp_bldg_canon_01" set-dbid="10102" />
+    <Set path="Object[@name='corp_bldg_canon_01']/Visual">corp\tourelles\canon.vis</Set>
+    <Set path="Object[@name='corp_bldg_canon_01']/PortraitIcon">ui\flash\shared\textures\corp\canon</Set>
+    <Copy path="Object[@name='fx_proj_heavyCannon_01']" set-name="corp_proj_canon" set-dbid="10112" />
+    <Set path="Object[@name='corp_proj_canon']/Visual">corp\tourelles\tir_canon.vis</Set>
+    <Set path="Object[@name='corp_proj_canon']/Velocity">105</Set>
     <Remove path="Object[@name='corp_bldg_canon_01']/DisplayNameID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_canon_01']/RolloverTextID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_canon_01']/RoleTextID" all="true" optional="true" />
@@ -49,6 +59,11 @@
     </Add>
     <!-- rebelle : unsc_bldg_turret_01 avec la tactique de creep_rebel_turret_01 -->
     <Copy path="Object[@name='unsc_bldg_turret_01']" set-name="corp_bldg_rebelle_01" set-dbid="10103" />
+    <Set path="Object[@name='corp_bldg_rebelle_01']/Visual">corp\tourelles\rebelle.vis</Set>
+    <Set path="Object[@name='corp_bldg_rebelle_01']/PortraitIcon">ui\flash\shared\textures\corp\rebelle</Set>
+    <Copy path="Object[@name='fx_proj_lightCannon_01']" set-name="corp_proj_rebelle" set-dbid="10113" />
+    <Set path="Object[@name='corp_proj_rebelle']/Visual">corp\tourelles\tir_rebelle.vis</Set>
+    <Set path="Object[@name='corp_proj_rebelle']/Velocity">90</Set>
     <Remove path="Object[@name='corp_bldg_rebelle_01']/DisplayNameID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_rebelle_01']/RolloverTextID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_rebelle_01']/RoleTextID" all="true" optional="true" />
@@ -60,7 +75,7 @@
     <Remove path="Object[@name='corp_bldg_rebelle_01']/LOS" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_rebelle_01']/AttackGradeDPS" all="true" optional="true" />
     <Add parent="Object[@name='corp_bldg_rebelle_01']">
-      <Tactics>creep_rebel_turret_01.tactics</Tactics>
+      <Tactics>corp_bldg_rebelle_01.tactics</Tactics>
       <LOS>80</LOS>
       <AttackGradeDPS>225</AttackGradeDPS>
       <DisplayNameID>62005</DisplayNameID>
@@ -72,6 +87,11 @@
     </Add>
     <!-- spectre : cov_bldg_turret_01 avec la tactique de cov_bldg_shadeTurret_01 -->
     <Copy path="Object[@name='cov_bldg_turret_01']" set-name="corp_bldg_spectre_01" set-dbid="10104" />
+    <Set path="Object[@name='corp_bldg_spectre_01']/Visual">corp\tourelles\spectre.vis</Set>
+    <Set path="Object[@name='corp_bldg_spectre_01']/PortraitIcon">ui\flash\shared\textures\corp\spectre</Set>
+    <Copy path="Object[@name='fx_proj_shadePlasma_01']" set-name="corp_proj_spectre" set-dbid="10114" />
+    <Set path="Object[@name='corp_proj_spectre']/Visual">corp\tourelles\tir_spectre.vis</Set>
+    <Set path="Object[@name='corp_proj_spectre']/Velocity">80</Set>
     <Remove path="Object[@name='corp_bldg_spectre_01']/DisplayNameID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_spectre_01']/RolloverTextID" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_spectre_01']/RoleTextID" all="true" optional="true" />
@@ -83,7 +103,7 @@
     <Remove path="Object[@name='corp_bldg_spectre_01']/LOS" all="true" optional="true" />
     <Remove path="Object[@name='corp_bldg_spectre_01']/AttackGradeDPS" all="true" optional="true" />
     <Add parent="Object[@name='corp_bldg_spectre_01']">
-      <Tactics>cov_bldg_shadeturret_01.tactics</Tactics>
+      <Tactics>corp_bldg_spectre_01.tactics</Tactics>
       <LOS>55</LOS>
       <AttackGradeDPS>187</AttackGradeDPS>
       <DisplayNameID>62007</DisplayNameID>
@@ -186,14 +206,14 @@
   </Patch>
   <Patch target="art/ui/flash/hud/hud_menu/hud_menu_unsc.xml">
     <Add parent=".">
-      <Icon type="buildingicon" name="turret" texture="art\ui\flash\shared\textures\unsc\icons\bldg\unsc_bldg_turret_01" owner="corp_bldg_mitrailleuse_01">-1</Icon>
-      <Icon type="buildingicon" name="turret" texture="art\ui\flash\shared\textures\unsc\icons\bldg\unsc_bldg_turret_01" owner="corp_bldg_canon_01">-1</Icon>
-      <Icon type="buildingicon" name="rebel turret" texture="art\ui\flash\shared\textures\creeps\creep_rebel_turret_01" owner="corp_bldg_rebelle_01">-1</Icon>
+      <Icon type="buildingicon" name="corp_bldg_mitrailleuse_01" texture="art\ui\flash\shared\textures\corp\mitrailleuse" owner="corp_bldg_mitrailleuse_01">-1</Icon>
+      <Icon type="buildingicon" name="corp_bldg_canon_01" texture="art\ui\flash\shared\textures\corp\canon" owner="corp_bldg_canon_01">-1</Icon>
+      <Icon type="buildingicon" name="corp_bldg_rebelle_01" texture="art\ui\flash\shared\textures\corp\rebelle" owner="corp_bldg_rebelle_01">-1</Icon>
     </Add>
   </Patch>
   <Patch target="art/ui/flash/hud/hud_menu/hud_menu_cov.xml">
     <Add parent=".">
-      <Icon type="buildingicon" name="cov_shadeturret" texture="art\ui\flash\shared\textures\covenant\icons\bldg\cov_bldg_shadeTurret_01" owner="corp_bldg_spectre_01">-1</Icon>
+      <Icon type="buildingicon" name="corp_bldg_spectre_01" texture="art\ui\flash\shared\textures\corp\spectre" owner="corp_bldg_spectre_01">-1</Icon>
     </Add>
   </Patch>
   <Patch target="art/ui/flash/hud/hud_decal/hud_decal.xml">

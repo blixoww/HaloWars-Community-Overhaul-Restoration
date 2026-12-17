@@ -36,8 +36,4 @@
   <Patch target="data/tactics/corp_bldg_bouclier_01.tactics" source="data/tactics/cov_bldg_shieldGen_01.tactics" si="activer_bouclier">
     <Set path="Action/DeflectTimeout">20</Set>
   </Patch>
-  <!-- Le châssis standard n'a pas d'animation CannonAttack. -->
-  <Patch target="data/tactics/corp_bldg_canon_01.tactics" source="data/tactics/cpgn_scn11_cannonturret_01.tactics">
-    <Set path="Action/Anim">MachinegunAttack</Set>
-  </Patch>
 </Patches>

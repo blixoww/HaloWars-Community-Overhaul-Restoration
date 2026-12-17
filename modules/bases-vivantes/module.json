@@ -1,7 +1,7 @@
 {
   "id": "bases-vivantes",
   "nom": "Bases vivantes",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "ordre": 170,
   "description": "Animations sur les structures terminées, y compris en campagne.",
   "editions": [
@@ -19,6 +19,16 @@
       "type": "bool",
       "defaut": true,
       "description": "Covenant • flux et prismes"
+    },
+    "personnel": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Marines et drones animés aux quartiers généraux"
+    },
+    "activite": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Effets pendant les sorties, recherches et améliorations"
     },
     "dense": {
       "type": "bool",

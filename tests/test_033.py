@@ -154,11 +154,73 @@ class Integration(unittest.TestCase):
             self.assertEqual(im.size, (128,128))
             self.assertEqual(im.getextrema()[3], (0,255))
 
+    def test_tirs_et_modeles(self):
+        import zlib
+        from hwtools.arsenal import pieces
+        vus = [set() for _ in range(6)]
+        for cle,n in (("mitrailleuse",3),("canon",1),("rebelle",2),("spectre",4)):
+            nom = f"corp_bldg_{cle}_01"
+            o = self.obj[nom]
+            vis = ET.parse(self.out / "art" / o.findtext("Visual"))
+            tac = ET.parse(self.out / "data/tactics" / o.findtext("Tactics"))
+            projectile = tac.findtext("Weapon/Projectile")
+            self.assertEqual(projectile, "corp_proj_"+cle)
+            trace = ET.parse(self.out / "art" / self.obj[projectile].findtext("Visual"))
+            pfx = ET.parse(self.out / "art" / (trace.findtext(".//asset/file")+".pfx"))
+            self.assertTrue(all(x.text=="eSingleColor" for x in pfx.findall("ParticleEmitter/ColorData/Type")))
+            gun = vis.find("model[@name='Gun']")
+            for niveau in ("","2","3"):
+                anim = gun.find("anim[@type='"+tac.findtext("Action/Anim")+niveau+"']")
+                tirs = anim.findall(".//tag[@type='Attack']")
+                self.assertEqual(len(tirs),n)
+                for type_tag in ("Sound","Particle"):
+                    self.assertEqual([x.get("position") for x in tirs],
+                                     [x.get("position") for x in anim.findall(f".//tag[@type='{type_tag}']")])
+            flash = anim.find(".//tag[@type='Particle']").get("name")
+            self.assertTrue((V / "art" / (flash+".pfx")).is_file())
+            fichier = f"corp\\tourelles\\{cle}_gun"
+            self.assertEqual({x.text for x in gun.findall(".//asset[@type='Model']/file")},{fichier})
+            mesh = (self.out / "art" / (fichier+".ugx")).read_bytes()
+            for i in range(32,32+24*int.from_bytes(mesh[16:18],"big"),24):
+                kind,start,size,check = struct.unpack_from(">QIII",mesh,i)
+                if kind in (0x701,0x702,0x704):
+                    self.assertEqual(zlib.adler32(mesh[start:start+size]),check)
+            self.assertIn(b"\\corp\\tourelles\\blindage_",mesh)
+            self.assertTrue(all(p.tris for p in pieces(cle).values()))
+            camp = "cov" if cle=="spectre" else "unsc"
+            menu = ET.parse(self.out / f"art/ui/flash/hud/hud_menu/hud_menu_{camp}.xml")
+            texture = menu.find(f"Icon[@owner='{nom}'][@type='buildingicon']").get("texture")
+            self.assertEqual(texture,"art\\"+o.findtext("PortraitIcon"))
+            for valeurs,valeur in zip(vus,(tac.findtext("Weapon/AttackRate"),flash,
+                    anim.find(".//tag[@type='Sound']").get("name"),pfx.findtext("ParticleEmitter/ColorData/Color"),
+                    zlib.crc32(mesh),(self.out / (texture+".ddx")).read_bytes())):
+                self.assertNotIn(valeur,valeurs)
+                valeurs.add(valeur)
+
+    def test_equipes(self):
+        from art_deps import Index
+        ix = Index(V)
+        drone = "art/covenant/air/drone_01/drone_01.ugx"
+        for chemin in ix.manquants(drone):
+            self.assertTrue((self.out / chemin).is_file(),chemin)
+        for camp,base in (("unsc","command"),("covenant","builder")):
+            for i in (1,2,3):
+                path = f"art/{camp}/building/{base}_0{i}/{base}_0{i}.vis"
+                vis = ET.parse(self.out / path)
+                modele = vis.find("model[@name='"+vis.getroot().get("defaultmodel")+"']")
+                for j in (0,1):
+                    nom = "CORP_Garde"+str(j)
+                    self.assertIsNotNone(modele.find(f"component/attach[@name='{nom}']"))
+                    garde = vis.find(f"model[@name='{nom}']")
+                    self.assertFalse(garde.findall(".//tag"))
+                    self.assertTrue((V/"art"/(garde.findtext("anim/asset/file")+".uax")).is_file())
+                self.assertTrue(any("corp" in a.get("name","") for a in modele.findall("anim/attach")))
+
     def test_construction(self):
         for nom in ("mitrailleuse", "canon", "rebelle", "spectre", "soin"):
             obj = self.obj[f"corp_bldg_{nom}_01"]
             path = "art/" + obj.findtext("Visual").replace("\\", "/")
-            vis = ET.parse((self.out if nom == "soin" else V) / path)
+            vis = ET.parse(self.out / path)
             etapes = vis.findall("logic[@type='BuildingCompletion']/logicdata")
             self.assertTrue({"p0", "p100"} <= {e.get("value") for e in etapes})
             fichiers = vis.findall(".//asset[@type='Model']/file")
