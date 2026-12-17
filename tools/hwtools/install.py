@@ -7,7 +7,7 @@ Principe :
   %LOCALAPPDATA%\\Halo Wars\\ModManifest.txt contient le chemin de ce dossier ;
 - le contenu précédent de ModManifest.txt (autre mod, ou absence de fichier) est conservé dans
   installation.json et rétabli à l'identique à la désinstallation ;
-- rien n'est jamais écrit dans le dossier du jeu.
+- version.dll et la banque Wwise sont deux options indépendantes gérées dans le dossier du jeu.
 """
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ MANIFEST = GAME_DATA / "ModManifest.txt"
 HOME = LOCAL / "HaloWars-CORP"
 MOD_DIR = HOME / "mod"
 STATE = HOME / "installation.json"
+AUDIO = HOME / "musique.json"
 
 
 class InstallError(Exception):
@@ -161,7 +162,7 @@ def remove_native(info: dict | None, log=print) -> None:
 
 
 def install(selection: list[str], game_dir: Path, root: Path, version: str, overrides: dict | None = None,
-            log=print, natif: bool = True) -> dict:
+            log=print, natif: bool = True, audio=None, mcc=None) -> dict:
     """Compile la sélection (édition ou modules) depuis les .era de game_dir et active le mod.
     Réinstaller (autre édition, mise à jour) conserve le ModManifest d'origine sauvegardé."""
     import sys
@@ -174,6 +175,10 @@ def install(selection: list[str], game_dir: Path, root: Path, version: str, over
     if game_running():
         raise InstallError("Le jeu est lancé : ferme-le avant d'installer.")
 
+    from . import banque, musique, wwise
+    if audio:
+        mcc = mcc or musique.dossier()
+        wwise.selection(mcc)
     prev = status()
     HOME.mkdir(parents=True, exist_ok=True)
     staging = HOME / "staging"
@@ -224,6 +229,16 @@ def install(selection: list[str], game_dir: Path, root: Path, version: str, over
         "natif": native,
         "date": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
+    STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), "utf-8")
+    # La banque dispose de son propre journal, y compris si une mise à jour est interrompue.
+    try:
+        if audio:
+            banque.installer(Path(game_dir), AUDIO, mcc, log)
+        elif audio is False:
+            banque.restaurer(AUDIO, log)
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise InstallError(f"Modules installés, opération musicale incomplète. {exc}") from exc
+    state["audio"] = AUDIO.exists()
     STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), "utf-8")
     log(f"Installé : {len(report['fichiers'])} fichiers en {time.time() - t:.1f} s → {MOD_DIR}")
     return state
@@ -304,6 +319,8 @@ def uninstall(log=print) -> None:
     if not st.installed and not HOME.exists():
         log("Le mod n'est pas installé.")
         return
+    from . import banque
+    banque.restaurer(AUDIO, log)
     if st.active:
         before = st.state.get("manifest_avant")
         if st.state.get("manifest_existait") and before is not None:

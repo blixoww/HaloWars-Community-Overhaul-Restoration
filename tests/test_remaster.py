@@ -45,7 +45,7 @@ class Rendu(unittest.TestCase):
 
     def test_neutre(self):
         for options in ({"intensite": 0}, dict.fromkeys(
-                "ambiance balisage chantiers moteurs energie impacts incendies degats".split(), False)):
+                "ambiance balisage chantiers moteurs energie impacts incendies degats atmosphere".split(), False)):
             res = build(["remaster"], self.folder / "off", VANILLA, {"remaster": options},
                         log=lambda *_: None, out_guard=self.folder)
             self.assertEqual(res["fichiers"], {})
@@ -79,6 +79,17 @@ class Rendu(unittest.TestCase):
                 extras.add(b[-1].get("Name"))
                 self.assertLessEqual(int(b[-1].findtext("EmitterData/MaxParticles")), 2)
         self.assertEqual(extras, {"CORP_Echo", "CORP_Halo"})
+
+    def test_atmosphere(self):
+        chemins = list((self.out / "art/effects/environment").rglob("*.pfx"))
+        self.assertTrue(chemins)
+        for p in chemins:
+            avant = ET.parse(VANILLA / p.relative_to(self.out))
+            apres = ET.parse(p)
+            for a,b in zip(avant.findall("ParticleEmitter"), apres.findall("ParticleEmitter"), strict=True):
+                self.assertEqual(a.findtext("EmitterData/ParticleLife"), b.findtext("EmitterData/ParticleLife"))
+                self.assertLessEqual(float(b.findtext("OpacityData/Value","0")),
+                                     float(a.findtext("OpacityData/Value","0")) + 1e-6)
 
     def test_degats(self):
         fichiers = list(self.out.rglob("*.dmg"))

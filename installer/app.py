@@ -96,6 +96,14 @@ class App(tk.Tk):
         if inst.native_dll(ROOT) is None:
             cb.state(["disabled"])
 
+        from hwtools import musique
+        mcc = musique.dossier()
+        compatible = mcc and any((mcc / jeu / "fmod/pc/sfx.fsb").is_file() for jeu in ("halo3odst", "haloreach"))
+        self.audio = tk.BooleanVar(value=bool(compatible) or inst.AUDIO.is_file())
+        ttk.Checkbutton(fm, variable=self.audio,
+                        text="Musique MCC en jeu • remplace Sounds.pck avec sauvegarde (2,3 Go) • installation automatique").pack(
+                            anchor="w", padx=6, pady=(0, 3))
+
         # Actions
         fa = ttk.Frame(self)
         fa.pack(fill="x", **pad)
@@ -113,9 +121,8 @@ class App(tk.Tk):
         ttk.Button(fc, text="Charger…", command=self.load_config).pack(side="left")
 
         self.lecteur = None
-        ttk.Button(fc, text="Musiques MCC…", command=self.musique).pack(side="right")
-        ttk.Button(fc, text="Jouer + musique MCC", command=self.partie_mcc).pack(side="right", padx=4)
-        self.log = tk.Text(self, height=7, state="disabled", wrap="word", font=("Consolas", 9))
+        ttk.Button(fc, text="Lecteur externe / dossier MCC…", command=self.musique).pack(side="right")
+        self.log = tk.Text(self, height=6, state="disabled", wrap="word", font=("Consolas", 9))
         self.log.pack(fill="both", expand=True, **pad)
 
         self.edition_changed()
@@ -158,6 +165,8 @@ class App(tk.Tk):
         if st.installed:
             if "natif" in st.state and inst.native_dll(ROOT) is not None:
                 self.natif.set(bool(st.state["natif"]))
+            if "audio" in st.state:
+                self.audio.set(inst.AUDIO.is_file())
             sel = st.state.get("selection", [])
             sel = [mods.ANCIENNES.get(s, s) for s in sel]  # anciennes éditions (Classique+, Étendue)
             ed = next((e for e in self.editions if [e["id"]] == sel), None)
@@ -200,6 +209,8 @@ class App(tk.Tk):
         if st.installed:
             s = st.state
             txt = f"Installé : {', '.join(s.get('selection', []))} — v{s.get('version')} ({s.get('date')})"
+            if inst.AUDIO.is_file():
+                txt += " • MCC intégrée"
             if not st.active:
                 txt += "  ⚠ ModManifest pointe ailleurs : le mod n'est pas actif"
         else:
@@ -249,7 +260,10 @@ class App(tk.Tk):
         if target:
             game, selection, over = target
             natif = self.natif.get()
-            self.run(lambda log: inst.install(selection, game, ROOT, version(), over, log=log, natif=natif))
+            audio = self.audio.get()
+            mcc = self.lecteur.racine if self.lecteur is not None else None
+            self.run(lambda log: inst.install(selection, game, ROOT, version(), over, log=log,
+                                              natif=natif, audio=audio, mcc=mcc))
 
     def target(self):
         """Dossier du jeu et sélection (édition, ou liste exacte des modules si les cases ont été modifiées)."""
@@ -373,6 +387,12 @@ def cli(args: list[str]) -> int:
     if not args:
         args = ["--etat"]
     try:
+        if args[0] == "--diagnostic-wwise":
+            from hwtools.banque import diagnostic
+            jeu = inst.find_game()
+            if not jeu:
+                raise inst.InstallError("jeu introuvable")
+            return diagnostic(jeu, log)
         if args[0] == "--diagnostic-ambiance":
             from hwtools.ambiance import verifier
             return verifier(log)
@@ -383,8 +403,9 @@ def cli(args: list[str]) -> int:
             game = inst.find_game()
             if not game:
                 raise inst.InstallError("jeu introuvable")
-            sel = [a for a in args[1:] if a != "--sans-natif"]
-            inst.install(sel or ["remaniee"], game, ROOT, version(), log=log, natif="--sans-natif" not in args)
+            audio = True if "--musique-mcc" in args else False if "--sans-musique" in args else None
+            sel = [a for a in args[1:] if a not in ("--sans-natif", "--musique-mcc", "--sans-musique")]
+            inst.install(sel or ["remaniee"], game, ROOT, version(), log=log, natif="--sans-natif" not in args, audio=audio)
         elif args[0] == "--exporter":
             game = inst.find_game()
             if not game or len(args) < 2:

@@ -21,7 +21,7 @@ class Lecteur(tk.Toplevel):
         self.bind("<Destroy>", lambda e: self.stop.set() if e.widget == self else None)
         cadre = ttk.Frame(self, padding=14)
         cadre.pack(fill="both", expand=True)
-        ttk.Label(cadre, text="Garde ce lecteur ouvert pendant la partie. Baisse la musique dans Halo Wars.").pack()
+        ttk.Label(cadre, text="Lecteur externe facultatif. Pour la musique intégrée, ferme ce lecteur et garde la musique du jeu active.").pack()
         ttk.Button(cadre, text="Choisir le dossier de The Master Chief Collection…", command=self.choisir).pack(pady=6)
         controle = ttk.Frame(cadre)
         controle.pack(fill="x", pady=6)
@@ -62,6 +62,9 @@ class Lecteur(tk.Toplevel):
         if not self.pistes:
             self.info.set("Choisis d’abord le dossier de MCC contenant Halo 3, ODST ou Reach.")
             return
+        if install.AUDIO.is_file():
+            self.info.set("Musique déjà intégrée. Lance Halo Wars normalement dans Steam.")
+            return
         if not install.game_running():
             try:
                 os.startfile(f"steam://rungameid/{install.STEAM_APP_ID}")
@@ -95,6 +98,7 @@ class Lecteur(tk.Toplevel):
 
     def charger(self, path):
         self.arreter()
+        self.racine = path
         self.pistes, erreurs = musique.catalogue(path)
         self.liste.delete(0, "end")
         for p in self.pistes:

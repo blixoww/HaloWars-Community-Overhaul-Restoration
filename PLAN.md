@@ -6,11 +6,25 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle — 0.35.0** · Remaniée · forces-speciales 0.13.0 · batiments 0.7.0 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster, textures-hd et bases-vivantes 0.1.0 · version.dll (couleurs).
+**Version actuelle — 0.36.0** · Remaniée · forces-speciales 0.13.0 · batiments 0.7.0 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster et textures-hd 0.2.0 · bases-vivantes 0.1.0 · version.dll (couleurs).
 
 ---
 
-## Point de reprise — v0.35.0 🧪
+## Point de reprise — v0.36.0 🧪
+
+**S-01 à S-03 • Musique en jeu.** La banque Steam `music.bnk` version 113 contient une hiérarchie HIRC qui relie `play_in_game` aux états de `data/soundinfo.xml`. Le jeu gère le passage du calme aux trois variantes de bataille. Le mod reconstruit localement les données PCM stéréo 48 kHz de 34 paires de médias, dix pour l’état standard et huit pour chacune des variantes. Les durées, points d’entrée, transitions et identifiants restent inchangés. Certaines séquences de bataille A sont référencées par un autre état de la même banque. Des missions utilisant ces mêmes médias peuvent aussi changer de musique. Les menus et les voix ne sont pas ciblés.
+
+Les deux couches d’une paire reçoivent le même mix à gain limité. Les contrastes entre couches d’origine sont perdus. Les extraits courts peuvent couper une phrase musicale. Vérifier en partie les niveaux, les enchaînements et la répétition des passages. La sélection privilégie ODST, avec des extraits de Reach et Halo 3 selon les jeux présents. Le nom Skyline n’est pas confirmé. La lecture intégrée n’utilise ni capteur sonore ni lecteur externe.
+
+**Installation**. Case « Musique MCC en jeu », remplacement atomique de `Sounds.pck` après validation et sauvegarde via lien NTFS. Le journal enregistre les deux empreintes SHA-256. Décocher puis mettre à jour ou désinstaller pour restaurer. Le dossier d’export manuel exclut la banque. Le code refuse les formats et contenus musicaux inconnus. Prévoir un retour à la banque d’origine avant changement de version Steam.
+
+**V-07 et V-08 • Décors et atmosphère.** Les [galeries du site Halo Wars archivées par Halopedia](https://www.halopedia.org/Archive%3AHalowars.com/Galleries) donnent des références pour les environnements et les captures de 2008. Autre piste technique pour les particules, la [présentation de Bungie à la GDC sur les effets de Reach](https://www.gdcvault.com/play/1014348/halo-reach-effects). Les données utilisées sont celles de la copie locale. Les variations de vitesse, de taille et d’opacité distinguent les flocons, les brumes, les cascades et les poussières. Les cartes conservent leurs propres émetteurs et leur densité. Pas de changement de relief ni d’ajout de végétation.
+
+**Vérifications locales.** 60 tests réussis, édition de 1 303 fichiers et aucune nouvelle référence cassée selon le validateur. Le diagnostic du .exe a reconstruit, réinstallé et restauré une copie temporaire de Sounds.pck. Les octets hors des 68 plages ciblées restent identiques. La restauration restitue le SHA-256 initial. Les 376 textures HD (100 précédentes, 255 décors et 21 Flood ou Forerunners) conservent leurs niveaux d’origine octet pour octet, pour 341,2 Mio supplémentaires au total. Vingt fichiers d’effets d’environnement modifiés. Le jeu réel est resté intact.
+
+**Contrôle en jeu à faire.** Fermer le lecteur, remettre la musique du jeu à un niveau audible, lancer une partie via Steam, écouter après l’introduction puis lors d’une attaque soutenue et au retour au calme. Comparer les décors de Frozen Valley et d’Arcadia à plusieurs niveaux de zoom. Relever les éventuelles saccades et vérifier la lisibilité des unités.
+
+## Historique — v0.35.0 🧪
 
 **Infirmerie M-07 • R-04, R-15 et V-03.** La géométrie de la station est définie dans `tools/hwtools/poste.py`. Deux ailes vitrées, un sas central, une voie d’accès et un poste de veille. La circulation lisible des bases E3, les abris militaires de Reach et les vitres colorées d’ODST ont guidé le dessin. Il s’agit d’une création originale. Le socle logique, le squelette, l’animation du chantier et la physique proviennent toujours de la plateforme du jeu. Les sections rigides 78 et 94 reçoivent chacune les 960 sommets et 504 triangles du poste. Les autres triangles sont neutralisés. Les états de dégâts ne présentent donc plus de destruction progressive du maillage. Contrôler les transitions en jeu.
 
@@ -229,9 +243,9 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
-| S-01 | Lire et reconstruire les banques Wwise (`.pck` / `.bnk`) | 🔧 | Lecture et vérification de l’index AKPK de Halo Wars DE. Décodage, événements et reconstruction à étudier. |
-| S-02 | Musiques locales de MCC | 🔧 | Lecteur 0.35.0 pour Halo 3, ODST et Reach. Halo 2, Halo 4 et Skyline à poursuivre. |
-| S-03 | Musique selon l'intensité, transitions préparation / engagement / combat majeur | 🔧 | Deux ambiances par niveau sonore en 0.35.0. Événements moteur et troisième niveau à étudier. |
+| S-01 | Lire et reconstruire les banques Wwise (`.pck` / `.bnk`) | 🔧 | 0.36.0 • Reconstruction PCM ciblée dans AKPK et lecture des états musicaux. Autres formats à étudier. |
+| S-02 | Musiques locales de MCC | 🔧 | Intégration Wwise 0.36.0 pour ODST, Reach et Halo 3. Halo 2, Halo 4 et Skyline à poursuivre. |
+| S-03 | Musique selon l'intensité, transitions préparation / engagement / combat majeur | 🔧 | États du moteur en 0.36.0, niveau combat majeur distinct à étudier. |
 | S-04 | Enrichir les sons des armes, véhicules, unités, explosions et bâtiments | ⬜ | |
 | S-05 | Plus de variations sonores | ⬜ | |
 | S-06 | Identité sonore propre à chaque faction | ⬜ | |
@@ -246,7 +260,7 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 | V-04 | Dégâts visibles et destruction évolutive | §2.2 | 🔧 |
 | V-05 | Animations plus variées, réactions aux impacts | §2.4 | ❓ |
 | V-06 | Post-traitement optionnel (ReShade) | §2.2 | ⬜ |
-| V-07 | Environnements plus naturels, végétation plus dense | §2.3 | ❓ |
+| V-07 | Environnements plus naturels, végétation plus dense | §2.3 | 🔧 Atmosphère en 0.36.0, végétation à poursuivre. |
 | V-08 | Textures améliorées | §2.2 | 🧪 |
 | V-09 | Effets des armes : plasma, projectiles, explosions Covenant | §2.2 | 🔧 |
 | V-10 | Effets des capacités spéciales et des pouvoirs des commandants | §2.2 | 🔧 |

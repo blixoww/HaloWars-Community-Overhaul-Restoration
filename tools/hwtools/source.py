@@ -26,7 +26,7 @@ class DirSource:
         self.name = self.root.name
 
     def diffuses(self):
-        return sorted(p.relative_to(self.root).as_posix().lower() for faction in ("unsc", "covenant")
+        return sorted(p.relative_to(self.root).as_posix().lower() for faction in ("unsc", "covenant", "environment", "flood", "forerunner")
                       for p in (self.root / "art" / faction).rglob("*_df.ddx") if p.is_file())
 
     def particles(self):
@@ -67,7 +67,8 @@ class EraSource:
         return xmb_to_xml(data) if xmb else data
 
     def diffuses(self):
-        return sorted(p for p in self._index if p.endswith("_df.ddx") and p.startswith(("art/unsc/", "art/covenant/")))
+        return sorted(p for p in self._index if p.endswith("_df.ddx") and p.startswith(
+            ("art/unsc/", "art/covenant/", "art/environment/", "art/flood/", "art/forerunner/")))
 
     def particles(self):
         return sorted(p for p in self._index if p.startswith("art/effects/") and p.endswith(".pfx"))

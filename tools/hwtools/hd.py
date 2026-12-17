@@ -6,6 +6,11 @@ from pathlib import PurePosixPath
 
 def categorie(path):
     p = PurePosixPath(path)
+    if p.parts[0:2] in (("art", "environment"), ("art", "flood"), ("art", "forerunner")):
+        if p.name.endswith("_df.ddx") and not any(k in path for k in (
+                "sky", "water", "glass", "cloud", "decal", "emissive", "cinematic", "alpha", "holo", "lake")):
+            return "decors" if p.parts[1] == "environment" else "anciens"
+        return None
     if len(p.parts) != 5 or p.parts[:2] not in (("art", "unsc"), ("art", "covenant")):
         return None
     if not p.name.endswith("_df.ddx") or any(k in p.name for k in ("decal", "glass", "emissive", "spc_")):

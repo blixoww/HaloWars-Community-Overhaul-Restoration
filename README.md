@@ -1,6 +1,6 @@
 # HALO WARS — Community Overhaul & Restoration Project
 
-## Version cumulative 0.35.0
+## Version cumulative 0.36.0
 
 Dans **Remaniée**, vérifier les cases **Forces spéciales**, **Bâtiments**, **Remaster visuel**, **Textures HD** et **Bases vivantes**. Cliquer sur **Installer / mettre à jour** puis démarrer une nouvelle partie. Les anciennes sélections personnalisées sont conservées.
 
@@ -8,9 +8,20 @@ Les QG de l’IA ciblent chaque niveau de leur faction. Les tourelles spéciales
 
 **Textures HD** ajoute un niveau de détail calculé sur place pour le zoom rapproché. **Bases vivantes** anime les structures terminées. Pour alléger le rendu, limiter les textures à 1 024 pixels et décocher le deuxième point animé. Réinstaller après modification.
 
-**Jouer + musique MCC** lance Halo Wars via Steam ou accompagne la partie en cours. Laisse la fenêtre ouverte et baisse seulement la musique dans le jeu. Le mode **Auto** utilise les pics sonores de Halo Wars sur la sortie Windows par défaut. Ajuste le seuil vers la gauche si les combats passent inaperçus, vers la droite en cas de transitions trop fréquentes. **Calme** et **Combat** permettent de choisir directement l’ambiance. Pour utiliser un raccourci, ajouter `--jouer-mcc` après le chemin du programme. Un démarrage classique depuis Steam seul ne lance pas le lecteur.
+### Musiques de MCC dans le jeu
 
-**Musiques MCC…** ouvre un lecteur indépendant. Choisir une piste et cliquer sur **Lire**. Garder la fenêtre ouverte et baisser la musique du jeu. Le lecteur recherche Halo 3, ODST et Reach dans MCC sur Steam. On peut aussi choisir le dossier racine de MCC. Les morceaux disponibles dépendent des jeux installés. Les options `--diagnostic-mcc --journal musique.txt` et `--diagnostic-ambiance --journal ambiance.txt` vérifient silencieusement le catalogue et les transitions.
+1. Fermer Halo Wars. Vérifier la case **Musique MCC en jeu** puis utiliser **Installer / mettre à jour**. La case est proposée automatiquement si ODST ou Reach est détecté. Pour choisir une autre installation, ouvrir **Lecteur externe / dossier MCC…**, choisir la racine de MCC, puis fermer le lecteur avant de lancer la mise à jour.
+2. Prévoir environ 2,5 Go libres sur le volume NTFS du jeu. L’installateur prépare et vérifie une copie de `Sounds.pck` puis conserve la banque originale sous le nom `Sounds.pck.corp-original`. Conserver cette sauvegarde et le journal local `musique.json`.
+3. Fermer l’installateur, lancer Halo Wars depuis Steam et **remonter le volume de la musique** si nécessaire. Essayer une nouvelle escarmouche et attendre la fin de l’introduction. Les états de la partie pilotent les extraits. Les menus et les introductions conservent leurs musiques d’origine.
+4. Pour revenir à la musique d’origine, décocher la case puis mettre à jour, ou désinstaller avec la 0.36.0. Restaurer la banque avant une vérification des fichiers Steam, un déplacement du jeu ou un retour à un ancien installateur. Le programme conserve la sauvegarde et s’arrête si les empreintes sont inattendues.
+
+Cette intégration cible la banque Steam vérifiée par le projet. Elle nécessite des fichiers locaux ODST ou Reach compatibles, avec Halo 3 en complément. La fonction est indépendante de la DLL des couleurs. L’export manuel ne modifie pas la banque du jeu. Le lecteur externe reste disponible pour écouter des pistes séparément.
+
+En ligne de commande, ajouter `--musique-mcc` ou `--sans-musique` à `--installer`. Sans ces options, l’état de la banque est conservé. Le diagnostic `--diagnostic-wwise --journal test.txt` utilise une copie temporaire (environ 5 Go libres sur le disque temporaire).
+
+### Décors et atmosphère
+
+Les réglages de Textures HD proposent séparément les décors et les modèles Flood et Forerunners. Pour alléger le rendu, commencer par désactiver les décors ou limiter les textures à 1 024 pixels. Le réglage Atmosphère du remaster agit sur les effets de neige, de poussière, de vapeur et d’eau présents dans les niveaux.
 
 ## Éclairage et effets
 
@@ -48,7 +59,7 @@ build/            mod compilé (généré)
 
 **Installation manuelle** : bouton « Exporter (installation manuelle)… » de l'installeur (ou les dossiers prêts de `dist/installation-manuelle/`). Placer le dossier où l'on veut, puis écrire son chemin complet dans `%LOCALAPPDATA%\Halo Wars\ModManifest.txt`. Pour désinstaller, vider ce fichier.
 
-Le jeu Steam est détecté automatiquement. Le mod est compilé sur le PC du joueur à partir de son propre jeu : aucun fichier du jeu n'est distribué et rien n'est écrit dans le dossier du jeu.
+Le jeu Steam est détecté automatiquement. Le mod est compilé sur le PC du joueur à partir de son propre jeu : les options de couleur et de musique peuvent écrire dans le dossier du jeu. La désinstallation automatique les retire ou les restaure.
 Le mod va dans `%LOCALAPPDATA%\HaloWars-CORP`. L'ancien contenu de `ModManifest.txt` est rétabli à l'identique à la désinstallation.
 
 ## Build automatique (développement)

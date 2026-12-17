@@ -1,7 +1,7 @@
 {
   "id": "remaster",
   "nom": "Remaster visuel — éclairage et effets",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "ordre": 150,
   "description": "Six ambiances en escarmouche. Les effets communs s’appliquent aussi en campagne. Pour alléger le rendu, désactivez les particules prolongées et le balisage.",
   "editions": [
@@ -61,6 +61,11 @@
       "type": "bool",
       "defaut": true,
       "description": "Particules prolongées et étincelles plus dispersées (plus exigeant)"
+    },
+    "atmosphere": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Atmosphère • neige, courants de brume, poussière, vapeur et cascades"
     }
   }
 }

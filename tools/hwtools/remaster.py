@@ -98,6 +98,9 @@ def famille(path):
     rel = path[len("art/effects/"):]
     if re.search(r"cinematic|tutorial|cursor|target|placement|scanbeam|reticle|marker|selection|hourglass|_ui_|preview", rel):
         return None
+    if rel.startswith("environment/") and re.search(
+            r"steamvent|cranesteam|driftingwisp|fog_|waterfall|mist|snowflakes|snow_largeradius|heavysnow|drift_|dust", rel):
+        return "atmosphere"
     if rel.startswith(("building_fx/unsc/damage/", "building_fx/cov/damage/", "fire/", "smoke/")):
         return "incendies"
     if rel.startswith(("building_fx/unsc/", "building_fx/cov/", "building_fx/for/")):
@@ -111,6 +114,33 @@ def famille(path):
             rel.startswith(("vehicle_fx/cov/", "unit_fx/cov/")) and re.search(r"shield|plasma|energy|beam", rel)):
         return "energie"
     return None
+
+
+def atmosphere(root, chemin, force):
+    """Séparer les plans par la vitesse et la taille sans ajouter de particules."""
+    if any(nom in chemin for nom in ("snowflakes", "snow_large", "heavysnow")):
+        taille, vitesse, dispersion, opacite = -.07, .13, .22, -.08
+    elif "waterfall" in chemin:
+        taille, vitesse, dispersion, opacite = .06, .12, .09, -.09
+    elif "dust" in chemin or "sand" in chemin or "steam" in chemin:
+        taille, vitesse, dispersion, opacite = .09, .04, .18, -.14
+    else:
+        taille, vitesse, dispersion, opacite = .11, -.09, .12, -.18
+    total = 0
+    for part in root.findall("ParticleEmitter"):
+        data = part.find("EmitterData")
+        if (data is None or data.findtext("Loop") != "true" or
+                data.findtext("ParticleType") != "eBillBoard" or data.findtext("BlendMode") == "eDistortion" or
+                "lightning" in part.get("Name", "").lower()):
+            continue
+        total += multiplier(part, "ScaleData/UniformValue", 1+force*taille)
+        total += multiplier(part, "OpacityData/Value", 1+force*opacite)
+        total += multiplier(part, "SpeedData/UniformValue", 1+force*vitesse)
+        variance = part.find("SpeedData/UniformValueVariance")
+        if variance is not None and float(variance.text) == 0:
+            variance.text = nombre(force*dispersion*float(part.findtext("SpeedData/UniformValue", "0")))
+            total += 1
+    return total
 
 
 def couche(root, groupe, force):
@@ -240,7 +270,11 @@ def appliquer(source, reglages, chemins, lire, ecrire):
         groupe = famille(path)
         if groupe and reglages[groupe]:
             tree = lire(path)
-            if particules(tree.getroot(), groupe, force, reglages["persistants"]):
+            if groupe == "atmosphere":
+                modifie = atmosphere(tree.getroot(), path, force)
+            else:
+                modifie = particules(tree.getroot(), groupe, force, reglages["persistants"])
+            if modifie:
                 ecrire(path, tree)
     if reglages["degats"]:
         added = False

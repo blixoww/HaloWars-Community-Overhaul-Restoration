@@ -74,7 +74,7 @@ def main() -> int:
         "Installation manuelle : bouton « Exporter (installation manuelle)… » du .exe, ou dossiers prêts dans\n"
         "installation-manuelle\\ : placer le dossier où l'on veut et écrire son chemin dans ModManifest.txt.\n\n"
         "Le mod est compilé sur ton PC à partir de ton propre jeu (Steam) : aucun fichier du jeu n'est distribué.\n"
-        "Rien n'est écrit dans le dossier du jeu. Fichiers du mod : %LOCALAPPDATA%\\HaloWars-CORP\n",
+        "Options dans le dossier du jeu • version.dll et remplacement réversible de Sounds.pck. Mod : %LOCALAPPDATA%\\HaloWars-CORP\n",
         "utf-8")
     shutil.rmtree(work, ignore_errors=True)
 
