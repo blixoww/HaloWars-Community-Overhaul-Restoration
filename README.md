@@ -1,14 +1,16 @@
 # HALO WARS — Community Overhaul & Restoration Project
 
-## Version cumulative 0.34.0
+## Version cumulative 0.35.0
 
 Dans **Remaniée**, vérifier les cases **Forces spéciales**, **Bâtiments**, **Remaster visuel**, **Textures HD** et **Bases vivantes**. Cliquer sur **Installer / mettre à jour** puis démarrer une nouvelle partie. Les anciennes sélections personnalisées sont conservées.
 
-Les QG de l’IA ciblent chaque niveau de leur faction. Les tourelles spéciales utilisent le châssis constructible de leur camp. Le module **Bâtiments et défenses** inclut une station de soin sur plateforme basse avec ses propres textures médicales 2K. Ces textures sont générées même si le module Textures HD est décoché. Le rendu et le comportement en partie restent à vérifier.
+Les QG de l’IA ciblent chaque niveau de leur faction. Les tourelles spéciales utilisent le châssis constructible de leur camp. Le module **Bâtiments et défenses** inclut une infirmerie à deux ailes avec ses propres textures 2K et une vignette de construction rendue à partir du même modèle. Ces textures sont générées même si le module Textures HD est décoché. Le rendu et le comportement en partie restent à vérifier.
 
 **Textures HD** ajoute un niveau de détail calculé sur place pour le zoom rapproché. **Bases vivantes** anime les structures terminées. Pour alléger le rendu, limiter les textures à 1 024 pixels et décocher le deuxième point animé. Réinstaller après modification.
 
-**Musiques MCC…** ouvre un lecteur indépendant. Choisir une piste et cliquer sur **Lire**. Garder la fenêtre ouverte et baisser la musique du jeu. Le lecteur recherche Halo 3, ODST et Reach dans MCC sur Steam. On peut aussi choisir le dossier racine de MCC. Les morceaux disponibles dépendent des jeux installés. Le diagnostic silencieux se lance avec `--diagnostic-mcc --journal musique.txt`.
+**Jouer + musique MCC** lance Halo Wars via Steam ou accompagne la partie en cours. Laisse la fenêtre ouverte et baisse seulement la musique dans le jeu. Le mode **Auto** utilise les pics sonores de Halo Wars sur la sortie Windows par défaut. Ajuste le seuil vers la gauche si les combats passent inaperçus, vers la droite en cas de transitions trop fréquentes. **Calme** et **Combat** permettent de choisir directement l’ambiance. Pour utiliser un raccourci, ajouter `--jouer-mcc` après le chemin du programme. Un démarrage classique depuis Steam seul ne lance pas le lecteur.
+
+**Musiques MCC…** ouvre un lecteur indépendant. Choisir une piste et cliquer sur **Lire**. Garder la fenêtre ouverte et baisser la musique du jeu. Le lecteur recherche Halo 3, ODST et Reach dans MCC sur Steam. On peut aussi choisir le dossier racine de MCC. Les morceaux disponibles dépendent des jeux installés. Les options `--diagnostic-mcc --journal musique.txt` et `--diagnostic-ambiance --journal ambiance.txt` vérifient silencieusement le catalogue et les transitions.
 
 ## Éclairage et effets
 

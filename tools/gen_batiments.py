@@ -253,7 +253,7 @@ def main() -> int:
         ops = [f'    <Remove path="{chemin}/{tag}" all="true" optional="true" />' for tag in retirer]
         if cle == "soin":
             ops.append(f'    <Set path="{chemin}/Visual">corp\\soin\\station.vis</Set>')
-            ops.append(fr'    <Set path="{chemin}/PortraitIcon">ui\flash\shared\textures\forerunner\icons\bldg\for_health_hook</Set>')
+            ops.append(fr'    <Set path="{chemin}/PortraitIcon">ui\flash\shared\textures\corp\poste_medical</Set>')
         elif cle == "megatourelle":
             ops.append(f'    <Set path="{chemin}/LOS">95</Set>')
             ops.append(f'    <Add parent="{chemin}"><ShieldType>cov_bldg_shieldMed_01</ShieldType></Add>')
@@ -261,6 +261,9 @@ def main() -> int:
         icone = next(x for x in icones(vanilla, menu, t["source"])
                      if 'type="buildingicon"' in x or 'type="uniticon"' in x)
         icone = re.sub(r'owner="[^"]*"', f'owner="{nom}"', icone).replace('type="uniticon"', 'type="buildingicon"')
+        if cle == "soin":
+            icone = (fr'<Icon type="buildingicon" name="{nom}" '
+                     fr'texture="art\ui\flash\shared\textures\corp\poste_medical" owner="{nom}">-1</Icon>')
         bases.append(f"""
   <Patch target="data/objects.xml" si="activer_{cle}">
     <Copy path="Object{q(t['base'])}" set-name="{nom}" set-dbid="{dbid}" />

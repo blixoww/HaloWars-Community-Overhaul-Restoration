@@ -51,6 +51,9 @@ def build(log=print) -> Path:
             args.append("-std=c++17")
         log(f"  {s.name}")
         subprocess.run(args, check=True)
+    # La sonde de niveau reste dans le lecteur externe, y compris sans version.dll.
+    subprocess.run([str(cxx), "-std=c++17", "-shared", "-O2", "-static", "-s",
+                    str(NATIVE / "niveau.cpp"), "-o", str(OUT / "niveau.dll"), "-lole32", "-luuid"], check=True)
     dll = OUT / "version.dll"
     subprocess.run([str(cxx), "-shared", "-o", str(dll), *map(str, objs), str(NATIVE / "src" / "version.def"),
                     "-static", "-s", "-lole32", "-lshell32", "-luuid"], check=True)

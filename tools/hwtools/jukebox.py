@@ -5,7 +5,7 @@ from threading import Event, Thread
 import tkinter as tk
 from tkinter import filedialog, ttk
 
-from . import musique
+from . import ambiance, install, musique
 
 
 class Lecteur(tk.Toplevel):
@@ -14,14 +14,28 @@ class Lecteur(tk.Toplevel):
         self.title("Halo Wars • Musiques MCC")
         self.events = SimpleQueue()
         self.stop, self.pause = Event(), Event()
-        self.volume = .35
+        self.volume = .55
+        self.mode = "Auto"
+        self.seuil = .18
         self.index = None
         self.bind("<Destroy>", lambda e: self.stop.set() if e.widget == self else None)
         cadre = ttk.Frame(self, padding=14)
         cadre.pack(fill="both", expand=True)
         ttk.Label(cadre, text="Garde ce lecteur ouvert pendant la partie. Baisse la musique dans Halo Wars.").pack()
         ttk.Button(cadre, text="Choisir le dossier de The Master Chief Collection…", command=self.choisir).pack(pady=6)
-        self.liste = tk.Listbox(cadre, height=15, exportselection=False, activestyle="none")
+        controle = ttk.Frame(cadre)
+        controle.pack(fill="x", pady=6)
+        ttk.Button(controle, text="Jouer + musique MCC", command=self.partie).pack(side="left")
+        self.choix = tk.StringVar(value=self.mode)
+        for option in ("Auto", "Calme", "Combat"):
+            ttk.Radiobutton(controle, text=option, value=option, variable=self.choix,
+                            command=self.phase).pack(side="left", padx=3)
+        ttk.Label(controle, text="Seuil").pack(side="left")
+        ttk.Scale(controle, from_=.03, to=.55, value=self.seuil,
+                  command=self.regler).pack(side="left", fill="x", expand=True)
+        ttk.Label(cadre, text="Auto suit les pics sonores du jeu. Abaisse le seuil si le combat se déclenche trop rarement.").pack()
+        ttk.Label(cadre, text="Lecture manuelle • Lire ou Suivant quitte le mode adaptatif.").pack(pady=(8, 2))
+        self.liste = tk.Listbox(cadre, height=11, exportselection=False, activestyle="none")
         self.liste.pack(fill="both", expand=True)
         self.liste.bind("<Double-1>", self.lire)
         self.liste.bind("<Return>", self.lire)
@@ -36,6 +50,40 @@ class Lecteur(tk.Toplevel):
         ttk.Label(cadre, textvariable=self.info, wraplength=500).pack(anchor="w")
         self.charger(musique.dossier())
         self.after(150, self.actualiser)
+
+    def regler(self, valeur):
+        self.seuil = float(valeur)
+
+    def phase(self):
+        self.mode = self.choix.get()
+
+    def partie(self):
+        import os
+        if not self.pistes:
+            self.info.set("Choisis d’abord le dossier de MCC contenant Halo 3, ODST ou Reach.")
+            return
+        if not install.game_running():
+            try:
+                os.startfile(f"steam://rungameid/{install.STEAM_APP_ID}")
+            except OSError as exc:
+                self.info.set(f"Steam indisponible • {exc}")
+                return
+        self.arreter()
+        self.stop = stop = Event()
+        self.pause = pause = Event()
+        self.info.set("Démarrage de la musique adaptative…")
+        self.liste.selection_clear(0, "end")
+        pistes = self.pistes
+
+        def lecture():
+            try:
+                ambiance.jouer(pistes, stop, pause, lambda: self.volume, lambda: self.mode,
+                               lambda: self.seuil, lambda msg: self.events.put((stop, "temps", msg)))
+                self.events.put((stop, "sortie", "Session terminée"))
+            except Exception as exc:
+                self.events.put((stop, "erreur", str(exc)))
+
+        Thread(target=lecture, daemon=True).start()
 
     def gain(self, valeur):
         self.volume = float(valeur)
@@ -62,14 +110,15 @@ class Lecteur(tk.Toplevel):
         self.info.set("Lecture arrêtée")
 
     def suspendre(self):
-        if self.index is None:
+        if self.stop.is_set():
             return
+        nom = self.pistes[self.index].nom if self.index is not None else "Musique adaptative"
         if self.pause.is_set():
             self.pause.clear()
-            self.info.set(self.pistes[self.index].nom)
+            self.info.set(nom)
         else:
             self.pause.set()
-            self.info.set("En pause • " + self.pistes[self.index].nom)
+            self.info.set("En pause • " + nom)
 
     def suivant(self):
         if self.pistes:
@@ -110,7 +159,7 @@ class Lecteur(tk.Toplevel):
                     continue
                 if action == "fin":
                     self.suivant()
-                elif action == "erreur":
+                elif action in ("erreur", "sortie"):
                     self.arreter()
                     self.info.set(msg)
                 elif not self.pause.is_set():

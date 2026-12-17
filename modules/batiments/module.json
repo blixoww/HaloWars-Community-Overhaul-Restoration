@@ -2,7 +2,7 @@
   "id": "batiments",
   "nom": "Bâtiments et défenses",
   "description": "Défenses sur les emplacements de tourelle et bâtiments de base (station de soin UNSC ou Mégatourelle Covenant en case 0, générateur blindé Covenant en case 4). Deux spécialisations au choix pour chacun de ces trois bâtiments. Options dans les réglages.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "ordre": 85,
   "dependances": [],
   "incompatibilites": [],

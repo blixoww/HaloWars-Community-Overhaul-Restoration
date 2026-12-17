@@ -13,6 +13,8 @@ SELECTION = {
         "unforgotten": "Unforgotten", "new_dreamy": "New Dreamy", "credits_music": "Générique",
     }),
     "halo3odst": ("Halo 3 ODST", {
+        "bia_nl": "BIA", "5_full_nl": "5 Full", "flowy_full_nl": "Flowy",
+        "t&r_overture_nl": "T&R Overture", "bia_wwchoir_nl": "BIA • chœur",
         "rain4_mart_nl": "Rain 4", "02mart_nl": "02 Mart", "rain5_08mart_nl": "Rain 5",
         "rain6_09mart_nl": "Rain 6", "originalrain_nl": "Original Rain", "variation1a_nl": "Variation 1A",
     }),

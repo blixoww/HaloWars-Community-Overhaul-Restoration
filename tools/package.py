@@ -63,6 +63,7 @@ def main() -> int:
         "--add-data", f"{ROOT / 'editions'}{sep}editions",
         "--add-data", f"{ROOT / 'VERSION'}{sep}.",
         "--add-data", f"{ROOT / 'build' / 'natif' / 'version.dll'}{sep}natif",
+        "--add-binary", f"{ROOT / 'build' / 'natif' / 'niveau.dll'}{sep}natif",
         str(ROOT / "installer" / "app.py"),
     ])
     exe = ROOT / "dist" / f"{name}.exe"

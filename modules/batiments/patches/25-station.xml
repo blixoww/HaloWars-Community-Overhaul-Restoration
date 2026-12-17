@@ -7,6 +7,8 @@
     <Set path="model[@name='Con_Building2']/component/asset/file">corp\soin\station</Set>
     <Remove path="model[@name='Default']/anim[@type='Idle']/attach[@name='Albatross']" />
     <Remove path="model[@name='Albatross']" />
+    <Remove path="model[@name='Default']/anim[@type='Idle']/asset/tag" all="true" />
+    <Remove path="model[@name='Default']/anim[@type='Idle2']/asset/tag" all="true" />
     <Add parent="model[@name='Default']/component" position="1">
       <attach type="ParticleFile" name="effects\corp\soin" tobone="GrannyRootBone" syncanims="false" disregardorient="false" />
     </Add>

@@ -6,11 +6,23 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle — 0.34.0** · Remaniée · forces-speciales 0.13.0 · batiments 0.6.0 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster, textures-hd et bases-vivantes 0.1.0 · version.dll (couleurs).
+**Version actuelle — 0.35.0** · Remaniée · forces-speciales 0.13.0 · batiments 0.7.0 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster, textures-hd et bases-vivantes 0.1.0 · version.dll (couleurs).
 
 ---
 
-## Point de reprise — v0.34.0 🧪
+## Point de reprise — v0.35.0 🧪
+
+**Infirmerie M-07 • R-04, R-15 et V-03.** La géométrie de la station est définie dans `tools/hwtools/poste.py`. Deux ailes vitrées, un sas central, une voie d’accès et un poste de veille. La circulation lisible des bases E3, les abris militaires de Reach et les vitres colorées d’ODST ont guidé le dessin. Il s’agit d’une création originale. Le socle logique, le squelette, l’animation du chantier et la physique proviennent toujours de la plateforme du jeu. Les sections rigides 78 et 94 reçoivent chacune les 960 sommets et 504 triangles du poste. Les autres triangles sont neutralisés. Les états de dégâts ne présentent donc plus de destruction progressive du maillage. Contrôler les transitions en jeu.
+
+La peinture, les reflets et le masque de couleur sont générés en 2K, avec une normale neutre. Le portrait et la roue utilisent `art/ui/flash/shared/textures/corp/poste_medical.ddx`, projection du même atlas et du même maillage. Le soin et les deux spécialisations gardent leurs réglages. Le rendu de la vignette est statique.
+
+**Audio • S-02 et S-03.** Bouton « Jouer + musique MCC » ou option `--jouer-mcc`. Lancement par Steam si nécessaire. Sur cette installation le catalogue contient 20 flux dont 11 d’ODST. Les titres abrégés viennent des noms internes. Le lecteur démarre par Original Rain, puis BIA au premier combat si ces flux sont présents. Les deux génériques restent en lecture manuelle. Les extraits sont lus directement depuis MCC.
+
+Le lecteur interroge le niveau de la session Windows du jeu sur la sortie multimédia par défaut via `niveau.dll`, chargée uniquement par le lecteur. Aucun échantillon du son du jeu n’est enregistré. La détection utilise huit pics en trois secondes, un seuil réglable de 18 % par défaut, un retour après 18 secondes sans salve et un fondu croisé de deux secondes. Les voix, menus et cinématiques peuvent déclencher un changement. Sans session détectée, le mode automatique revient au calme et les commandes manuelles restent accessibles. Le lecteur ne reçoit pas les événements du moteur. Il doit rester ouvert. Baisser uniquement la musique d’origine.
+
+**Vérifications.** 52 tests réussis. Édition de 1 007 fichiers, aucune nouvelle référence cassée. Export du .exe identique pour les sept fichiers du modèle et de la roue. Diagnostic de 20 flux (56 min 50 s au total). Sonde vérifiée sur un flux de test silencieux et en absence de jeu. Test du bouton sans démarrer Steam. Diagnostic silencieux avec de vrais flux MCC et des niveaux simulés. À tester en jeu avec la station, la roue et les deux spécialisations, puis une partie calme suivie d’une bataille. Vérifier le réglage de seuil, les transitions, la sortie du jeu et les changements de périphérique.
+
+## Historique — v0.34.0 🧪
 
 **Station médicale UNSC — R-04, R-13, R-15 et V-08**. La 0.33.0 utilisait encore la silhouette de l’armurerie. Le principe du pad de réparation des démos (annexe A) inspire cette adaptation. Le modèle référencé par repairpad_01.vis est absent de la copie locale. Le module Bâtiments utilise donc la plateforme logistique basse, avec son bras, son chantier et ses pièces destructibles. Le survol de livraison, le revenu, les catégories de ravitaillement et l’annonce de construction logistique ont été retirés. Coûts, rayon, soins et spécialisations restent inchangés.
 
@@ -218,8 +230,8 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
 | S-01 | Lire et reconstruire les banques Wwise (`.pck` / `.bnk`) | 🔧 | Lecture et vérification de l’index AKPK de Halo Wars DE. Décodage, événements et reconstruction à étudier. |
-| S-02 | Musiques locales de MCC | 🔧 | Lecteur 0.33.0 pour Halo 3, ODST et Reach. Halo 2, Halo 4 et Skyline à poursuivre. |
-| S-03 | Musique selon l'intensité, transitions préparation / engagement / combat majeur | ⬜ | |
+| S-02 | Musiques locales de MCC | 🔧 | Lecteur 0.35.0 pour Halo 3, ODST et Reach. Halo 2, Halo 4 et Skyline à poursuivre. |
+| S-03 | Musique selon l'intensité, transitions préparation / engagement / combat majeur | 🔧 | Deux ambiances par niveau sonore en 0.35.0. Événements moteur et troisième niveau à étudier. |
 | S-04 | Enrichir les sons des armes, véhicules, unités, explosions et bâtiments | ⬜ | |
 | S-05 | Plus de variations sonores | ⬜ | |
 | S-06 | Identité sonore propre à chaque faction | ⬜ | |
@@ -230,7 +242,7 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 |---|---|---|---|
 | V-01 | Explosions, impacts, fumée, poussière, débris, effets énergétiques (`.pfx`) | §2.2 | 🔧 |
 | V-02 | Éclairages et ombres (`.lgt`, réglages de rendu) | §2.2, §2.3 | 🔧 |
-| V-03 | Pipeline de modèles 3D (UGX et UAX ↔ Blender) | §5 | ❓ |
+| V-03 | Pipeline de modèles 3D (UGX et UAX ↔ Blender) | §5 | 🔧 Premier maillage rigide généré dans un UGX existant. Blender et UAX restent ouverts. |
 | V-04 | Dégâts visibles et destruction évolutive | §2.2 | 🔧 |
 | V-05 | Animations plus variées, réactions aux impacts | §2.4 | ❓ |
 | V-06 | Post-traitement optionnel (ReShade) | §2.2 | ⬜ |

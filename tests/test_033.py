@@ -116,7 +116,9 @@ class Integration(unittest.TestCase):
             kind, offset, size, check = struct.unpack_from(">QIII", data, i)
             part = data[offset:offset+size]
             self.assertEqual(zlib.adler32(part), check)
-            if kind != 0x704:
+            if kind in (0x701, 0x702):
+                self.assertNotEqual(part, original[offset:offset+size])
+            elif kind != 0x704:
                 self.assertEqual(part, original[offset:offset+size])
             else:
                 self.assertEqual(zlib.crc32(part[28:]), int.from_bytes(part[4:8], "little"))
@@ -125,10 +127,32 @@ class Integration(unittest.TestCase):
             self.assertNotIn(avant.encode(), data)
             self.assertIn(apres.encode(), data)
             dds = (self.out / med.chemins(cle)).read_bytes()
+            if cle == "nm":
+                self.assertEqual(dds[84:88], b"BC5U")
+                self.assertEqual(len(dds), (V / med.chemins(cle, 0)).stat().st_size)
+                continue
             self.assertEqual(dds[84:88], b"DXT1")
             self.assertEqual(struct.unpack_from("<5I", dds, 12), (2048,2048,2097152,1,10))
             self.assertEqual(len(dds), 128 + sum(2097152 >> (2*i) for i in range(10)))
             self.assertFalse((self.out / med.chemins(cle, 0)).exists())
+
+    def test_roue_et_maillage(self):
+        from hwtools import poste
+        from PIL import Image
+        import numpy as np
+        sommets, triangles = poste.geometrie()
+        self.assertLess(triangles.max(), len(sommets))
+        self.assertTrue(np.all((sommets[:, -2:] >= 0) & (sommets[:, -2:] <= 1)))
+        tri = sommets[triangles, :3]
+        normales = np.cross(tri[:,1]-tri[:,0], tri[:,2]-tri[:,0])
+        self.assertTrue(np.all(np.sum(normales * sommets[triangles[:,0],4:7], axis=1) > 0))
+        hud = ET.parse(self.out / "art/ui/flash/hud/hud_menu/hud_menu_unsc.xml")
+        icone = hud.find("Icon[@owner='corp_bldg_soin_01']")
+        self.assertEqual(icone.get("texture").replace("\\", "/") + ".ddx", poste.ICONE)
+        self.assertEqual(icone.get("texture"), "art\\" + self.obj["corp_bldg_soin_01"].findtext("PortraitIcon"))
+        with Image.open(self.out / poste.ICONE) as im:
+            self.assertEqual(im.size, (128,128))
+            self.assertEqual(im.getextrema()[3], (0,255))
 
     def test_construction(self):
         for nom in ("mitrailleuse", "canon", "rebelle", "spectre", "soin"):

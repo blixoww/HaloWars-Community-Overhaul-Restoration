@@ -114,6 +114,7 @@ class App(tk.Tk):
 
         self.lecteur = None
         ttk.Button(fc, text="Musiques MCC…", command=self.musique).pack(side="right")
+        ttk.Button(fc, text="Jouer + musique MCC", command=self.partie_mcc).pack(side="right", padx=4)
         self.log = tk.Text(self, height=7, state="disabled", wrap="word", font=("Consolas", 9))
         self.log.pack(fill="both", expand=True, **pad)
 
@@ -129,6 +130,13 @@ class App(tk.Tk):
             self.lecteur = Lecteur(self)
         self.lecteur.deiconify()
         self.lecteur.lift()
+
+    def partie_mcc(self):
+        if self.busy:
+            messagebox.showinfo("Halo Wars", "Attends la fin de l’opération en cours.")
+            return
+        self.musique()
+        self.lecteur.partie()
 
     def current_config(self) -> dict:
         chosen = [m for m, v in self.mod_vars.items() if v.get()]
@@ -365,6 +373,9 @@ def cli(args: list[str]) -> int:
     if not args:
         args = ["--etat"]
     try:
+        if args[0] == "--diagnostic-ambiance":
+            from hwtools.ambiance import verifier
+            return verifier(log)
         if args[0] == "--diagnostic-mcc":
             from hwtools.musique import verifier
             return verifier(log)
@@ -391,6 +402,11 @@ def cli(args: list[str]) -> int:
 
 
 def main():
+    if sys.argv[1:] == ["--jouer-mcc"]:
+        app = App()
+        app.after(100, app.partie_mcc)
+        app.mainloop()
+        return
     if len(sys.argv) > 1:
         raise SystemExit(cli(sys.argv[1:]))
     if os.name != "nt":
