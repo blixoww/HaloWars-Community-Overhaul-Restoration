@@ -1,7 +1,7 @@
 {
   "id": "remaster",
   "nom": "Remaster visuel — éclairage et effets",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "ordre": 150,
   "description": "Six ambiances en escarmouche. Les effets communs s’appliquent aussi en campagne. Pour alléger le rendu, désactivez les particules prolongées et le balisage.",
   "editions": [
@@ -16,6 +16,21 @@
       "max": 100,
       "defaut": 100,
       "description": "Intensité visuelle (0 désactive tout, 100 recommandé)"
+    },
+    "vegetation": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Végétation • silhouettes des herbes, des fougères et des buissons"
+    },
+    "sols": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Sols naturels • nuances, relief et reflets sur les terrains partagés"
+    },
+    "lumiere": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Lumière naturelle • ombres, reflets et diffusion par climat en escarmouche"
     },
     "ambiance": {
       "type": "bool",

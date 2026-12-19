@@ -70,6 +70,23 @@ def eclairage(root, palette, force):
         multiplier(root, tag, 1 + gain * force, cap)
 
 
+def lumiere(root, palette, force):
+    # Variation de la largeur du reflet et de la diffusion autour des hautes lumières.
+    # Les ombres absentes restent désactivées. Les unités gardent leur éclairage.
+    spec, ombre, diffusion, rebond = {
+        "ambre": (.16, .21, -.13, .04),
+        "givre": (-.15, .12, .08, .045),
+        "aurore": (.22, .20, -.10, .08),
+        "canopée": (.28, .27, -.16, .11),
+        "crépuscule": (.12, .17, .13, .07),
+        "acier": (.18, .16, -.09, .04),
+    }[palette]
+    for tag,gain,cap in (("terrainSpecularPower",spec,128), ("sunTerrainShadowDarkness",ombre,.18),
+                         ("bloomSigma",diffusion,5), ("hemiTerrainIntensity",rebond,.65),
+                         ("TerrainAODiffuseIntensity",.085,1.12)):
+        multiplier(root, tag, 1 + gain * force, cap)
+
+
 def balisage(root, scene, reference, force):
     """Paire de lumières fixes en bordure de chaque départ, sans ombre supplémentaire."""
     index = next((i for i, x in enumerate(root) if x.tag == "ObjectPropertyForFLSGen"), len(root))
@@ -252,7 +269,9 @@ def appliquer(source, reglages, chemins, lire, ecrire):
     force = reglages["intensite"] / 100
     if not force:
         return
-    if reglages["ambiance"] or reglages["balisage"]:
+    from . import nature
+    nature.appliquer(source, reglages, force, ecrire)
+    if reglages["ambiance"] or reglages["balisage"] or reglages["lumiere"]:
         ref = "scenario/skirmish/design/chasms/chasms.gls"
         light = load_xml(source.read(ref)).find("Light[Type='omni']") if reglages["balisage"] else None
         for palette, cartes in CARTES.items():
@@ -262,6 +281,8 @@ def appliquer(source, reglages, chemins, lire, ecrire):
                 tree = lire(path)
                 if reglages["ambiance"]:
                     eclairage(tree.getroot(), palette, force)
+                if reglages["lumiere"]:
+                    lumiere(tree.getroot(), palette, force)
                 if light is not None:
                     scene = load_xml(source.read(stem + ".scn"))
                     balisage(tree.getroot(), scene, light, force)

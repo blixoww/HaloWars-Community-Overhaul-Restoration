@@ -48,13 +48,19 @@ def doubler(data, plafond=2048):
 
 
 def appliquer(source, options, ecrire, log):
-    chemins = [p for p in source.diffuses() if options.get(categorie(p))]
+    from . import nature
+    chemins = [p for p in source.diffuses() if options.get(categorie(p))
+               or (options["feuilles"] and nature.plante(p))]
     count = extra = 0
     for i, path in enumerate(chemins):
         if i % 25 == 0:
             log(f"  Textures HD — analyse {i + 1}/{len(chemins)}")
         original = source.read(path)
-        result = doubler(original, 2048 if options["deux_k"] else 1024)
+        result = None
+        if options.get(categorie(path)):
+            result = doubler(original, 2048 if options["deux_k"] else 1024)
+        if options["feuilles"] and nature.plante(path):
+            result = nature.texture(result or original,"feuilles","df",path,1) or result
         if result is not None:
             ecrire(path, result)
             count += 1

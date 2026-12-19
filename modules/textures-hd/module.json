@@ -1,7 +1,7 @@
 {
   "id": "textures-hd",
   "nom": "Textures HD",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "ordre": 160,
   "description": "Double la définition de textures opaques au zoom rapproché. Les niveaux de détail originaux restent disponibles à distance.",
   "editions": [
@@ -29,6 +29,11 @@
       "type": "bool",
       "defaut": true,
       "description": "Autoriser les textures de 2 048 pixels (sinon 1 024)"
+    },
+    "feuilles": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Feuillages • nuances de vert sur arbres, palmes et touffes d’herbe"
     },
     "decors": {
       "type": "bool",

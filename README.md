@@ -1,8 +1,12 @@
 # HALO WARS — Community Overhaul & Restoration Project
 
-## Version cumulative 0.38.0
+## Version cumulative 0.39.0
 
 Dans **Remaniée**, vérifier les cases **Forces spéciales**, **Bâtiments**, **Remaster visuel**, et **Textures HD**. Cliquer sur **Installer / mettre à jour** puis démarrer une nouvelle partie. Les anciennes sélections personnalisées sont conservées.
+
+**Paysages de la 0.39.0**. Dans Remaster visuel, activer Végétation, Sols naturels et Lumière naturelle. Les trois suivent le réglage Intensité. Dans Textures HD, activer Feuillages pour les arbres et les palmes. Ces options sont actives par défaut. Les matières sont générées depuis les archives Steam du joueur. Prévoir un délai supplémentaire à la compilation. Les changements de sols et de végétation sont partagés avec la campagne, les six profils lumineux concernent les 18 cartes d’escarmouche.
+
+Pour comparer, essayer Blood Gulch puis Fort Deen à deux hauteurs de caméra. En cas de verts trop soutenus, réduire l’intensité du remaster ou décocher Feuillages dans Textures HD. En cas de reflets trop vifs, décocher Lumière naturelle. Réinstaller après modification. Le module Bases vivantes reste retiré.
 
 Les QG de l’IA ciblent chaque niveau de leur faction. Dans le menu des tourelles, la case 0 conserve la défense standard. Côté UNSC, les cases 1 à 3 proposent la mitrailleuse à trois traceurs dorés, le canon à obus unique et la tourelle rebelle à double tir rouge. La case 1 du Covenant propose le Spectre à quatre impulsions de plasma. Les quatre têtes 3D sont générées avec leurs textures et icônes sur les châssis du jeu.
 

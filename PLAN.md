@@ -6,11 +6,22 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle — 0.38.0** · Remaniée · forces-speciales 0.13.1 · batiments 0.8.1 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster et textures-hd 0.2.0 · version.dll (couleurs).
+**Version actuelle — 0.39.0** · Remaniée · forces-speciales 0.13.1 · batiments 0.8.1 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster et textures-hd 0.3.0 · version.dll (couleurs).
 
 ---
 
-## Point de reprise — v0.37.0 🧪
+## Point de reprise — v0.39.0 🧪
+
+**V-02, V-07 et V-08 • Végétation et matières.** Remaniée conserve le retrait de Bases vivantes en 0.38.0. Les musiques ont été entendues en jeu par Valentin. Les réglages audio, les banques et les fichiers natifs restent inchangés dans ce lot.
+
+- **Végétation** modifie les silhouettes de neuf ensembles de plantes. La déformation augmente avec la hauteur, évase les touffes et incline les pointes selon la variété. Les normales et les limites sont recalculées. Les UV, les racines, la transparence et le nombre de sommets sont conservés. Les couleurs BC7 des feuilles sont ajustées sans toucher aux masques d’opacité. Le terrain garde ses emplacements d’origine. Aucun nouvel obstacle ou objet de simulation.
+- **Sols naturels** travaille 61 matières en 1 024 pixels. Les prairies, les sols humides, la roche et la terre, la neige et les zones Flood ont des réponses différentes. Les variations périodiques de couleur suivent les mêmes coordonnées sur les différents niveaux de détail. Les canaux de relief BC5 et de réflexion BC1 sont traités lorsqu’ils sont présents et compatibles. Les dimensions, les formats et les sélecteurs de compression restent identiques. Les couches de terrain restent compatibles entre elles.
+- **Lumière naturelle** ajuste sur 18 cartes la largeur des reflets, les ombres du terrain, le rebond de lumière, l’occlusion ambiante et la diffusion des hautes lumières. Six profils climatiques s’appuient sur les paramètres GLS des shaders existants. Aucun shader compilé remplacé, aucune injection graphique. Le réglage Intensité pilote ces trois options du Remaster. À zéro, le module ne produit aucun fichier.
+- **Feuillages** dans Textures HD agit séparément sur les textures compatibles des arbres, palmes et touffes. La couleur est calculée après l’agrandissement éventuel. Le réglage reste indépendant du remaster et de la résolution maximale. Les textures et plantes partagées peuvent également changer en campagne.
+
+**Contrôles.** 64 tests automatisés réussis et aucune nouvelle référence cassée. Les 649 fichiers du remaster exportés par l’exécutable et 28 textures de décors recalculées depuis Steam concordent avec la compilation. Les sols comprennent 61 diffuses, 59 cartes de normales et 40 cartes spéculaires (145,4 Mio sur disque). Les 18 tables de terrain XTT référencent chacune des matières traitées. T-33 reste à vérifier en jeu, notamment l’utilisation effective des surcharges de feuillage, l’échelle, la lisibilité et la répétition des motifs. Prochaine étape après comparaison en partie, étudier la densité locale et le mouvement des végétaux sans modifier les trajets.
+
+## Historique — v0.38.0 et v0.37.0 🧪
 
 **0.38.0** — Module **Bases vivantes retiré** à la demande de l’utilisateur (19/12) : plus de Marines ni de drones décoratifs devant les QG, plus d’effets d’activité sur les bâtiments (`tools/hwtools/vie.py` supprimé). Le paragraphe « Vie des bases » ci-dessous est caduc ; T-32 clos.
 
@@ -268,7 +279,7 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 | ID | Tâche | Statut | Notes |
 |---|---|---|---|
 | S-01 | Lire et reconstruire les banques Wwise (`.pck` / `.bnk`) | 🔧 | 0.36.0 • Reconstruction PCM ciblée dans AKPK et lecture des états musicaux. Autres formats à étudier. |
-| S-02 | Musiques locales de MCC | 🔧 | Intégration Wwise 0.36.0 pour ODST, Reach et Halo 3. Halo 2, Halo 4 et Skyline à poursuivre. |
+| S-02 | Musiques locales de MCC | 🔧 | Lecture en jeu confirmée par Valentin. Intégration Wwise 0.36.0 pour ODST, Reach et Halo 3. Halo 2, Halo 4 et Skyline à poursuivre. |
 | S-03 | Musique selon l'intensité, transitions préparation / engagement / combat majeur | 🔧 | États du moteur en 0.36.0, niveau combat majeur distinct à étudier. |
 | S-04 | Enrichir les sons des armes, véhicules, unités, explosions et bâtiments | ⬜ | |
 | S-05 | Plus de variations sonores | ⬜ | |
@@ -284,7 +295,7 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 | V-04 | Dégâts visibles et destruction évolutive | §2.2 | 🔧 |
 | V-05 | Animations plus variées, réactions aux impacts | §2.4 | 🔧 Gardes et activité des bâtiments (0.37.0) retirés en 0.38.0. Impacts à poursuivre. |
 | V-06 | Post-traitement optionnel (ReShade) | §2.2 | ⬜ |
-| V-07 | Environnements plus naturels, végétation plus dense | §2.3 | 🔧 Atmosphère en 0.36.0, végétation à poursuivre. |
+| V-07 | Environnements plus naturels, végétation plus dense | §2.3 | 🔧 Atmosphère en 0.36.0, silhouettes et matières en 0.39.0. Densité et vent à étudier. |
 | V-08 | Textures améliorées | §2.2 | 🧪 |
 | V-09 | Effets des armes : plasma, projectiles, explosions Covenant | §2.2 | 🔧 |
 | V-10 | Effets des capacités spéciales et des pouvoirs des commandants | §2.2 | 🔧 |
@@ -382,6 +393,7 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 | T-30 | Endommager puis réparer un Warthog et un Ghost. Vérifier la fumée avant les flammes et sa disparition après réparation, destruction et changement de partie. | V-04 | Prêt à tester |
 | T-31 | Comparer grande bataille en 3v3 avec les réglages par défaut, allégés puis désactivés. Relever fluidité, scintillement et stabilité. Vérifier aussi les effets partagés en campagne. | V-16 | Prêt à tester |
 | T-32 | Inspecter chaque niveau du QG, les sorties et les recherches des deux camps. Vérifier les gardes à pleine densité puis en mode allégé, les animations, le contact au sol, la disparition à la destruction et le retour au repos. | V-05, V-14, V-15 | ⛔ Bases vivantes retiré (0.38.0) |
+| T-33 | Comparer à caméra et zoom identiques Blood Gulch (prairies), Fort Deen (zones humides), Frozen Valley (neige) et Exile (Flood). Observer les ombres, les reflets en mouvement, les bords de touffes et les transitions au dézoom. Vérifier la lisibilité des unités et la fluidité en 3v3. | V-02, V-07, V-08 | Prêt à tester |
 
 ---
 

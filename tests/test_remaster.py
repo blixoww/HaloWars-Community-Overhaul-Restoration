@@ -45,7 +45,7 @@ class Rendu(unittest.TestCase):
 
     def test_neutre(self):
         for options in ({"intensite": 0}, dict.fromkeys(
-                "ambiance balisage chantiers moteurs energie impacts incendies degats atmosphere".split(), False)):
+                "vegetation sols lumiere ambiance balisage chantiers moteurs energie impacts incendies degats atmosphere".split(), False)):
             res = build(["remaster"], self.folder / "off", VANILLA, {"remaster": options},
                         log=lambda *_: None, out_guard=self.folder)
             self.assertEqual(res["fichiers"], {})
@@ -64,7 +64,9 @@ class Rendu(unittest.TestCase):
             self.assertTrue(all(x.findtext("Shadows") == "false" for x in lights))
 
     def test_limites(self):
-        self.assertTrue(all(p.suffix in (".pfx", ".gls", ".dmg") for p in self.out.rglob("*") if p.is_file()))
+        self.assertTrue(all((p.suffix in (".pfx", ".gls", ".dmg")
+                             or (p.suffix == ".ddx" and p.is_relative_to(self.out/"art/terrain"))
+                             or (p.suffix in (".xml", ".ddx") and p.parent == self.out/"art/foliage")) for p in self.out.rglob("*") if p.is_file()))
         extras = set()
         for p in (self.out / "art/effects").rglob("*.pfx"):
             src = VANILLA / p.relative_to(self.out)
@@ -79,6 +81,67 @@ class Rendu(unittest.TestCase):
                 extras.add(b[-1].get("Name"))
                 self.assertLessEqual(int(b[-1].findtext("EmitterData/MaxParticles")), 2)
         self.assertEqual(extras, {"CORP_Echo", "CORP_Halo"})
+
+    def test_feuillage(self):
+        import math
+        from PIL import Image
+        from hwtools.nature import FEUILLAGES, feuille_bc7
+
+        def vecteur(s):
+            return list(map(float,s.split(",")))
+
+        for nom in FEUILLAGES:
+            path = Path("art/foliage") / (nom+".xml")
+            avant = ET.parse(VANILLA/path).getroot()
+            apres = ET.parse(self.out/path).getroot()
+            self.assertTrue(any(x.get("pos") != y.get("pos") for x,y in zip(
+                avant.iter("vert"),apres.iter("vert"),strict=True)))
+            lo,hi = vecteur(apres.get("min")),vecteur(apres.get("max"))
+            for a,b in zip(avant.iter("vert"),apres.iter("vert"),strict=True):
+                self.assertEqual(a.get("uv"),b.get("uv"))
+                self.assertAlmostEqual(math.hypot(*vecteur(b.get("norm"))),1,places=5)
+                for x,y,z in zip(lo,vecteur(b.get("pos")),hi):
+                    self.assertLessEqual(x,y)
+                    self.assertLessEqual(y,z)
+                if abs(vecteur(a.get("pos"))[1])<1e-5:
+                    self.assertLess(math.dist(vecteur(a.get("pos")),vecteur(b.get("pos"))),1e-4)
+            df = path.with_name(nom+"_df.ddx")
+            a,b = (VANILLA/df).read_bytes(),(self.out/df).read_bytes()
+            self.assertEqual(a[:148],b[:148])
+            self.assertEqual(len(a),len(b))
+            self.assertNotEqual(a,b)
+            self.assertIsNone(feuille_bc7(a[:-1],1))
+            self.assertFalse((self.out/path.with_name(nom+"_op.ddx")).exists())
+            with Image.open(VANILLA/df) as im, Image.open(self.out/df) as out:
+                self.assertEqual(im.getchannel("A").tobytes(),out.getchannel("A").tobytes())
+
+    def test_matieres(self):
+        import numpy as np
+        from hwtools.nature import texture,profil,plante
+        self.assertFalse(plante("art/environment/spine_01_df.ddx"))
+        self.assertIsNone(profil("art/terrain/arcadia/pavement_02_df.ddx"))
+        self.assertIsNone(texture(b"DDS ", "herbe","df","incomplet",1))
+        sols = list((self.out/"art/terrain").rglob("*.ddx"))
+        self.assertGreater(len(sols),100)
+        for f in sols:
+            a = (VANILLA/f.relative_to(self.out)).read_bytes()
+            b = f.read_bytes()
+            self.assertEqual(len(a),len(b))
+            self.assertEqual(a[:128],b[:128])
+            self.assertNotEqual(a,b)
+            normal = f.name.endswith("_nm.ddx")
+            x,y = [np.frombuffer(buf,dtype="u1" if normal else "<u2",offset=128)
+                   .reshape(-1,8 if normal else 4) for buf in (a,b)]
+            self.assertTrue(np.array_equal(x[:,2:],y[:,2:]))
+            self.assertTrue(np.array_equal(x[:,0]>x[:,1],y[:,0]>y[:,1]))
+
+    def test_lumiere(self):
+        for f in self.out.rglob("*.gls"):
+            a,b = ET.parse(VANILLA/f.relative_to(self.out)),ET.parse(f)
+            self.assertNotEqual(a.findtext("bloomSigma"),b.findtext("bloomSigma"))
+            self.assertNotEqual(a.findtext("terrainSpecularPower"),b.findtext("terrainSpecularPower"))
+            self.assertEqual(a.findtext("sunShadows"),b.findtext("sunShadows"))
+            self.assertEqual(a.findtext("EnvironmentMap"),b.findtext("EnvironmentMap"))
 
     def test_atmosphere(self):
         chemins = list((self.out / "art/effects/environment").rglob("*.pfx"))
