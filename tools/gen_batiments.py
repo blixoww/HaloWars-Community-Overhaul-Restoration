@@ -80,7 +80,7 @@ def specialisations(vanilla, spec, textes, reglages):
                 titre = choix["nom"][i]
                 textes.setdefault(str(txt), {})[langue] = titre
                 textes.setdefault(str(txt + 1), {})[langue] = choix["desc"][i]
-                textes.setdefault(str(txt + 2), {})[langue] = f"{base['nom'][i]} — {titre}"
+                textes.setdefault(str(txt + 2), {})[langue] = f"{base['nom'][i]} ({titre})"
             valeurs = {"DisplayNameID": txt + 2, "RolloverTextID": txt + 1, **choix.get("objet", {})}
             if "tactique" in choix:
                 valeurs["Tactics"] = variante + ".tactics"

@@ -419,12 +419,12 @@ class Batiments(unittest.TestCase):
             with self.subTest(cle):
                 nom = f"corp_bldg_{cle}_01"
                 o = objets[nom]
-                self.assertEqual(o.findtext("Visual"), objets[t["source"]].findtext("Visual"))
-                self.assertTrue((racine / "_vanilla/data/tactics" / o.findtext("Tactics")).is_file())
+                # modèle et tactique propres au mod (v0.37.0) ou repris du jeu
+                existe = lambda rel: any((racine / d / rel).is_file() for d in ("build/_t", "_vanilla")) or rel.lower() in copies
+                self.assertTrue(existe("data/tactics/" + o.findtext("Tactics")))
                 self.assertEqual(len(o.findall("Visual")), 1)
                 self.assertEqual(o.find("Socket").text, "TurretSocket")
-                vis = "art/" + o.findtext("Visual").replace("\\", "/").lower()
-                self.assertTrue((racine / "_vanilla" / vis).is_file() or vis in copies)
+                self.assertTrue(existe("art/" + o.findtext("Visual").replace("\\", "/")))
                 empl = "unsc_bldg_turretSocket_01" if t["faction"] == "unsc" else "cov_bldg_turretSocket_01"
                 cmds = {(c.get("Position"), c.text) for c in objets[empl].findall("Command")}
                 self.assertIn((str(t["position"]), nom), cmds)

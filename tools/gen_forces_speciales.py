@@ -689,7 +689,7 @@ def main() -> int:
         basic = "unsc_basic" if name.lower().startswith("unsc") else "cov_basic"
         did = orig.findtext("DisplayNameID", "").strip()
         titre = b.get("titre", {"fr": "FORCES SPÉCIALES", "en": "SPECIAL FORCES"})
-        nom = texte(f"{strings['fr'].get(did, name)} — {titre['fr']}", f"{strings['en'].get(did, name)} — {titre['en']}")
+        nom = texte(f"{strings['fr'].get(did, name)} ({titre['fr']})", f"{strings['en'].get(did, name)} ({titre['en']})")
         suffixe = f"_{rang_b + 1}" if b.get("variantes") else ""
         t_open, t_close = f"corp_fs_ouvrir_{b['cle']}{suffixe}", f"corp_fs_fermer_{b['cle']}{suffixe}"
         t_amel, t_retour = f"corp_fs_amel_{b['cle']}{suffixe}", f"corp_fs_retour_{b['cle']}{suffixe}"

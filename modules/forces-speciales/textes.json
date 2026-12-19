@@ -1376,32 +1376,32 @@
   "en": "Damage +15%, hit points +15%, speed +10%."
  },
  "61345": {
-  "fr": "HALL — FORCES SPÉCIALES",
-  "en": "HALL — SPECIAL FORCES"
+  "fr": "HALL (FORCES SPÉCIALES)",
+  "en": "HALL (SPECIAL FORCES)"
  },
  "61346": {
-  "fr": "SOMMET — FORCES SPÉCIALES",
-  "en": "SUMMIT — SPECIAL FORCES"
+  "fr": "SOMMET (FORCES SPÉCIALES)",
+  "en": "SUMMIT (SPECIAL FORCES)"
  },
  "61347": {
-  "fr": "USINE — FORCES SPÉCIALES",
-  "en": "FACTORY — SPECIAL FORCES"
+  "fr": "USINE (FORCES SPÉCIALES)",
+  "en": "FACTORY (SPECIAL FORCES)"
  },
  "61348": {
-  "fr": "CASERNE — FORCES SPÉCIALES",
-  "en": "BARRACKS — SPECIAL FORCES"
+  "fr": "CASERNE (FORCES SPÉCIALES)",
+  "en": "BARRACKS (SPECIAL FORCES)"
  },
  "61349": {
-  "fr": "DÉPÔT VÉHIC. — FORCES SPÉCIALES",
-  "en": "VEHICLE DEPOT — SPECIAL FORCES"
+  "fr": "DÉPÔT VÉHIC. (FORCES SPÉCIALES)",
+  "en": "VEHICLE DEPOT (SPECIAL FORCES)"
  },
  "61350": {
-  "fr": "AÉRODROME — FORCES SPÉCIALES",
-  "en": "AIR PAD — SPECIAL FORCES"
+  "fr": "AÉRODROME (FORCES SPÉCIALES)",
+  "en": "AIR PAD (SPECIAL FORCES)"
  },
  "61351": {
-  "fr": "BASE DE TIRS — SOUTIEN",
-  "en": "FIREBASE — SUPPORT"
+  "fr": "BASE DE TIRS (SOUTIEN)",
+  "en": "FIREBASE (SUPPORT)"
  },
  "61352": {
   "fr": "SOUTIEN",
@@ -1412,8 +1412,8 @@
   "en": "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
  },
  "61354": {
-  "fr": "STATION — SOUTIEN",
-  "en": "STATION — SUPPORT"
+  "fr": "STATION (SOUTIEN)",
+  "en": "STATION (SUPPORT)"
  },
  "61355": {
   "fr": "SOUTIEN",
@@ -1424,8 +1424,8 @@
   "en": "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
  },
  "61357": {
-  "fr": "FORTERESSE — SOUTIEN",
-  "en": "FORTRESS — SUPPORT"
+  "fr": "FORTERESSE (SOUTIEN)",
+  "en": "FORTRESS (SUPPORT)"
  },
  "61358": {
   "fr": "SOUTIEN",
@@ -1436,8 +1436,8 @@
   "en": "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
  },
  "61360": {
-  "fr": "AVANT-POSTE — SOUTIEN",
-  "en": "OUTPOST — SUPPORT"
+  "fr": "AVANT-POSTE (SOUTIEN)",
+  "en": "OUTPOST (SUPPORT)"
  },
  "61361": {
   "fr": "SOUTIEN",
@@ -1448,8 +1448,8 @@
   "en": "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
  },
  "61363": {
-  "fr": "FORT — SOUTIEN",
-  "en": "KEEP — SUPPORT"
+  "fr": "FORT (SOUTIEN)",
+  "en": "KEEP (SUPPORT)"
  },
  "61364": {
   "fr": "SOUTIEN",
@@ -1460,8 +1460,8 @@
   "en": "Opens the base support menu: troops from the All The Units mod; the production lock is on the upgrades page."
  },
  "61366": {
-  "fr": "CITADELLE — SOUTIEN",
-  "en": "CITADEL — SUPPORT"
+  "fr": "CITADELLE (SOUTIEN)",
+  "en": "CITADEL (SUPPORT)"
  },
  "61367": {
   "fr": "SOUTIEN",

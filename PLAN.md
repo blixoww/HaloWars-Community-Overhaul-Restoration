@@ -6,11 +6,13 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle — 0.37.0** · Remaniée · forces-speciales 0.13.0 · batiments 0.8.0 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster et textures-hd 0.2.0 · bases-vivantes 0.2.0 · version.dll (couleurs).
+**Version actuelle — 0.37.1** · Remaniée · forces-speciales 0.13.1 · batiments 0.8.1 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster et textures-hd 0.2.0 · bases-vivantes 0.2.0 · version.dll (couleurs).
 
 ---
 
 ## Point de reprise — v0.37.0 🧪
+
+**0.37.1** — Noms en jeu sans tiret long : « CASERNE (FORCES SPÉCIALES) », « MÉGATOURELLE (LONGUE PORTÉE) »… Test des tourelles aligné sur leurs modèles propres. Retour de l’utilisateur (19/12) : musique MCC en jeu OK, Mégatourelle défend bien la base.
 
 **R-04, G-04 et V-03 • Défenses.** Les trois variantes UNSC reprenaient la même séquence de mitrailleuse malgré les tactiques de campagne distinctes. Les quatre variantes ont maintenant leur propre tête 3D, leur propre visuel de chantier, une tactique privée et un projectile distinct (DBID 10111 à 10114). La case 0, les tourelles ordinaires et la Mégatourelle restent inchangées.
 
