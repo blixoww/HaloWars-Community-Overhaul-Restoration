@@ -45,7 +45,7 @@ class Rendu(unittest.TestCase):
 
     def test_neutre(self):
         for options in ({"intensite": 0}, dict.fromkeys(
-                "vegetation sols lumiere ambiance balisage chantiers moteurs energie impacts incendies degats atmosphere".split(), False)):
+                "vent sous_bois vegetation sols lumiere ambiance balisage chantiers moteurs energie impacts incendies degats atmosphere".split(), False)):
             res = build(["remaster"], self.folder / "off", VANILLA, {"remaster": options},
                         log=lambda *_: None, out_guard=self.folder)
             self.assertEqual(res["fichiers"], {})
@@ -65,6 +65,8 @@ class Rendu(unittest.TestCase):
 
     def test_limites(self):
         self.assertTrue(all((p.suffix in (".pfx", ".gls", ".dmg")
+                             or p == self.out/"shaders-pc/terrain/terrainfoliage.bin"
+                             or (p.suffix in (".vis",".ugx",".ddx") and p.is_relative_to(self.out/"art/environment"))
                              or (p.suffix == ".ddx" and p.is_relative_to(self.out/"art/terrain"))
                              or (p.suffix in (".xml", ".ddx") and p.parent == self.out/"art/foliage")) for p in self.out.rglob("*") if p.is_file()))
         extras = set()
@@ -142,6 +144,56 @@ class Rendu(unittest.TestCase):
             self.assertNotEqual(a.findtext("terrainSpecularPower"),b.findtext("terrainSpecularPower"))
             self.assertEqual(a.findtext("sunShadows"),b.findtext("sunShadows"))
             self.assertEqual(a.findtext("EnvironmentMap"),b.findtext("EnvironmentMap"))
+
+    def test_shaders(self):
+        import struct
+        from hwtools.vent import CHEMIN, PASSES, construire, signatures
+        original = (VANILLA/CHEMIN).read_bytes()
+        self.assertIsNone(construire(original,0))
+        self.assertIsNone(construire(original[:-1],1))
+        if sys.platform != "win32":
+            self.skipTest("Compilateur HLSL Windows requis")
+        rendu = (self.out/CHEMIN).read_bytes()
+        self.assertNotEqual(rendu,construire(original,.5))
+        debut = nouveau = 0
+        for pos in PASSES.values():
+            inchanges = original[debut:pos-4]
+            self.assertEqual(inchanges,rendu[nouveau:nouveau+len(inchanges)])
+            nouveau += len(inchanges)+4
+            taille = struct.unpack_from("<I",rendu,nouveau-4)[0]
+            bloc = rendu[nouveau:nouveau+taille]
+            self.assertEqual(bloc[:4],b"DXBC")
+            self.assertEqual(struct.unpack_from("<I",bloc,24)[0],taille)
+            self.assertEqual(signatures(original[pos:]),signatures(bloc))
+            self.assertIn(b"gAnimTime",bloc)
+            nouveau += taille
+            debut = pos+struct.unpack_from("<I",original,pos-4)[0]
+        self.assertEqual(original[debut:],rendu[nouveau:])
+
+    def test_densite(self):
+        from art_deps import Index
+        from hwtools import sous_bois
+        from hwtools.source import DirSource
+        index = Index(VANILLA)
+        for nom in sous_bois.MODELES:
+            fichiers = list(sous_bois.ressources(nom))
+            self.assertTrue(set(index.manquants(fichiers[0])) <= set(fichiers))
+        simple = {f.relative_to(self.out).as_posix() for f in self.out.rglob("*.vis")}
+        self.assertEqual(len(simple),17)
+        dense = {}
+        sous_bois.appliquer(DirSource(VANILLA),True,lambda p: ET.parse(VANILLA/p),dense.__setitem__)
+        variantes = {p for p in dense if p.endswith(".vis")}
+        self.assertTrue(simple < variantes)
+        self.assertEqual(len(variantes),36)
+        for p in variantes:
+            vis = dense[p]
+            reference = ET.parse(VANILLA/p)
+            comp = vis.find("model[@name='"+vis.getroot().get("defaultmodel")+"']/component")
+            attache = next(a for a in comp.findall("attach") if a.get("type")=="ModelFile")
+            cible = "art/"+attache.get("name").replace(chr(92),"/")+".ugx"
+            self.assertIn(b"GrannyRootBone",dense[cible])
+            comp.remove(attache)
+            self.assertEqual(ET.tostring(vis.getroot()),ET.tostring(reference.getroot()))
 
     def test_atmosphere(self):
         chemins = list((self.out / "art/effects/environment").rglob("*.pfx"))

@@ -1,8 +1,12 @@
 # HALO WARS — Community Overhaul & Restoration Project
 
-## Version cumulative 0.39.0
+## Version cumulative 0.40.0
 
 Dans **Remaniée**, vérifier les cases **Forces spéciales**, **Bâtiments**, **Remaster visuel**, et **Textures HD**. Cliquer sur **Installer / mettre à jour** puis démarrer une nouvelle partie. Les anciennes sélections personnalisées sont conservées.
+
+**Vent et sous-bois de la 0.40.0**. Dans Remaster visuel, Vent expérimental et Sous-bois sont actifs par défaut. Sous-bois étendu augmente le nombre de variantes équipées et peut coûter en fluidité. Les herbes du terrain utilisent trois nouveaux shaders de sommets compilés à l’installation sur PC. La sélection des arbres et l’ajout de petits décors ne changent pas les collisions.
+
+Pour essayer le vent, observer les herbes de Blood Gulch ou Fort Deen pendant 15 secondes sans déplacer la caméra. Le chargement par le jeu et la mise à jour de son horloge graphique restent à confirmer. Vérifier dans le journal que les trois passes HLSL ont compilé. En cas de problème graphique, décocher Vent expérimental puis mettre à jour. Pour alléger le rendu, désactiver d’abord Sous-bois étendu, puis Sous-bois. Le réglage Intensité à zéro désactive tout le remaster.
 
 **Paysages de la 0.39.0**. Dans Remaster visuel, activer Végétation, Sols naturels et Lumière naturelle. Les trois suivent le réglage Intensité. Dans Textures HD, activer Feuillages pour les arbres et les palmes. Ces options sont actives par défaut. Les matières sont générées depuis les archives Steam du joueur. Prévoir un délai supplémentaire à la compilation. Les changements de sols et de végétation sont partagés avec la campagne, les six profils lumineux concernent les 18 cartes d’escarmouche.
 

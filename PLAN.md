@@ -6,11 +6,21 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle — 0.39.0** · Remaniée · forces-speciales 0.13.1 · batiments 0.8.1 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster et textures-hd 0.3.0 · version.dll (couleurs).
+**Version actuelle — 0.40.0** · Remaniée · forces-speciales 0.13.1 · batiments 0.8.1 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster 0.4.0 · textures-hd 0.3.0 · version.dll (couleurs).
 
 ---
 
-## Point de reprise — v0.39.0 🧪
+## Point de reprise — v0.40.0 🧪
+
+**V-02, V-03, V-05 et V-07 • Feuillage animé.** Le module Remaster visuel compile le fichier `modules/remaster/feuillage.hlsl` en trois programmes de sommets Direct3D 11 (éclairage par sommet, normales pour éclairage par pixel et ombres). Deux oscillations déphasées traversent les touffes selon leur position. Les tiges plient avec la hauteur, la normale suit la courbure et la base à hauteur zéro reste fixe. L’éclairage par sommet ajoute une légère transmission à contre-jour. Le vent concerne les plantes du terrain, pas les arbres UGX. Onze tables XTT d’escarmouche mentionnent des ensembles de feuillages, dont Blood Gulch, Fort Deen et Labyrinth.
+
+**Compatibilité PC.** `tools/hwtools/vent.py` vérifie l’empreinte de la ressource Steam, compile en Shader Model 5 avec D3DCompiler 47 et compare les signatures avant remplacement. Les cinq programmes pixel et les autres données FXB sont conservés. Une version inconnue ou une compilation impossible laisse les shaders d’origine en place et inscrit un diagnostic. Les options Vent et Sous-bois sont indépendantes de la végétation statique de la 0.39.0. Intensité à zéro coupe tout le remaster. En cas d’anomalie, décocher Vent et mettre à jour.
+
+**Densité.** `tools/hwtools/sous_bois.py` ajoute un accessoire décoratif par variante sélectionnée sur la racine du modèle. Six modèles du jeu couvrent herbes, touffes, buissons, végétation de marais, galets et basalte. Les ressources nécessaires sont lues localement. Aucun ajout d’objet de simulation, de collision ni de fichier de scénario. Les visuels partagés peuvent aussi affecter la campagne. Les tables SC2 reliées aux visuels par objects.xml donnent 1 546 placements potentiels sur 13 cartes pour 17 variantes par défaut, 3 582 pour 36 variantes avec Sous-bois étendu. Il s’agit du cumul des cartes, pas d’un nombre de modèles affichés simultanément. Le mode étendu est désactivé par défaut.
+
+**Vérifications.** 66 tests automatisés réussis et aucune nouvelle référence cassée. Export de 688 fichiers depuis l’exécutable sur les archives Steam. Les 682 fichiers identiques et les six textures retraitées par Textures HD dans l’édition complète ont été vérifiés. Essai hors jeu sur Direct3D 11 WARP avec capture des positions de dix sommets. Pour les trois programmes, avec le temps fourni à 0 puis 0,95, la pointe de hauteur 2,25 se déplace de 0,09747 en X et 0,09180 en Z. La racine demeure fixe. Le jeu doit encore confirmer le chargement du fichier FXB depuis le mod et la progression de gAnimTime à l’offset 584 du tampon b4. La variable était déclarée mais inutilisée dans les passes d’origine. Ne pas considérer le vent validé en jeu avant T-34. Le module Bases vivantes reste retiré et les musiques sont conservées.
+
+## Historique — v0.39.0 🧪
 
 **V-02, V-07 et V-08 • Végétation et matières.** Remaniée conserve le retrait de Bases vivantes en 0.38.0. Les musiques ont été entendues en jeu par Valentin. Les réglages audio, les banques et les fichiers natifs restent inchangés dans ce lot.
 
@@ -295,7 +305,7 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 | V-04 | Dégâts visibles et destruction évolutive | §2.2 | 🔧 |
 | V-05 | Animations plus variées, réactions aux impacts | §2.4 | 🔧 Gardes et activité des bâtiments (0.37.0) retirés en 0.38.0. Impacts à poursuivre. |
 | V-06 | Post-traitement optionnel (ReShade) | §2.2 | ⬜ |
-| V-07 | Environnements plus naturels, végétation plus dense | §2.3 | 🔧 Atmosphère en 0.36.0, silhouettes et matières en 0.39.0. Densité et vent à étudier. |
+| V-07 | Environnements plus naturels, végétation plus dense | §2.3 | 🔧 Atmosphère en 0.36.0, silhouettes et matières en 0.39.0. Sous-bois et vent expérimental en 0.40.0. Voir T-34 et T-35. |
 | V-08 | Textures améliorées | §2.2 | 🧪 |
 | V-09 | Effets des armes : plasma, projectiles, explosions Covenant | §2.2 | 🔧 |
 | V-10 | Effets des capacités spéciales et des pouvoirs des commandants | §2.2 | 🔧 |
@@ -394,6 +404,8 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 | T-31 | Comparer grande bataille en 3v3 avec les réglages par défaut, allégés puis désactivés. Relever fluidité, scintillement et stabilité. Vérifier aussi les effets partagés en campagne. | V-16 | Prêt à tester |
 | T-32 | Inspecter chaque niveau du QG, les sorties et les recherches des deux camps. Vérifier les gardes à pleine densité puis en mode allégé, les animations, le contact au sol, la disparition à la destruction et le retour au repos. | V-05, V-14, V-15 | ⛔ Bases vivantes retiré (0.38.0) |
 | T-33 | Comparer à caméra et zoom identiques Blood Gulch (prairies), Fort Deen (zones humides), Frozen Valley (neige) et Exile (Flood). Observer les ombres, les reflets en mouvement, les bords de touffes et les transitions au dézoom. Vérifier la lisibilité des unités et la fluidité en 3v3. | V-02, V-07, V-08 | Prêt à tester |
+| T-34 | Sur Blood Gulch et Fort Deen, caméra fixe au zoom maximal, vérifier la progression du vent pendant 15 secondes, les racines, les ombres et le brouillard de guerre. Comparer après désactivation du vent et mise à jour. | V-02, V-05, V-07 | Prêt à tester |
+| T-35 | Comparer les pieds des arbres de Fort Deen, Repository et Frozen Valley sans sous-bois, en mode standard puis étendu. Vérifier collisions visuelles, disparition au dézoom, fluidité et lisibilité des combats. | V-07 | Prêt à tester |
 
 ---
 

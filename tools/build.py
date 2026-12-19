@@ -129,7 +129,7 @@ def build(selection: list[str], out: Path, vanilla, overrides: dict, root: Path 
                         infirmerie.appliquer(source, enregistrer_visuel)
                 elif mod.id == "remaster":
                     from hwtools import remaster
-                    remaster.appliquer(source, settings, source.particles(), get_tree, enregistrer_visuel)
+                    remaster.appliquer(source, settings, source.particles(), get_tree, enregistrer_visuel, log)
                 else:
                     from hwtools import hd
                     hd.appliquer(source, settings, enregistrer_visuel, log)

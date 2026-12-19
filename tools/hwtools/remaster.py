@@ -264,12 +264,16 @@ def alerte(source, force):
     return tree
 
 
-def appliquer(source, reglages, chemins, lire, ecrire):
+def appliquer(source, reglages, chemins, lire, ecrire, log=print):
     """Les cartes restent propres à l'escarmouche. Les effets communs suivent les modèles du jeu."""
     force = reglages["intensite"] / 100
     if not force:
         return
-    from . import nature
+    from . import nature, sous_bois, vent
+    if reglages["vent"]:
+        vent.appliquer(source, force, ecrire, log)
+    if reglages["sous_bois"]:
+        sous_bois.appliquer(source, reglages["dense"], lire, ecrire)
     nature.appliquer(source, reglages, force, ecrire)
     if reglages["ambiance"] or reglages["balisage"] or reglages["lumiere"]:
         ref = "scenario/skirmish/design/chasms/chasms.gls"

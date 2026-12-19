@@ -1,7 +1,7 @@
 {
   "id": "remaster",
   "nom": "Remaster visuel — éclairage et effets",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "ordre": 150,
   "description": "Six ambiances en escarmouche. Les effets communs s’appliquent aussi en campagne. Pour alléger le rendu, désactivez les particules prolongées et le balisage.",
   "editions": [
@@ -16,6 +16,21 @@
       "max": 100,
       "defaut": 100,
       "description": "Intensité visuelle (0 désactive tout, 100 recommandé)"
+    },
+    "vent": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Vent expérimental • shaders PC des herbes et des ombres"
+    },
+    "sous_bois": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Sous-bois • buissons, herbes et rochers au pied des arbres"
+    },
+    "dense": {
+      "type": "bool",
+      "defaut": false,
+      "description": "Sous-bois étendu • davantage de variantes d’arbres (plus exigeant)"
     },
     "vegetation": {
       "type": "bool",
