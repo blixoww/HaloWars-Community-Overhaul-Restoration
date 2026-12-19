@@ -52,7 +52,7 @@ class Integration(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.out = Path(tmp.name) / "test"
-        build(["forces-speciales", "batiments", "bases-vivantes"], cls.out, V, {},
+        build(["forces-speciales", "batiments"], cls.out, V, {},
               log=lambda *a: None, out_guard=Path(tmp.name))
         cls.obj = {x.get("name").lower(): x for x in ET.parse(cls.out / "data/objects.xml").findall("Object")}
 
@@ -197,25 +197,6 @@ class Integration(unittest.TestCase):
                 self.assertNotIn(valeur,valeurs)
                 valeurs.add(valeur)
 
-    def test_equipes(self):
-        from art_deps import Index
-        ix = Index(V)
-        drone = "art/covenant/air/drone_01/drone_01.ugx"
-        for chemin in ix.manquants(drone):
-            self.assertTrue((self.out / chemin).is_file(),chemin)
-        for camp,base in (("unsc","command"),("covenant","builder")):
-            for i in (1,2,3):
-                path = f"art/{camp}/building/{base}_0{i}/{base}_0{i}.vis"
-                vis = ET.parse(self.out / path)
-                modele = vis.find("model[@name='"+vis.getroot().get("defaultmodel")+"']")
-                for j in (0,1):
-                    nom = "CORP_Garde"+str(j)
-                    self.assertIsNotNone(modele.find(f"component/attach[@name='{nom}']"))
-                    garde = vis.find(f"model[@name='{nom}']")
-                    self.assertFalse(garde.findall(".//tag"))
-                    self.assertTrue((V/"art"/(garde.findtext("anim/asset/file")+".uax")).is_file())
-                self.assertTrue(any("corp" in a.get("name","") for a in modele.findall("anim/attach")))
-
     def test_construction(self):
         for nom in ("mitrailleuse", "canon", "rebelle", "spectre", "soin"):
             obj = self.obj[f"corp_bldg_{nom}_01"]
@@ -232,4 +213,3 @@ class Integration(unittest.TestCase):
         self.assertEqual(obj.findtext("BuildOffset"), "-10,0,0")
         fx = ET.parse(self.out / "art/effects/corp/soin.pfx")
         self.assertEqual([x.get("Name") for x in fx.findall("ParticleEmitter")], ["plus"])
-        self.assertEqual(len(list((self.out / "art/effects/corp").glob("base_*.pfx"))), 5)

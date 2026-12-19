@@ -1,16 +1,14 @@
 # HALO WARS — Community Overhaul & Restoration Project
 
-## Version cumulative 0.37.0
+## Version cumulative 0.38.0
 
-Dans **Remaniée**, vérifier les cases **Forces spéciales**, **Bâtiments**, **Remaster visuel**, **Textures HD** et **Bases vivantes**. Cliquer sur **Installer / mettre à jour** puis démarrer une nouvelle partie. Les anciennes sélections personnalisées sont conservées.
+Dans **Remaniée**, vérifier les cases **Forces spéciales**, **Bâtiments**, **Remaster visuel**, et **Textures HD**. Cliquer sur **Installer / mettre à jour** puis démarrer une nouvelle partie. Les anciennes sélections personnalisées sont conservées.
 
 Les QG de l’IA ciblent chaque niveau de leur faction. Dans le menu des tourelles, la case 0 conserve la défense standard. Côté UNSC, les cases 1 à 3 proposent la mitrailleuse à trois traceurs dorés, le canon à obus unique et la tourelle rebelle à double tir rouge. La case 1 du Covenant propose le Spectre à quatre impulsions de plasma. Les quatre têtes 3D sont générées avec leurs textures et icônes sur les châssis du jeu.
 
-Les QG terminés accueillent des Marines ou des drones décoratifs. Les réglages de **Bases vivantes** permettent de désactiver séparément les gardes et les effets liés aux sorties, recherches et améliorations.
-
 Le module **Bâtiments et défenses** inclut une infirmerie à deux ailes avec ses propres textures 2K et une vignette de construction rendue à partir du même modèle. Ces textures sont générées même si le module Textures HD est décoché. Le rendu et le comportement en partie restent à vérifier.
 
-**Textures HD** ajoute un niveau de détail calculé sur place pour le zoom rapproché. **Bases vivantes** anime les structures terminées. Pour alléger le rendu, limiter les textures à 1 024 pixels et décocher le deuxième point animé. Réinstaller après modification.
+**Textures HD** ajoute un niveau de détail calculé sur place pour le zoom rapproché. Pour alléger le rendu, limiter les textures à 1 024 pixels. Réinstaller après modification.
 
 ### Musiques de MCC dans le jeu
 

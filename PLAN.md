@@ -6,11 +6,13 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle — 0.37.1** · Remaniée · forces-speciales 0.13.1 · batiments 0.8.1 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster et textures-hd 0.2.0 · bases-vivantes 0.2.0 · version.dll (couleurs).
+**Version actuelle — 0.38.0** · Remaniée · forces-speciales 0.13.1 · batiments 0.8.1 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster et textures-hd 0.2.0 · version.dll (couleurs).
 
 ---
 
 ## Point de reprise — v0.37.0 🧪
+
+**0.38.0** — Module **Bases vivantes retiré** à la demande de l’utilisateur (19/12) : plus de Marines ni de drones décoratifs devant les QG, plus d’effets d’activité sur les bâtiments (`tools/hwtools/vie.py` supprimé). Le paragraphe « Vie des bases » ci-dessous est caduc ; T-32 clos.
 
 **0.37.1** — Noms en jeu sans tiret long : « CASERNE (FORCES SPÉCIALES) », « MÉGATOURELLE (LONGUE PORTÉE) »… Test des tourelles aligné sur leurs modèles propres. Retour de l’utilisateur (19/12) : musique MCC en jeu OK, Mégatourelle défend bien la base.
 
@@ -69,7 +71,7 @@ Le lecteur interroge le niveau de la session Windows du jeu sur la sortie multim
 
 ## Historique — v0.33.0 🧪
 
-**Remaniée est cumulative.** Les sélections personnalisées sont conservées. Vérifier les cases Forces spéciales, Bâtiments, Remaster visuel, Textures HD et Bases vivantes. Démarrer une nouvelle escarmouche après mise à jour.
+**Remaniée est cumulative.** Les sélections personnalisées sont conservées. Vérifier les cases Forces spéciales, Bâtiments, Remaster visuel et Textures HD. Démarrer une nouvelle escarmouche après mise à jour.
 
 - **Production des QG** — Les deux technologies de commandes cachées étaient activées ensemble. Chaque IA déverrouille désormais celle de son chef. La formation directe et les recherches ciblent le modèle exact du bâtiment possédé à chaque niveau, en plus du contrôle de civilisation. Les listes et menus compilés séparent les factions. Le cas du Warthog signalé en partie reste à reproduire après correction.
 - **R-04 et G-04** — Les modèles 3D référencés par les deux visuels de la mission 11 manquent dans les archives locales. Les quatre variantes reprennent le chantier et la silhouette de la tourelle de leur faction, avec leurs tactiques propres. La station de soin et ses deux spécialisations reprennent le socle, le décalage et la rotation de l’armurerie. Le symbole médical provient de l’effet de réparation et apparaît sur le modèle achevé.
@@ -144,6 +146,7 @@ Ces points sont tranchés : ne pas les reproposer sans demande explicite.
 | Modes de jeu | **Liste close** : ANÉANTISSEMENT et ROI DE LA COLLINE. Aucun autre mode (Domination, Survie, Conquête, Guerre totale… abandonnés). Mode « Défense » refusé | 16/12/2026 |
 | IA | **Gardées** : l'IA des deux modes ajoutés, et la formation + l'amélioration des troupes du mod par l'IA. **Retirées** : IA tactique (contre-unités, cibles prioritaires, attaques, cible commune entre alliés, repli des héros) | 16/12/2026 |
 | Difficulté, économie, combat | **Retirés** : niveaux d'IA au-delà de Légendaire, réglages « Économie » et « Combat » par IA, réglages de ravitaillement, vitesses, population et coûts, réglages « Points de vie » et « Dégâts » des troupes du mod | 16/12/2026 |
+| Bases vivantes | **Retiré** : personnel décoratif (Marines, drones) devant les QG et effets d'activité des bâtiments. Ne pas reproposer | 19/12/2026 |
 | Réglages | Dans les menus du jeu quand c'est possible, sinon dans les réglages des modules de l'installeur. Aucun message de débogage en jeu | — |
 
 ---
@@ -279,7 +282,7 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 | V-02 | Éclairages et ombres (`.lgt`, réglages de rendu) | §2.2, §2.3 | 🔧 |
 | V-03 | Pipeline de modèles 3D (UGX et UAX ↔ Blender) | §5 | 🔧 Station et quatre têtes de tourelles générées dans des UGX existants, dont des pièces articulées. Blender et UAX restent ouverts. |
 | V-04 | Dégâts visibles et destruction évolutive | §2.2 | 🔧 |
-| V-05 | Animations plus variées, réactions aux impacts | §2.4 | 🔧 Gardes et activité des bâtiments en 0.37.0. Impacts à poursuivre. |
+| V-05 | Animations plus variées, réactions aux impacts | §2.4 | 🔧 Gardes et activité des bâtiments (0.37.0) retirés en 0.38.0. Impacts à poursuivre. |
 | V-06 | Post-traitement optionnel (ReShade) | §2.2 | ⬜ |
 | V-07 | Environnements plus naturels, végétation plus dense | §2.3 | 🔧 Atmosphère en 0.36.0, végétation à poursuivre. |
 | V-08 | Textures améliorées | §2.2 | 🧪 |
@@ -288,8 +291,8 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 | V-11 | Interactions avec l'environnement | §2.3 | ❓ |
 | V-12 | Sentiment de bataille à grande échelle | §2.3, §2.4 | ⬜ |
 | V-13 | Destructions et événements environnementaux | §2.3 | ❓ |
-| V-14 | Personnalité des affrontements entre factions | §2.4 | 🔧 Tirs et équipes de garde en 0.37.0. |
-| V-15 | Renforts mieux mis en scène | autres idées | 🔧 Premiers effets de sortie des QG UNSC. |
+| V-14 | Personnalité des affrontements entre factions | §2.4 | 🔧 Tirs des tourelles en 0.37.0 (équipes de garde retirées en 0.38.0). |
+| V-15 | Renforts mieux mis en scène | autres idées | ⬜ Effets de sortie des QG retirés en 0.38.0 avec Bases vivantes. |
 | V-16 | Combats plus lisibles | autres idées | ⬜ |
 
 ## Phase 8 — Cartes (§7)
@@ -378,7 +381,7 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 | T-29 | Observer la construction des deux factions, les balises, la poussière des Warthogs, le plasma, les impacts lourds et le faisceau du Scarab. Vérifier que les cercles restent visibles. | V-01, V-09, V-10 | Prêt à tester |
 | T-30 | Endommager puis réparer un Warthog et un Ghost. Vérifier la fumée avant les flammes et sa disparition après réparation, destruction et changement de partie. | V-04 | Prêt à tester |
 | T-31 | Comparer grande bataille en 3v3 avec les réglages par défaut, allégés puis désactivés. Relever fluidité, scintillement et stabilité. Vérifier aussi les effets partagés en campagne. | V-16 | Prêt à tester |
-| T-32 | Inspecter chaque niveau du QG, les sorties et les recherches des deux camps. Vérifier les gardes à pleine densité puis en mode allégé, les animations, le contact au sol, la disparition à la destruction et le retour au repos. | V-05, V-14, V-15 | Prêt à tester |
+| T-32 | Inspecter chaque niveau du QG, les sorties et les recherches des deux camps. Vérifier les gardes à pleine densité puis en mode allégé, les animations, le contact au sol, la disparition à la destruction et le retour au repos. | V-05, V-14, V-15 | ⛔ Bases vivantes retiré (0.38.0) |
 
 ---
 
@@ -443,7 +446,7 @@ Conserver la lisibilité à la caméra stratégique, les couleurs des joueurs et
 
 1. **Effets visuels et dégâts** (V-01, V-04, V-09 à V-16). Prototype sur une seule carte. Comparer poussière, fumée, étincelles, plasma, boucliers, traces d’impact et épaves. Étudier des états de dégâts à 75, 50 et 25 % des PV selon les possibilités du moteur.
 2. **Éclairage, textures HD et post-traitement** (V-02, V-06, V-08). Étudier phares, balisage, ombres et lumières locales. Prioriser les textures visibles à hauteur de jeu, préserver reliefs, transparence et niveaux de détail. ReShade facultatif et réversible. Ray tracing exclu.
-3. **Environnements, bases vivantes et animations** (R-17, V-03, V-05, V-07, V-11 à V-15). Végétation, météo, faune, personnel décoratif, appareils stationnés, logistique et renforts. Vérifier les collisions et les sorties des bâtiments. Les formats binaires et la destruction physique restent à étudier.
+3. **Environnements, bases vivantes et animations** (R-17, V-03, V-05, V-07, V-11 à V-15). Végétation, météo, faune, appareils stationnés (personnel décoratif refusé le 19/12/2026), logistique et renforts. Vérifier les collisions et les sorties des bâtiments. Les formats binaires et la destruction physique restent à étudier.
 4. **Musique et effets sonores** (S-01 à S-06). Préparation, engagement et bataille majeure avec transitions et retour au calme. Conserver les alertes et les voix. Éviter les répétitions et différencier les factions.
 5. Intégrer les options à l’édition Remaniée. Comparer des captures avant/après à caméra identique, la fluidité et la mémoire vidéo en bataille dense. Prévoir plusieurs niveaux de qualité et vérifier le retour au rendu d’origine.
 
