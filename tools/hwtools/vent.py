@@ -23,21 +23,25 @@ def contenu(blob):
         methode(2,ct.c_uint)
 
 
-def compiler(passe, force):
+OMBRES = "shaders-pc/dirshadowing/dirshadowing.bin"
+VERSION_OMBRES = "b803e574bb3de433747b99411e330315e95fa2d68e6ba71bd2ac0bb6a5992b1c"
+
+
+def compiler(passe, force, fichier=HLSL, profil=b"vs_5_0", penombre=False):
     if not hasattr(ct,"WinDLL"):
         raise OSError("Compilateur HLSL Windows indisponible")
-    source = f"#define PASS {passe}\n#define FORCE {float(force):.5f}\n".encode()+HLSL.read_bytes()
+    source = f"#define PASS {passe}\n#define FORCE {float(force):.5f}\n".encode()+f"#define PENOMBRE {int(penombre)}\n".encode()+fichier.read_bytes()
     code, erreurs = ct.c_void_p(),ct.c_void_p()
     compile_fx = ct.WinDLL("d3dcompiler_47.dll",winmode=0x800).D3DCompile
     compile_fx.argtypes = [ct.c_char_p,ct.c_size_t,ct.c_char_p,ct.c_void_p,ct.c_void_p,
                            ct.c_char_p,ct.c_char_p,ct.c_uint,ct.c_uint,
                            ct.POINTER(ct.c_void_p),ct.POINTER(ct.c_void_p)]
-    hr = compile_fx(source,len(source),b"feuillage.hlsl",None,None,b"main",b"vs_5_0",
+    hr = compile_fx(source,len(source),fichier.name.encode(),None,None,b"main",profil,
                     1<<11,0,ct.byref(code),ct.byref(erreurs))
     message = contenu(erreurs)
     shader = contenu(code)
     if hr < 0 or not shader.startswith(b"DXBC"):
-        raise ValueError(f"Compilation du feuillage {passe} : "+message.decode("utf8","replace"))
+        raise ValueError(f"Compilation {fichier.name} {passe} : "+message.decode("utf8","replace"))
     return shader
 
 
@@ -51,32 +55,37 @@ def signatures(code):
     return morceaux
 
 
-def construire(original, force):
-    if not force or hashlib.sha256(original).hexdigest()!=VERSION:
+def construire(original, force, ombres=False, penombre=False):
+    version = VERSION_OMBRES if ombres else VERSION
+    passes = {1:799} if ombres else PASSES
+    if not force or hashlib.sha256(original).hexdigest()!=version:
         return None
     resultat = bytearray(original)
     # En ordre inverse, les tailles variables laissent valides les offsets restants.
-    for passe,pos in reversed(PASSES.items()):
+    for passe,pos in reversed(passes.items()):
         taille = struct.unpack_from("<I",original,pos-4)[0]
         avant = original[pos:pos+taille]
-        apres = compiler(passe, force)
+        apres = (compiler(passe,force,HLSL.with_name("ombres.hlsl"),b"ps_5_0")
+                 if ombres else compiler(passe,force,penombre=penombre))
         if signatures(avant)!=signatures(apres):
-            raise ValueError(f"Interface de feuillage incompatible, passe {passe}")
+            raise ValueError(f"Interface de shader incompatible, passe {passe}")
         resultat[pos-4:pos+taille] = struct.pack("<I",len(apres))+apres
     return bytes(resultat)
 
 
-def appliquer(source, force, ecrire, log):
-    if not source.exists(CHEMIN):
-        log("Vent indisponible sur cette édition.")
+def appliquer(source, force, ecrire, log, ombres=False, penombre=False):
+    chemin = OMBRES if ombres else CHEMIN
+    nom = "Ombres VSM" if ombres else "Vent"
+    if not source.exists(chemin):
+        log(f"{nom} indisponible sur cette édition.")
         return
     try:
-        rendu = construire(source.read(CHEMIN),force)
+        rendu = construire(source.read(chemin),force,ombres,penombre)
     except (ValueError,OSError) as exc:
-        log(f"Vent désactivé, shaders du jeu conservés. {exc}")
+        log(f"{nom} • shaders du jeu conservés. {exc}")
         return
     if rendu:
-        ecrire(CHEMIN,rendu)
-        log("Feuillage PC • trois passes HLSL compilées")
+        ecrire(chemin,rendu)
+        log("Ombres VSM • filtre HLSL compilé" if ombres else "Feuillage PC • trois passes HLSL compilées")
     else:
-        log("Version du feuillage inconnue, shaders d’origine conservés.")
+        log(f"{nom} • version inconnue, shaders d’origine conservés.")

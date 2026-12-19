@@ -1,7 +1,7 @@
 {
   "id": "remaster",
   "nom": "Remaster visuel — éclairage et effets",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "ordre": 150,
   "description": "Six ambiances en escarmouche. Les effets communs s’appliquent aussi en campagne. Pour alléger le rendu, désactivez les particules prolongées et le balisage.",
   "editions": [
@@ -16,6 +16,26 @@
       "max": 100,
       "defaut": 100,
       "description": "Intensité visuelle (0 désactive tout, 100 recommandé)"
+    },
+    "vagues": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Eau • rides animées sur l’océan, les lacs et la rivière"
+    },
+    "reflets": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Eau • reflets du ciel et brillance selon l’angle de vue"
+    },
+    "ombres": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Ombres • filtre de profondeur et pénombre sur le feuillage PC"
+    },
+    "arbres": {
+      "type": "bool",
+      "defaut": true,
+      "description": "Arbres • balancement expérimental des pins, palmiers et arbres des marais"
     },
     "vent": {
       "type": "bool",

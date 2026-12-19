@@ -269,9 +269,14 @@ def appliquer(source, reglages, chemins, lire, ecrire, log=print):
     force = reglages["intensite"] / 100
     if not force:
         return
-    from . import nature, sous_bois, vent
+    from . import arbres, eau, nature, sous_bois, vent
     if reglages["vent"]:
-        vent.appliquer(source, force, ecrire, log)
+        vent.appliquer(source, force, ecrire, log, penombre=reglages["ombres"])
+    if reglages["ombres"]:
+        vent.appliquer(source, force, ecrire, log, ombres=True)
+    eau.appliquer(source, reglages, force, ecrire, log)
+    if reglages["arbres"]:
+        arbres.appliquer(source, force, lire, ecrire, log)
     if reglages["sous_bois"]:
         sous_bois.appliquer(source, reglages["dense"], lire, ecrire)
     nature.appliquer(source, reglages, force, ecrire)

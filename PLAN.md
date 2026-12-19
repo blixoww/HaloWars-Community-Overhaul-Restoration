@@ -6,11 +6,23 @@ Le **cahier des charges** est [projet mod Halo Wars.md](projet%20mod%20Halo%20Wa
 
 **Statuts :** ✅ fait · 🧪 fait, à tester en jeu · 🔧 en cours · ⬜ à faire · ❓ faisabilité à établir · ⛔ abandonné ou clos
 
-**Version actuelle — 0.40.0** · Remaniée · forces-speciales 0.13.1 · batiments 0.8.1 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster 0.4.0 · textures-hd 0.3.0 · version.dll (couleurs).
+**Version actuelle — 0.41.0** · Remaniée · forces-speciales 0.13.1 · batiments 0.8.1 · conditions-victoire 0.6.1 · regles-partie 0.2.0 · remaster 0.5.0 · textures-hd 0.3.0 · version.dll (couleurs).
 
 ---
 
-## Point de reprise — v0.40.0 🧪
+## Point de reprise — v0.41.0 🧪
+
+**V-02 • Ombres.** Le nouveau shader pixel `modules/remaster/ombres.hlsl` filtre les deux moments de profondeur de la passe directionnelle VSM sur cinq échantillons. Le poids décroît aux ruptures de profondeur pour limiter les fuites de lumière. Le shader de feuillage compare quatre voisins en plus du centre sur la même cascade, uniquement si Vent et Ombres sont actifs. Les autres passes restent inchangées. Sur une ressource FXB inconnue, l’installateur garde le fichier d’origine. Direct3D 11 WARP a accepté les quatre programmes. Le test de déplacement du feuillage aux deux instants de la 0.40.0 donne encore les mêmes positions dans les trois passes de sommets.
+
+**V-02 et V-08 • Eau.** `tools/hwtools/eau.py` superpose trois trains d’ondes périodiques aux normales BC5 de chaque trame des quatre séquences XPR de 30 images. Les variations sont adaptées à l’océan, aux lacs et à la rivière. Six surfaces reçoivent un réglage de la puissance spéculaire, de la netteté, de la réflectivité et de la réponse angulaire de Fresnel dans leurs matériaux UGX. Le shader paramétrique partagé avec les autres modèles reste intact. Les reflets utilisent l’environnement existant. Aucun calcul de miroir dynamique des unités. Les masques de rive, la transparence et les collisions restent inchangés.
+
+**V-05 et V-07 • Arbres.** `tools/hwtools/arbres.py` produit 23 animations Idle pour les pins, palmiers et arbres des marais à partir d’une piste UAX locale vérifiée. Le tronc entier pivote autour de la racine, sans translation ni articulation individuelle des branches. Les courbes durent entre 4,6 et 6,56 secondes. L’animation est indépendante de gAnimTime et compatible avec les deux densités de sous-bois. Vérifier si le moteur lit les animations des décors statiques et si les accessoires de pied suivent correctement.
+
+**Contrôles 0.41.0.** 70 tests réussis, aucune nouvelle référence cassée. Options vérifiées isolément à 50 % sur les archives Steam. L’exécutable a exporté 734 fichiers du remaster, dont 728 identiques à la compilation cumulative et six textures qui concordent après application du traitement HD.
+
+**Réglages**. Vagues, Reflets, Ombres et Arbres sont actifs par défaut et indépendants. Intensité à zéro coupe le remaster. Les changements de ressources partagées peuvent aussi être visibles en campagne. Les musiques et le retrait des gardes sont préservés. Rendu réel, activation du filtre VSM et coût en partie à confirmer par T-36 et T-37.
+
+## Historique — v0.40.0 🧪
 
 **V-02, V-03, V-05 et V-07 • Feuillage animé.** Le module Remaster visuel compile le fichier `modules/remaster/feuillage.hlsl` en trois programmes de sommets Direct3D 11 (éclairage par sommet, normales pour éclairage par pixel et ombres). Deux oscillations déphasées traversent les touffes selon leur position. Les tiges plient avec la hauteur, la normale suit la courbure et la base à hauteur zéro reste fixe. L’éclairage par sommet ajoute une légère transmission à contre-jour. Le vent concerne les plantes du terrain, pas les arbres UGX. Onze tables XTT d’escarmouche mentionnent des ensembles de feuillages, dont Blood Gulch, Fort Deen et Labyrinth.
 
@@ -303,9 +315,9 @@ Périmètre arrêté : l'IA joue les deux modes ajoutés et forme / améliore le
 | V-02 | Éclairages et ombres (`.lgt`, réglages de rendu) | §2.2, §2.3 | 🔧 |
 | V-03 | Pipeline de modèles 3D (UGX et UAX ↔ Blender) | §5 | 🔧 Station et quatre têtes de tourelles générées dans des UGX existants, dont des pièces articulées. Blender et UAX restent ouverts. |
 | V-04 | Dégâts visibles et destruction évolutive | §2.2 | 🔧 |
-| V-05 | Animations plus variées, réactions aux impacts | §2.4 | 🔧 Gardes et activité des bâtiments (0.37.0) retirés en 0.38.0. Impacts à poursuivre. |
+| V-05 | Animations plus variées, réactions aux impacts | §2.4 | 🔧 Gardes et activité des bâtiments (0.37.0) retirés en 0.38.0. Balancement des arbres en 0.41.0, impacts à poursuivre. |
 | V-06 | Post-traitement optionnel (ReShade) | §2.2 | ⬜ |
-| V-07 | Environnements plus naturels, végétation plus dense | §2.3 | 🔧 Atmosphère en 0.36.0, silhouettes et matières en 0.39.0. Sous-bois et vent expérimental en 0.40.0. Voir T-34 et T-35. |
+| V-07 | Environnements plus naturels, végétation plus dense | §2.3 | 🔧 Atmosphère en 0.36.0, silhouettes et matières en 0.39.0. Sous-bois et vent expérimental en 0.40.0. Arbres animés en 0.41.0. Voir T-34 à T-37. |
 | V-08 | Textures améliorées | §2.2 | 🧪 |
 | V-09 | Effets des armes : plasma, projectiles, explosions Covenant | §2.2 | 🔧 |
 | V-10 | Effets des capacités spéciales et des pouvoirs des commandants | §2.2 | 🔧 |
@@ -406,6 +418,8 @@ Règle du cahier : de nouvelles expériences, pas les missions d'origine avec d'
 | T-33 | Comparer à caméra et zoom identiques Blood Gulch (prairies), Fort Deen (zones humides), Frozen Valley (neige) et Exile (Flood). Observer les ombres, les reflets en mouvement, les bords de touffes et les transitions au dézoom. Vérifier la lisibilité des unités et la fluidité en 3v3. | V-02, V-07, V-08 | Prêt à tester |
 | T-34 | Sur Blood Gulch et Fort Deen, caméra fixe au zoom maximal, vérifier la progression du vent pendant 15 secondes, les racines, les ombres et le brouillard de guerre. Comparer après désactivation du vent et mise à jour. | V-02, V-05, V-07 | Prêt à tester |
 | T-35 | Comparer les pieds des arbres de Fort Deen, Repository et Frozen Valley sans sous-bois, en mode standard puis étendu. Vérifier collisions visuelles, disparition au dézoom, fluidité et lisibilité des combats. | V-07 | Prêt à tester |
+| T-36 | Observer la rivière sur Red River et les deux lacs de Labyrinth, en caméra fixe puis en rotation. Vérifier le raccord des vagues, les berges et les reflets. Comparer après avoir décoché Vagues puis Reflets séparément. | V-02, V-08 | Prêt à tester |
+| T-37 | Sur Blood Gulch, Fort Deen et The Docks, observer les arbres au moins 20 secondes en caméra fixe. Vérifier le pied des troncs, le raccord de boucle, les changements de niveau de détail et le mouvement des ombres. Comparer les contours et la fluidité avec Ombres désactivé. | V-02, V-05, V-07 | Prêt à tester |
 
 ---
 

@@ -76,7 +76,18 @@ float ombrage(float4 p) {
     float2 uv = q.xy*float2(.5,-.5)+decalage.y;
     float z = saturate(dot(float2(q.z,1),profondeur[(uint)niveau].xy));
     float masque = ombres.SampleLevel(ponctuel,float3(uv,niveau),0).x;
-    return lerp(1, direct.w, smoothstep(.0001,.001,z-masque));
+    float ombre = smoothstep(.0001,.001,z-masque);
+#if PENOMBRE
+    // Comparer avant de moyenner. Ne jamais mélanger deux cascades.
+    const int2 pas[4] = {int2(-1,0),int2(1,0),int2(0,-1),int2(0,1)};
+    float cumul = 0;
+    [unroll] for (int i=0;i<4;i++) {
+        float voisin = ombres.SampleLevel(ponctuel,float3(uv,niveau),0,pas[i]).x;
+        cumul += smoothstep(.0001,.001,z-voisin);
+    }
+    ombre = lerp(ombre,cumul*.25,.55*FORCE);
+#endif
+    return lerp(1, direct.w, ombre);
 }
 
 float3 eclairer(float4 p, float3 n, float3 vue) {

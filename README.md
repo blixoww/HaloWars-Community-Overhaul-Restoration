@@ -1,8 +1,12 @@
 # HALO WARS — Community Overhaul & Restoration Project
 
-## Version cumulative 0.40.0
+## Version cumulative 0.41.0
 
 Dans **Remaniée**, vérifier les cases **Forces spéciales**, **Bâtiments**, **Remaster visuel**, et **Textures HD**. Cliquer sur **Installer / mettre à jour** puis démarrer une nouvelle partie. Les anciennes sélections personnalisées sont conservées.
+
+**Eau, ombres et arbres de la 0.41.0**. Dans Remaster visuel, Vagues modifie les rides de l’eau, Reflets agit sur la brillance des surfaces, Ombres adoucit les contours et Arbres ajoute une oscillation légère des troncs. Les quatre options sont cochées par défaut. Les reflets utilisent le ciel et les matériaux du jeu. L’animation des arbres est expérimentale et indépendante du vent dans les herbes.
+
+Pour comparer, démarrer une partie sur Red River ou Labyrinth pour l’eau et sur Fort Deen pour les arbres. Garder la caméra fixe pendant 20 secondes, puis changer le zoom. Si les ombres scintillent ou si la fluidité baisse, décocher Ombres. En cas de problème sur les arbres, décocher Arbres. Après chaque modification, cliquer sur Installer / mettre à jour avant de relancer le jeu.
 
 **Vent et sous-bois de la 0.40.0**. Dans Remaster visuel, Vent expérimental et Sous-bois sont actifs par défaut. Sous-bois étendu augmente le nombre de variantes équipées et peut coûter en fluidité. Les herbes du terrain utilisent trois nouveaux shaders de sommets compilés à l’installation sur PC. La sélection des arbres et l’ajout de petits décors ne changent pas les collisions.
 
